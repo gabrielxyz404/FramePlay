@@ -57,13 +57,13 @@ enum SlowSource {
 
     enum StartStep { case wait, search, show, swap }
 
-    /// o filme ainda não abriu: aos 10 s procura outra fonte em segundo plano, aos 15 s mostra o aviso e aos 25 s troca sozinho, só por outra da MESMA resolução
+    /// o filme ainda não abriu: aos 8 s procura outra fonte em segundo plano, aos 12 s mostra o aviso e aos 18 s troca sozinho, só por outra da MESMA resolução
     /// (nunca desce sem a pessoa mandar). waited = segundos à espera do primeiro quadro; found = o que se achou (nil = ainda não respondeu)
     static func startStep(waited: Double, asked: Bool, found: Choice?, shown: Bool) -> StartStep {
-        guard asked else { return waited >= 10 ? .search : .wait }
+        guard asked else { return waited >= 8 ? .search : .wait }
         guard let f = found else { return .wait }
-        if waited >= 25, f.src != nil, f.kind == .same { return .swap }
-        return !shown && waited >= 15 ? .show : .wait
+        if waited >= 18, f.src != nil, f.kind == .same { return .swap }
+        return !shown && waited >= 12 ? .show : .wait
     }
 
     /// ordem de preferência por altura: 1080p primeiro, nunca 720p se houver 1080p

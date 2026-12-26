@@ -135,11 +135,11 @@ check("linha: sem download medido",
 do {
     let s = src("rd", "Filme.2160p.B.mkv", 20)
     let same = SlowSource.Choice(src: s, kind: .same), light = SlowSource.Choice(src: s, kind: .lighter), none = SlowSource.Choice(src: nil, kind: .none)
-    check("arranque: 9,5 s espera", SlowSource.startStep(waited: 9.5, asked: false, found: nil, shown: false) == .wait, true)
-    check("arranque: 10 s procura", SlowSource.startStep(waited: 10, asked: false, found: nil, shown: false) == .search, true)
+    check("arranque: 7,5 s espera", SlowSource.startStep(waited: 7.5, asked: false, found: nil, shown: false) == .wait, true)
+    check("arranque: 8 s procura", SlowSource.startStep(waited: 8, asked: false, found: nil, shown: false) == .search, true)
     check("arranque: sem resposta espera", SlowSource.startStep(waited: 30, asked: true, found: nil, shown: false) == .wait, true)
-    check("arranque: 15 s avisa", SlowSource.startStep(waited: 15, asked: true, found: same, shown: false) == .show, true)
-    check("arranque: 25 s troca", SlowSource.startStep(waited: 25, asked: true, found: same, shown: true) == .swap, true)
+    check("arranque: 12 s avisa", SlowSource.startStep(waited: 12, asked: true, found: same, shown: false) == .show, true)
+    check("arranque: 18 s troca", SlowSource.startStep(waited: 18, asked: true, found: same, shown: true) == .swap, true)
     check("arranque: nunca desce sozinho", SlowSource.startStep(waited: 60, asked: true, found: light, shown: true) == .wait, true)
     check("arranque: sem outra só avisa", SlowSource.startStep(waited: 25, asked: true, found: none, shown: false) == .show, true)
 }

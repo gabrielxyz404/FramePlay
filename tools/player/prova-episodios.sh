@@ -17,7 +17,7 @@ waitlog() { local n=$(( $2 * 2 )); for i in $(seq 1 $n); do grep -q -E "$1" "$LO
 afirm() { if [ "$2" = "1" ]; then note "OK: $1"; else note "FALHA: $1"; FAIL=1; fi; }
 server() {  # $1 = FAIL_AT
   pkill -f tools/player/episodios.py 2>/dev/null; sleep 1; rm -f $SLOG
-  BASE=$BASE RATE_KBPS=${RATE:-500} FAIL_AT=$1 LOG=$SLOG nohup python3 tools/player/episodios.py /tmp/qv 11490 > /tmp/ep.out 2>&1 &
+  MORTA=${MORTA:-} BASE=$BASE RATE_KBPS=${RATE:-500} FAIL_AT=$1 LOG=$SLOG nohup python3 tools/player/episodios.py /tmp/qv 11490 > /tmp/ep.out 2>&1 &
   sleep 2
 }
 # launch ARQUIVO IDVIDEO N   (N = número do episódio que toca, para o nome da fonte atual)
@@ -29,9 +29,41 @@ launch() {
   note "=== $f $vid"
   "$BIN" --gf-test-play "$BASE/$f" - --gf-test-ep "$vid" "Teste|$BASE/a1,Outro|$BASE/a2" "$BASE/a1" "Show.S01E0$n.1080p.WEB-DL.DDP5.1.x265-NTb.mkv" 60000 --gf-test-sub "$BASE/film.srt" > "$OUT/app-$f.log" 2>&1 &
   allow &
-  waitlog " estado=5 tempo=[1-9]" 90 || true
+  waitlog "${ESPERA:- estado=5 tempo=[1-9]}" 90 || true
 }
 state() { cmd flowstate 1; grep "próximo episódio: estado" "$LOG" | tail -1 | sed 's/.*próximo episódio: estado/estado/'; }
+
+# ---------- S) o filme que não chega a abrir: aviso aos 12 s, troca sozinha aos 18 s, só por uma que responda ----------
+if [ "${SO:-}" = arranque ]; then
+  abre() { server 99000000; ESPERA="$2" launch "$1" ttep01:1:1 1; }
+  tem() { grep -qE "$1" "$LOG" && echo 1 || echo 0; }
+  tempo() { grep -m1 -E "$1" "$LOG" | cut -d. -f1; }
+  export MORTA=1
+  # o ficheiro que veio é uma página de erro: passa logo à seguinte, saltando a que também está morta
+  abre erro.mp4 "primeiro quadro"; afirm "S0: ficheiro de erro: percebe" $(tem "a fonte está morta .o ficheiro só tem 0 KB"); afirm "S0: salta a reserva morta e toca a outra" $(tem "não responde.*-> a 2|trocando para Outro . .*CCC")
+  note "S0: do pedido ao filme novo: $(( $(tempo 'primeiro quadro') - $(tempo 'arranque: play') )) s"; grep "fontes experimentadas" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"
+  abre 'lento.mp4?s=90' "trocou=nao .aviso"; afirm "S1: aviso à vista" $(tem "não abriu ao fim de 1[2-6] s trocou=nao")
+  sleep 1; shot S1-aviso
+  waitlog "trocou=sim .sozinha, mesma resolucao 1080p" 20 && afirm "S1: trocou sozinha" 1 || afirm "S1: trocou sozinha" 0
+  waitlog "primeiro quadro" 30 && afirm "S1: a fonte nova toca" 1 || afirm "S1: a fonte nova toca" 0
+  sleep 3; shot S1-depois
+  abre 'lento.mp4?s=90' "trocou=nao .aviso"; cmd "clique continuar" 25; grep "clique em" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"; afirm "S2: clique do rato em «Continuar»: fica e não troca" $([ "$(tem 'FONTE_LENTA continuar')$(tem 'trocou=sim')" = 10 ] && echo 1 || echo 0)
+  abre 'lento.mp4?s=90' "trocou=nao .aviso"; cmd "clique trocar" 2; grep "clique em" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"; afirm "S3: clique do rato em «Trocar»: troca" $(tem "trocou=sim .mesma resolucao")
+  waitlog "primeiro quadro" 30 && afirm "S3: a fonte nova toca" 1 || afirm "S3: a fonte nova toca" 0
+  abre 'lento.mp4?s=14' "trocou=nao .aviso"; waitlog "FONTE_LENTA abriu ao fim de" 20 && afirm "S4: abriu e o aviso saiu" 1 || afirm "S4: abriu e o aviso saiu" 0
+  sleep 12; afirm "S4: não trocou" $([ "$(tem 'trocou=sim')" = 0 ] && echo 1 || echo 0)
+  unset MORTA
+  abre ep1.mp4 " estado=5 tempo=[1-9]"; sleep 25; afirm "S5: abertura normal, sem aviso nem troca" $([ "$(tem 'FONTE_LENTA|a fonte está morta')" = 0 ] && echo 1 || echo 0)
+  # «Saltar abertura» num episódio aberto sem se ter visto o anterior
+  server 99000000; launch ab2.mkv ttab01:1:2 2
+  waitlog "abertura deste episódio aprendida" 100 && afirm "S6: aprendeu a abertura ao abrir o episódio" 1 || afirm "S6: aprendeu a abertura ao abrir o episódio" 0
+  grep -E "abertura" "$LOG" | cut -c1-200 | tail -6 | tee -a "$OUT/passos.txt"
+  cmd "seek 185000" 8; shot S6-abertura; afirm "S6: botão «Saltar abertura» à vista" $(tem "botão «Saltar abertura» à vista")
+  cmd "clique abertura" 3; grep "clique em\|saltar abertura/resumo" "$LOG" | tail -2 | tee -a "$OUT/passos.txt"; afirm "S6: o clique salta" $(tem "saltar abertura/resumo: ")
+  cp "$LOG" "$OUT/player.log"; cp $SLOG "$OUT/servidor.log"; pkill -x FramePlay
+  [ $FAIL = 0 ] && note "TUDO OK" || note "HOUVE FALHAS"
+  exit 0
+fi
 
 # ---------- 0) «Saltar abertura» (capítulo do ficheiro) ----------
 server 99000000; launch ep1.mp4 ttep01:1:1 1
