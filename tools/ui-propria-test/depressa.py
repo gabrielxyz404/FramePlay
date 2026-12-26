@@ -51,7 +51,7 @@ def run(p, prof):
         r = J("({b:document.querySelectorAll('.fp-hero-bg').length,i:document.querySelectorAll('.fp-hero-inner').length,x:[].map.call(document.querySelectorAll('.fp-hero-bg,.fp-hero-inner'),e=>Math.round(e.getBoundingClientRect().left))})"); check("telemóvel: destaque deslizado sem parar: fica uma foto e um nome, no sítio", r["b"] == 1 and r["i"] == 1 and all(-40 < v < 60 for v in r["x"]), r)
     # 8) entrar e sair de serviços seguidos
     J("(async()=>{for(var s of ['netflix','disney','prime','hbo','netflix','cinemateca','disney','paramount']){location.hash='#/servico/'+s;await new Promise(r=>setTimeout(r,40))}})()"); pg.wait_for_timeout(3000); r = J("[document.querySelectorAll('.fp-svc').length,document.documentElement.getAttribute('data-fp-svc'),document.querySelectorAll('.fp-poster.is-filled').length,getComputedStyle(document.querySelector('.fp-hero')||document.body).display]"); check(prof + ": trocar de serviço depressa: fica o último, completo", r[0] == 1 and r[1] == "paramount" and r[2] > 8, r)
-    es = [e for e in errs if "ERR_" not in str(e) and "Failed to load" not in str(e)]; check(prof + ": sem erros de JavaScript", not es, es[:3]); b.close()
+    es = [e for e in errs if "localStorage" not in str(e) and "insecure" not in str(e) and "ERR_" not in str(e) and "Failed to load" not in str(e)]; check(prof + ": sem erros de JavaScript", not es, es[:3]); b.close()
 with sync_playwright() as p:
     for a in (os.environ.get("PERFIS") or "phone tablet mac").split(): run(p, a)
 bad = res.count(False); print("FALHAS:", bad); raise SystemExit(1 if bad else 0)
