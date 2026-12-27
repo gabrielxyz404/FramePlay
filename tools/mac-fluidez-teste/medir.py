@@ -49,7 +49,7 @@ for ronda in range(RONDAS):
         if ronda == 0: extra.append(f"{nome}: {J('location.hash+String.fromCharCode(32)+innerWidth+String.fromCharCode(32)+devicePixelRatio+String.fromCharCode(32)+document.body.innerText.slice(0,60)')} | {W('ritmo', True, 6)}")
         for rota in ('#/', '#/servico/netflix', '#/servico/disney', '#/detail/series/tt0903747', '#/search?search=matrix'):
             J(f"location.hash='{rota}';1"); time.sleep(6); n = rota.split('/')[-1].split('?')[0] or 'início'
-            if ronda == 0: extra.append(f"{nome} {n}: camadas do brilho {J('document.getAnimations().length')} peças {J('document.querySelectorAll(String.fromCharCode(42)).length')}")
+            if ronda == 0: extra.append(f"{nome} {n}: camadas do brilho {J('document.getAnimations().length')} recorte {J('(function(){var e=document.querySelector(String.fromCharCode(46)+(location.hash.indexOf(String.fromCharCode(115,101,97,114))>0?String.fromCharCode(102,112,45,115,45,112,111,115,116,101,114):String.fromCharCode(102,112,45,112,111,115,116,101,114)));if(!e)return 0;var c=getComputedStyle(e);return c.clipPath+c.borderRadius+c.boxShadow+CSS.supports(String.fromCharCode(102,111,110,116),String.fromCharCode(45)+(String.fromCharCode(97,112,112,108,101))+String.fromCharCode(45,115,121,115,116,101,109,45,98,111,100,121))})()')} peças {J('document.querySelectorAll(String.fromCharCode(42)).length')}")
             for k, x in cpu().items(): nota(nome, f'{n}: parada, CPU {k} %', x)
             r = espera(ROLA)
             try: [nota(nome, f'{n}: a rolar, {k}', x) for k, x in json.loads(r).items()]
