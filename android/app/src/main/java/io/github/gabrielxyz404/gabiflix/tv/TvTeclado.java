@@ -42,12 +42,21 @@ final class TvTeclado extends Dialog {
     /** Maiúsculas: no nome vale para a letra seguinte (null = automático); nos outros fica ligado até se carregar outra vez */
     private Boolean maiusculas;
 
-    static TvTeclado abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito) {
-        if (a.isFinishing() || a.isDestroyed()) return null;
-        TvTeclado t = new TvTeclado(a, campo, titulo, tipo, limite, feito);
-        t.show();
-        return t;
+    static void abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito) {
+        abrir(a, campo, titulo, tipo, limite, feito, 0);
     }
+
+    /** Só com o ecrã já em uso. Aberto enquanto o ecrã ainda está a chegar (OK carregado várias vezes) ou outro teclado a fechar, no Android 9 nenhuma das janelas ficava com o comando. */
+    private static void abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito, int vez) {
+        if (a.isFinishing() || a.isDestroyed()) return;
+        if (!a.hasWindowFocus() && vez < 30) { campo.postDelayed(() -> abrir(a, campo, titulo, tipo, limite, feito, vez + 1), 50); return; }
+        if (aberto != null && aberto.isShowing()) return;   // dois OK seguidos: um teclado chega
+        aberto = new TvTeclado(a, campo, titulo, tipo, limite, feito);
+        aberto.setOnDismissListener(d -> { if (aberto == d) aberto = null; });
+        aberto.show();
+    }
+
+    private static TvTeclado aberto;
 
     /** cima e baixo a partir de um campo de texto: passa sempre à peça vizinha. Sem isto, no Android 9 (Fire OS 7) o campo com texto guarda a seta para o
      *  cursor e o foco não sai dele. */

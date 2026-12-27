@@ -11,6 +11,7 @@ import android.view.View;
  * Só nos APK de emulador (GF_BENCH): carrega nas teclas ao ritmo de uma pessoa com pressa, coisa que o «adb input» não faz. O ficheiro files/gf-teclas da app tem uma linha por prova:
  * «nome TECLA*n@ms[h] …» (h = tecla segurada, com repetição). Escreve no logcat (GFTECLAS) por onde o foco passou e onde ficou.
  */
+@android.annotation.SuppressLint({"PrivateApi", "SoonBlockedPrivateApi", "DiscouragedPrivateApi", "BlockedPrivateApi"})   // só testes: olha para as janelas da própria app
 final class TvTeclasTeste {
     private TvTeclasTeste() {}
 
