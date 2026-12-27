@@ -33,6 +33,19 @@
         };
     };
 
+    /* Toques seguidos no mesmo sítio: o primeiro abre uma página, um menu ou uma janela e o segundo caía no que tinha aparecido por baixo do dedo (abria um filme ao calhas, escolhia uma fonte, fechava a janela).
+       O toque a mais só conta se for na mesma peça de antes (trocar de estado, Voltar duas vezes); noutra, que acabou de aparecer ali, é ignorado. Teclado não passa por aqui (detail 0). */
+    (function () {
+        var t0 = 0, x0 = 0, y0 = 0, k0 = null, e0 = null, S = 'a,button,input,select,textarea,label,summary,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[tabindex]';
+        function sinal(e) { return e.tagName + '|' + (e.getAttribute('data-fp') || String(e.className && e.className.baseVal === undefined ? e.className : '').split(' ')[0]); }
+        document.addEventListener('click', function (ev) {
+            if (!ev.isTrusted || !ev.detail) return;
+            var now = Date.now(), alvo = ev.target.closest ? ev.target.closest(S) : null, k = alvo ? sinal(alvo) : '';
+            if (k0 && now - t0 < 400 && Math.abs(ev.clientX - x0) < 24 && Math.abs(ev.clientY - y0) < 24 && alvo !== e0 && k !== k0) { t0 = now; ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+            t0 = now; x0 = ev.clientX; y0 = ev.clientY; k0 = k; e0 = alvo;
+        }, true);
+    })();
+
     FP.el = function (tag, cls, text) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
