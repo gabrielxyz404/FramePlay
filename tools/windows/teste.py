@@ -477,12 +477,12 @@ def prova_regras(a, ctx, page):
                     '-i', meta, '-map', '0', '-map', '1', '-map', '2', '-map_metadata', '3', '-map_chapters', '3', '-metadata:s:a:0', 'language=por', '-metadata:s:a:1', 'language=eng', '-c:v', 'libx264', '-preset', 'ultrafast', '-g', '12', '-pix_fmt', 'yuv420p', '-c:a', 'ac3', serie], check=True)
     shutil.copy(serie, os.path.join(MEDIA, 'Serie.S01E02.720p.mkv'))
     def grava(nome, o): json.dump(o, open(os.path.join(MEDIA, nome), 'w'))
-    def fonte(f): return {'name': 'Prova 720p', 'title': f, 'url': BASE + '/media/' + f, 'behaviorHints': {'filename': f, 'videoSize': os.path.getsize(serie)}}
+    def fonte(f, mb=900): return {'name': 'Prova 720p', 'title': f, 'url': BASE + '/media/' + f, 'behaviorHints': {'filename': f, 'videoSize': mb << 20}}
     grava('tt5000000.json', {'meta': {'videos': [{'id': 'tt5000000:1:1', 'season': 1, 'episode': 1}, {'id': 'tt5000000:1:2', 'season': 1, 'episode': 2, 'name': 'O segundo'}]}})
     grava('tt5000000%3A1%3A2.json', {'streams': [fonte('Serie.S01E02.720p.mkv')]})
-    grava('tt5000001.json', {'streams': [fonte('Serie.S01E01.720p.mkv')]})
+    grava('tt5000001.json', {'streams': [fonte('Trailer.720p.mkv', 85), fonte('Serie.S01E01.720p.mkv')]})   # a de 85 MB não é um filme inteiro: a troca não a pode escolher (o ficheiro nem existe)
     def pedir(url, tipo, mid, titulo, ficheiro, start=0):
-        extra = {'bases': [{'n': 'Prova', 'b': BASE + '/media/addon'}], 'metaBase': BASE + '/media/meta0', 'title': titulo, 'srcAddon': 'Prova', 'srcName': 'Prova 720p', 'srcFile': ficheiro, 'srcSize': os.path.getsize(serie)}
+        extra = {'bases': [{'n': 'Prova', 'b': BASE + '/media/addon'}], 'metaBase': BASE + '/media/meta0', 'title': titulo, 'srcAddon': 'Prova', 'srcName': 'Prova 720p', 'srcFile': ficheiro, 'srcSize': 900 << 20}
         o = {'url': url, 'type': tipo, 'id': mid, 'start': start, 'subs': '[]', 'extra': json.dumps(extra)}
         a.cmd('play ' + base64.b64encode(json.dumps(o).encode()).decode(), page=page); page.wait_for_timeout(6000)
         return camada(ctx, page)
