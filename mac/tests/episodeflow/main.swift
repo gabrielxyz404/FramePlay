@@ -116,6 +116,15 @@ check("uma sozinha não chega", EpisodeFlow.agreedEnd(talkEnd + 250_000, [talkEn
 check("nunca para mais tarde", EpisodeFlow.agreedEnd(talkEnd, [talkEnd + 250_000, talkEnd + 251_000]), talkEnd)
 
 // ---- fonte morta de vez (DeadLinkProbe) ----
+let gb: Int64 = 1 << 30
+check("sonda: página de erro de 480 bytes não é o vídeo", DeadLinkProbe.bogus(total: 480, expected: 0), true)
+check("sonda: aviso de 5,5 MB em vez de 15 GB", DeadLinkProbe.bogus(total: 5_500_998, expected: 15 * gb), true)
+check("sonda: episódio curto de 25 MB anunciado com 30 MB", DeadLinkProbe.bogus(total: 25 << 20, expected: 30 << 20), false)
+check("sonda: 4 GB de um conjunto de 100 GB", DeadLinkProbe.bogus(total: 4 * gb, expected: 100 * gb), false)
+check("sonda: tamanho desconhecido", DeadLinkProbe.bogus(total: 0, expected: 15 * gb), false)
+check("melhor: a preferida se anda parecido", DeadLinkProbe.best([8, 10, nil]) ?? -1, 0)
+check("melhor: salta as mortas e as muito mais lentas", DeadLinkProbe.best([nil, 1, 10]) ?? -1, 2)
+check("melhor: nenhuma responde", DeadLinkProbe.best([nil, nil]) ?? -1, -1)
 check("sonda: 403 morto", DeadLinkProbe.classify(status: 403, errorCode: nil), .dead("HTTP 403"))
 check("sonda: 404 morto", DeadLinkProbe.classify(status: 404, errorCode: nil), .dead("HTTP 404"))
 check("sonda: 503 morto", DeadLinkProbe.classify(status: 503, errorCode: nil), .dead("HTTP 503"))

@@ -520,7 +520,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
         // camada transparente por cima do vídeo: recebe cliques, movimento do mouse e teclado
         overlay.translatesAutoresizingMaskIntoConstraints = false
-        root.addSubview(overlay)
+        root.addSubview(overlay, positioned: .below, relativeTo: otherSourceBtn)   // os botões dos avisos têm de ficar por cima dela: tapados, não recebiam os cliques
 
         // Controles como no player do Android/TV: degradê transparente (sem barras cinza), voltar + título em cima, voltar/pausa/avançar 10 s no centro,
         // linha do tempo vermelha e opções (Legendas, Áudio, Tela) embaixo. Tudo em função do tamanho da janela (uiK), ver applyUiScale
@@ -897,7 +897,19 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             log: { [weak self] in self?.log($0) })
         let a = AudioSyncAuto(host: host)
         audioAuto = a
+        a.spare = { [weak self] done in
+            guard let self = self, self.flow.cur.size > 0, let len = self.player.media?.length.intValue, len > 0 else { done(true); return }
+            let u = self.url, need = Double(self.flow.cur.size) * 1000 / Double(len)
+            DispatchQueue.global(qos: .utility).async {
+                let got = DeadLinkProbe.speed(u, expected: 0, mb: 12, fromFirstByte: true) ?? 0
+                DispatchQueue.main.async { [weak self] in
+                    self?.log(String(format: "folga da ligação: %.0f Mbps livres, o filme gasta %.0f", got * 8 / 1_000_000, need * 8 / 1_000_000))
+                    done(got >= need)
+                }
+            }
+        }
         AnalysisReport.log = { [weak self] in self?.log($0) }
+        flow.log = { [weak self] s in DispatchQueue.main.async { self?.log(s) } }
         AnalysisReport.onVerdict = { [weak self] origin, result, reason, body in
             // fonte de outra versão: o que o motor concluiu (confirmou ou recusou por "não casa"; recusas por cortes ou rede não contam)
             let accepted = ["fix", "ok", "sincronizada", "ja_certa"].contains(result)
@@ -1128,7 +1140,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         case .playing:
             if !stallSpinnerOn && !seekSpinning { spinner.isHidden = true }
             if let snap = restoreSnap, t > 0 { restoreSnap = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in self?.restoreTracks(snap) } }
-            if !startedPlaying {
+            if !startedPlaying && (t > 0 || len > 0) {   // com uma página de erro em vez do vídeo o VLC também diz «a tocar», sem tempo nem duração
                 startedPlaying = true
                 playingSince = Date()
                 startupS = Date().timeIntervalSince(openedAt)
@@ -1194,7 +1206,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     }
 
     // ---------- recuperação de quedas ----------
-    private var openFailed = false
+    private var openFailed = false, openProbes = 0
     private static func playState(_ s: VLCMediaPlayerState) -> PlayState {
         switch s {
         case .playing: return .playing
@@ -1229,6 +1241,8 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         if !startedPlaying {
             // nunca chegou a tocar: erro ou abertura pendurada -> volta a tentar abrir (no máximo 2 vezes), depois mostra a mensagem
             let hung = now.timeIntervalSince(openedAt) > 75
+            // aos 3 s e aos 8 s: o serviço deu um erro ou um vídeo de aviso em vez do filme? (o VLC fica à espera sem dizer nada)
+            if openProbes < 2, !openFailed, now.timeIntervalSince(openedAt) > (openProbes == 0 ? 3 : 8) { openProbes += 1; probeSource(posMs: savedOpenPosition(), timeout: 8) }
             if (state == .error || hung) && !openFailed {
                 if openRetries < 2 {
                     openRetries += 1
@@ -1285,13 +1299,13 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     private var renewedAtGood: Int64 = -1_000_000
 
     /** quando a reprodução pára: pergunta ao servidor (fora da thread principal) se o link está morto; só vale a pena havendo addons para renovar/trocar */
-    private func probeSource(posMs: Int64) {
+    private func probeSource(posMs: Int64, timeout: Double = 3) {
         guard !probing, !finished, !advancing, !flow.x.bases.isEmpty, flow.switches < PlayerFlow.maxSwitches, Date().timeIntervalSince(deadProbeAt) > 4 else { return }
         deadProbeAt = Date()
         probing = true
-        let u = url, tAt = lastTime
+        let u = url, tAt = lastTime, size = flow.cur.size
         DispatchQueue.global(qos: .utility).async { [weak self] in
-            let r = DeadLinkProbe.check(u)
+            let r = DeadLinkProbe.check(u, expected: size, timeout: timeout)
             DispatchQueue.main.async {
                 guard let self = self else { return }
                 self.probing = false
@@ -1307,9 +1321,10 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         guard lastTime > renewedAtGood + 60_000 else { flowGiveUp(posMs: posMs) { [weak self] in self?.showFatal() }; return }
         renewedAtGood = lastTime
         notice("Ligação caída: a renovar…", seconds: 2)
+        let size = flow.cur.size
         DispatchQueue.global(qos: .utility).async { [weak self] in
             var fresh = self?.flow.refreshedUrl()
-            if let f = fresh, let u = URL(string: f), case .dead = DeadLinkProbe.check(u) { fresh = nil }
+            if let f = fresh, let u = URL(string: f), case .dead = DeadLinkProbe.check(u, expected: size) { fresh = nil }
             let newLink = fresh
             DispatchQueue.main.async {
                 guard let self = self, !self.finished, !self.advancing else { return }
@@ -3691,6 +3706,13 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             } else {
                 log("snap: main código=\(fpTrySnapshot(player, path as NSString, 192, 0))")
             }
+        case "clique":   // um clique verdadeiro do rato no meio do botão (apanha o que estiver por cima dele)
+            let b: NSView = line.contains("abertura") ? skipIntroBtn : line.contains("continuar") ? slowKeepBtn : slowSwapBtn
+            guard let w = window, !b.isHiddenOrHasHiddenAncestor else { log("clique: o botão não está à vista"); break }
+            let at = b.convert(NSPoint(x: b.bounds.midX, y: b.bounds.midY), to: nil)
+            log("clique em \(Int(at.x)),\(Int(at.y)): recebe \(w.contentView?.hitTest(at).map { String(describing: Swift.type(of: $0)) } ?? "ninguém")")
+            func ev(_ t: NSEvent.EventType) -> NSEvent? { NSEvent.mouseEvent(with: t, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1) }
+            if let d = ev(.leftMouseDown), let u = ev(.leftMouseUp) { NSApp.postEvent(u, atStart: false); w.sendEvent(d) }
         case "slowkeep": slowKeepTapped()   // só nos testes: o clique em «Continuar»
         case "slowswap": slowSwapTapped()   // só nos testes: o clique em «Trocar para outra fonte 4K» ou «… mais leve»
         case "slow": showSlowCard()   // só nos testes: faz aparecer o aviso «Esta fonte está lenta» já
@@ -4519,6 +4541,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     private var creditsChAt = Date.distantPast
     private var creditsCue: Int64 = -1
     private var creditsCh: ([String], [Int64])?
+    private var introTries = 0, introTryAt = Date.distantPast
     private func introTick(_ t: Int64, len: Int64) {
         guard metaType == "series" || metaId.contains(":") else { return }   // só episódios: num filme a abertura faz parte do filme
         if Date() >= introLookAt {
@@ -4528,6 +4551,13 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             skipMarks = SkipMarks.of(names: ch?.0, starts: ch?.1, length: len, audioIntro: introRange.map { (Int64($0.0), Int64($0.1)) })
             if let m = skipMarks.recap, old.recap == nil { log("resumo deste episódio: \(m.0 / 1000)-\(m.1 / 1000) s") }
             if let m = skipMarks.intro, old.intro == nil { log("abertura deste episódio: \(m.0 / 1000)-\(m.1 / 1000) s") }
+            // abriu-se este episódio sem ter visto o anterior neste Mac: aprende a abertura já, em segundo plano (duas tentativas)
+            if skipMarks.intro == nil, introTries < 2, Date() >= introTryAt, len >= flow.gate.minLenMs, !inStall, Date().timeIntervalSince(playingSince) > 5, audioAuto?.hasRoom() ?? true {
+                introTries += 1
+                introTryAt = Date().addingTimeInterval(180)
+                IntroStore.learnHere(id: metaId, lengthMs: len, bases: flow.x.bases, busy: { [weak self] in self?.inStall ?? true }, gone: { [weak self] in self?.finished ?? true },
+                                     log: { [weak self] s in DispatchQueue.main.async { self?.log(s) } })
+            }
         }
         func inside(_ r: (Int64, Int64)?) -> Bool { guard let r = r else { return false }; return t >= r.0 && t < r.1 - 1500 }
         let recap = !recapDone && inside(skipMarks.recap)
@@ -4557,7 +4587,6 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         if !pendingNotice.isEmpty && startedPlaying { let n = pendingNotice; pendingNotice = ""; notice(n, seconds: 2) }
         guard startedPlaying, !advancing, !switchingSource, !rebuilding, t > 0, len > 0 else { return }
         introTick(t, len: len)
-        flow.log = { [weak self] s in DispatchQueue.main.async { self?.log(s) } }
         flow.onNextSource = { [weak self] n in
             guard let src = n.src, !src.url.isEmpty, let self = self else { return }
             let subs = self.flow.x.subBases

@@ -398,7 +398,8 @@ final class PlayerFlow {
         noticePending = true
         let len = Int(length)
         DispatchQueue.global(qos: .utility).async { [self] in
-            let exp = SourceResolver.runtimeMs(metaBase: x.metaBase, type: isSeries ? "series" : "movie", id: isSeries ? seriesId : videoId)
+            // anunciada com centenas de MB e dura 3 min ou menos: nem é preciso perguntar a duração do título
+            let exp = cur.size >= 300 << 20 ? AudioSourceNotice.maxNoticeMs * 10 : SourceResolver.runtimeMs(metaBase: x.metaBase, type: isSeries ? "series" : "movie", id: isSeries ? seriesId : videoId)
             let yes = AudioSourceNotice.byDuration(len, exp)
             DispatchQueue.main.async {
                 self.noticePending = false
@@ -450,12 +451,33 @@ final class PlayerFlow {
         return .picker(id: n.id)
     }
 
+    /// experimenta ao mesmo tempo as primeiras escolhas e fica com a que responde mesmo e anda melhor (os serviços dão por vezes erros ou vídeos de aviso em vez do ficheiro). Bloqueia ~4 s
+    private func working<T>(_ next: (Set<String>, Set<String>) -> (T, EpisodeFlow.Src)?) -> T? {
+        var ids = triedIds, urls = triedUrls, c: [(T, EpisodeFlow.Src)] = []
+        while ids.count < triedIds.count + 12, c.count < 4, let n = next(ids, urls) {
+            if c.isEmpty || SourceVersion.debridBonus(n.1) >= 60 { c.append(n) }   // experimentar uma que o serviço ainda não tem punha-a a descarregar na conta
+            ids.insert(EpisodeFlow.identity(n.1)); urls.insert(n.1.url)
+        }
+        guard !c.isEmpty else { return nil }
+        let l = NSLock()
+        var speeds = [Double?](repeating: nil, count: c.count)
+        DispatchQueue.concurrentPerform(iterations: c.count) { i in
+            guard let u = URL(string: c[i].1.url) else { return }
+            let s = DeadLinkProbe.speed(u, expected: c[i].1.size)
+            l.lock(); speeds[i] = s; l.unlock()
+        }
+        let b = DeadLinkProbe.best(speeds)
+        log?("fontes experimentadas: " + speeds.map { $0.map { String(format: "%.0f Mbps", $0 * 8 / 1_000_000) } ?? "não responde" }.joined(separator: ", ") + " -> " + (b.map { "a \($0 + 1).ª" } ?? "nenhuma responde"))
+        return b.map { c[$0].0 }
+    }
+
     /// a recuperação desistiu: a próxima fonte da mesma qualidade, na mesma posição (em segundo plano; completion na thread principal; nil = nenhuma)
     func fallback(posMs: Int64, completion: @escaping (FlowRequest?) -> Void) {
         guard switches < PlayerFlow.maxSwitches, !x.bases.isEmpty else { completion(nil); return }
         DispatchQueue.global(qos: .utility).async { [self] in
             let found = SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId)
-            let pick = EpisodeFlow.fallback(cur: cur, cands: found, triedIds: triedIds, triedUrls: triedUrls)
+            let pick = working { ids, urls in EpisodeFlow.fallback(cur: cur, cands: found, triedIds: ids, triedUrls: urls).map { ($0, $0) } }
+                ?? EpisodeFlow.fallback(cur: cur, cands: found, triedIds: triedIds, triedUrls: triedUrls)
             log?("fonte de reserva: \(found.count) fontes, escolhida=\(pick.map { $0.addon + " | " + $0.filename } ?? "nenhuma")")
             DispatchQueue.main.async {
                 guard let p = pick else { completion(nil); return }
@@ -470,7 +492,13 @@ final class PlayerFlow {
         guard switches < PlayerFlow.maxSwitches, !x.bases.isEmpty else { completion(SlowSource.Choice(src: nil, kind: .none), nil); return }
         DispatchQueue.global(qos: .utility).async { [self] in
             let found = SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId)
-            let pick = SlowSource.choose(cur: cur, cands: found, triedIds: triedIds, triedUrls: triedUrls)
+            // primeiro as da mesma resolução; se nenhuma responder, as mais leves; se nada responder, a escolha de sempre
+            let same = working { ids, urls in
+                let c = SlowSource.choose(cur: cur, cands: found, triedIds: ids, triedUrls: urls)
+                return c.kind == .same ? c.src.map { (c, $0) } : nil
+            }
+            let pick = same ?? working { ids, urls in SlowSource.lighter(cur: cur, cands: found, triedIds: ids, triedUrls: urls).map { (SlowSource.Choice(src: $0, kind: .lighter), $0) } }
+                ?? SlowSource.choose(cur: cur, cands: found, triedIds: triedIds, triedUrls: triedUrls)
             log?("fonte lenta: \(found.count) fontes, " + (pick.src.map { (pick.kind == .same ? "mesma resolucao=sim " : "mais leve=sim ") + String(EpisodeFlow.height($0)) + "p " + SlowSource.sizeText($0.size) } ?? "outra=nenhuma"))
             DispatchQueue.main.async {
                 guard let p = pick.src else { completion(pick, nil); return }

@@ -5,6 +5,9 @@
   ep3 só tem 720p no "Teste": não há fonte igual -> o player abre a janela de fontes.
   /morre.mp4     passados X bytes a ligação fecha e TODAS as seguintes dão 403 (fonte morta de vez)
   /expira.mp4?t=N  passados X bytes o link com o token atual morre (403) e o addon passa a dar o token seguinte (link renovado)
+  /lento.mp4?s=N  responde logo mas só manda o vídeo ao fim de N segundos (o filme que não chega a abrir)
+  /erro.mp4  o serviço responde 480 bytes de erro em vez do vídeo; MORTA=1: a primeira escolha de reserva (ep1-b) faz o mesmo e há uma terceira (ep1-c)
+  ttab01:1:1 e :1:2 (ab1.mkv, ab2.mkv): dois episódios com a mesma abertura em sítios diferentes
 Uso: episodios.py PASTA PORTA   (RATE_KBPS=250 FAIL_AT=6000000 BASE=http://10.0.2.2:8000 LOG=/tmp/ep.log)"""
 import json, os, re, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -31,11 +34,14 @@ def stream(n, addon, expira=False, morre=False):
         first = BASE + '/ep%d.mp4' % n
         if expira and n == 1: first = BASE + '/expira.mp4?t=%d' % st['token']
         if morre and n == 1: first = BASE + '/morre.mp4'
+        if os.environ.get('MORTA'): first = BASE + '/erro.mp4?t=2'   # o link renovado também está estragado
         out = [{'name': '[RD+] Teste 1080p', 'title': f + '\n👤 12 💾 1.0 GB', 'url': first},
                {'name': '[RD+] Teste 720p', 'title': 'Show.S01E0%d.720p.WEB-DL.x264-AAA.mkv\n💾 500 MB' % n, 'url': BASE + '/ep%d-720.mp4' % n}]
         if n == 3: out = out[1:]
         return out
-    return [{'name': '[RD+] Outro 1080p', 'title': 'Show.S01E0%d.1080p.WEB.x264-BBB.mkv\n💾 1.1 GB' % n, 'url': BASE + '/ep%d-b.mp4' % n}]
+    out = [{'name': '[RD+] Outro 1080p', 'title': 'Show.S01E0%d.1080p.WEB.x264-BBB.mkv\n💾 1.1 GB' % n, 'url': BASE + '/ep%d-b.mp4' % n}]
+    if os.environ.get('MORTA'): out.append({'name': '[RD+] Outro 1080p', 'title': 'Show.S01E0%d.1080p.WEB.x264-CCC.mkv\n💾 0.9 GB' % n, 'url': BASE + '/ep%d-c.mp4' % n})
+    return out
 
 
 class H(BaseHTTPRequestHandler):
@@ -67,13 +73,20 @@ class H(BaseHTTPRequestHandler):
             note('streams %s ep%d' % (m.group(1), n))
             return self.js({'streams': stream(n, m.group(1), expira=True, morre=not st.get('exp'))})
         name = os.path.basename(u.path)
+        m = re.match(r'^/a1/stream/series/ttab01:1:([12])\.json$', u.path)
+        if m: return self.js({'streams': [{'name': '[RD+] Teste 480p', 'title': 'Ab.S01E0%s.480p.mkv\n💾 120 MB' % m.group(1), 'url': BASE + '/ab%s.mkv' % m.group(1)}]})
+        if name == 'erro.mp4' or name == 'ep1-b.mp4' and os.environ.get('MORTA'):
+            note('%s -> 480 bytes de erro' % name)
+            self.send_response(200); self.send_header('Content-Type', 'video/mp4'); self.send_header('Content-Length', '480'); self.end_headers()
+            if body: self.wfile.write(b'{"error":"x"}'.ljust(480))
+            return
         if name == 'expira.mp4': st['exp'] = True   # o link novo é o do expira, não o que morre de vez
         if name in ('film.srt', 'thumb.jpg') and os.path.exists(os.path.join(ROOT, name)):
             d = open(os.path.join(ROOT, name), 'rb').read()
             self.send_response(200); self.send_header('Content-Type', 'image/jpeg' if name == 'thumb.jpg' else 'application/x-subrip; charset=utf-8'); self.send_header('Content-Length', str(len(d))); self.end_headers()
             if body: self.wfile.write(d)
             return
-        if not re.match(r'^(ep\d(-b|-720)?|morre|expira)\.mp4$', name):
+        if not re.match(r'^((ep\d(-b|-c|-720)?|morre|expira|lento)\.mp4|ab[12]\.mkv)$', name):
             self.send_response(404); self.send_header('Content-Length', '0'); self.end_headers(); return
         if name == 'morre.mp4' and st['morreu']:
             note('morre.mp4 pedido depois de morrer -> 403'); self.send_response(403); self.send_header('Content-Length', '0'); self.end_headers(); return
@@ -81,7 +94,7 @@ class H(BaseHTTPRequestHandler):
             t = int(parse_qs(u.query).get('t', ['0'])[0])
             if t != st['token']:
                 note('expira.mp4?t=%d (token atual %d) -> 403' % (t, st['token'])); self.send_response(403); self.send_header('Content-Length', '0'); self.end_headers(); return
-        p = os.path.join(ROOT, 'ok.mp4')
+        p = os.path.join(ROOT, name if name.startswith('ab') else 'ok.mp4')
         size = os.path.getsize(p)
         a, b, code = 0, size - 1, 200
         rh = self.headers.get('Range')
@@ -99,6 +112,7 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         if not body: return
         note('%s pedido %s range=%d-%d' % (name, u.query, a, b))
+        if name == 'lento.mp4': time.sleep(max(0, st.setdefault('t0', time.time()) + float(parse_qs(u.query).get('s', ['60'])[0]) - time.time()))   # conta do 1.º pedido: o VLC faz vários ao abrir
         pos, sent, t0 = a, 0, time.time()
         try:
             with open(p, 'rb') as f:
@@ -113,7 +127,7 @@ class H(BaseHTTPRequestHandler):
                     chunk = f.read(min(16384, n - sent))
                     if not chunk: break
                     self.wfile.write(chunk); sent += len(chunk); pos += len(chunk)
-                    ahead = sent / RATE - (time.time() - t0)
+                    ahead = 0 if name.startswith('ab') else sent / RATE - (time.time() - t0)
                     if ahead > 0: time.sleep(ahead)
         except Exception as e:
             note('%s ligação terminou (%s) em %d' % (name, type(e).__name__, pos))
