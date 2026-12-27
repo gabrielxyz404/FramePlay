@@ -84,6 +84,21 @@ let BRIDGE_JS = """
 })();
 """
 
+/// Nos Mac com ecrã de 120 Hz o WebKit só desenha a página a 60 por segundo. A opção não está na API pública, por isso pergunta-se primeiro se existe: se um dia mudar de nome, fica tudo como estava.
+/// Num ecrã de 60 Hz não muda nada. Devolve true se a encontrou.
+@discardableResult
+func ritmoDoEcra(_ p: WKPreferences) -> Bool {
+    let lista = NSSelectorFromString("_features"), liga = NSSelectorFromString("_setEnabled:forFeature:")
+    guard (WKPreferences.self as AnyObject).responds(to: lista), p.responds(to: liga),
+          let fs = (WKPreferences.self as AnyObject).perform(lista)?.takeUnretainedValue() as? [NSObject] else { return false }
+    for f in fs where f.responds(to: NSSelectorFromString("key")) && (f.value(forKey: "key") as? String) == "PreferPageRenderingUpdatesNear60FPSEnabled" {
+        typealias Liga = @convention(c) (AnyObject, Selector, Bool, AnyObject) -> Void
+        unsafeBitCast(p.method(for: liga), to: Liga.self)(p, liga, false, f)
+        return true
+    }
+    return false
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate {
     var window: NSWindow!
     var web: WKWebView!
@@ -126,6 +141,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let devTools = UserDefaults.standard.bool(forKey: "gf-devtools") || CommandLine.arguments.contains(where: { $0.hasPrefix("--gf-test") })
         if devTools { config.preferences.setValue(true, forKey: "developerExtrasEnabled") }
 
+        ritmoDoEcra(config.preferences)
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         web.uiDelegate = self
@@ -208,6 +224,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                             self.window.setContentSize(NSSize(width: n[0], height: n[1]))
                             self.window.center()
                         }
+                    } else if l == "ritmo" {
+                        var hz = 0
+                        if #available(macOS 12.0, *) { hz = self.window.screen?.maximumFramesPerSecond ?? 0 }
+                        try? "ritmo \(ritmoDoEcra(self.web.configuration.preferences)) ecra \(hz)\n".write(toFile: "/tmp/gf-web.out", atomically: true, encoding: .utf8)
                     } else if l == "fs" {
                         self.window.toggleFullScreen(nil)
                     } else if l == "esc" {

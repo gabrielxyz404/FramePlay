@@ -29,6 +29,7 @@ FAKE = {"id": "ttFAKE0001", "imdb_id": "ttFAKE0001", "type": "movie", "name": "F
 JS = r"""(function () {
   var D = __DATA__;
   try { localStorage.setItem('fp.auth2', JSON.stringify({ key: 'fake-auth-key', email: 'tester@example.com' })); } catch (e) {}
+  try { sessionStorage.setItem('fp.perfil', 'p1'); } catch (e) {}
   window.__errs = [];
   window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); });
   window.addEventListener('unhandledrejection', function (e) { window.__errs.push('rej: ' + String(e.reason)); });
@@ -46,6 +47,7 @@ JS = r"""(function () {
         if (name === 'login') res = { authKey: 'fake-auth-key', user: D.user };
         else if (name === 'getUser') res = D.user;
         else if (name === 'addonCollectionGet') res = { addons: D.addons, lastModified: '2026-11-01T00:00:00.000Z' };
+        else if (name === 'profilesGet') res = { profiles: [{ id: 'p1', name: 'Teste', avatar: 'a1', appLang: 'pt', audioLang: '', subLang: 'pt', created: '2026-12-01T00:00:00.000Z' }], max: 5 };
         else if (name === 'datastoreGet' || name === 'datastoreMeta') res = [];
         return Promise.resolve(J({ result: res }));
       }
