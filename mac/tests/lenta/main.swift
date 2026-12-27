@@ -131,6 +131,13 @@ check("linha: sem download medido",
       SlowSource.redeLine(sizeBytes: 0, durationMs: 0, width: 0, height: 0, downloadMbps: 0, stops: 2, stalledS: 5),
       "rede: ficheiro=? video=0x0 debito_video=? download=? paragens=2 parado_s=5 → sem dados para comparar a ligação com o vídeo")
 
+// ---------- ficheiros pequenos demais ----------
+do {
+    let l = [src("a", "Filme.1080p.A.mkv", 0.083), src("b", "Filme.1080p.B.mkv", 0.263), src("c", "Filme.1080p.C.mkv", 1.8), src("d", "Filme.1080p.D.mkv", 0)]
+    check("filme: 85 e 269 MB não servem, sem tamanho passa", SlowSource.whole(l, movie: true).count == 2, true)
+    check("episódio: 269 MB serve", SlowSource.whole(l, movie: false).count == 3, true)
+}
+
 // ---------- o filme que não chega a abrir ----------
 do {
     let s = src("rd", "Filme.2160p.B.mkv", 20)

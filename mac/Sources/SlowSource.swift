@@ -55,6 +55,15 @@ enum SlowSource {
     static let btnKeep = "Continuar"
     static let showSeconds = 12.0
 
+    /// só as que têm tamanho para um filme (ou episódio) inteiro nessa resolução: um «1080p» de 85 MB é um trailer ou outra coisa. Tamanho desconhecido passa
+    static func whole(_ cands: [EpisodeFlow.Src], movie: Bool) -> [EpisodeFlow.Src] {
+        return cands.filter { c in
+            let h = EpisodeFlow.height(c)
+            let mb: Int64 = h >= 1440 ? (movie ? 1500 : 300) : h >= 1080 ? (movie ? 500 : 100) : h >= 720 ? (movie ? 250 : 60) : (movie ? 100 : 30)
+            return c.size <= 0 || c.size >= mb << 20
+        }
+    }
+
     enum StartStep { case wait, search, show, swap }
 
     /// o filme ainda não abriu: aos 8 s procura outra fonte em segundo plano, aos 12 s mostra o aviso e aos 18 s troca sozinho, só por outra da MESMA resolução

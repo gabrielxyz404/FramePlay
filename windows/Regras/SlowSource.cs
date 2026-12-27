@@ -44,6 +44,14 @@ namespace FramePlay.Regras
         public enum Kind { Same, Lighter, None }
         public sealed class Choice { public Src Src; public Kind Kind = Kind.None; }
 
+        /// só as que têm tamanho para um filme (ou episódio) inteiro nessa resolução: um «1080p» de 85 MB é um trailer ou outra coisa. Tamanho desconhecido passa
+        public static List<Src> Whole(IEnumerable<Src> cands, bool movie) => cands.Where(c =>
+        {
+            int h = EpisodeFlow.Height(c);
+            long mb = h >= 1440 ? (movie ? 1500 : 300) : h >= 1080 ? (movie ? 500 : 100) : h >= 720 ? (movie ? 250 : 60) : (movie ? 100 : 30);
+            return c.Size <= 0 || c.Size >= mb << 20;
+        }).ToList();
+
         public enum StartStep { Wait, Search, Show, Swap }
 
         /// o filme ainda não abriu: aos 10 s procura outra fonte em segundo plano, aos 15 s mostra o aviso e aos 25 s troca sozinho, só por outra da MESMA resolução

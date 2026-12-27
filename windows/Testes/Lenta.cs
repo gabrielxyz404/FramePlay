@@ -89,6 +89,10 @@ static partial class Testes
         Check("arranque: nunca desce sozinho", SlowSource.Start(60000, true, desce, true), SlowSource.StartStep.Wait);
         Check("arranque: sem outra só avisa", SlowSource.Start(25000, true, new SlowSource.Choice(), false), SlowSource.StartStep.Show);
 
+        var pequenos = new List<Src> { F("a", "Filme.1080p.A.mkv", 0.083), F("b", "Filme.1080p.B.mkv", 0.263), F("c", "Filme.1080p.C.mkv", 1.8), F("d", "Filme.1080p.D.mkv", 0) };
+        Check("filme: 85 e 269 MB não servem, sem tamanho passa", SlowSource.Whole(pequenos, true).Count, 2);
+        Check("episódio: 269 MB serve", SlowSource.Whole(pequenos, false).Count, 3);
+
         Check("GB", SlowSource.SizeText((long)(58.3 * 1073741824.0)), "58,3 GB");
         Check("MB", SlowSource.SizeText(700 * 1048576), "700 MB");
         Check("?", SlowSource.SizeText(0), "?");

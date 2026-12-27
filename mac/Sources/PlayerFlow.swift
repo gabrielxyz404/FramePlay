@@ -475,7 +475,7 @@ final class PlayerFlow {
     func fallback(posMs: Int64, completion: @escaping (FlowRequest?) -> Void) {
         guard switches < PlayerFlow.maxSwitches, !x.bases.isEmpty else { completion(nil); return }
         DispatchQueue.global(qos: .utility).async { [self] in
-            let found = SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId)
+            let found = SlowSource.whole(SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId), movie: !isSeries)
             let pick = working { ids, urls in EpisodeFlow.fallback(cur: cur, cands: found, triedIds: ids, triedUrls: urls).map { ($0, $0) } }
                 ?? EpisodeFlow.fallback(cur: cur, cands: found, triedIds: triedIds, triedUrls: triedUrls)
             log?("fonte de reserva: \(found.count) fontes, escolhida=\(pick.map { $0.addon + " | " + $0.filename } ?? "nenhuma")")
@@ -491,7 +491,7 @@ final class PlayerFlow {
     func lighter(posMs: Int64, completion: @escaping (SlowSource.Choice, FlowRequest?) -> Void) {
         guard switches < PlayerFlow.maxSwitches, !x.bases.isEmpty else { completion(SlowSource.Choice(src: nil, kind: .none), nil); return }
         DispatchQueue.global(qos: .utility).async { [self] in
-            let found = SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId)
+            let found = SlowSource.whole(SourceResolver.streams(bases: x.bases, type: isSeries ? "series" : "movie", videoId: videoId), movie: !isSeries)
             // primeiro as da mesma resolução; se nenhuma responder, as mais leves; se nada responder, a escolha de sempre
             let same = working { ids, urls in
                 let c = SlowSource.choose(cur: cur, cands: found, triedIds: ids, triedUrls: urls)

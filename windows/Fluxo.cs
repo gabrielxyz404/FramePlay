@@ -107,7 +107,7 @@ namespace FramePlay
                 case SlowSource.StartStep.Search:
                     startAsked = true;
                     Data.Log("FONTE_LENTA ainda não abriu ao fim de " + startWaited / 1000 + " s: procura outra");
-                    startFound = play.Switches < MaxSwitches ? SlowSource.Choose(cur, await Streams(play.Bases, VideoType, play.Id), play.TriedIds, play.TriedUrls) : new SlowSource.Choice();
+                    startFound = play.Switches < MaxSwitches ? SlowSource.Choose(cur, SlowSource.Whole(await Streams(play.Bases, VideoType, play.Id), VideoType == "movie"), play.TriedIds, play.TriedUrls) : new SlowSource.Choice();
                     break;
                 case SlowSource.StartStep.Show:
                     startShown = true;
@@ -314,7 +314,7 @@ namespace FramePlay
             {
                 switching = true;
                 Notice("A procurar outra fonte…", 4000);
-                var pick = EpisodeFlow.Fallback(cur, await Streams(play.Bases, VideoType, play.Id), play.TriedIds, play.TriedUrls);
+                var pick = EpisodeFlow.Fallback(cur, SlowSource.Whole(await Streams(play.Bases, VideoType, play.Id), VideoType == "movie"), play.TriedIds, play.TriedUrls);
                 switching = false;
                 if (finished) return;
                 if (pick != null) { Data.Log("fonte de reserva: troca em " + at + " ms"); NextPlay = Swap(pick, at); Close(); return; }
@@ -328,7 +328,7 @@ namespace FramePlay
         {
             if (play.Bases.Count == 0 || play.Id.Length == 0) return;
             Data.Log("FONTE_LENTA paragens=" + slow.StopsTotal + " parado_s=" + (int)slow.StalledTotalS);
-            var c = play.Switches < MaxSwitches ? SlowSource.Choose(cur, await Streams(play.Bases, VideoType, play.Id), play.TriedIds, play.TriedUrls) : new SlowSource.Choice();
+            var c = play.Switches < MaxSwitches ? SlowSource.Choose(cur, SlowSource.Whole(await Streams(play.Bases, VideoType, play.Id), VideoType == "movie"), play.TriedIds, play.TriedUrls) : new SlowSource.Choice();
             if (finished) return;
             slowUntil = Now + (long)(SlowSource.ShowSeconds * 1000);
             ShowSlow(c);

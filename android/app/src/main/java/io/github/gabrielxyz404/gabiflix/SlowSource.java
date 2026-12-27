@@ -171,6 +171,17 @@ final class SlowSource {
         return l != null ? new Choice(l, Choice.LIGHTER) : new Choice(null, Choice.NONE);
     }
 
+    /** só as que têm tamanho para um filme (ou episódio) inteiro nessa resolução: um «1080p» de 85 MB é um trailer ou outra coisa. Tamanho desconhecido passa */
+    static List<EpisodeFlow.Src> whole(List<EpisodeFlow.Src> cands, boolean movie) {
+        List<EpisodeFlow.Src> out = new java.util.ArrayList<>();
+        for (EpisodeFlow.Src c : cands) {
+            int h = EpisodeFlow.heightOf(c);
+            long mb = h >= 1440 ? (movie ? 1500 : 300) : h >= 1080 ? (movie ? 500 : 100) : h >= 720 ? (movie ? 250 : 60) : (movie ? 100 : 30);
+            if (c.size <= 0 || c.size >= mb << 20) out.add(c);
+        }
+        return out;
+    }
+
     private static boolean less(long[] a, long[] b) {
         for (int i = 0; i < a.length; i++) if (a[i] != b[i]) return a[i] < b[i];
         return false;

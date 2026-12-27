@@ -194,6 +194,14 @@ public class SlowSourceTest {
     }
 
     @Test
+    public void ficheirosPequenosDemais() {
+        List<EpisodeFlow.Src> l = Arrays.asList(src("a", "Filme.1080p.A.mkv", 0.083), src("b", "Filme.1080p.B.mkv", 0.263), src("c", "Filme.1080p.C.mkv", 1.8), src("d", "Filme.1080p.D.mkv", 0));
+        assertEquals("filme: 85 e 269 MB não servem, sem tamanho passa", 2, SlowSource.whole(l, true).size());
+        assertEquals("episódio: 269 MB serve", 3, SlowSource.whole(l, false).size());
+        assertEquals("Filme.1080p.C.mkv", SlowSource.choose(src("x", "Filme.1080p.X.mkv", 4), SlowSource.whole(l, true), new HashSet<>(), new HashSet<>()).src.filename);
+    }
+
+    @Test
     public void linhaRede() {
         long gb583 = (long) (58.3 * 1073741824.0);
         assertEquals("58,3 GB", SlowSource.sizeText(gb583));

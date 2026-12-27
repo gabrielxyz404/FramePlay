@@ -477,7 +477,7 @@ final class PlayerFlow {
             EpisodeFlow.Src pick = null;
             try {
                 List<EpisodeFlow.Src> found = SourceResolver.streams(bases, series ? "series" : "movie", vid, 10000);
-                pick = EpisodeFlow.fallback(cur, found, triedIds, triedUrls);
+                pick = EpisodeFlow.fallback(cur, SlowSource.whole(found, !series), triedIds, triedUrls);
                 a.glog("fonte de reserva: " + found.size() + " fontes, escolhida=" + (pick == null ? "nenhuma" : pick.addon + " | " + pick.filename));
             } catch (Throwable e) { a.glog("fonte de reserva: falhou: " + e); }
             final EpisodeFlow.Src p = pick;
@@ -546,7 +546,7 @@ final class PlayerFlow {
             SlowSource.Choice pick = new SlowSource.Choice(null, SlowSource.Choice.NONE);
             try {
                 List<EpisodeFlow.Src> found = SourceResolver.streams(bases, series ? "series" : "movie", vid, 10000);
-                pick = SlowSource.choose(cur, found, triedIds, triedUrls);
+                pick = SlowSource.choose(cur, SlowSource.whole(found, !series), triedIds, triedUrls);
                 a.glog("fonte lenta: " + found.size() + " fontes, " + (pick.src == null ? "outra=nenhuma" : (pick.kind == SlowSource.Choice.SAME ? "mesma resolucao=sim " : "mais leve=sim ") + EpisodeFlow.heightOf(pick.src) + "p " + SlowSource.sizeText(pick.src.size)));
             } catch (Throwable e) { a.glog("fonte lenta: procura falhou: " + e); }
             final SlowSource.Choice p = pick;
