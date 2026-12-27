@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2026-12-27T07:14:46.963Z",
+  "updatedAt": "2026-12-27T14:37:33.197Z",
   "countries": [
     "BR",
     "PT"
@@ -8,14 +8,14 @@
   "counts": {
     "netflix-movie": 1500,
     "netflix-movie-extra": 500,
-    "netflix-series": 1459,
-    "netflix-series-extra": 541,
+    "netflix-series": 1453,
+    "netflix-series-extra": 547,
     "netflix-br": "30/30",
     "netflix-home-genres": 12,
     "disney-movie": 1428,
     "disney-movie-extra": 572,
-    "disney-series": 1200,
-    "disney-series-extra": 33,
+    "disney-series": 1199,
+    "disney-series-extra": 34,
     "disney-br": "30/30",
     "disney-home-genres": 12,
     "prime-movie": 1500,
@@ -26,8 +26,8 @@
     "prime-home-genres": 12,
     "hbo-movie": 1362,
     "hbo-movie-extra": 470,
-    "hbo-series": 1344,
-    "hbo-series-extra": 309,
+    "hbo-series": 1342,
+    "hbo-series-extra": 310,
     "hbo-br": "30/30",
     "hbo-home-genres": 12,
     "appletv-movie": 124,
@@ -42,7 +42,7 @@
     "paramount-series-extra": 0,
     "paramount-br": "4/9",
     "paramount-home-genres": 12,
-    "globoplay-movie": 515,
+    "globoplay-movie": 514,
     "globoplay-movie-extra": 0,
     "globoplay-series": 731,
     "globoplay-series-extra": 0,
@@ -56,8 +56,8 @@
     "clarovideo-home-genres": 11,
     "cine-cinemas": 84,
     "cine-classicos": 300,
-    "cine-movie": 78,
-    "cine-series": 159,
+    "cine-movie": 80,
+    "cine-series": 162,
     "netflix-top10-br-movie": 10,
     "netflix-top10-br-series": 10,
     "netflix-top10-pt-movie": 10,
@@ -78,8 +78,8 @@
     "disney-disney-movie": 234,
     "disney-disney-series": 153,
     "disney-marvel-cronologia": 52,
-    "descriptions": 17087,
-    "nomesBR": 7043
+    "descriptions": 17103,
+    "nomesBR": 7040
   },
   "packages": {
     "BR": {
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2500
+    "eur": 2493
   }
 }
