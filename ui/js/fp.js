@@ -33,6 +33,19 @@
         };
     };
 
+    /* Toques seguidos no mesmo sítio: o primeiro abre uma página, um menu ou uma janela e o segundo caía no que tinha aparecido por baixo do dedo (abria um filme ao calhas, escolhia uma fonte, fechava a janela).
+       O toque a mais só conta se for na mesma peça de antes (trocar de estado, Voltar duas vezes); noutra, que acabou de aparecer ali, é ignorado. Teclado não passa por aqui (detail 0). */
+    (function () {
+        var t0 = 0, x0 = 0, y0 = 0, k0 = null, e0 = null, S = 'a,button,input,select,textarea,label,summary,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[tabindex]';
+        function sinal(e) { return e.tagName + '|' + (e.getAttribute('data-fp') || String(e.className && e.className.baseVal === undefined ? e.className : '').split(' ')[0]); }
+        document.addEventListener('click', function (ev) {
+            if (!ev.isTrusted || !ev.detail) return;
+            var now = Date.now(), alvo = ev.target.closest ? ev.target.closest(S) : null, k = alvo ? sinal(alvo) : '';
+            if (k0 && now - t0 < 400 && Math.abs(ev.clientX - x0) < 24 && Math.abs(ev.clientY - y0) < 24 && alvo !== e0 && k !== k0) { t0 = now; ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+            t0 = now; x0 = ev.clientX; y0 = ev.clientY; k0 = k; e0 = alvo;
+        }, true);
+    })();
+
     FP.el = function (tag, cls, text) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -178,8 +191,9 @@
     /* As capas e as fotos do JustWatch vêm em JPEG, mas o mesmo endereço também as dá em formatos leves (medido: capa 62 KB, 23 KB em AVIF; foto do destaque 331 KB, 194 KB em WebP).
        As fotos grandes ficam em WebP, porque em AVIF perdiam detalhe. O endereço de origem (o que se guarda na conta e o que a TV lê) nunca muda: só o que vai para o <img>.
        O AVIF só se usa depois de este aparelho provar que o abre (fica anotado; até lá, WebP). */
-    var AVIF = false; try { AVIF = localStorage.getItem('fp.avif') === '1'; } catch (e) {}
-    (function () { if (AVIF) return; var t = new Image(); t.onload = function () { if (t.width === 1 || t.width === 2) { AVIF = true; try { localStorage.setItem('fp.avif', '1'); } catch (e) {} } };
+    var AVIF = false, MACAPP = FP.app === 'mac' && !FP.win; if (MACAPP) document.documentElement.setAttribute('data-fp-wk', ''); try { AVIF = !MACAPP && localStorage.getItem('fp.avif') === '1'; } catch (e) {}
+    (function () { if (AVIF || MACAPP) return;   // no Mac fica o WebP: o WebKit demora muito mais a abrir um AVIF e a rolagem parava (medido na app a sério, tools/mac-fluidez-teste)
+        var t = new Image(); t.onload = function () { if (t.width === 1 || t.width === 2) { AVIF = true; try { localStorage.setItem('fp.avif', '1'); } catch (e) {} } };
         t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A='; })();
     var JW = /^(https:\/\/images\.justwatch\.com\/(poster|backdrop)\/\d+\/s\d+\/img)$/;
     /* Um cartaz de lista chega a 425 pontos num telemóvel e o de origem tem 332 (via-se esticado): aí pede-se o de 592. Nos outros ecrãs 332 chega. Quem poupa dados fica com o de sempre. */

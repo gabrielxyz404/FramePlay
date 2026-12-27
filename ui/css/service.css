@@ -388,7 +388,7 @@ html .fp-svcpage { padding-top: calc(5.5rem + 1rem); }
 .fp-svcpage .fp-hero-bg { opacity: 0; transition: opacity 0.35s ease; }
 .fp-svcpage .fp-hero-bg.is-ready { opacity: 1; }
 /* o brilho de carregamento só anda nas capas que estão (quase) no ecrã: centenas de capas por carregar fora dele animavam sem ninguém ver (sem animação não ficam com camada própria) */
-.fp-svcpage .fp-poster.is-filled:not(.img-ready):not(.no-img):not(.fp-vis)::before, .fp-svcpage .fp-poster:not(.is-filled):not(.fp-vis)::before { animation-play-state: paused; }
+.fp-svcpage .fp-poster.is-filled:not(.img-ready):not(.no-img):not(.fp-vis)::before, .fp-svcpage .fp-poster:not(.is-filled):not(.fp-vis)::before { animation: none; }   /* «paused» não chegava: no Mac (WebKit) uma animação parada continua a segurar uma camada por capa, e eram umas 200 por página */
 /* listas longas: o navegador só desenha o que está perto da tela */
 .fp-svcpage .fp-poster-grid > .fp-poster { content-visibility: auto; contain-intrinsic-size: auto 13rem; }
 /* rolagem lateral com "encaixe" suave */
