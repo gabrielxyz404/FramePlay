@@ -182,7 +182,12 @@
     (function () { if (AVIF) return; var t = new Image(); t.onload = function () { if (t.width === 1 || t.width === 2) { AVIF = true; try { localStorage.setItem('fp.avif', '1'); } catch (e) {} } };
         t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A='; })();
     var JW = /^(https:\/\/images\.justwatch\.com\/(poster|backdrop)\/\d+\/s\d+\/img)$/;
-    FP.leve = function (u) { var m = typeof u === 'string' && JW.exec(u); return m ? m[1] + (m[2] === 'poster' && AVIF ? '.avif' : '.webp') : u; };
+    /* Um cartaz de lista chega a 425 pontos num telemóvel e o de origem tem 332 (via-se esticado): aí pede-se o de 592. Nos outros ecrãs 332 chega. Quem poupa dados fica com o de sempre. */
+    var MAIOR = window.innerWidth <= 700 && (window.devicePixelRatio || 1) >= 2 && !(navigator.connection && navigator.connection.saveData);
+    FP.leve = function (u) {
+        if (MAIOR && typeof u === 'string') u = u.replace(/^(https:\/\/images\.justwatch\.com\/poster\/\d+\/)s332(\/img)$/, '$1s592$2').replace(/^(https:\/\/images\.metahub\.space\/poster\/)small\//, '$1medium/');
+        var m = typeof u === 'string' && JW.exec(u); return m ? m[1] + (m[2] === 'poster' && AVIF ? '.avif' : '.webp') : u;
+    };
     // no telemóvel vê-se uma fatia ao alto: usa-se a foto mais nítida (hd) e o ponto que apanha as caras (fx, de 0 a 100), medidos por tools/fotos-destaque.py. No tablet e no computador a foto vê-se toda: «background» já é a melhor foto larga
     FP.fotoDe = function (m) { return (m && window.innerWidth <= 700 && /^https:\/\//.test(m.hd || '') && m.hd) || ''; };
     // o cartaz grande (cz) das sugestões da Início, para o telemóvel e o tablet ao alto: já nasce ao alto, por isso enche a largura sem cortar nada dos lados
