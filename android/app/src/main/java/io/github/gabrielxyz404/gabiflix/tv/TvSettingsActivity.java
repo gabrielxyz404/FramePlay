@@ -410,7 +410,13 @@ public class TvSettingsActivity extends TvBase {
         final android.content.Context c = getApplicationContext();
         Net.async(() -> Conta.addons(c), (l, e) -> {
             if (!alive() || !page.equals("addons") || f.getParent() == null) return;
-            if (l == null) { state.setText(Tr.t("Sem ligação. Volta atrás e tenta outra vez.")); return; }
+            if (l == null) {   // sem rede: uma linha com o foco, para o comando ter onde carregar
+                state.setText(Tr.t("Sem ligação"));
+                List<View> r = new ArrayList<>();
+                r.add(line(Tr.t("Tentar de novo"), "", null, () -> open("addons")));
+                rows(f, r, 800, 330, 1024, 96, 0);
+                return;
+            }
             if (l.isEmpty()) { state.setText(Tr.t("Sem addons.")); return; }
             state.setVisibility(View.GONE);
             ScrollView sv = new ScrollView(this);
@@ -466,11 +472,12 @@ public class TvSettingsActivity extends TvBase {
         para(f, Tr.t("Se algo correu mal, envia um relatório logo a seguir: leva o estado da app e o registo recente para quem trata do FramePlay."), 96, 248, 620);
         final LinearLayout[] row = new LinearLayout[1];
         row[0] = line(Tr.t("Reportar um problema"), "", null, () -> {
-            row[0].setEnabled(false);
+            if (row[0].getTag() != null) return;   // já vai a caminho ou já foi. A linha não se desliga: desligada perdia o foco e o comando ficava sem nada escolhido
+            row[0].setTag("a enviar");
             setValue(row[0], Tr.t("A enviar…"));
             CrashReporter.settingsReport(ok -> {
                 if (!alive()) return;
-                row[0].setEnabled(!ok);
+                if (!ok) row[0].setTag(null);
                 setValue(row[0], ok ? Tr.t("Enviado ✓") : Tr.t("Sem ligação"));
             });
         });

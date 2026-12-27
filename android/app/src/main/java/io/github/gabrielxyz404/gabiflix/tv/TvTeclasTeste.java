@@ -114,17 +114,41 @@ final class TvTeclasTeste {
         return s.length() > 50 ? s.substring(0, 50) : s;
     }
 
+    /** onde está a peça: posição em cada lista e no ecrã, e se há um caminho a meio */
+    private static String sitio(View f) {
+        StringBuilder b = new StringBuilder(" @");
+        for (View v = f; v.getParent() instanceof View; v = (View) v.getParent()) {
+            if (!(v.getParent() instanceof androidx.recyclerview.widget.RecyclerView)) continue;
+            androidx.recyclerview.widget.RecyclerView l = (androidx.recyclerview.widget.RecyclerView) v.getParent();
+            b.append('p').append(l.getChildAdapterPosition(v)).append('/').append(l.getAdapter() == null ? -1 : l.getAdapter().getItemCount()).append('(').append(v.getLeft()).append(',').append(v.getTop()).append(" de ").append(l.getWidth()).append('x').append(l.getHeight()).append(" s").append(l.getScrollState()).append(')');
+        }
+        int[] o = new int[2];
+        f.getLocationOnScreen(o);
+        return b.append(o[0]).append(',').append(o[1]).append(' ').append(f.getWidth()).append('x').append(f.getHeight()).toString();
+    }
+
+    private static String janelas() {
+        StringBuilder b = new StringBuilder();
+        try {
+            Class<?> g = Class.forName("android.view.WindowManagerGlobal");
+            java.lang.reflect.Field f = g.getDeclaredField("mViews");
+            f.setAccessible(true);
+            for (Object v : (java.util.List<?>) f.get(g.getMethod("getInstance").invoke(null))) b.append(' ').append(v.getClass().getSimpleName()).append(((View) v).isShown() ? "+" : "-").append(((android.view.WindowManager.LayoutParams) ((View) v).getLayoutParams()).type);
+        } catch (Throwable e) { b.append(e); }
+        return b.toString();
+    }
+
     /** "" se está tudo bem; senão o que está mal */
     private static String estado() {
         View r = janela();
-        if (r == null) return "nenhuma janela com foco";
+        if (r == null) return "nenhuma janela com foco" + janelas();
         View f = r.findFocus();
         if (f == null) return "sem foco";
         if (!f.isShown()) return "foco numa peça escondida " + desc(f);
         android.graphics.Rect v = new android.graphics.Rect();
-        if (!f.getGlobalVisibleRect(v)) return "foco fora do ecrã " + desc(f);
+        if (!f.getGlobalVisibleRect(v)) return "foco fora do ecrã " + desc(f) + sitio(f);
         double a = (double) v.width() * v.height() / Math.max(1.0, (double) f.getWidth() * f.getHeight());
-        return a < 0.6 ? "foco cortado (" + Math.round(a * 100) + " %) " + desc(f) : "";
+        return a < 0.6 ? "foco cortado (" + Math.round(a * 100) + " %) " + desc(f) + sitio(f) : "";
     }
 
     private static String noMain(final java.util.concurrent.Callable<String> c) {
