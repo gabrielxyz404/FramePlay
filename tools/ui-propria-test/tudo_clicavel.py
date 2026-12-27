@@ -5,7 +5,7 @@ import os, sys, time
 from playwright.sync_api import sync_playwright
 from common import new_ctx, collect_errors, BASE, PROFILES
 ENGINE = os.environ.get("ENGINE", "chromium"); EXE = os.environ.get("CHROME_EXE", ""); MAX = int(os.environ.get("MAX", "2")); LIM = float(os.environ.get("LIMITE", "1500")); maus = []; feitos = 0
-PROFILES["tablet"] = dict(PROFILES["phone"], viewport={"width": 1280, "height": 800}); PROFILES["pc"] = dict(PROFILES["mac"], viewport={"width": 1707, "height": 960}, user_agent=PROFILES["mac"]["user_agent"].replace("/mac/", "/windows/").replace("Macintosh; Intel Mac OS X 10_15_7", "Windows NT 10.0; Win64; x64"))
+PROFILES["tablet"] = dict(PROFILES["phone"], viewport={"width": 1280, "height": 800}); PROFILES["pc"] = dict(PROFILES["mac"], viewport={"width": 1707, "height": 960}, user_agent=PROFILES["mac"]["user_agent"].replace("Macintosh; Intel Mac OS X 10_15_7", "Windows NT 10.0; Win64; x64") + " GabiFlixWin")
 AUTH = "if(location.protocol!=='about:'&&!sessionStorage.getItem('t')){sessionStorage.setItem('t','1');localStorage.setItem('fp.auth2', JSON.stringify({key:'fake-auth-key',email:'tester@example.com'}));localStorage.setItem('fp.auth', JSON.stringify({key:'fake-auth-key',email:'tester@example.com'}))}window.open=function(u){(window.__fora=window.__fora||[]).push(String(u));return null};window.alert=window.confirm=function(){return true};"
 ROTAS = os.environ.get("ROTAS", "#/ #/servico/netflix #/servico/disney #/servico/cinemateca #/detail/movie/tt0816692 #/detail/series/tt0944947 #/search #/search?search=inter #/library #/addons #/settings #/perfis #/trailers #/convites").split()
 # assinatura estável de cada peça: o mesmo tipo de botão conta uma vez (MAX vezes, para apanhar o primeiro e outro)

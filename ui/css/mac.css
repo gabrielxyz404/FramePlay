@@ -407,3 +407,12 @@ html[data-fp-form="tablet"] .fp-mv-item { min-height: 52px; font-size: 17px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-mv-a .fp-mv-a-head { flex-direction: column; align-items: flex-start; padding: 6px 8px 12px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-mv-a .fp-mv-a-me .fp-menu-avatar { width: 40px; height: 40px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-mv-a .fp-mv-a-head .fp-mv-others { max-width: 100%; }
+
+/* Capas no Mac: o WebKit desenha um canto redondo com o conteúdo cortado (border-radius + overflow + sombra) muito devagar, e uma página de serviço tem dezenas à vista: quase metade dos quadros chegava
+   atrasada a rolar. O mesmo recorte com clip-path custa muito menos. A capa com o rato ou o foco em cima fica como sempre (anel redondo e sombra). Só WebKit: no Windows o Chromium já é rápido a fazer o outro. */
+@supports (font: -apple-system-body) {
+    html[data-fp-app="mac"] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) { border-radius: 0; box-shadow: none; overflow: visible; clip-path: inset(0 round var(--rp, .8rem)); }
+    html[data-fp-app="mac"] .fp-svcpage .fp-row-track .fp-poster.is-filled:not(:hover):not(:focus-visible) { box-shadow: none; }
+    html[data-fp-app="mac"] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) img { border-radius: 0; }
+    html[data-fp-app="mac"] .fp-s .fp-s-item:not(:hover):not(:focus-visible) .fp-s-poster { border-radius: 0; overflow: visible; clip-path: inset(0 round .6rem); }
+}

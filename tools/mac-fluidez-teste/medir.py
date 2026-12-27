@@ -47,8 +47,8 @@ for ronda in range(RONDAS):
             if os.path.exists(f): os.remove(f)
         p = subprocess.Popen([app + '/Contents/MacOS/FramePlay', '--gf-test-web', '--gf-test-no-open', '--gf-test-url', url + '/ui/index.html#/', '--gf-test-inject', '/tmp/mock.js'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(12); W('resize 1440 860')
         if ronda == 0: extra.append(f"{nome}: {J('location.hash+String.fromCharCode(32)+innerWidth+String.fromCharCode(32)+devicePixelRatio+String.fromCharCode(32)+document.body.innerText.slice(0,60)')} | {W('ritmo', True, 6)}")
-        for rota in ('#/', '#/servico/netflix', '#/servico/disney', '#/detail/series/tt0903747'):
-            J(f"location.hash='{rota}';1"); time.sleep(6); n = rota.split('/')[-1] or 'início'
+        for rota in ('#/', '#/servico/netflix', '#/servico/disney', '#/detail/series/tt0903747', '#/search?search=matrix'):
+            J(f"location.hash='{rota}';1"); time.sleep(6); n = rota.split('/')[-1].split('?')[0] or 'início'
             if ronda == 0: extra.append(f"{nome} {n}: camadas do brilho {J('document.getAnimations().length')} peças {J('document.querySelectorAll(String.fromCharCode(42)).length')}")
             for k, x in cpu().items(): nota(nome, f'{n}: parada, CPU {k} %', x)
             r = espera(ROLA)
