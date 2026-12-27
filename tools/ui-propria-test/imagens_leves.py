@@ -19,7 +19,12 @@ with sync_playwright() as p:
         pg.goto(BASE + "/ui/index.html#/servico/disney"); pg.wait_for_selector(".fp-row-track .fp-poster.img-ready", timeout=25000); pg.wait_for_timeout(3000); t = "sem o formato leve" if falha else "normal"
         check(f"{t}: pede sempre primeiro a versão leve", n["capa leve"] > 5 and (n["capa jpg"] == 0 if not falha else n["capa jpg"] > 5), dict(n))
         v = pg.evaluate("[document.querySelectorAll('.fp-poster.img-ready').length, document.querySelectorAll('.fp-poster.no-img').length, !!document.querySelector('.fp-hero-bg.is-ready')]"); check(f"{t}: as capas e o destaque aparecem", v[0] > 5 and v[1] == 0 and v[2], v)
-        if not falha: check("o endereço guardado continua a ser o de origem", pg.evaluate("[FP.leve('https://images.justwatch.com/poster/1/s332/img').slice(0,46), FP.leve('https://images.metahub.space/poster/medium/tt1/img'), FP.leve(''), FP.leve(null)]") == ["https://images.justwatch.com/poster/1/s332/img", "https://images.metahub.space/poster/medium/tt1/img", "", None])
+        if not falha: check("no telemóvel os cartazes pedem-se em 592 e os endereços dos outros sítios não mudam", pg.evaluate("[FP.leve('https://images.justwatch.com/poster/1/s332/img').slice(0,46), FP.leve('https://images.metahub.space/poster/medium/tt1/img'), FP.leve(''), FP.leve(null)]") == ["https://images.justwatch.com/poster/1/s592/img", "https://images.metahub.space/poster/medium/tt1/img", "", None])
         ctx.close()
+    # o tamanho pedido chega para o tamanho a que se vê: telemóvel 592; computador fica com os 332
+    for modo, quer in (("phone", "/s592/"), ("mac", "/s332/")):
+        ctx, st = new_ctx(b, modo); ctx.add_init_script(AUTH); pg = ctx.new_page(); pg.goto(BASE + "/ui/index.html#/servico/disney"); pg.wait_for_selector(".fp-row-track .fp-poster.img-ready", timeout=25000)
+        v = pg.evaluate("[...document.querySelectorAll('.fp-row-track .fp-poster img')].filter(i => /justwatch/.test(i.src)).slice(0, 12).map(i => [i.src, Math.round(i.getBoundingClientRect().width * devicePixelRatio)])")
+        check(f"{modo}: os cartazes das filas vêm no tamanho certo", len(v) > 3 and all(quer in x[0] and x[1] <= int(quer[2:5]) for x in v), v[:3]); ctx.close()
     b.close()
 print("FALHAS:", len(bad)); sys.exit(1 if bad else 0)
