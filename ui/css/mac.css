@@ -410,7 +410,8 @@ html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-mv-a .fp-mv-a-head .fp
 
 /* Capas no Mac: o WebKit desenha um canto redondo com o conteúdo cortado (border-radius + overflow + sombra) muito devagar, e uma página de serviço tem dezenas à vista: quase metade dos quadros chegava
    atrasada a rolar. O mesmo recorte com clip-path custa muito menos. A capa com o rato ou o foco em cima fica como sempre (anel redondo e sombra). Só na app do Mac (data-fp-wk, posto em fp.js): no Windows o Chromium já é rápido a fazer o outro. */
-html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) { border-radius: 0; box-shadow: none; overflow: visible; clip-path: inset(0 round var(--rp, .8rem)); }
+html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) { position: relative; border: 0; border-radius: 0; box-shadow: none; overflow: visible; clip-path: inset(0 round var(--rp, .8rem)); }
 html[data-fp-wk] .fp-svcpage .fp-row-track .fp-poster.is-filled:not(:hover):not(:focus-visible) { box-shadow: none; }
 html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) img { border-radius: 0; }
-html[data-fp-wk] .fp-s .fp-s-item:not(:hover):not(:focus-visible) .fp-s-poster { border-radius: 0; overflow: visible; clip-path: inset(0 round .6rem); }
+/* a linha fina à volta desenha-se por cima: como borda da própria capa punha a imagem noutra medida e custava o dobro */
+html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .1); pointer-events: none; }
