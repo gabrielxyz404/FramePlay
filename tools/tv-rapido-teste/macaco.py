@@ -6,12 +6,13 @@ PKG = 'io.github.gabrielxyz404.gabiflix'; apk, rot, sem, seg = sys.argv[1], sys.
 def adb(*a, t=120):
     try: return subprocess.run(['adb', *a], capture_output=True, timeout=t).stdout.decode('utf8', 'ignore')
     except Exception: return ''
+def morreu(l): return f'Process: {PKG}' in l or 'ANR in ' + PKG in l   # as outras apps do emulador também fecham sozinhas: não contam
 LIB = '{"tt0903747":{"type":"series","name":"Breaking Bad","poster":"https://images.metahub.space/poster/medium/tt0903747/img","removed":false,"temp":false,"state":{"lastWatched":"2026-12-20T10:00:00.000Z","timeOffset":900000,"duration":2800000,"timesWatched":0,"flaggedWatched":0,"video_id":"tt0903747:1:4"}},"tt0133093":{"type":"movie","name":"The Matrix","poster":"https://images.metahub.space/poster/medium/tt0133093/img","removed":false,"temp":false,"state":{"lastWatched":"2026-12-18T10:00:00.000Z","timeOffset":0,"duration":0,"timesWatched":0,"flaggedWatched":0}}}'
 CONTA = f"--es gfTestApi http://127.0.0.1:9 --ez gfTestLogin true --es gfTestLib '{LIB}'"
 INICIOS = [('inicio', ''), ('netflix', '--es gfTestScreen catalog:netflix:0'), ('disney', '--es gfTestScreen catalog:disney:0'), ('grelha', '--es gfTestScreen catalog:hbo:1'),
            ('serie', "--es gfTestMeta '{\"id\":\"tt0903747\",\"type\":\"series\",\"name\":\"Breaking Bad\"}'"), ('filme', "--es gfTestMeta '{\"id\":\"tt0133093\",\"type\":\"movie\",\"name\":\"The Matrix\"}'"),
            ('maistarde', '--es gfTestScreen library'), ('pesquisa', '--es gfTestQuery matrix'), ('definicoes', '--es gfTestScreen perfis-conta'), ('perfis', '--es gfTestScreen perfis'), ('fontes', '--ez gfTestPicker true')]
-adb('root'); time.sleep(3); adb('wait-for-device'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
+adb('root'); time.sleep(3); adb('wait-for-device'); [adb('shell', 'pm', 'disable-user', '--user', '0', x) for x in ('com.android.tv', 'com.google.android.tv', 'com.google.android.tvrecommendations')]; adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
 dono = adb('shell', 'stat', '-c', '%u', f'/data/data/{PKG}').strip(); F = f'/data/data/{PKG}/files'; maus = collections.OrderedDict(); oks = collections.defaultdict(set); mortes = []; rajadas = 0
 for k, (nome, extra) in enumerate(INICIOS):
     open('/tmp/gm', 'w').write(f'{sem * 100 + k} {seg}\n'); open('/tmp/gs.sh', 'w').write(f'am start -n {PKG}/.tv.TvHomeActivity {CONTA} {extra}\n')
@@ -19,8 +20,8 @@ for k, (nome, extra) in enumerate(INICIOS):
     adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); adb('logcat', '-c'); adb('shell', 'sh', '/data/local/tmp/gs.sh'); t0 = time.time(); log = ''
     while time.time() - t0 < seg + 60:
         time.sleep(4); log = adb('logcat', '-d', '-s', 'GFMACACO:I', 'AndroidRuntime:E', 'ActivityManager:E')
-        if 'acabou|' in log or 'FATAL' in log or 'ANR in ' + PKG in log: break
-    if 'FATAL' in log or 'ANR in ' + PKG in log:
+        if 'acabou|' in log or morreu(log): break
+    if morreu(log):
         c = [l.split(': ', 1)[-1].strip() for l in log.splitlines() if 'AndroidRuntime' in l and ('Exception' in l or 'Error' in l or 'gabiflix' in l)][:6]; u = [l for l in log.splitlines() if 'GFMACACO' in l][-1:]
         mortes.append(f'{nome}: {"a app ficou presa (ANR)" if "ANR in" in log else "a app FECHOU"} {" < ".join(c)[:600]} | {u}')
     n0 = 0
