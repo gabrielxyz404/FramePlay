@@ -1,0 +1,12 @@
+1798405627.353 ep1-b.mp4 pedido  range=0-262143
+1798405628.808 streams a1 ep1
+1798405628.810 ep1-b.mp4 pedido  range=7277-37378797
+1798405628.939 ep1-b.mp4 ligação terminou (BrokenPipeError) em 40045
+1798405631.393 ep1.mp4 pedido  range=0-0
+1798405631.395 ep1.mp4 pedido  range=0-131071
+1798405631.401 ep1.mp4 pedido  range=0-65535
+1798405631.450 ep1.mp4 pedido  range=0-37378797
+1798405631.657 ep1.mp4 pedido  range=37313262-37378797
+1798405633.309 ep1.mp4 pedido  range=0-262143
+1798405635.572 ep1.mp4 pedido  range=0-262143
+1798405660.890 ep1.mp4 ligação terminou (ConnectionResetError) em 7536640

@@ -1,0 +1,39 @@
+         1798405602.893  6067  6067 I GabiFlixPlayer: pos 36387 spu=1000 atraso=0
+         1798405603.302  6067  6067 I GabiFlixPlayer: pos 36794 spu=1000 atraso=0
+         1798405603.710  6067  6067 I GabiFlixPlayer: pos 37212 spu=1000 atraso=0
+         1798405604.127  6067  6067 I GabiFlixPlayer: pos 37629 spu=1000 atraso=0
+         1798405607.025  6942  6942 I GabiFlixPlayer: perfil=- legendas=- áudio=-
+         1798405607.027  6942  6942 I GabiFlixPlayer: língua das legendas: pt (omissão)
+         1798405607.033  6942  6942 I GabiFlixPlayer: motor: exo | TV
+         1798405607.051  6942  6942 I GabiFlixPlayer: buffer: 40 MB (1080p ou menos) | livre-limiar 988 MB, total 1981 MB, pilha Java livre 492 MB, poucaMemoria=false, baixaRAM=false, pedido=false
+         1798405607.076  6942  6942 I GabiFlixPlayer: arranque: ponto guardado 0 ms, exo abre do início
+         1798405607.079  6942  6942 I GabiFlixPlayer: ciclo: onStart, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+         1798405607.079  6942  6942 I GabiFlixPlayer: ciclo: onResume, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+         1798405607.137  6942  7006 I GabiFlixPlayer: memória do filme: pss=51 MB nativo=17 MB | pico_pss=51 MB pico_nativo=17 MB (amostras=1)
+         1798405617.553  6942  6942 I GabiFlixPlayer: FONTE_LENTA ainda não abriu ao fim de 10 s: procura outra
+         1798405617.559  6942  7046 I GabiFlixPlayer: fonte lenta: 3 fontes, mesma resolucao=sim 1080p 1,1 GB
+         1798405619.060  6942  7000 I GabiFlixPlayer: hash não calculado: início do arquivo: SocketTimeoutException timeout; arquivo=lento.mp4
+         1798405619.143  6942  7000 I GabiFlixPlayer: Vídeo não identificado (sem hash: início do arquivo: SocketTimeoutException timeou); addon: 0 itens, PT=0, referências=0 (palpite), hash igual=0
+         1798405619.144  6942  7000 I GabiFlixPlayer: candidatas para baixar: 1 (do site: 1)
+         1798405622.555  6942  6942 I GabiFlixPlayer: FONTE_LENTA não abriu ao fim de 15 s trocou=nao (aviso)
+         1798405624.360  7070  7070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+         1798405624.362  7070  7070 I AndroidRuntime: Using default boot image
+         1798405624.363  7070  7070 I AndroidRuntime: Leaving lock profiling enabled
+         1798405624.423  7070  7070 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+         1798405624.425  6942  6942 I GabiFlixPlayer: FONTE_LENTA paragens=0 parado_s=0 video=0x0 trocou=sim (mesma resolucao 1080p)
+         1798405624.425  6942  6942 I GabiFlixPlayer: fonte de reserva: trocando para Outro | Show.S01E01.1080p.WEB.x264-BBB.mkv em 0 ms (troca 1 de 3)
+         1798405624.427  7070  7070 D AndroidRuntime: Shutting down VM
+         1798405624.467  6942  6942 I GabiFlixPlayer: ciclo: finish() chamado por PlayerActivity.lambda$handOff$56:2392 < PlayerActivity.$r8$lambda$IrVW5WzGNpLW8AafVURwMAhU3Mc:0 < PlayerActivity$$ExternalSyntheticLambda198.run:0 < Handler.handleCallback:938 < Handler.dispatchMessage:99 < Looper.loop:223 < ActivityThread.main:7656 < Method.invoke:-2 < RuntimeInit$MethodAndArgsCaller.run:592 < ZygoteInit.main:947 <  tempo=-1/-1 usuario=false fim=false
+         1798405624.470  6942  6942 I GabiFlixPlayer: ciclo: onPause, tocando=false, tempo=-1, escala=0, atraso=0, vista=nenhuma 0x0, vout=false
+         1798405624.484  6942  6942 I GabiFlixPlayer: perfil=- legendas=- áudio=-
+         1798405624.484  6942  6942 I GabiFlixPlayer: língua das legendas: pt (omissão)
+         1798405624.502  6942  6942 I GabiFlixPlayer: motor: exo | TV
+         1798405624.520  6942  6942 I GabiFlixPlayer: buffer: 40 MB (1080p ou menos) | livre-limiar 984 MB, total 1981 MB, pilha Java livre 500 MB, poucaMemoria=false, baixaRAM=false, pedido=false
+         1798405624.529  6942  6942 I GabiFlixPlayer: arranque: ponto guardado 0 ms, exo abre do início
+         1798405624.532  6942  6942 I GabiFlixPlayer: ciclo: onStart, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+         1798405624.532  6942  6942 I GabiFlixPlayer: ciclo: onResume, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+         1798405624.619  6942  7089 I GabiFlixPlayer: memória do filme: pss=47 MB nativo=18 MB | pico_pss=47 MB pico_nativo=18 MB (amostras=1)
+         1798405624.659  6942  6942 I GabiFlixPlayer: motor Exo: faixas lidas: vídeo video/avc, áudio 2 (a tocar audio/mp4a-latm), legendas embutidas de texto 0
+         1798405624.659  6942  6942 I GabiFlixPlayer: cadência: valor guardado da versão antiga (desligado) passa a ligado, uma vez
+         1798405624.662  6942  6942 I GabiFlixPlayer: ciclo: onStop, tocando=false, tempo=-1, escala=0, atraso=0, vista=nenhuma 0x0, vout=false
+         1798405624.677  6942  6942 I GabiFlixPlayer: memória do filme ao fechar: pico_pss=51 MB pico_nativo=17 MB (amostras=2) | buffer=40 MB
