@@ -340,8 +340,16 @@ public abstract class TvBase extends Activity {
     }
 
     // ---------- efeito leve ao trocar de tela ----------
+    private String ultimoEcra = "";
+    private long ultimaAbertura;
+
     @Override
     public void startActivity(Intent i) {
+        // OK carregado várias vezes seguidas: enquanto o ecrã novo não chega, o segundo OK abria-o outra vez (dois ecrãs iguais por cima um do outro, e o teclado preso no de baixo)
+        String alvo = i.getComponent() == null ? "" : i.getComponent().getClassName();
+        long agora = android.os.SystemClock.uptimeMillis();
+        if (!alvo.isEmpty() && alvo.equals(ultimoEcra) && agora - ultimaAbertura < 700) return;
+        ultimoEcra = alvo; ultimaAbertura = agora;
         super.startActivity(i);
         overridePendingTransition(io.github.gabrielxyz404.gabiflix.R.anim.gf_in, io.github.gabrielxyz404.gabiflix.R.anim.gf_stay);
     }
