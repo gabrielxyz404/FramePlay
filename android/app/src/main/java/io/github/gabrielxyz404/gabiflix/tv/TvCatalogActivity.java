@@ -370,6 +370,7 @@ public class TvCatalogActivity extends TvBase {
     @Override
     public boolean dispatchKeyEvent(android.view.KeyEvent e) {
         int k = e.getKeyCode();
+        if (outer != null && k >= android.view.KeyEvent.KEYCODE_DPAD_UP && k <= android.view.KeyEvent.KEYCODE_DPAD_RIGHT) { outer.removeCallbacks(confere); outer.postDelayed(confere, 350); }
         if (alvo != null && outer != null && teclaACaminho(e)) return true;
         if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && outer != null
                 && (k == android.view.KeyEvent.KEYCODE_DPAD_RIGHT || k == android.view.KeyEvent.KEYCODE_DPAD_LEFT)) {
@@ -434,6 +435,20 @@ public class TvCatalogActivity extends TvBase {
             if (vh instanceof RowsAdapter.RH) PosterAdapter.desiste(((RowsAdapter.RH) vh).list);
         }
     }
+
+    /** Depois da última tecla: a fileira que tem a escolha está mesmo à vista? Numa troca muito rápida de direção a página podia parar numa fileira e a escolha ficar noutra, fora do ecrã. */
+    private final Runnable confere = new Runnable() {
+        @Override public void run() {
+            RecyclerView l = outer;
+            if (l == null || !alive()) return;
+            l.removeCallbacks(this);
+            if (alvo != null || l.getScrollState() != RecyclerView.SCROLL_STATE_IDLE || l.isLayoutRequested()) { l.postDelayed(this, 150); return; }
+            View f = getCurrentFocus(), linha = f == null ? null : l.findContainingItemView(f);
+            if (linha == null) return;
+            int pos = l.getChildAdapterPosition(linha);
+            if (pos >= 0 && (linha.getTop() < -linha.getHeight() / 4 || linha.getBottom() > l.getHeight() + linha.getHeight() / 4)) ((PosterAdapter.Linear) l.getLayoutManager()).glideToTop(l, pos);
+        }
+    };
 
     private boolean aCaminho() { return alvo != null || gridView != null && PosterAdapter.destino(gridView, -1) >= 0; }
 
@@ -1365,6 +1380,7 @@ public class TvCatalogActivity extends TvBase {
         // ao voltar de um título (pode ter mudado o Continuar assistindo)
         // (se acabou de se ver um vídeo, a fila refaz-se uma só vez, em onProgressSaved: o progresso ainda está a ser gravado)
         if (resumedOnce && contRow != null && !progressPending()) loadContinue(contRow, generation);
+        if (resumedOnce && outer != null) outer.postDelayed(confere, 600);
         if (resumedOnce) refreshLater();   // a ficha pode ter posto ou tirado o título da lista
         resumedOnce = true;
     }

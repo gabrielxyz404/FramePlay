@@ -345,7 +345,7 @@ public class TvProfilesActivity extends TvBase {
         d.setContentView(dim);
         final View f = focus;
         d.setOnShowListener(x -> { if (f != null) f.requestFocus(); });
-        d.show();
+        TvBase.abre(this, d);
     }
 
     // ---------- Perfis (N de 5) ----------
@@ -573,6 +573,6 @@ public class TvProfilesActivity extends TvBase {
         dim.addView(card, lp);
         d.setContentView(dim);
         d.setOnShowListener(x -> btn[Math.max(0, Math.min(focus, btn.length - 1))].requestFocus());
-        d.show();
+        TvBase.abre(this, d);
     }
 }

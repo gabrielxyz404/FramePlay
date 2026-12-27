@@ -405,14 +405,22 @@ public class TvSettingsActivity extends TvBase {
     private void addons() {
         final FrameLayout f = sheet(Tr.t("Addons"));
         para(f, Tr.t("Os addons da tua conta. Aqui só se vêem."), 96, 248, 620);
-        final TextView state = TvPecas.txt(this, Tr.t("A carregar…"), 30, false, TvPecas.SEC);
-        TvPecas.em(f, state, 800, 260, 1024, 0);
+        // há sempre uma linha escolhida (a carregar, sem rede ou sem addons): sem nenhuma, as setas e o OK não faziam nada
+        final LinearLayout[] estado = new LinearLayout[1];
+        estado[0] = line(Tr.t("A carregar…"), "", null, () -> { if (estado[0].getTag() != null) open("addons"); });
+        List<View> so = new ArrayList<>();
+        so.add(estado[0]);
+        rows(f, so, 800, 248, 1024, 96, 0);
         final android.content.Context c = getApplicationContext();
         Net.async(() -> Conta.addons(c), (l, e) -> {
             if (!alive() || !page.equals("addons") || f.getParent() == null) return;
-            if (l == null) { state.setText(Tr.t("Sem ligação. Volta atrás e tenta outra vez.")); return; }
-            if (l.isEmpty()) { state.setText(Tr.t("Sem addons.")); return; }
-            state.setVisibility(View.GONE);
+            if (l == null || l.isEmpty()) {
+                ((TextView) estado[0].getChildAt(0)).setText(l == null ? Tr.t("Sem ligação") : Tr.t("Sem addons."));
+                setValue(estado[0], Tr.t("Tentar de novo"));
+                estado[0].setTag("repetir");
+                return;
+            }
+            f.removeView(estado[0]);
             ScrollView sv = new ScrollView(this);
             sv.setVerticalScrollBarEnabled(false);
             LinearLayout col = new LinearLayout(this);
@@ -466,11 +474,12 @@ public class TvSettingsActivity extends TvBase {
         para(f, Tr.t("Se algo correu mal, envia um relatório logo a seguir: leva o estado da app e o registo recente para quem trata do FramePlay."), 96, 248, 620);
         final LinearLayout[] row = new LinearLayout[1];
         row[0] = line(Tr.t("Reportar um problema"), "", null, () -> {
-            row[0].setEnabled(false);
+            if (row[0].getTag() != null) return;   // já vai a caminho ou já foi. A linha não se desliga: desligada perdia o foco e o comando ficava sem nada escolhido
+            row[0].setTag("a enviar");
             setValue(row[0], Tr.t("A enviar…"));
             CrashReporter.settingsReport(ok -> {
                 if (!alive()) return;
-                row[0].setEnabled(!ok);
+                if (!ok) row[0].setTag(null);
                 setValue(row[0], ok ? Tr.t("Enviado ✓") : Tr.t("Sem ligação"));
             });
         });

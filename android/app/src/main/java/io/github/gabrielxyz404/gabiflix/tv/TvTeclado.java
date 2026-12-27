@@ -42,12 +42,13 @@ final class TvTeclado extends Dialog {
     /** Maiúsculas: no nome vale para a letra seguinte (null = automático); nos outros fica ligado até se carregar outra vez */
     private Boolean maiusculas;
 
-    static TvTeclado abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito) {
-        if (a.isFinishing() || a.isDestroyed()) return null;
-        TvTeclado t = new TvTeclado(a, campo, titulo, tipo, limite, feito);
-        t.show();
-        return t;
+    static void abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito) {
+        if (a.isFinishing() || a.isDestroyed() || TvBase.janelaAVir() || aberto != null && aberto.isShowing()) return;   // dois OK seguidos: um teclado chega
+        aberto = new TvTeclado(a, campo, titulo, tipo, limite, feito);
+        TvBase.abre(a, aberto);
     }
+
+    private static TvTeclado aberto;
 
     /** cima e baixo a partir de um campo de texto: passa sempre à peça vizinha. Sem isto, no Android 9 (Fire OS 7) o campo com texto guarda a seta para o
      *  cursor e o foco não sai dele. */

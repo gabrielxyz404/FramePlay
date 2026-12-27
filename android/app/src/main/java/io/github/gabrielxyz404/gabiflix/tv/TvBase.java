@@ -340,8 +340,58 @@ public abstract class TvBase extends Activity {
     }
 
     // ---------- efeito leve ao trocar de tela ----------
+    /** o ecrã já acabou de entrar (animação incluída): só então se abre uma janela por cima dele */
+    boolean entrou;
+
+    @Override
+    public void onEnterAnimationComplete() {
+        super.onEnterAnimationComplete();
+        entrou = true;
+    }
+
+    // ---------- janelas por cima de um ecrã ----------
+
+    private static android.app.Dialog aVir;   // à espera de que o ecrã esteja pronto
+    private static final java.util.List<java.lang.ref.WeakReference<android.app.Dialog>> janelas = new java.util.ArrayList<>();
+
+    /**
+     * Mostra uma janela só quando o ecrã por baixo já acabou de entrar e tem o comando. Mostrada antes (OK carregado várias vezes seguidas), no Android 9 (Fire OS 7) nem o ecrã nem a janela
+     * recebiam as teclas: o comando ficava morto até se fechar a app. Quase sempre é logo; espera no máximo segundo e meio.
+     */
+    static void abre(Activity a, android.app.Dialog d) { aVir = d; abre(a, d, 0); }
+
+    private static void abre(Activity a, android.app.Dialog d, int vez) {
+        if (aVir != d) return;   // fechada antes de aparecer, ou trocada por outra
+        if (a.isFinishing() || a.isDestroyed()) { aVir = null; return; }
+        boolean porCima = false;
+        for (int i = janelas.size() - 1; i >= 0; i--) {
+            android.app.Dialog x = janelas.get(i).get();
+            if (x == null || !x.isShowing()) janelas.remove(i); else porCima = true;
+        }
+        boolean pronto = (!(a instanceof TvBase) || ((TvBase) a).entrou) && (porCima || a.hasWindowFocus()) || vez >= 12 && a.hasWindowFocus();   // há aparelhos sem animações, onde o aviso de «já entrou» não chega
+        if (!pronto && vez < 30) { Net.MAIN.postDelayed(() -> abre(a, d, vez + 1), 50); return; }
+        aVir = null;
+        janelas.add(new java.lang.ref.WeakReference<>(d));
+        d.show();
+    }
+
+    /** há uma janela quase a aparecer? (o OK repetido não pede outra) */
+    static boolean janelaAVir() { return aVir != null; }
+
+    static boolean janelaAVir(android.app.Dialog d) { return aVir == d; }
+
+    static void larga(android.app.Dialog d) { if (aVir == d) aVir = null; }
+
+    private String ultimoEcra = "";
+    private long ultimaAbertura;
+
     @Override
     public void startActivity(Intent i) {
+        // OK carregado várias vezes seguidas: enquanto o ecrã novo não chega, o segundo OK abria-o outra vez (dois ecrãs iguais por cima um do outro, e o teclado preso no de baixo)
+        String alvo = i.getComponent() == null ? "" : i.getComponent().getClassName();
+        long agora = android.os.SystemClock.uptimeMillis();
+        if (!alvo.isEmpty() && alvo.equals(ultimoEcra) && agora - ultimaAbertura < 700) return;
+        ultimoEcra = alvo; ultimaAbertura = agora;
         super.startActivity(i);
         overridePendingTransition(io.github.gabrielxyz404.gabiflix.R.anim.gf_in, io.github.gabrielxyz404.gabiflix.R.anim.gf_stay);
     }

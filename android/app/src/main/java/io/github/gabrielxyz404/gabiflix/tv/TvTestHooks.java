@@ -67,6 +67,7 @@ final class TvTestHooks {
     /** no onCreate da Início: o site da branch, a API de teste e a biblioteca de mentira */
     static void init(TvHomeActivity a) {
         if (!ON) return;
+        TvTeclasTeste.macaco(a.getApplication());
         Intent in = a.getIntent();
         io.github.gabrielxyz404.gabiflix.Site.useTestBase(in.getStringExtra("gfTestSite")); // só nos testes: o site da branch
         // só nos testes: os dois endereços do site (novo,antigo) a testar, em vez dos do GitHub Pages

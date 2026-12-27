@@ -72,6 +72,7 @@ final class SourcePicker {
     private static final long USE_EVERY_MS = 25_000L;   // quando o outro aparelho acaba, a janela desbloqueia sozinha
     private final Runnable askUse = new Runnable() {
         @Override public void run() {
+            if (TvBase.janelaAVir(d)) { grid.postDelayed(this, 200); return; }
             if (!d.isShowing()) return;
             EmUso.fetch(a, s -> { if (d.isShowing()) setUse(s); });
             grid.postDelayed(this, USE_EVERY_MS);
@@ -322,7 +323,7 @@ final class SourcePicker {
         box.addView(row, rl);
         root.addView(box, new FrameLayout.LayoutParams(u(1000), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         c.setContentView(root);
-        c.show();
+        TvBase.abre(a, c);
         no.requestFocus();   // o foco começa em «Cancelar» / «OK»
     }
 
@@ -362,8 +363,8 @@ final class SourcePicker {
     /** «Tentar de novo» (sem fontes): quem abriu a janela volta a pedir as fontes */
     void onRetry(Runnable r) { onRetry = r; }
 
-    void show() { d.show(); grid.post(askUse); }
-    void dismiss() { if (d.isShowing()) d.dismiss(); }
+    void show() { TvBase.abre(a, d); grid.post(askUse); }
+    void dismiss() { TvBase.larga(d); if (d.isShowing()) d.dismiss(); }
     void onDismiss(Runnable r) { d.setOnDismissListener(x -> { grid.removeCallbacks(askUse); r.run(); }); }
 
     private TextView px(Context c, String s, float px, int color, int weight) {
