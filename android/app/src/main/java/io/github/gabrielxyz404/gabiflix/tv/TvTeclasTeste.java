@@ -88,4 +88,116 @@ final class TvTeclasTeste {
             } catch (Throwable e) { Log.i("GFTECLAS", "erro|" + e); Log.i("GFTECLAS", "acabou"); }
         }, "gf-teclas").start();
     }
+
+    // ---------- o comando impaciente: anda ao acaso por todos os ecrãs, carrega em tudo e confere o foco ----------
+
+    private static volatile Activity vivo;
+    private static boolean macaco;
+
+    /** a janela de cima com foco (a da app ou uma folha) */
+    private static View janela() {
+        try {
+            Class<?> g = Class.forName("android.view.WindowManagerGlobal");
+            Object o = g.getMethod("getInstance").invoke(null);
+            java.lang.reflect.Field f = g.getDeclaredField("mViews");
+            f.setAccessible(true);
+            java.util.List<?> l = (java.util.List<?>) f.get(o);
+            for (int i = l.size() - 1; i >= 0; i--) if (((View) l.get(i)).hasWindowFocus()) return (View) l.get(i);
+        } catch (Throwable e) { Activity x = vivo; if (x != null) return x.getWindow().getDecorView(); }
+        return null;
+    }
+
+    private static String desc(View f) {
+        CharSequence d = f.getContentDescription();
+        if (d == null && f instanceof android.widget.TextView) d = ((android.widget.TextView) f).getText();
+        String s = f.getClass().getSimpleName() + ":" + (d == null ? "" : d.toString().replace('|', '/').replace('\n', ' '));
+        return s.length() > 50 ? s.substring(0, 50) : s;
+    }
+
+    /** "" se está tudo bem; senão o que está mal */
+    private static String estado() {
+        View r = janela();
+        if (r == null) return "nenhuma janela com foco";
+        View f = r.findFocus();
+        if (f == null) return "sem foco";
+        if (!f.isShown()) return "foco numa peça escondida " + desc(f);
+        android.graphics.Rect v = new android.graphics.Rect();
+        if (!f.getGlobalVisibleRect(v)) return "foco fora do ecrã " + desc(f);
+        double a = (double) v.width() * v.height() / Math.max(1.0, (double) f.getWidth() * f.getHeight());
+        return a < 0.6 ? "foco cortado (" + Math.round(a * 100) + " %) " + desc(f) : "";
+    }
+
+    private static String noMain(final java.util.concurrent.Callable<String> c) {
+        final String[] o = {null};
+        final java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> { try { o[0] = c.call(); } catch (Throwable e) { o[0] = "excepção " + e; } l.countDown(); });
+        try { if (!l.await(12, java.util.concurrent.TimeUnit.SECONDS)) return "a app ficou presa mais de 12 s"; } catch (InterruptedException ignored) {}
+        return o[0];
+    }
+
+    /** files/gf-macaco: «semente segundos» */
+    static void macaco(final android.app.Application app) {
+        final java.io.File f = new java.io.File(app.getFilesDir(), "gf-macaco");
+        if (macaco || !f.canRead()) return;
+        macaco = true;
+        app.registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityCreated(Activity y, android.os.Bundle b) {}
+            @Override public void onActivityStarted(Activity y) {}
+            @Override public void onActivityResumed(Activity y) { vivo = y; }
+            @Override public void onActivityPaused(Activity y) { if (vivo == y) vivo = null; }
+            @Override public void onActivityStopped(Activity y) {}
+            @Override public void onActivitySaveInstanceState(Activity y, android.os.Bundle b) {}
+            @Override public void onActivityDestroyed(Activity y) {}
+        });
+        new Thread(() -> {
+            try (java.util.Scanner sc = new java.util.Scanner(f)) {
+                long sem = sc.nextLong(), seg = sc.nextLong();
+                f.delete();
+                java.util.Random r = new java.util.Random(sem);
+                Instrumentation in = new Instrumentation();
+                int[] dir = {KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_LEFT};
+                SystemClock.sleep(14000);
+                long fim = SystemClock.uptimeMillis() + seg * 1000;
+                int n = 0, presos = 0;
+                StringBuilder rasto = new StringBuilder();
+                while (SystemClock.uptimeMillis() < fim) {
+                    Activity x = vivo;
+                    for (int k = 0; x == null && k < 20; k++) { SystemClock.sleep(400); x = vivo; }
+                    if (x == null) { Log.i("GFMACACO", "saiu|" + rasto); break; }
+                    String ecra = x.getClass().getSimpleName();
+                    boolean fim0 = ecra.contains("Player") || ecra.contains("Trailer") || ecra.contains("Login") || ecra.contains("Update");
+                    presos = fim0 ? presos + 1 : 0;
+                    if (presos > 4 && ecra.contains("Login")) { Log.i("GFMACACO", "saiu|" + ecra); break; }
+                    if (rasto.length() > 260) rasto.delete(0, rasto.length() - 260);
+                    int g = r.nextInt(100), code, vezes, ms;
+                    boolean hold = false;
+                    if (fim0 && presos > 1) { code = KeyEvent.KEYCODE_BACK; vezes = 1; ms = 60; }
+                    else if (g < 30) { code = dir[r.nextInt(4)]; vezes = 4 + r.nextInt(18); ms = 45 + r.nextInt(20); hold = true; }
+                    else if (g < 70) { code = 0; vezes = 3 + r.nextInt(12); ms = 30 + r.nextInt(80); }
+                    else if (g < 90 || ecra.contains("Home")) { code = KeyEvent.KEYCODE_DPAD_CENTER; vezes = r.nextInt(4) == 0 ? 3 : 1; ms = 70; }
+                    else { code = KeyEvent.KEYCODE_BACK; vezes = 1; ms = 60; }
+                    if (code == KeyEvent.KEYCODE_DPAD_CENTER) Log.i("GFMACACO", "ok|" + ecra + "|" + noMain(() -> { View j = janela(), q = j == null ? null : j.findFocus(); return q == null ? "nada" : desc(q); }));
+                    long d = SystemClock.uptimeMillis();
+                    for (int k = 0; k < vezes; k++) {
+                        int c = code != 0 ? code : dir[r.nextInt(4)];
+                        long now = SystemClock.uptimeMillis();
+                        try {
+                            in.sendKeySync(new KeyEvent(hold ? d : now, now, KeyEvent.ACTION_DOWN, c, hold ? k : 0));
+                            if (!hold || k == vezes - 1) in.sendKeySync(new KeyEvent(hold ? d : now, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, c, 0));
+                        } catch (SecurityException e) { break; }   // outra app por cima (lançador): não se mexe nela
+                        long falta = ms - (SystemClock.uptimeMillis() - now);
+                        if (falta > 0) SystemClock.sleep(falta);
+                    }
+                    rasto.append(ecra.replace("Activity", "")).append(':').append(code == 0 ? "setas" : KeyEvent.keyCodeToString(code).replace("KEYCODE_", "").replace("DPAD_", "")).append('*').append(vezes).append(hold ? "h " : " ");
+                    n++;
+                    if (r.nextInt(3) == 0) continue;   // às vezes nem espera: a rajada seguinte cai em cima
+                    String m = "x";
+                    for (int k = 0; k < 12 && !m.isEmpty(); k++) { SystemClock.sleep(k == 0 ? 900 : 600); if (vivo == null) { SystemClock.sleep(800); if (vivo == null) { m = ""; break; } } m = noMain(TvTeclasTeste::estado); }
+                    Activity y = vivo;
+                    if (!m.isEmpty() && y != null && !y.getClass().getSimpleName().contains("Player") && !y.getClass().getSimpleName().contains("Trailer")) Log.i("GFMACACO", "mau|" + y.getClass().getSimpleName() + "|" + m + "|" + rasto);
+                }
+                Log.i("GFMACACO", "acabou|" + n);
+            } catch (Throwable e) { Log.i("GFMACACO", "erro|" + e); }
+        }, "gf-macaco").start();
+    }
 }
