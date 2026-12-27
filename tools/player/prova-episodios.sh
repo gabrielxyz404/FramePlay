@@ -39,6 +39,8 @@ if [ "${SO:-}" = arranque ]; then
   tem() { grep -qE "$1" "$LOG" && echo 1 || echo 0; }
   tempo() { grep -m1 -E "$1" "$LOG" | cut -d. -f1; }
   export MORTA=1
+  # o ficheiro que veio é (com um link novo bom, continua na mesma fonte)
+  M=$MORTA; unset MORTA; abre erro.mp4 "primeiro quadro"; afirm "S0: ficheiro de erro: pede um link novo e toca" $(tem "o addon deu um link novo"); export MORTA=$M
   # o ficheiro que veio é uma página de erro: passa logo à seguinte, saltando a que também está morta
   abre erro.mp4 "trocando para Outro"; waitlog "primeiro quadro" 20; afirm "S0: ficheiro de erro: percebe" $(tem "a fonte está morta .o ficheiro só tem 0 KB"); afirm "S0: salta a reserva morta e toca a outra" $(tem "não responde.*-> a 2|trocando para Outro . .*CCC")
   cp "$LOG" "$OUT/player-S0.log"; note "S0: do pedido ao filme novo: $(( $(tempo 'primeiro quadro') - $(tempo 'arranque: play') )) s"; grep "fontes experimentadas" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"

@@ -34,6 +34,7 @@ def stream(n, addon, expira=False, morre=False):
         first = BASE + '/ep%d.mp4' % n
         if expira and n == 1: first = BASE + '/expira.mp4?t=%d' % st['token']
         if morre and n == 1: first = BASE + '/morre.mp4'
+        if os.environ.get('MORTA'): first = BASE + '/erro.mp4?t=2'   # o link renovado também está estragado
         out = [{'name': '[RD+] Teste 1080p', 'title': f + '\n👤 12 💾 1.0 GB', 'url': first},
                {'name': '[RD+] Teste 720p', 'title': 'Show.S01E0%d.720p.WEB-DL.x264-AAA.mkv\n💾 500 MB' % n, 'url': BASE + '/ep%d-720.mp4' % n}]
         if n == 3: out = out[1:]
