@@ -340,6 +340,15 @@ public abstract class TvBase extends Activity {
     }
 
     // ---------- efeito leve ao trocar de tela ----------
+    /** o ecrã já acabou de entrar (animação incluída): só então se abre uma janela por cima dele */
+    boolean entrou;
+
+    @Override
+    public void onEnterAnimationComplete() {
+        super.onEnterAnimationComplete();
+        entrou = true;
+    }
+
     private String ultimoEcra = "";
     private long ultimaAbertura;
 

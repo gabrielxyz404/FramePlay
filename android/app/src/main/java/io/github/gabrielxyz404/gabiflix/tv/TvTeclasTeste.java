@@ -160,6 +160,28 @@ final class TvTeclasTeste {
         return o[0];
     }
 
+    /** sem janela com foco: as teclas ainda chegam? (o que conta para quem tem o comando na mão) */
+    private static String responde(Instrumentation in) {
+        final int[] n = {0};
+        final java.util.List<View> l = new java.util.ArrayList<>();
+        noMain(() -> {
+            Class<?> g = Class.forName("android.view.WindowManagerGlobal");
+            java.lang.reflect.Field f = g.getDeclaredField("mViews");
+            f.setAccessible(true);
+            for (Object v : (java.util.List<?>) f.get(g.getMethod("getInstance").invoke(null))) if (((View) v).isShown()) l.add((View) v);
+            return "";
+        });
+        String antes = noMain(() -> { StringBuilder b = new StringBuilder(); for (View v : l) b.append(System.identityHashCode(v.findFocus())).append(' '); return b.toString(); });
+        for (int c : new int[]{KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_UP}) {
+            try { in.sendKeyDownUpSync(c); } catch (Throwable ignored) {}
+            SystemClock.sleep(250);
+            String agora2 = noMain(() -> { StringBuilder b = new StringBuilder(); for (View v : l) b.append(System.identityHashCode(v.findFocus())).append(' '); return b.toString(); });
+            if (!agora2.equals(antes)) n[0]++;
+            antes = agora2;
+        }
+        return n[0] == 0 ? "MORTO: 4 setas e nada mexe" : "as setas respondem (" + n[0] + " de 4)";
+    }
+
     /** files/gf-macaco: «semente segundos» */
     static void macaco(final android.app.Application app) {
         final java.io.File f = new java.io.File(app.getFilesDir(), "gf-macaco");
@@ -218,6 +240,7 @@ final class TvTeclasTeste {
                     if (r.nextInt(3) == 0) continue;   // às vezes nem espera: a rajada seguinte cai em cima
                     String m = "x";
                     for (int k = 0; k < 12 && !m.isEmpty(); k++) { SystemClock.sleep(k == 0 ? 900 : 600); if (vivo == null) { SystemClock.sleep(800); if (vivo == null) { m = ""; break; } } m = noMain(TvTeclasTeste::estado); }
+                    if (m.startsWith("nenhuma janela")) m += " | " + responde(in);
                     Activity y = vivo;
                     if (!m.isEmpty() && y != null && !y.getClass().getSimpleName().contains("Player") && !y.getClass().getSimpleName().contains("Trailer")) Log.i("GFMACACO", "mau|" + y.getClass().getSimpleName() + "|" + m + "|" + rasto);
                 }
