@@ -40,18 +40,18 @@ if [ "${SO:-}" = arranque ]; then
   tempo() { grep -m1 -E "$1" "$LOG" | cut -d. -f1; }
   export MORTA=1
   # o ficheiro que veio é (com um link novo bom, continua na mesma fonte)
-  M=$MORTA; unset MORTA; abre erro.mp4 "primeiro quadro"; afirm "S0: ficheiro de erro: pede um link novo e toca" $(tem "o addon deu um link novo"); export MORTA=$M
+  M=$MORTA; unset MORTA; abre erro.mp4 "primeiro quadro: tempo"; afirm "S0: ficheiro de erro: pede um link novo e toca" $(tem "o addon deu um link novo"); export MORTA=$M
   # o ficheiro que veio é uma página de erro: passa logo à seguinte, saltando a que também está morta
-  abre erro.mp4 "trocando para Outro"; waitlog "primeiro quadro" 20; afirm "S0: ficheiro de erro: percebe" $(tem "a fonte está morta .o ficheiro só tem 0 KB"); afirm "S0: salta a reserva morta e toca a outra" $(tem "não responde.*-> a 2|trocando para Outro . .*CCC")
+  abre erro.mp4 "trocando para Outro"; waitlog "primeiro quadro: tempo" 20; afirm "S0: ficheiro de erro: percebe" $(tem "a fonte está morta .o ficheiro só tem 0 KB"); afirm "S0: salta a reserva morta e toca a outra" $(tem "não responde.*-> a 2|trocando para Outro . .*CCC")
   cp "$LOG" "$OUT/player-S0.log"; note "S0: do pedido ao filme novo: $(( $(tempo 'primeiro quadro') - $(tempo 'arranque: play') )) s"; grep "fontes experimentadas" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"
   abre 'lento.mp4?s=90' "trocou=nao .aviso"; afirm "S1: aviso à vista" $(tem "não abriu ao fim de 1[2-6] s trocou=nao")
   sleep 1; shot S1-aviso
   waitlog "trocou=sim .sozinha, mesma resolucao 1080p" 20 && afirm "S1: trocou sozinha" 1 || afirm "S1: trocou sozinha" 0
-  waitlog "primeiro quadro" 30 && afirm "S1: a fonte nova toca" 1 || afirm "S1: a fonte nova toca" 0
+  waitlog "primeiro quadro: tempo" 30 && afirm "S1: a fonte nova toca" 1 || afirm "S1: a fonte nova toca" 0
   sleep 3; shot S1-depois
   abre 'lento.mp4?s=90' "trocou=nao .aviso"; cmd "clique continuar" 25; grep "clique em" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"; afirm "S2: clique do rato em «Continuar»: fica e não troca" $([ "$(tem 'FONTE_LENTA continuar')$(tem 'trocou=sim')" = 10 ] && echo 1 || echo 0)
   abre 'lento.mp4?s=90' "trocou=nao .aviso"; cmd "clique trocar" 2; grep "clique em" "$LOG" | tail -1 | tee -a "$OUT/passos.txt"; afirm "S3: clique do rato em «Trocar»: troca" $(tem "trocou=sim .mesma resolucao")
-  waitlog "primeiro quadro" 30 && afirm "S3: a fonte nova toca" 1 || afirm "S3: a fonte nova toca" 0
+  waitlog "primeiro quadro: tempo" 30 && afirm "S3: a fonte nova toca" 1 || afirm "S3: a fonte nova toca" 0
   abre 'lento.mp4?s=14' "trocou=nao .aviso"; waitlog "FONTE_LENTA abriu ao fim de" 20 && afirm "S4: abriu e o aviso saiu" 1 || afirm "S4: abriu e o aviso saiu" 0
   sleep 12; afirm "S4: não trocou" $([ "$(tem 'trocou=sim')" = 0 ] && echo 1 || echo 0)
   unset MORTA
