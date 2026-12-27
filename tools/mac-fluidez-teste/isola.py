@@ -5,9 +5,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); APP, URL = sys.argv[1:3]
 src = open(os.path.join(AQUI, 'medir.py')).read().split('extra = []')[0]; sys.argv = ['x']; exec(compile(src.replace('__file__', repr(os.path.join(AQUI, 'medir.py'))), 'medir', 'exec'))
 C = '.fp-svcpage .fp-poster'
 IMG = C + ',' + C + ' *{overflow:visible!important;clip-path:none!important}' + C + ' img{border-radius:.6rem!important}'
-VAR = {'normal': '', 'sem cantos': C + ',' + C + ' *{border-radius:0!important}', 'cantos na imagem': IMG, 'cantos na imagem, sem borda': IMG + C + '{border:0!important}', 'cantos por clip-path': C + '{overflow:visible!important;border-radius:0!important;border:0!important;clip-path:inset(0 round .6rem)}' + C + ' img{border-radius:0!important}',
- 'webp': 'F:.webp', 'jpg': 'F:', 'pequenas webp': 'P:.webp', 'fila com camada': '.fp-row-track{will-change:transform}', 'imagem com camada': C + ' img{will-change:transform}', 'capa com camada': C + '{will-change:transform}',
- 'sem pontas': '.fp-pontas-cor::before,.fp-pontas-cor::after{display:none!important}', 'cantos na imagem + webp': 'F:.webp|' + IMG, 'cantos na imagem + camada': IMG + C + ' img{will-change:transform}', 'sem cantos + webp': 'F:.webp|' + C + ',' + C + ' *{border-radius:0!important}'}
+SS = C + '{box-shadow:none!important}'
+CI = C + '{overflow:visible!important}' + C + ' img{border-radius:0!important;clip-path:inset(0 round .72rem)}'
+VAR = {'normal': '', 'webp': 'F:.webp', 'sem sombra': SS, 'sem sombra + webp': 'F:.webp|' + SS, 'imagem com clip-path': CI, 'imagem com clip-path + webp': 'F:.webp|' + CI, 'sem sombra + clip + webp': 'F:.webp|' + SS + CI,
+ 'capa com clip-path + webp': 'F:.webp|' + C + '{border-radius:0!important;border:0!important;overflow:visible!important;clip-path:inset(0 round .8rem)}' + C + ' img{border-radius:0!important}', 'sem sombra + clip + pequenas': 'P:.webp|' + SS + CI, 'sem cantos + webp': 'F:.webp|' + C + ',' + C + ' *{border-radius:0!important}',
+ 'só imagem sem cantos + webp': 'F:.webp|' + C + '{overflow:visible!important}' + C + ' img{border-radius:0!important}', 'sem sombra + imagem sem cantos + webp': 'F:.webp|' + SS + C + '{overflow:visible!important}' + C + ' img{border-radius:0!important}'}
 for ronda in range(2):
     subprocess.run(['pkill', '-x', 'FramePlay']); time.sleep(2)
     p = subprocess.Popen([APP + '/Contents/MacOS/FramePlay', '--gf-test-web', '--gf-test-no-open', '--gf-test-url', URL + '/ui/index.html#/', '--gf-test-inject', '/tmp/mock.js'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(12); W('resize 1440 860')
