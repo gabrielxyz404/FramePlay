@@ -1,0 +1,34 @@
+1798406945 === erro.mp4 ttep01:1:1
+1798406957 OK: S0: ficheiro de erro: pede um link novo e toca
+1798406963 === erro.mp4 ttep01:1:1
+1798406978 OK: S0: ficheiro de erro: percebe
+1798406978 OK: S0: salta a reserva morta e toca a outra
+1798406978 S0: do pedido ao filme novo: 0 s
+1798406976.75829 fontes experimentadas: não responde, 4 Mbps -> a 2.ª
+1798406984 === lento.mp4?s=90 ttep01:1:1
+1798407003 OK: S1: aviso à vista
+1798407004 foto S1-aviso
+1798407009 OK: S1: trocou sozinha
+1798407010 OK: S1: a fonte nova toca
+1798407013 foto S1-depois
+1798407018 === lento.mp4?s=90 ttep01:1:1
+1798407037.987186 clique em 628,488: recebe NSButton
+1798407062 OK: S2: clique do rato em «Continuar»: fica e não troca
+1798407068 === lento.mp4?s=90 ttep01:1:1
+1798407087.557949 clique em 441,488: recebe NSButton
+1798407089 OK: S3: clique do rato em «Trocar»: troca
+1798407089 OK: S3: a fonte nova toca
+1798407094 === lento.mp4?s=14 ttep01:1:1
+1798407117 OK: S4: abriu e o aviso saiu
+1798407129 OK: S4: não trocou
+1798407134 === ep1.mp4 ttep01:1:1
+1798407168 OK: S5: abertura normal, sem aviso nem troca
+1798407173 === ab2.mkv ttab01:1:2
+1798407200 OK: S6: aprendeu a abertura ao abrir o episódio
+1798407200.033732 abertura deste episódio aprendida: 3:01-3:40 (3 s)
+1798407208 foto S6-abertura
+1798407208 OK: S6: botão «Saltar abertura» à vista
+1798407208.766659 clique em 880,194: recebe SkipPill
+1798407208.770108 saltar abertura/resumo: 192 s -> 220 s
+1798407211 OK: S6: o clique salta
+1798407211 TUDO OK

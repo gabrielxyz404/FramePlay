@@ -1,0 +1,51 @@
+1798407180.215 ab2.mkv pedido  range=0-0
+1798407180.216 ab2.mkv pedido  range=0-131071
+1798407180.219 ab2.mkv pedido  range=4579648-4645183
+1798407180.219 ab2.mkv pedido  range=0-65535
+1798407180.224 ab2.mkv pedido  range=0-4645183
+1798407180.228 ab2.mkv pedido  range=4630130-4645183
+1798407180.230 ab2.mkv ligação terminou (BrokenPipeError) em 1343488
+1798407180.231 ab2.mkv pedido  range=122-4645183
+1798407182.745 ab2.mkv pedido  range=0-262143
+1798407182.747 ab2.mkv pedido  range=4630130-4630145
+1798407193.280 ab2.mkv pedido  range=0-4645183
+1798407194.241 ab2.mkv pedido  range=0-0
+1798407194.247 ab2.mkv pedido  range=87141-787140
+1798407194.264 ab2.mkv pedido  range=0-4645183
+1798407194.267 ab2.mkv pedido  range=4630130-4645183
+1798407194.267 ab2.mkv ligação terminou (BrokenPipeError) em 2408448
+1798407194.271 ab2.mkv pedido  range=122-4645183
+1798407195.460 ab2.mkv pedido  range=0-4645183
+1798407195.461 ab2.mkv pedido  range=4630130-4645183
+1798407195.462 ab2.mkv ligação terminou (BrokenPipeError) em 1671168
+1798407195.463 ab2.mkv pedido  range=122-4645183
+1798407195.464 ab2.mkv pedido  range=0-4645183
+1798407195.466 ab2.mkv pedido  range=4630130-4645183
+1798407195.467 ab2.mkv ligação terminou (BrokenPipeError) em 1064960
+1798407195.468 ab2.mkv pedido  range=122-4645183
+1798407195.470 ab2.mkv pedido  range=1932114-4645183
+1798407195.471 ab2.mkv ligação terminou (BrokenPipeError) em 1310842
+1798407195.472 ab2.mkv pedido  range=0-4645183
+1798407195.473 ab2.mkv pedido  range=1925548-4645183
+1798407195.473 ab2.mkv ligação terminou (BrokenPipeError) em 2718546
+1798407195.475 ab2.mkv pedido  range=4630130-4645183
+1798407195.476 ab2.mkv ligação terminou (BrokenPipeError) em 2195456
+1798407195.477 ab2.mkv pedido  range=122-4645183
+1798407195.479 ab2.mkv pedido  range=3858928-4645183
+1798407195.479 ab2.mkv ligação terminou (BrokenPipeError) em 1359994
+1798407196.619 ab2.mkv pedido  range=0-131071
+1798407196.624 ab2.mkv pedido  range=0-4645183
+1798407196.625 ab2.mkv pedido  range=4630130-4645183
+1798407196.625 ab2.mkv ligação terminou (BrokenPipeError) em 1736704
+1798407196.626 ab2.mkv pedido  range=122-4645183
+1798407197.838 ab2.mkv pedido  range=0-4645183
+1798407197.839 ab2.mkv pedido  range=4630130-4645183
+1798407197.839 ab2.mkv ligação terminou (BrokenPipeError) em 1081344
+1798407197.840 ab2.mkv pedido  range=122-4645183
+1798407198.309 ab1.mkv pedido  range=0-131071
+1798407198.314 ab1.mkv pedido  range=0-4645461
+1798407198.315 ab1.mkv pedido  range=4630408-4645461
+1798407198.315 ab1.mkv ligação terminou (BrokenPipeError) em 475136
+1798407198.317 ab1.mkv pedido  range=122-4645461
+1798407199.065 ab2.mkv pedido  range=0-262143
+1798407199.066 ab2.mkv pedido  range=4630130-4630145
