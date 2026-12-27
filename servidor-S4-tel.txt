@@ -1,0 +1,8 @@
+1798405567.271 streams a1 ep1
+1798405569.853 lento.mp4 pedido s=90 range=0-0
+1798405570.094 lento.mp4 pedido s=90 range=0-37378797
+1798405570.099 lento.mp4 pedido s=90 range=0-131071
+1798405570.100 lento.mp4 pedido s=90 range=0-65535
+1798405580.488 streams a1 ep1
+1798405580.488 streams a2 ep1
+1798405582.681 lento.mp4 pedido s=90 range=0-262143

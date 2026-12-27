@@ -1,0 +1,29 @@
+         1798405473.129  6176  6176 I GabiFlixPlayer: perfil=- legendas=- áudio=-
+         1798405473.133  6176  6176 I GabiFlixPlayer: língua das legendas: pt (omissão)
+         1798405473.265  6176  6176 I GabiFlixPlayer: motor: vlc | telemóvel
+         1798405473.520  6176  6176 I GabiFlixPlayer: buffer_ms: 3000, à frente em fundo 0 MB (RAM 2475 MB)
+         1798405473.586  6176  6176 I GabiFlixPlayer: arranque: ponto guardado 0 ms, vlc abre do início
+         1798405473.606  6176  6176 I GabiFlixPlayer: ciclo: onStart, tocando=false, tempo=-1, escala=0, atraso=0, vista=SurfaceView 0x0, vout=true
+         1798405473.608  6176  6176 I GabiFlixPlayer: ciclo: onResume, tocando=false, tempo=-1, escala=0, atraso=0, vista=SurfaceView 0x0, vout=true
+         1798405473.639  6176  6222 I GabiFlixPlayer: memória do filme: pss=32 MB nativo=9 MB | pico_pss=32 MB pico_nativo=9 MB (amostras=1)
+         1798405484.243  6176  6176 I GabiFlixPlayer: FONTE_LENTA ainda não abriu ao fim de 10 s: procura outra
+         1798405484.261  6176  6450 I GabiFlixPlayer: fonte lenta: 3 fontes, mesma resolucao=sim 1080p 1,1 GB
+         1798405485.378  6176  6211 I GabiFlixPlayer: hash não calculado: início do arquivo: SocketTimeoutException timeout; arquivo=lento.mp4
+         1798405485.463  6176  6211 I GabiFlixPlayer: Vídeo não identificado (sem hash: início do arquivo: SocketTimeoutException timeou); addon: 0 itens, PT=0, referências=0 (palpite), hash igual=0
+         1798405485.463  6176  6211 I GabiFlixPlayer: candidatas para baixar: 1 (do site: 1)
+         1798405489.245  6176  6176 I GabiFlixPlayer: FONTE_LENTA não abriu ao fim de 15 s trocou=nao (aviso)
+         1798405490.537  6476  6476 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+         1798405490.541  6476  6476 I AndroidRuntime: Using default boot image
+         1798405490.541  6476  6476 I AndroidRuntime: Leaving lock profiling enabled
+         1798405490.709  6476  6476 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+         1798405491.470  6176  6211 I GabiFlixPlayer: sem referência embutida: java.util.concurrent.TimeoutException
+         1798405491.470  6176  6211 I GabiFlixPlayer: legendas PT válidas: 1 de 1; referências baixadas: 0
+         1798405491.472  6176  6211 I GabiFlixPlayer: alinhamento com 0 referência(s):
+         1798405491.472  6176  6211 I GabiFlixPlayer:   sem referência (nem outro idioma, nem PT do hash) e menos de 2 PT para comparar: ranking antigo
+         1798405491.472  6176  6211 I GabiFlixPlayer:   alinhadas: 0
+         1798405491.472  6176  6211 I GabiFlixPlayer: pré-arranque: duração do ficheiro pelo cabeçalho não chegou a tempo (usa a do leitor); espera extra 0 ms (sonda 18333 ms desde o início, 0 bytes)
+         1798405491.473  6176  6176 I GabiFlixPlayer: tradução no aparelho: desligada (este APK não traz o tradutor)
+         1798405491.791  6476  6476 D AndroidRuntime: Shutting down VM
+         1798405492.702  6176  6176 I GabiFlixPlayer: FONTE_LENTA continuar trocou=nao
+         1798405514.760  6176  6176 I GabiFlixPlayer: recuperação: refazendo a ligação na posição 0 ms: sem tocar há 40 s
+         1798405514.768  6176  6176 I GabiFlixPlayer: recuperação: Media novo aberto (abertura de novo)

@@ -1,0 +1,16 @@
+1798405521.134 streams a1 ep1
+1798405523.684 lento.mp4 pedido s=17 range=0-0
+1798405523.795 lento.mp4 pedido s=17 range=0-65535
+1798405523.795 lento.mp4 pedido s=17 range=0-131071
+1798405523.901 lento.mp4 pedido s=17 range=0-37378797
+1798405534.473 streams a2 ep1
+1798405534.473 streams a1 ep1
+1798405536.125 lento.mp4 pedido s=17 range=0-262143
+1798405540.753 lento.mp4 pedido s=17 range=200892-37378797
+1798405540.812 lento.mp4 ligação terminou (BrokenPipeError) em 32768
+1798405540.812 lento.mp4 ligação terminou (BrokenPipeError) em 32768
+1798405540.821 lento.mp4 pedido s=17 range=136-37378797
+1798405540.885 lento.mp4 pedido s=17 range=200892-37378797
+1798405540.940 lento.mp4 ligação terminou (BrokenPipeError) em 65536
+1798405540.945 lento.mp4 ligação terminou (BrokenPipeError) em 250044
+1798405541.013 lento.mp4 ligação terminou (BrokenPipeError) em 49288
