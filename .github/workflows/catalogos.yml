@@ -63,6 +63,12 @@ jobs:
         continue-on-error: true   # sem isto fica o ficheiro anterior; sem ficheiro nenhum a Início mostra os destaques dos serviços
         timeout-minutes: 34
         run: python3 tools/build-sugestoes.py 26
+      - name: Cartazes desfocados de origem trocados por outros nítidos
+        continue-on-error: true   # sem isto fica o cartaz do JustWatch
+        timeout-minutes: 12
+        run: |
+          pip install -q --disable-pip-version-check opencv-python-headless==4.12.0.88
+          python3 tools/cartazes-nitidos.py
       - name: Salvar no repositório
         run: |
           git config user.name "frameplay-bot"
