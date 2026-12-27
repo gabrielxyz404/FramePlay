@@ -144,6 +144,6 @@ final class TvPecas {
         dim.addView(card, new FrameLayout.LayoutParams(Ui.du(a, 820), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         d.setContentView(dim);
         d.setOnShowListener(x -> btn[Math.max(0, Math.min(focus, btn.length - 1))].requestFocus());
-        d.show();
+        TvBase.abre(a, d);
     }
 }

@@ -1315,6 +1315,7 @@ public class TvDetailActivity extends TvBase {
 
     /** janela das fontes: provedores em cima, fontes (Real-Debrid / TorBox e qualidade) em baixo */
     private void sources(String videoId) {
+        if (janelaAVir()) return;   // o segundo OK de uma série deles
         if (!Conta.loggedIn(this)) {
             Toast.makeText(this, Tr.t("Entra na tua conta para ver as fontes."), Toast.LENGTH_LONG).show();
             startActivity(new Intent(this, TvLoginActivity.class));

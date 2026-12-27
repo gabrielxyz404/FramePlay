@@ -241,7 +241,7 @@ final class TvGenres {
                 card.animate().scaleX(1f).scaleY(1f).setDuration(200).setInterpolator(new DecelerateInterpolator()).start();
                 if (focusFirst != null) focusFirst.requestFocus();
             });
-            d.show();
+            TvBase.abre(a, d);
         }
 
         private LinearLayout.LayoutParams rowParams() {

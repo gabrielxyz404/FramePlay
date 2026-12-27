@@ -349,6 +349,39 @@ public abstract class TvBase extends Activity {
         entrou = true;
     }
 
+    // ---------- janelas por cima de um ecrã ----------
+
+    private static android.app.Dialog aVir;   // à espera de que o ecrã esteja pronto
+    private static final java.util.List<java.lang.ref.WeakReference<android.app.Dialog>> janelas = new java.util.ArrayList<>();
+
+    /**
+     * Mostra uma janela só quando o ecrã por baixo já acabou de entrar e tem o comando. Mostrada antes (OK carregado várias vezes seguidas), no Android 9 (Fire OS 7) nem o ecrã nem a janela
+     * recebiam as teclas: o comando ficava morto até se fechar a app. Quase sempre é logo; espera no máximo segundo e meio.
+     */
+    static void abre(Activity a, android.app.Dialog d) { aVir = d; abre(a, d, 0); }
+
+    private static void abre(Activity a, android.app.Dialog d, int vez) {
+        if (aVir != d) return;   // fechada antes de aparecer, ou trocada por outra
+        if (a.isFinishing() || a.isDestroyed()) { aVir = null; return; }
+        boolean porCima = false;
+        for (int i = janelas.size() - 1; i >= 0; i--) {
+            android.app.Dialog x = janelas.get(i).get();
+            if (x == null || !x.isShowing()) janelas.remove(i); else porCima = true;
+        }
+        boolean pronto = (!(a instanceof TvBase) || ((TvBase) a).entrou) && (porCima || a.hasWindowFocus()) || vez >= 12 && a.hasWindowFocus();   // há aparelhos sem animações, onde o aviso de «já entrou» não chega
+        if (!pronto && vez < 30) { Net.MAIN.postDelayed(() -> abre(a, d, vez + 1), 50); return; }
+        aVir = null;
+        janelas.add(new java.lang.ref.WeakReference<>(d));
+        d.show();
+    }
+
+    /** há uma janela quase a aparecer? (o OK repetido não pede outra) */
+    static boolean janelaAVir() { return aVir != null; }
+
+    static boolean janelaAVir(android.app.Dialog d) { return aVir == d; }
+
+    static void larga(android.app.Dialog d) { if (aVir == d) aVir = null; }
+
     private String ultimoEcra = "";
     private long ultimaAbertura;
 

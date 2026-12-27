@@ -43,17 +43,9 @@ final class TvTeclado extends Dialog {
     private Boolean maiusculas;
 
     static void abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito) {
-        abrir(a, campo, titulo, tipo, limite, feito, 0);
-    }
-
-    /** Só com o ecrã já em uso. Aberto enquanto o ecrã ainda está a chegar (OK carregado várias vezes) ou outro teclado a fechar, no Android 9 nenhuma das janelas ficava com o comando. */
-    private static void abrir(Activity a, EditText campo, String titulo, int tipo, int limite, Runnable feito, int vez) {
-        if (a.isFinishing() || a.isDestroyed()) return;
-        if ((!a.hasWindowFocus() || a instanceof TvBase && !((TvBase) a).entrou) && vez < 30) { campo.postDelayed(() -> abrir(a, campo, titulo, tipo, limite, feito, vez + 1), 50); return; }
-        if (aberto != null && aberto.isShowing()) return;   // dois OK seguidos: um teclado chega
+        if (a.isFinishing() || a.isDestroyed() || TvBase.janelaAVir() || aberto != null && aberto.isShowing()) return;   // dois OK seguidos: um teclado chega
         aberto = new TvTeclado(a, campo, titulo, tipo, limite, feito);
-        aberto.setOnDismissListener(d -> { if (aberto == d) aberto = null; });
-        aberto.show();
+        TvBase.abre(a, aberto);
     }
 
     private static TvTeclado aberto;

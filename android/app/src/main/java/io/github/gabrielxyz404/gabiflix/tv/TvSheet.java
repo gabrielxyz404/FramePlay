@@ -94,5 +94,5 @@ final class TvSheet {
         return this;
     }
 
-    void show() { d.show(); }
+    void show() { TvBase.abre(a, d); }
 }
