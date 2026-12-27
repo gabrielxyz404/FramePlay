@@ -126,6 +126,24 @@ final class AudioSyncAuto {
     private let core = AudioSyncCore()
     /// a faixa de áudio a tocar (id do VLC), para a captura ouvir essa
     var audioTrackId: Int { get { core.audioTrackId } set { core.audioTrackId = newValue } }
+    /// o leitor mede se a ligação aguenta o filme E a escuta (que lê o mesmo ficheiro outra vez); nil = não se mede
+    var spare: ((@escaping (Bool) -> Void) -> Void)?
+    private var room = 0, roomAt = 0   // 0 = por medir, 1 = a medir, 2 = há folga
+    /// primeiro o filme: a escuta só começa com ele a andar há 12 s (para encher o que lê à frente) e se sobrar ligação; sem folga volta a medir daí a 3 min
+    func hasRoom() -> Bool {
+        guard let ask = spare else { return true }
+        let now = AudioSyncAuto.now()
+        if room == 0, now >= roomAt, sincePlayMs() >= 12_000, !stalled {
+            room = 1
+            ask { [weak self] ok in
+                guard let self = self else { return }
+                self.room = ok ? 2 : 0
+                self.roomAt = AudioSyncAuto.now() + 180_000
+                if !ok { self.log("a ligação mal chega para o filme: a escuta espera 3 min") }
+            }
+        }
+        return room == 2
+    }
     private let queue = DispatchQueue(label: "frameplay.audiosync", qos: .utility)
     private let token = AudioBox<Int>(0)
     private var started = false, stopped = false
@@ -514,7 +532,7 @@ final class AudioSyncAuto {
             // Adotar uma marca guardada não captura nada: não espera
             if readMark(kk) == nil {
                 let sp = sincePlayMs()
-                if sp >= 0 && sp < 2000 { return }
+                if sp >= 0 && sp < 2000 || !hasRoom() { return }
                 if stalled || (lastStallAt > 0 && now - lastStallAt < 4000) { return }
                 // duração ainda desconhecida: espera no ciclo (nunca desliga o motor para este filme)
                 if h.durationMs() <= 0 {
@@ -695,6 +713,7 @@ final class AudioSyncAuto {
         capPaused = false
         running = false
         live.value = nil
+        room = 0; roomAt = 0
         reportEnd("cancelada_engasgo", "a captura esteve em pausa \(capPausedTotalMs / 1000) s por engasgos do filme (rede lenta): tentativa parada", s, k)
         postpone(s, k)
     }
@@ -723,7 +742,7 @@ final class AudioSyncAuto {
         if precapStarted || stopped { return }
         let ff = h.firstFrameMs()
         if ff == 0 || !pl || now - ff < 2500 || stalled { return }
-        if !h.wantsAudio() { return }
+        if !h.wantsAudio() || !hasRoom() { return }
         let dur = h.durationMs()
         if dur < 8 * 60_000 { return }
         if let kk = key, readMark(kk) != nil { precapStarted = true; log("pré-captura dispensada: já há resultado guardado para esta legenda"); return }

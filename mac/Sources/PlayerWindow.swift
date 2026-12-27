@@ -897,6 +897,17 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             log: { [weak self] in self?.log($0) })
         let a = AudioSyncAuto(host: host)
         audioAuto = a
+        a.spare = { [weak self] done in
+            guard let self = self, self.flow.cur.size > 0, let len = self.player.media?.length.intValue, len > 0 else { done(true); return }
+            let u = self.url, need = Double(self.flow.cur.size) * 1000 / Double(len)
+            DispatchQueue.global(qos: .utility).async {
+                let got = DeadLinkProbe.speed(u, expected: 0, mb: 12, fromFirstByte: true) ?? 0
+                DispatchQueue.main.async { [weak self] in
+                    self?.log(String(format: "folga da ligação: %.0f Mbps livres, o filme gasta %.0f", got * 8 / 1_000_000, need * 8 / 1_000_000))
+                    done(got >= need)
+                }
+            }
+        }
         AnalysisReport.log = { [weak self] in self?.log($0) }
         flow.log = { [weak self] s in DispatchQueue.main.async { self?.log(s) } }
         AnalysisReport.onVerdict = { [weak self] origin, result, reason, body in
@@ -1129,7 +1140,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         case .playing:
             if !stallSpinnerOn && !seekSpinning { spinner.isHidden = true }
             if let snap = restoreSnap, t > 0 { restoreSnap = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in self?.restoreTracks(snap) } }
-            if !startedPlaying {
+            if !startedPlaying && (t > 0 || len > 0) {   // com uma página de erro em vez do vídeo o VLC também diz «a tocar», sem tempo nem duração
                 startedPlaying = true
                 playingSince = Date()
                 startupS = Date().timeIntervalSince(openedAt)
@@ -4541,7 +4552,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             if let m = skipMarks.recap, old.recap == nil { log("resumo deste episódio: \(m.0 / 1000)-\(m.1 / 1000) s") }
             if let m = skipMarks.intro, old.intro == nil { log("abertura deste episódio: \(m.0 / 1000)-\(m.1 / 1000) s") }
             // abriu-se este episódio sem ter visto o anterior neste Mac: aprende a abertura já, em segundo plano (duas tentativas)
-            if skipMarks.intro == nil, introTries < 2, Date() >= introTryAt, len >= flow.gate.minLenMs, !inStall, Date().timeIntervalSince(playingSince) > 5 {
+            if skipMarks.intro == nil, introTries < 2, Date() >= introTryAt, len >= flow.gate.minLenMs, !inStall, Date().timeIntervalSince(playingSince) > 5, audioAuto?.hasRoom() ?? true {
                 introTries += 1
                 introTryAt = Date().addingTimeInterval(180)
                 IntroStore.learnHere(id: metaId, lengthMs: len, bases: flow.x.bases, busy: { [weak self] in self?.inStall ?? true }, gone: { [weak self] in self?.finished ?? true },
