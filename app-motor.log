@@ -1,0 +1,340 @@
+21:20:28.711 arranque <ip> X64
+21:20:29.639 interface à vista ao fim de 954 ms
+21:20:38.945 vlc main: using audio output module "mmdevice"
+21:20:38.988 vlc main: using access module "access"
+21:20:38.991 vlc main: using stream_filter module "prefetch"
+21:20:38.991 vlc main: using stream_filter module "record"
+21:20:39.006 vlc main: using demux module "mkv"
+21:20:39.013 vlc main: using video decoder module "avcodec"
+21:20:39.045 vlc main: using audio decoder module "avcodec"
+21:20:39.045 vlc avcodec: available hardware decoder output format 171 (d3d11)
+21:20:39.046 vlc main: using text renderer module "freetype"
+21:20:39.046 vlc main: using video converter module "swscale"
+21:20:39.047 vlc main: using video converter module "yuvp"
+21:20:39.050 vlc main: using vout window module "drawable"
+21:20:39.052 vlc main: using inhibit module "inhibit"
+21:20:39.085 vlc avcodec: available hardware decoder output format 116 (d3d11va_vld)
+21:20:39.087 vlc avcodec: trying format d3d11va_vld
+21:20:39.088 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:20:39.106 vlc main: using vout display module "direct3d11"
+21:20:39.111 vlc main: using video converter module "d3d11_filters"
+21:20:39.112 vlc main: Filter 'd3d11_filters' (00000243F2813C60) appended to chain
+21:20:39.112 vlc direct3d11: D3D11 pool succeed with 1 surfaces (640x368) context 0x00000243F3ADD348
+21:20:39.119 vlc main: using text renderer module "freetype"
+21:20:39.120 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:20:39.121 vlc d3d11va: Created the D3D11 device type 1 level b100.
+21:20:39.122 vlc d3d11va: Could not Query ID3D11VideoDevice Interface. (hr=0x80004002)
+21:20:39.122 vlc main: removing module "d3d11_filters"
+21:20:39.142 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:20:39.173 vlc main: using vout display module "direct3d11"
+21:20:39.175 leitor: comandos à vista
+21:20:39.180 vlc main: using video converter module "d3d9_filters"
+21:20:39.182 vlc main: using video converter module "swscale"
+21:20:39.183 vlc direct3d11: D3D11 pool succeed with 5 surfaces (640x368) context 0x00000243F3B50288
+21:20:39.184 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:20:39.185 vlc main: using video converter module "chain"
+21:20:39.203 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:20:39.226 vlc main: using vout display module "direct3d11"
+21:20:39.232 vlc direct3d11: D3D11 pool succeed with 38 surfaces (640x386) context 0x00000243F3AFE4D8
+21:20:39.379 hash calculado
+21:20:39.438 AUDIOSYNC T0 primeiro_quadro
+21:20:39.448 AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+21:20:39.634 alinhamento com 0 referência(s):   sem referência (nem outro idioma, nem PT do hash) e menos de 2 PT para comparar: ranking antigo   referência de fim=1196894ms (grupo de 1 legendas parecidas), duração=1200021ms   #0 fim=1196894ms hash=false corrigida=false nota=-0.0500
+21:20:39.651 leitor: legendas do motor: 1
+21:20:39.654 tradução no aparelho: arrancou; inglesas do addon: 0
+21:20:39.658 ANALISE origem=traducao_aparelho resultado=arrancou motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 passos:   0.0s arrancou; inglesas do addon: 0 
+21:20:39.666 tradução no aparelho: fim: nao_precisa (há legenda PT)
+21:20:39.668 ANALISE origem=traducao_aparelho resultado=nao_precisa motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 problema=há legenda PT passos:   0.0s arrancou; inglesas do addon: 0   0.0s fim: nao_precisa (há legenda PT) 
+21:20:39.768 leitor: legenda descarregada, falas=127
+21:20:40.464 AUDIOSYNC estado: st=- executando=false tocando=true carregando=false legendas=1 ativa=0 | motor java=3/185 MB
+21:20:40.464 AUDIOSYNC legenda ativa: d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw (nova nesta sessão)
+21:20:40.466 AUDIOSYNC GATILHO motivo=troca-de-legenda legenda=d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw decisão=avaliar (espera 0 s tocando; se há resultado guardado, não analisa) [análises=0 sem_confiança=0 estado=nova]
+21:20:43.473 AUDIOSYNC GATILHO motivo=início legenda=d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw decisão=análise [análises=1 sem_confiança=0 estado=nova]
+21:20:43.473 AUDIOSYNC antes da análise: saúde da reprodução: amostras=3 paradas=0 razão_mínima=0.92 carregando=0 quadros_perdidos=0
+21:20:43.478 AUDIOSYNC começando: posição 4 s, duração 1200 s, atraso atual 0 ms, faixa de áudio 1
+21:20:44.009 motor: ouviu 60 s + 90 s: fim, 90 s de som em 513 ms
+21:20:44.105 AUDIOSYNC captura 60 s +90 s: 90.07 s de PCM em 0.51 s (fim) excesso_ms=69 leitura=?
+21:20:44.679 motor: ouviu 320 s + 90 s: fim, 90 s de som em 564 ms
+21:20:44.804 AUDIOSYNC captura 320 s +90 s: 90.05 s de PCM em 0.57 s (fim) excesso_ms=48 leitura=?
+21:20:45.343 motor: ouviu 635 s + 90 s: fim, 90 s de som em 529 ms
+21:20:45.446 AUDIOSYNC captura 635 s +90 s: 90.07 s de PCM em 0.53 s (fim) excesso_ms=69 leitura=?
+21:20:46.664 AUDIOSYNC análise v2: planeadas=3 falhadas=0 resoluções=2 etapa1_aceite=true prazo=false janelas=3
+21:20:46.680 AUDIOSYNC t_play_ms=7241 origem=audio
+21:20:46.681 AUDIOSYNC resultado: aceita z=11.6 janelas=3/3 escala=1.00000 deslocamento=-3037 ms | vad=silero janelas=3 captura=3167 ms vad=2269 ms (cpu 0) solve=0 ms (cpu 0) cpu_thread=0 ms total=3183 ms leitura_estimada=0 MB leitura_real=? pss=0->0 MB java=2->15 MB
+21:20:46.682 AUDIOSYNC saúde da reprodução: amostras=3 paradas=0 razão_mínima=0.95 carregando=0 quadros_perdidos=0
+21:20:46.701 AUDIOSYNC aplicado: atraso -3040 ms, escala 1.0 (resultado confiante: não será reverificado)
+21:20:46.707 ANALISE origem=automatico resultado=corrigir motivo=aplicou_atraso: -3040 ms legenda=externa addon= tentativa=1 | duracao_s=1200 janelas=3 rodadas=0 vad=silero motor=a4 j1 inicio_s=60 centro_s=105 atraso_ms=-2754 ncc=0.78 segundo=0.66 z=3.9 confiavel=1 j2 inicio_s=320 centro_s=365 atraso_ms=-2760 ncc=0.75 segundo=0.66 z=2.8 confiavel=1 j3 inicio_s=635 centro_s=680 atraso_ms=-2757 ncc=0.75 segundo=0.66 z=3.3 confiavel=1 ajuste escala=1.000000 deslocamento_ms=-3037 inclinacao=-0.000005 residuo_ms=3 residuo_sem_escala_ms=3 deriva_janelas_ms=0 deriva_filme_ms=0 confiaveis=3 deriva_provada=0 motor aceita=1 inSync=0 z=11.6 margem=0.49 ncc=0.76 janelas_concordam=3/3 desvio_max_ms=3 escala_conhecida=1 suspeita_deriva=0 cortes=0 plano_b=0 consenso=1 motivo= | sem prova de deriva: resíduo da reta sem escala 3 ms resultado=corrigir nota=aceita z=11.6 janelas=3/3 escala=1.00000 deslocamento=-3037 ms tempos captura_ms=3167 vad_ms=2269 total_ms=3183 leitura_mb=0 t_play_ms=7263 origem=audio decisao=aplicou_atraso: -3040 ms atraso_ao_iniciar_ms=0 atraso_manual_guardado=0 tentativa=1 manual pontos=[] 
+21:20:48.546 estado atraso=-3040 emUso=x:0 doMotor=1 motor=vivo abertura=- fala=«»
+21:21:00.509 AUDIOSYNC estado: st=confiante executando=false tocando=true carregando=false legendas=1 ativa=0 | motor java=3/185 MB
+21:21:14.535 AUDIOSYNC atraso mexido à mão: não mexo no atraso; só uma nova análise se também houver um salto de mais de 600 s na linha do tempo
+21:21:14.612 AUDIOSYNC GATILHO motivo=botão-sincronizar legenda=d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw decisão=análise (o botão ignora o resultado guardado: sempre analisa de novo) [análises=2 sem_confiança=0 estado=manual]
+21:21:15.179 motor: ouviu 135 s + 90 s: fim, 90 s de som em 562 ms
+21:21:15.181 AUDIOSYNC captura 135 s +90 s: 90.05 s de PCM em 0.56 s (fim) leitura=? | pedida 1
+21:21:15.182 AUDIOSYNC janela_pcm inicio_s=135 esperado_s=90.00 pcm_s=90.05 excesso_ms=48
+21:21:16.516 motor: ouviu 555 s + 90 s: fim, 90 s de som em 422 ms
+21:21:16.518 AUDIOSYNC captura 555 s +90 s: 90.05 s de PCM em 0.42 s (fim) leitura=? | pedida 1
+21:21:16.519 AUDIOSYNC janela_pcm inicio_s=555 esperado_s=90.00 pcm_s=90.05 excesso_ms=48
+21:21:17.982 motor: ouviu 975 s + 90 s: fim, 90 s de som em 533 ms
+21:21:17.983 AUDIOSYNC captura 975 s +90 s: 90.07 s de PCM em 0.53 s (fim) leitura=? | pedida 1
+21:21:17.984 AUDIOSYNC janela_pcm inicio_s=975 esperado_s=90.00 pcm_s=90.07 excesso_ms=69
+21:21:18.553 AUDIOSYNC ajuste manual registrado: posição 39 s, atraso 1500 ms
+21:21:18.554 AUDIOSYNC ajuste manual: 1 ponto(s); nenhum par com mais de 10 min e mudança que bata com uma razão de fps conhecida
+21:21:19.428 motor: ouviu 340 s + 90 s: fim, 90 s de som em 524 ms
+21:21:19.430 AUDIOSYNC captura 340 s +90 s: 90.07 s de PCM em 0.53 s (fim) leitura=? | pedida 1
+21:21:19.430 AUDIOSYNC janela_pcm inicio_s=340 esperado_s=90.00 pcm_s=90.07 excesso_ms=69
+21:21:20.561 AUDIOSYNC estado: st=manual executando=false tocando=true carregando=false legendas=1 ativa=0 | motor java=14/185 MB
+21:21:20.971 motor: ouviu 440 s + 90 s: fim, 90 s de som em 557 ms
+21:21:20.973 AUDIOSYNC captura 440 s +90 s: 90.05 s de PCM em 0.56 s (fim) leitura=? | pedida 1
+21:21:20.973 AUDIOSYNC janela_pcm inicio_s=440 esperado_s=90.00 pcm_s=90.05 excesso_ms=48
+21:21:22.387 motor: ouviu 725 s + 90 s: fim, 90 s de som em 524 ms
+21:21:22.388 AUDIOSYNC captura 725 s +90 s: 90.07 s de PCM em 0.53 s (fim) leitura=? | pedida 1
+21:21:22.388 AUDIOSYNC janela_pcm inicio_s=725 esperado_s=90.00 pcm_s=90.07 excesso_ms=69
+21:21:23.540 AUDIOSYNC botão: aceita z=16.0 janelas=6/6 escala=1.00000 deslocamento=-3033 ms | vad=silero janelas=6 captura=8917 ms vad=3161 ms (cpu 0) solve=0 ms (cpu 0) cpu_thread=0 ms total=8920 ms leitura_estimada=11 MB leitura_real=? pss=0->0 MB java=4->14 MB
+21:21:23.553 sincronização: resultado=0 atraso=-3030 ms escala=1.0 (áudio aceita z=16.0 janelas=6/6 escala=1.00000 deslocamento=-3033 ms)
+21:21:23.555 sincronizar pela fala: Legenda sincronizada (−3,0 s)
+21:21:23.855 estado atraso=-3030 emUso=x:0 doMotor=1 motor=vivo abertura=- fala=«Ela vai ficar aqui, a minha casa também é dela.»
+21:21:24.296 progresso entregue: 41 s de 1200
+21:21:31.009 vlc main: using audio output module "mmdevice"
+21:21:31.026 vlc main: using access module "access"
+21:21:31.030 vlc main: using stream_filter module "prefetch"
+21:21:31.031 vlc main: using stream_filter module "record"
+21:21:31.041 vlc main: using demux module "mkv"
+21:21:31.082 vlc main: using video decoder module "avcodec"
+21:21:31.084 vlc avcodec: available hardware decoder output format 116 (d3d11va_vld)
+21:21:31.084 vlc avcodec: trying format d3d11va_vld
+21:21:31.086 vlc avcodec: available hardware decoder output format 171 (d3d11)
+21:21:31.086 vlc main: using text renderer module "freetype"
+21:21:31.087 vlc main: using video converter module "swscale"
+21:21:31.088 vlc main: using video converter module "yuvp"
+21:21:31.088 vlc main: using vout window module "drawable"
+21:21:31.089 vlc main: using inhibit module "inhibit"
+21:21:31.097 vlc main: using audio decoder module "avcodec"
+21:21:31.121 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:31.126 vlc main: using vout display module "direct3d11"
+21:21:31.127 vlc main: using video converter module "d3d11_filters"
+21:21:31.131 vlc main: Filter 'd3d11_filters' (00000243EFD3AE50) appended to chain
+21:21:31.145 vlc direct3d11: D3D11 pool succeed with 1 surfaces (640x368) context 0x00000243F3AFE4D8
+21:21:31.146 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:21:31.147 vlc d3d11va: Created the D3D11 device type 1 level b100.
+21:21:31.150 vlc main: removing module "d3d11_filters"
+21:21:31.150 vlc d3d11va: Could not Query ID3D11VideoDevice Interface. (hr=0x80004002)
+21:21:31.154 vlc main: using text renderer module "freetype"
+21:21:31.159 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:31.179 vlc main: using vout display module "direct3d11"
+21:21:31.183 vlc main: using video converter module "d3d9_filters"
+21:21:31.183 vlc main: using video converter module "swscale"
+21:21:31.190 vlc main: using video converter module "chain"
+21:21:31.192 vlc direct3d11: D3D11 pool succeed with 5 surfaces (640x368) context 0x00000243F3B65C38
+21:21:31.193 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:21:31.203 leitor: comandos à vista
+21:21:31.217 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:31.239 vlc main: using vout display module "direct3d11"
+21:21:31.240 vlc direct3d11: D3D11 pool succeed with 38 surfaces (640x386) context 0x00000243F3B65C38
+21:21:31.375 hash calculado
+21:21:31.455 AUDIOSYNC T0 primeiro_quadro
+21:21:31.464 AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+21:21:31.644 alinhamento com 0 referência(s):   sem referência (nem outro idioma, nem PT do hash) e menos de 2 PT para comparar: ranking antigo   referência de fim=1196894ms (grupo de 1 legendas parecidas), duração=1200021ms   #0 fim=1196894ms hash=false corrigida=false nota=-0.0500
+21:21:31.657 leitor: legendas do motor: 1
+21:21:31.663 tradução no aparelho: arrancou; inglesas do addon: 0
+21:21:31.666 ANALISE origem=traducao_aparelho resultado=arrancou motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 passos:   0.0s arrancou; inglesas do addon: 0 
+21:21:31.668 tradução no aparelho: fim: nao_precisa (há legenda PT)
+21:21:31.670 ANALISE origem=traducao_aparelho resultado=nao_precisa motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 problema=há legenda PT passos:   0.0s arrancou; inglesas do addon: 0   0.0s fim: nao_precisa (há legenda PT) 
+21:21:31.783 leitor: legenda descarregada, falas=127
+21:21:32.476 AUDIOSYNC estado: st=- executando=false tocando=true carregando=true legendas=1 ativa=0 | motor java=3/185 MB
+21:21:32.477 AUDIOSYNC legenda ativa: d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw (nova nesta sessão)
+21:21:32.479 AUDIOSYNC GATILHO motivo=troca-de-legenda legenda=d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw decisão=avaliar (espera 0 s tocando; se há resultado guardado, não analisa) [análises=0 sem_confiança=0 estado=nova]
+21:21:38.494 AUDIOSYNC GATILHO motivo=início legenda=d3:tt0000011|h:6fd29ccd6ef9012b|99147d47#raw decisão=ignorado: resultado confiante guardado (fix, há 0 dias): sem captura e sem reverificação [análises=0 sem_confiança=0 estado=confiante]
+21:21:41.044 estado atraso=-3030 emUso=x:0 doMotor=1 motor=vivo abertura=- fala=«»
+21:21:41.466 progresso entregue: 6 s de 1200
+21:21:48.235 vlc main: using audio output module "mmdevice"
+21:21:48.253 vlc main: using access module "access"
+21:21:48.253 vlc main: using stream_filter module "prefetch"
+21:21:48.253 vlc main: using stream_filter module "record"
+21:21:48.265 vlc main: using demux module "mkv"
+21:21:48.313 vlc main: using video decoder module "avcodec"
+21:21:48.317 vlc avcodec: available hardware decoder output format 171 (d3d11)
+21:21:48.318 vlc main: using text renderer module "freetype"
+21:21:48.319 vlc main: using video converter module "swscale"
+21:21:48.319 vlc main: using video converter module "yuvp"
+21:21:48.320 vlc main: using vout window module "drawable"
+21:21:48.320 vlc main: using inhibit module "inhibit"
+21:21:48.321 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:48.370 vlc avcodec: available hardware decoder output format 116 (d3d11va_vld)
+21:21:48.372 vlc main: using vout display module "direct3d11"
+21:21:48.373 vlc main: using video converter module "d3d11_filters"
+21:21:48.373 vlc main: Filter 'd3d11_filters' (00000243EFCCFDD0) appended to chain
+21:21:48.374 vlc direct3d11: D3D11 pool succeed with 1 surfaces (640x368) context 0x00000243F3B692B8
+21:21:48.374 vlc main: using text renderer module "freetype"
+21:21:48.375 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:21:48.376 vlc d3d11va: Created the D3D11 device type 1 level b100.
+21:21:48.377 vlc main: removing module "d3d11_filters"
+21:21:48.378 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:48.381 vlc main: using audio decoder module "avcodec"
+21:21:48.381 vlc d3d11va: Could not Query ID3D11VideoDevice Interface. (hr=0x80004002)
+21:21:48.382 vlc avcodec: trying format d3d11va_vld
+21:21:48.399 vlc main: using vout display module "direct3d11"
+21:21:48.401 vlc main: using video converter module "d3d9_filters"
+21:21:48.402 vlc main: using video converter module "swscale"
+21:21:48.415 vlc direct3d11: D3D11 pool succeed with 5 surfaces (640x368) context 0x00000243F3B692B8
+21:21:48.415 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:21:48.417 leitor: comandos à vista
+21:21:48.417 vlc main: using video converter module "chain"
+21:21:48.432 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:21:48.454 vlc main: using vout display module "direct3d11"
+21:21:48.456 vlc direct3d11: D3D11 pool succeed with 38 surfaces (640x386) context 0x00000243F3B692B8
+21:21:48.604 hash calculado
+21:21:48.689 AUDIOSYNC T0 primeiro_quadro
+21:21:48.696 AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+21:21:48.873 alinhamento com 0 referência(s):   sem referência: consenso entre 3 PT, grupos [1, 1, 1]   referência de fim=1193758ms (grupo de 3 legendas parecidas), duração=1200021ms   #0 fim=1193758ms hash=false corrigida=false nota=-0.0500   #1 fim=1193894ms hash=false corrigida=false nota=-0.0400   #2 fim=1190040ms hash=false corrigida=false nota=-0.0300
+21:21:48.900 leitor: legendas do motor: 3
+21:21:48.905 tradução no aparelho: arrancou; inglesas do addon: 0
+21:21:48.908 leitor: legenda descarregada, falas=121
+21:21:48.908 ANALISE origem=traducao_aparelho resultado=arrancou motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 passos:   0.0s arrancou; inglesas do addon: 0 
+21:21:48.913 tradução no aparelho: fim: nao_precisa (há legenda PT)
+21:21:48.913 ANALISE origem=traducao_aparelho resultado=nao_precisa motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 problema=há legenda PT passos:   0.0s arrancou; inglesas do addon: 0   0.0s fim: nao_precisa (há legenda PT) 
+21:21:49.705 AUDIOSYNC estado: st=- executando=false tocando=true carregando=false legendas=3 ativa=0 | motor java=1/185 MB
+21:21:49.706 AUDIOSYNC legenda ativa: d3:tt0000012|h:6fd29ccd6ef9012b|ba9a979f#raw (nova nesta sessão)
+21:21:49.708 AUDIOSYNC GATILHO motivo=troca-de-legenda legenda=d3:tt0000012|h:6fd29ccd6ef9012b|ba9a979f#raw decisão=avaliar (espera 0 s tocando; se há resultado guardado, não analisa) [análises=0 sem_confiança=0 estado=nova]
+21:21:52.712 AUDIOSYNC GATILHO motivo=início legenda=d3:tt0000012|h:6fd29ccd6ef9012b|ba9a979f#raw decisão=análise [análises=1 sem_confiança=0 estado=nova]
+21:21:52.712 AUDIOSYNC antes da análise: saúde da reprodução: amostras=3 paradas=0 razão_mínima=0.95 carregando=0 quadros_perdidos=0
+21:21:52.715 AUDIOSYNC começando: posição 4 s, duração 1200 s, atraso atual 0 ms, faixa de áudio 1
+21:21:53.195 motor: ouviu 25 s + 90 s: fim, 90 s de som em 450 ms
+21:21:53.292 AUDIOSYNC captura 25 s +90 s: 90.07 s de PCM em 0.45 s (fim) excesso_ms=69 leitura=?
+21:21:53.779 motor: ouviu 330 s + 90 s: fim, 90 s de som em 481 ms
+21:21:53.886 AUDIOSYNC captura 330 s +90 s: 90.07 s de PCM em 0.48 s (fim) excesso_ms=69 leitura=?
+21:21:54.404 motor: ouviu 645 s + 90 s: fim, 90 s de som em 500 ms
+21:21:54.533 AUDIOSYNC captura 645 s +90 s: 90.07 s de PCM em 0.50 s (fim) excesso_ms=69 leitura=?
+21:21:55.886 motor: ouviu 215 s + 20 s: fim, 20 s de som em 210 ms
+21:21:55.917 AUDIOSYNC captura 215 s +20 s: 20.05 s de PCM em 0.21 s (fim) excesso_ms=53 leitura=?
+21:21:56.452 motor: ouviu 946 s + 20 s: fim, 20 s de som em 212 ms
+21:21:56.465 AUDIOSYNC captura 946 s +20 s: 20.07 s de PCM em 0.21 s (fim) excesso_ms=75 leitura=?
+21:21:56.868 AUDIOSYNC v5: v5 estado=APPLY grupos=3 janelas=5 extra=2 regioes=5 bytes_est_mb=12 margem=20.1 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=5 cob=76%} segunda{g1 k=1.04271 d=-525609ms Z=7.0-2.0=5.1 apoio=2 cob=57%} consenso_ms=12 arbitro_ms=840 | fases_ms espera_janelas=3247 consenso=12 arbitro=840 rondas_arbitro=[385,200,255] cpu_fio_motor_ms=0 vad_wall_ms=2395 vad_cpu_ms=0
+21:21:56.877 AUDIOSYNC t_play_ms=8186 origem=audio
+21:21:56.877 AUDIOSYNC resultado: APPLY correção grande com evidência distribuída | melhor g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=5 cob=76% | 2.ª g1 k=1.04271 d=-525609ms Z=7.0-2.0=5.1 apoio=2 cob=57% | troca para p1 | inícios n=27 med=-15 corr=-145 | [0 k=1.00000 off=+95ms] | v5 estado=APPLY grupos=3 janelas=5 extra=2 regioes=5 bytes_est_mb=12 margem=20.1 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=5 cob=76%} segunda{g1 k=1.04271 d=-525609ms Z=7.0-2.0=5.1 apoio=2 cob=57%} | vad=silero janelas=5 captura=4124 ms vad=2395 ms (cpu 0) solve=0 ms (cpu 852) cpu_thread=0 ms total=4146 ms leitura_estimada=0 MB leitura_real=? pss=0->0 MB java=3->10 MB
+21:21:56.879 AUDIOSYNC saúde da reprodução: amostras=4 paradas=0 razão_mínima=0.92 carregando=0 quadros_perdidos=0
+21:21:56.881 leitor: legenda descarregada, falas=127
+21:21:56.904 AUDIOSYNC legenda trocada pelo áudio: #1 (Português (Portugal) 2) passa nas portas com as janelas já ouvidas (3 testadas em 852 ms); a anterior foi recusada
+21:21:56.905 AUDIOSYNC GATILHO motivo=alternativa-confirmada legenda=d3:tt0000012|h:6fd29ccd6ef9012b|e22a8751#raw decisão=aplicar sem nova captura [análises=0 sem_confiança=0 estado=nova]
+21:21:56.910 AUDIOSYNC aplicado: atraso 90 ms, escala 1.0 (resultado confiante: não será reverificado)
+21:21:56.911 ANALISE origem=automatico resultado=corrigir motivo=aplicou_atraso: 90 ms legenda=externa addon= tentativa=1 | duracao_s=1200 janelas=5 rodadas=0 vad=? motor=a4 resultado=corrigir nota=APPLY correção grande com evidência distribuída | melhor g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=5 cob=76% | 2.ª g1 k=1.04271 d=-525609ms Z=7.0-2.0=5.1 apoio=2 cob=57% | troca para p1 | inícios n=27 med=-15 corr=-145 | [0 k=1.00000 off=+95ms] tempos captura_ms=0 vad_ms=0 total_ms=0 leitura_mb=0 t_play_ms=8220 origem=audio decisao=aplicou_atraso: 90 ms atraso_ao_iniciar_ms=0 atraso_manual_guardado=0 tentativa=1 manual pontos=[] 
+21:21:58.546 estado atraso=90 emUso=x:1 doMotor=3 motor=vivo abertura=- fala=«»
+21:22:00.530 progresso entregue: 11 s de 1200
+21:22:03.298 vlc main: using audio output module "mmdevice"
+21:22:03.315 vlc main: using access module "access"
+21:22:03.317 vlc main: using stream_filter module "record"
+21:22:03.318 vlc main: using stream_filter module "prefetch"
+21:22:03.325 vlc main: using demux module "mkv"
+21:22:03.329 vlc main: using video decoder module "avcodec"
+21:22:03.369 vlc main: using audio decoder module "avcodec"
+21:22:03.394 vlc avcodec: trying format d3d11va_vld
+21:22:03.395 vlc main: using text renderer module "freetype"
+21:22:03.395 vlc main: using video converter module "swscale"
+21:22:03.396 vlc main: using video converter module "yuvp"
+21:22:03.396 vlc main: using vout window module "drawable"
+21:22:03.397 vlc main: using inhibit module "inhibit"
+21:22:03.415 vlc avcodec: available hardware decoder output format 116 (d3d11va_vld)
+21:22:03.415 vlc avcodec: available hardware decoder output format 171 (d3d11)
+21:22:03.416 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:03.437 vlc main: using vout display module "direct3d11"
+21:22:03.442 leitor: comandos à vista
+21:22:03.444 vlc main: using text renderer module "freetype"
+21:22:03.446 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:22:03.447 vlc d3d11va: Created the D3D11 device type 1 level b100.
+21:22:03.448 vlc d3d11va: Could not Query ID3D11VideoDevice Interface. (hr=0x80004002)
+21:22:03.449 vlc main: removing module "d3d11_filters"
+21:22:03.452 vlc direct3d11: D3D11 pool succeed with 1 surfaces (640x368) context 0x00000243F3AF6458
+21:22:03.453 vlc main: Filter 'd3d11_filters' (00000243FA54D760) appended to chain
+21:22:03.454 vlc main: using video converter module "d3d11_filters"
+21:22:03.468 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:03.486 vlc main: using vout display module "direct3d11"
+21:22:03.489 vlc main: using video converter module "d3d9_filters"
+21:22:03.489 vlc main: using video converter module "chain"
+21:22:03.490 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:22:03.490 vlc main: using video converter module "swscale"
+21:22:03.491 vlc direct3d11: D3D11 pool succeed with 5 surfaces (640x368) context 0x00000243F3D03F08
+21:22:03.507 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:03.523 vlc main: using vout display module "direct3d11"
+21:22:03.523 vlc direct3d11: D3D11 pool succeed with 38 surfaces (640x386) context 0x00000243F3D03F08
+21:22:03.613 hash calculado
+21:22:03.657 EMBUTIDA tempos: faixas de outro idioma 1, falas no índice [118]
+21:22:03.754 AUDIOSYNC T0 primeiro_quadro
+21:22:03.761 AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+21:22:03.926 alinhamento com 1 referência(s):   #0 alinhamento: nota=0.15 metades=0.16/0.15 escala=0.9995 deslocamento=-22045ms -> não casa   #1 alinhamento: nota=0.15 metades=0.16/0.15 escala=0.9995 deslocamento=-22345ms -> não casa   #2 alinhamento: nota=0.16 metades=0.16/0.19 escala=0.9990 deslocamento=78116ms -> não casa   referência de fim=1193894ms (grupo de 3 legendas parecidas), duração=1200021ms   #0 fim=1193894ms hash=false corrigida=false nota=-0.0500   #1 fim=1194194ms hash=false corrigida=false nota=-0.0400   #2 fim=1194494ms hash=false corrigida=false nota=-0.0300
+21:22:03.928 VIDEO_OUTRO: nenhuma legenda do título bate com a do próprio vídeo
+21:22:03.965 tradução no aparelho: as PT não batem com o vídeo
+21:22:03.967 tradução no aparelho: arrancou (forçada: o sincronizador recusou as PT); inglesas do addon: 0
+21:22:03.970 ANALISE origem=traducao_aparelho resultado=arrancou motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 passos:   0.0s arrancou (forçada: o sincronizador recusou as PT); inglesas do addon: 0 
+21:22:03.972 leitor: legendas do motor: 3
+21:22:03.975 leitor: legenda descarregada, falas=127
+21:22:04.028 vídeo errado: sonda 1 0p -> duração bate, sem legenda de dentro
+21:22:04.028 vídeo errado: sonda 2 0p -> É O CERTO (legenda de dentro bate)
+21:22:04.028 vídeo errado: 3 fontes, 2 a experimentar, escolhida=Prova | <arquivo>
+21:22:04.030 vídeo errado: fonte trocada
+21:22:04.217 vlc main: using audio output module "mmdevice"
+21:22:04.239 progresso entregue: 0 s de 1200
+21:22:04.252 vlc main: using access module "access"
+21:22:04.254 vlc main: using stream_filter module "prefetch"
+21:22:04.254 vlc main: using stream_filter module "record"
+21:22:04.289 hash calculado
+21:22:04.296 vlc main: using demux module "mkv"
+21:22:04.357 vlc main: using video decoder module "avcodec"
+21:22:04.359 vlc main: using audio decoder module "avcodec"
+21:22:04.360 vlc avcodec: available hardware decoder output format 171 (d3d11)
+21:22:04.360 vlc avcodec: trying format d3d11va_vld
+21:22:04.361 vlc main: using text renderer module "freetype"
+21:22:04.361 vlc main: using video converter module "yuvp"
+21:22:04.362 vlc main: using vout window module "drawable"
+21:22:04.365 vlc main: using video converter module "d3d11_filters"
+21:22:04.366 vlc direct3d11: D3D11 pool succeed with 1 surfaces (640x368) context 0x00000243F3D03F08
+21:22:04.367 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:22:04.368 vlc d3d11va: Created the D3D11 device type 1 level b100.
+21:22:04.368 vlc main: removing module "d3d11_filters"
+21:22:04.369 vlc avcodec: available hardware decoder output format 116 (d3d11va_vld)
+21:22:04.370 vlc main: using text renderer module "freetype"
+21:22:04.371 vlc main: using inhibit module "inhibit"
+21:22:04.373 vlc main: using vout display module "direct3d11"
+21:22:04.387 vlc main: using video converter module "swscale"
+21:22:04.388 vlc main: Filter 'd3d11_filters' (00000243EFD0EF40) appended to chain
+21:22:04.391 leitor: comandos à vista
+21:22:04.392 vlc d3d11va: Could not Query ID3D11VideoDevice Interface. (hr=0x80004002)
+21:22:04.395 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:04.405 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:04.422 EMBUTIDA tempos: faixas de outro idioma 1, falas no índice [127]
+21:22:04.431 tradução no aparelho: sem inglesa embutida (cancelado)
+21:22:04.432 vlc main: using vout display module "direct3d11"
+21:22:04.435 vlc main: using video converter module "d3d9_filters"
+21:22:04.435 vlc main: using video converter module "swscale"
+21:22:04.444 vlc direct3d11: D3D11 pool succeed with 5 surfaces (640x368) context 0x00000243F3B692B8
+21:22:04.446 vlc main: looking for hw decoder module matching "d3d11va": 2 candidates
+21:22:04.447 vlc main: using video converter module "chain"
+21:22:04.464 vlc direct3d11: Created the D3D11 device type 1 level b100.
+21:22:04.481 vlc main: using vout display module "direct3d11"
+21:22:04.483 vlc direct3d11: D3D11 pool succeed with 38 surfaces (640x386) context 0x00000243F3B692B8
+21:22:04.674 AUDIOSYNC T0 primeiro_quadro
+21:22:04.676 AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+21:22:04.861 alinhamento com 1 referência(s):   #0 alinhamento: nota=1.00 metades=1.00/1.00 escala=1.0000 deslocamento=0ms   #1 alinhamento: nota=1.00 metades=1.00/1.00 escala=1.0000 deslocamento=-300ms   #2 alinhamento: nota=1.00 metades=1.00/1.00 escala=1.0000 deslocamento=-600ms
+21:22:04.879 leitor: legendas do motor: 3
+21:22:04.880 tradução no aparelho: arrancou; inglesas do addon: 0
+21:22:04.881 ANALISE origem=traducao_aparelho resultado=arrancou motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 passos:   0.0s arrancou; inglesas do addon: 0 
+21:22:04.881 tradução no aparelho: fim: nao_precisa (há legenda PT)
+21:22:04.883 ANALISE origem=traducao_aparelho resultado=nao_precisa motivo= legenda=traducao tentativa=1 | tradutor=Bergamot en-pt (Firefox) nativo Windows modelo=? fonte_en=nenhuma hash_ficheiro=false cache=false falas=0 traduzidas=0 musica=0 tempo_total_s=0.0 tempo_traduzir_s=0.0 carregar_modelo_s=0.0 ler_inglesa_s=0.0 descarregar_modelo_s=0.0 ram_pico_mb=0 problema=há legenda PT passos:   0.0s arrancou; inglesas do addon: 0   0.0s fim: nao_precisa (há legenda PT) 
+21:22:04.893 leitor: legenda descarregada, falas=127
+21:22:05.681 AUDIOSYNC estado: st=- executando=false tocando=true carregando=false legendas=3 ativa=0 | motor java=4/185 MB
+21:22:05.683 AUDIOSYNC legenda ativa: :tt0000016|h:dbae05d71a2f52d6|e22a8751#a1.0000/0 (nova nesta sessão)
+21:22:05.684 AUDIOSYNC GATILHO motivo=troca-de-legenda legenda=:tt0000016|h:dbae05d71a2f52d6|e22a8751#a1.0000/0 decisão=avaliar (espera 0 s tocando; se há resultado guardado, não analisa) [análises=0 sem_confiança=0 estado=nova]
+21:22:08.688 AUDIOSYNC GATILHO motivo=início legenda=:tt0000016|h:dbae05d71a2f52d6|e22a8751#a1.0000/0 decisão=análise [análises=1 sem_confiança=0 estado=nova]
+21:22:08.690 AUDIOSYNC antes da análise: saúde da reprodução: amostras=3 paradas=0 razão_mínima=0.94 carregando=0 quadros_perdidos=5
+21:22:08.690 AUDIOSYNC começando: posição 4 s, duração 1200 s, atraso atual 0 ms, faixa de áudio 1
+21:22:09.129 motor: ouviu 55 s + 90 s: fim, 90 s de som em 409 ms
+21:22:09.235 AUDIOSYNC captura 55 s +90 s: 90.05 s de PCM em 0.41 s (fim) excesso_ms=48 leitura=?
+21:22:09.767 motor: ouviu 325 s + 90 s: fim, 90 s de som em 525 ms
+21:22:09.896 AUDIOSYNC captura 325 s +90 s: 90.07 s de PCM em 0.53 s (fim) excesso_ms=69 leitura=?
+21:22:10.405 motor: ouviu 630 s + 90 s: fim, 90 s de som em 498 ms
+21:22:10.523 AUDIOSYNC captura 630 s +90 s: 90.05 s de PCM em 0.50 s (fim) excesso_ms=48 leitura=?
+21:22:11.475 AUDIOSYNC v5: v5 estado=ALREADY_ALIGNED grupos=1 janelas=3 extra=0 regioes=3 bytes_est_mb=11 margem=19.6 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53%} segunda{g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53%} consenso_ms=15 arbitro_ms=186 | fases_ms espera_janelas=2544 consenso=15 arbitro=186 rondas_arbitro=[186] cpu_fio_motor_ms=0 vad_wall_ms=2152 vad_cpu_ms=0
+21:22:11.488 AUDIOSYNC t_play_ms=6812 origem=audio
+21:22:11.490 AUDIOSYNC resultado: ALREADY_ALIGNED a legenda já está certa | melhor g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53% | 2.ª g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53% | inícios n=29 med=209 corr=79 ev=true (só registo) | v5 estado=ALREADY_ALIGNED grupos=1 janelas=3 extra=0 regioes=3 bytes_est_mb=11 margem=19.6 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53%} segunda{g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53%} | vad=silero janelas=3 captura=2752 ms vad=2152 ms (cpu 0) solve=0 ms (cpu 201) cpu_thread=0 ms total=2777 ms leitura_estimada=0 MB leitura_real=? pss=0->0 MB java=3->11 MB
+21:22:11.492 AUDIOSYNC saúde da reprodução: amostras=2 paradas=0 razão_mínima=0.95 carregando=0 quadros_perdidos=0
+21:22:11.517 AUDIOSYNC a legenda já estava certa (deslocamento medido 0 ms): não mexi (resultado confiante: não será reverificado)
+21:22:11.519 ANALISE origem=automatico resultado=ja_certa motivo=ja_certa: nao_mexeu legenda=externa addon= tentativa=1 | duracao_s=1200 janelas=3 rodadas=0 vad=silero motor=a4 v5 estado=ALREADY_ALIGNED grupos=1 janelas=3 extra=0 regioes=3 bytes_est_mb=11 margem=19.6 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53%} segunda{g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53%} fases_ms espera_janelas=2544 consenso=15 arbitro=186 rondas_arbitro=[186] cpu_fio_motor_ms=0 vad_wall_ms=2152 vad_cpu_ms=0 resultado=ja_certa nota=ALREADY_ALIGNED a legenda já está certa | melhor g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53% | 2.ª g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53% | inícios n=29 med=209 corr=79 ev=true (só registo) | v5 estado=ALREADY_ALIGNED grupos=1 janelas=3 extra=0 regioes=3 bytes_est_mb=11 margem=19.6 melhor{g0 k=1.00000 d=+240ms Z=25.9-0.7=25.2 apoio=3 cob=53%} segunda{g0 k=1.04271 d=-3504ms Z=7.5-2.0=5.6 apoio=2 cob=53%} tempos captura_ms=2752 vad_ms=2152 total_ms=2777 leitura_mb=0 t_play_ms=6842 origem=audio decisao=ja_certa: nao_mexeu atraso_ao_iniciar_ms=0 atraso_manual_guardado=0 tentativa=1 manual pontos=[] 
+21:22:11.984 estado atraso=0 emUso=x:0 doMotor=3 motor=vivo abertura=- fala=«»
