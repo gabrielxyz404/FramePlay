@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2026-12-27T01:14:54.580Z",
+  "updatedAt": "2026-12-27T07:14:46.963Z",
   "countries": [
     "BR",
     "PT"
@@ -8,13 +8,13 @@
   "counts": {
     "netflix-movie": 1500,
     "netflix-movie-extra": 500,
-    "netflix-series": 1444,
-    "netflix-series-extra": 556,
+    "netflix-series": 1459,
+    "netflix-series-extra": 541,
     "netflix-br": "30/30",
     "netflix-home-genres": 12,
     "disney-movie": 1428,
     "disney-movie-extra": 572,
-    "disney-series": 1199,
+    "disney-series": 1200,
     "disney-series-extra": 33,
     "disney-br": "30/30",
     "disney-home-genres": 12,
@@ -24,10 +24,10 @@
     "prime-series-extra": 85,
     "prime-br": "30/30",
     "prime-home-genres": 12,
-    "hbo-movie": 1363,
-    "hbo-movie-extra": 469,
-    "hbo-series": 1342,
-    "hbo-series-extra": 311,
+    "hbo-movie": 1362,
+    "hbo-movie-extra": 470,
+    "hbo-series": 1344,
+    "hbo-series-extra": 309,
     "hbo-br": "30/30",
     "hbo-home-genres": 12,
     "appletv-movie": 124,
@@ -56,30 +56,30 @@
     "clarovideo-home-genres": 11,
     "cine-cinemas": 84,
     "cine-classicos": 300,
-    "cine-movie": 80,
-    "cine-series": 158,
+    "cine-movie": 78,
+    "cine-series": 159,
     "netflix-top10-br-movie": 10,
     "netflix-top10-br-series": 10,
     "netflix-top10-pt-movie": 10,
     "netflix-top10-pt-series": 10,
-    "disney-pixar": 52,
-    "disney-pixar-movie": 49,
+    "disney-pixar": 53,
+    "disney-pixar-movie": 50,
     "disney-pixar-series": 3,
     "disney-marvel": 101,
     "disney-marvel-movie": 61,
     "disney-marvel-series": 40,
-    "disney-starwars": 34,
-    "disney-starwars-movie": 12,
+    "disney-starwars": 35,
+    "disney-starwars-movie": 13,
     "disney-starwars-series": 22,
     "disney-natgeo": 21,
     "disney-natgeo-movie": 2,
     "disney-natgeo-series": 19,
     "disney-disney": 387,
-    "disney-disney-movie": 235,
-    "disney-disney-series": 152,
+    "disney-disney-movie": 234,
+    "disney-disney-series": 153,
     "disney-marvel-cronologia": 52,
-    "descriptions": 17092,
-    "nomesBR": 7041
+    "descriptions": 17087,
+    "nomesBR": 7043
   },
   "packages": {
     "BR": {
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2487
+    "eur": 2500
   }
 }
