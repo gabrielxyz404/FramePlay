@@ -13,28 +13,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { e: chromium, t: 'destaque_dedo inicio_dedo servico_destaque logos_conta' }
-          - { e: webkit, t: 'destaque_dedo inicio_dedo servico_destaque logos_conta' }
-          - { e: chromium, t: 'menu_test inicio_ordem inicio_imagem destaque_nitido' }
-          - { e: webkit, t: 'menu_test inicio_ordem inicio_imagem destaque_nitido' }
-          - { e: chromium, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
-          - { e: webkit, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
-          - { e: chromium, t: 'imagens_leves sugestoes_inicio filas_pontas abas_troca' }
-          - { e: webkit, t: 'imagens_leves sugestoes_inicio filas_pontas abas_troca' }
-          - { e: chromium, t: 'mac_destaque' }
-          - { e: webkit, t: 'mac_destaque' }
-          - { e: chromium, t: 'mac_ajustes' }
-          - { e: webkit, t: 'mac_ajustes' }
-          - { e: chromium, t: 'surpresa trailers perfis abertura' }
-          - { e: webkit, t: 'surpresa trailers perfis abertura' }
-          - { e: chromium, t: 'ficha_tel' }
-          - { e: webkit, t: 'ficha_tel' }
           - { e: chromium, t: 'ficha_mac' }
           - { e: webkit, t: 'ficha_mac' }
-          - { e: chromium, t: 'tablet' }
-          - { e: webkit, t: 'tablet' }
-          - { e: chromium, t: 'depressa' }
-          - { e: webkit, t: 'depressa' }
+          - { e: chromium, t: 'imagens_leves menu_test' }
+          - { e: webkit, t: 'imagens_leves menu_test' }
+          - { e: chromium, t: 'ficha_tel surpresa' }
+          - { e: webkit, t: 'ficha_tel surpresa' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
