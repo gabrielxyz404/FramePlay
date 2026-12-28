@@ -473,7 +473,8 @@ public class TvHomeActivity extends TvBase {
                             front.setZ(0f); back.setZ(1f); back.setAlpha(0f); back.setVisibility(View.VISIBLE);
                             heroFront = back;
                             paintPanel(f);   // painel e imagem começam no mesmo quadro
-                            for (View v : new View[]{heroTag, heroTitle, heroMeta}) { v.animate().cancel(); v.setAlpha(0f); v.animate().alpha(1f).setDuration(HERO_MS).start(); }
+                            // sem camada à parte a cada quadro (forceHasOverlappingRendering): o texto não tem nada por baixo que se note
+                            for (View v : new View[]{heroTag, heroTitle, heroMeta}) { v.animate().cancel(); if (android.os.Build.VERSION.SDK_INT >= 24) v.forceHasOverlappingRendering(false); v.setAlpha(0f); v.animate().alpha(1f).setDuration(HERO_MS).start(); }
                             // a nova aparece por cima da antiga; a antiga sai (e liberta o bitmap) só no fim. Num cancelamento o fim não corre: quem cancelou trata dela
                             back.animate().alpha(1f).setDuration(HERO_MS).withEndAction(() -> {
                                 if (front != heroFront && alive()) { front.setVisibility(View.INVISIBLE); com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).clear(front); }
