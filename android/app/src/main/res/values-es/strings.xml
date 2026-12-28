@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="t9e4253b9" formatted="false">%1$d títulos con %2$s</string>
+    <string name="tbcfef2b5" formatted="false">%1$d títulos dirigidos por %2$s</string>
+    <string name="te9c54a5d" formatted="false">%d de %d</string>
+    <string name="t25e93e38" formatted="false">%d de %d MB</string>
+    <string name="ta3866c60" formatted="false">%d de %d fuentes</string>
+    <string name="tb40b94f6" formatted="false">%d de %d perfiles</string>
+    <string name="t52ff3b9e" formatted="false">%d fuentes</string>
+    <string name="t3fa53c90" formatted="false">%d activos</string>
+    <string name="tb9d6e3b2" formatted="false">%d min restantes</string>
+    <string name="tf4daf0c5" formatted="false">%d resultados</string>
+    <string name="td970580f" formatted="false">%d resultados · buscando más…</string>
+    <string name="t8172c1a7" formatted="false">%d resultados · sin conexión para buscar más</string>
+    <string name="t71d5649e" formatted="false">%d título</string>
+    <string name="t11796d5c" formatted="false">%d título elegido</string>
+    <string name="td09e5899" formatted="false">%d título visto</string>
+    <string name="tc8d72f95" formatted="false">%d títulos</string>
+    <string name="ta4f6c340" formatted="false">%d títulos elegidos</string>
+    <string name="t20b5fc23" formatted="false">%d títulos vistos</string>
+    <string name="t10851595" formatted="false">%s PRESENTA</string>
+    <string name="t5c7de947" formatted="false">1 fuente</string>
+    <string name="t3d2450b1" formatted="false">1 activo</string>
+    <string name="tccd707ee" formatted="false">12 letras y números que te han dado</string>
+    <string name="tc78184bf" formatted="false">4K (ampliado)</string>
+    <string name="t217234" formatted="false">4K ampliado</string>
+    <string name="td9e08843" formatted="false">La actualización ya está en la tele. Puedes instalarla ahora o más tarde.</string>
+    <string name="t76ee294" formatted="false">Cargando el tráiler…</string>
+    <string name="t60d700b6" formatted="false">Cargando…</string>
+    <string name="t9cb489ea" formatted="false">Creando la cuenta…</string>
+    <string name="t42a852ef" formatted="false">Entrando…</string>
+    <string name="t42c06a9a" formatted="false">Enviando…</string>
+    <string name="t65fa9981" formatted="false">La lista y el historial de este perfil se perderán.</string>
+    <string name="t255a3019" formatted="false">La misma cuenta que en el móvil</string>
+    <string name="tafae7bc1" formatted="false">La contraseña debe tener entre 8 y 200 caracteres.</string>
+    <string name="t42ef2cce" formatted="false">Preparando</string>
+    <string name="td4455df3" formatted="false">Buscando actualización…</string>
+    <string name="t1987984c" formatted="false">Buscando fuentes…</string>
+    <string name="t16dfb3a3" formatted="false">Buscando…</string>
+    <string name="tc971628a" formatted="false">La sesión ha terminado. Vuelve a entrar.</string>
+    <string name="t29bbcb93" formatted="false">Descargando</string>
+    <string name="t5ae5c3af" formatted="false">La descarga se cortó. Revisa la conexión a internet e inténtalo de nuevo.</string>
+    <string name="t50c49a0f" formatted="false">Abrir el ajuste</string>
+    <string name="t4b821f94" formatted="false">Abrir la ficha</string>
+    <string name="ta4b40980" formatted="false">Abrir la página (elegir otra fuente)</string>
+    <string name="t749b5253" formatted="false">Complementos</string>
+    <string name="ta4fd1229" formatted="false">Añadidos recientemente</string>
+    <string name="t38d3aeb" formatted="false">Añadidos recientemente</string>
+    <string name="tc0d5dab0" formatted="false">Añadir perfil</string>
+    <string name="t41dcfe4" formatted="false">Adolescentes</string>
+    <string name="t74a30215" formatted="false">Adultos</string>
+    <string name="te5c1841f" formatted="false">Este perfil aún no tiene historial.</string>
+    <string name="t3c5eac9" formatted="false">Ayuda</string>
+    <string name="t750c895f" formatted="false">Alemán</string>
+    <string name="t7c1d739e" formatted="false">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="td4764cc3" formatted="false">Animación</string>
+    <string name="t3c79054" formatted="false">Anime</string>
+    <string name="t101c2" formatted="false">Año</string>
+    <string name="tfe0cdc8d" formatted="false">Años 2000</string>
+    <string name="t752fead5" formatted="false">Deshacer</string>
+    <string name="t30cd7005" formatted="false">Deshacer:</string>
+    <string name="t7542efa6" formatted="false">Borrar</string>
+    <string name="t5c58d348" formatted="false">¿Borrar el perfil %s?</string>
+    <string name="t73101b86" formatted="false">Borrar perfil</string>
+    <string name="ta6bf96d6" formatted="false">Las fuentes con este idioma aparecen primero.</string>
+    <string name="ta05694fc" formatted="false">Las contraseñas no coinciden.</string>
+    <string name="te7998e67" formatted="false">Actualizar ahora</string>
+    <string name="t9261b036" formatted="false">Automático</string>
+    <string name="t74e9c52e" formatted="false">Aventura</string>
+    <string name="t210b32" formatted="false">Acción</string>
+    <string name="t6b399c17" formatted="false">Acción y aventura</string>
+    <string name="t74178450" formatted="false">Acciones de los elegidos</string>
+    <string name="t4d6a8" formatted="false">A–Z</string>
+    <string name="t7b0afa50" formatted="false">Biografía</string>
+    <string name="tfc82e84b" formatted="false">Cancelar</string>
+    <string name="t1523de3d" formatted="false">Pulsa «Entrar».</string>
+    <string name="t4b58c644" formatted="false">Pulsa Atrás otra vez para salir.</string>
+    <string name="ta8a63b1d" formatted="false">Catálogos</string>
+    <string name="tab924794" formatted="false">Catálogos actualizados. (Sin acceso a las versiones ahora.)</string>
+    <string name="t2503d2f" formatted="false">Catálogos actualizados. La app ya está en la versión más reciente.</string>
+    <string name="t200c9a" formatted="false">Arriba</string>
+    <string name="tea052a56" formatted="false">Clásicos</string>
+    <string name="t7598d6ed" formatted="false">Clásicos de los 80 y 90</string>
+    <string name="t78a2ec0d" formatted="false">Con %s</string>
+    <string name="t2a8ae716" formatted="false">Con tu correo y contraseña</string>
+    <string name="te22a001b" formatted="false">Adaptar la tele a la película</string>
+    <string name="t9c16dfd4" formatted="false">Comedia</string>
+    <string name="ta66f44c5" formatted="false">Comedias románticas</string>
+    <string name="te11d7733" formatted="false">Listo</string>
+    <string name="t430f0b39" formatted="false">Concursos</string>
+    <string name="t32d6857" formatted="false">Confirmar contraseña</string>
+    <string name="tc3b4e79f" formatted="false">Cuenta y perfiles</string>
+    <string name="t5f66880f" formatted="false">Seguir</string>
+    <string name="t5fe05013" formatted="false">Seguir viendo</string>
+    <string name="t62cb62dd" formatted="false">Invitado</string>
+    <string name="t9c2149c3" formatted="false">Coreano</string>
+    <string name="te0705edb" formatted="false">Crea el primer perfil</string>
+    <string name="tb7bb5e7a" formatted="false">Crear cuenta</string>
+    <string name="t55542421" formatted="false">Crear perfil</string>
+    <string name="t3e590d2" formatted="false">Crimen</string>
+    <string name="ta0eccb39" formatted="false">Crímenes reales</string>
+    <string name="t89a183a4" formatted="false">Cortometraje</string>
+    <string name="t17a570a" formatted="false">Código de invitación</string>
+    <string name="t3a91647b" formatted="false">Ajustes</string>
+    <string name="tf3c9f16d" formatted="false">Demasiados intentos. Prueba de nuevo dentro de 15 minutos.</string>
+    <string name="t79ce971e" formatted="false">Bajar</string>
+    <string name="tdfb42054" formatted="false">Desactivado</string>
+    <string name="t8b72d28f" formatted="false">Desmarcar temporada</string>
+    <string name="t4141135c" formatted="false">Deportes</string>
+    <string name="tb23c2052" formatted="false">Documental</string>
+    <string name="t9547ea61" formatted="false">Documentales</string>
+    <string name="t3f38a47" formatted="false">Drama</string>
+    <string name="t786b8a3f" formatted="false">Correo electrónico</string>
+    <string name="t1adbbdd5" formatted="false">Correo o contraseña incorrectos.</string>
+    <string name="t7b710bdb" formatted="false">Editar</string>
+    <string name="tdfa8c9b1" formatted="false">Editar perfil</string>
+    <string name="t7bdfe01c" formatted="false">Reparto</string>
+    <string name="t4f0a7df0" formatted="false">Reparto y similares</string>
+    <string name="tbf2b7698" formatted="false">Tendencia en</string>
+    <string name="t7bceb639" formatted="false">En uso</string>
+    <string name="t920a9aa8" formatted="false">Entra en tu cuenta para ver las fuentes.</string>
+    <string name="t7b9b054" formatted="false">Entra en tu cuenta para ver Ver más tarde.</string>
+    <string name="t7c02ef78" formatted="false">Entrar</string>
+    <string name="tb40584e3" formatted="false">Enviado ✓</string>
+    <string name="t6327ce13" formatted="false">Episodio %d</string>
+    <string name="ted308687" formatted="false">Episodios</string>
+    <string name="t725c57e3" formatted="false">Elegir</string>
+    <string name="t67307d4f" formatted="false">Elegir imagen</string>
+    <string name="ta01709f5" formatted="false">Elegir todos los de la pantalla</string>
+    <string name="t15c846d3" formatted="false">Elegido para ti</string>
+    <string name="t89d58fb6" formatted="false">Escribe un nombre.</string>
+    <string name="t87c6f8d6" formatted="false">Español</string>
+    <string name="t7c4763e7" formatted="false">Espacio</string>
+    <string name="t7750c1c2" formatted="false">Especiales</string>
+    <string name="t87fa58d4" formatted="false">Especial</string>
+    <string name="tbe6b0d01" formatted="false">Ese código no sirve. Compruébalo o pide uno nuevo.</string>
+    <string name="t1346c31f" formatted="false">Esta cuenta no está autorizada en FramePlay.</string>
+    <string name="t8f0d6a76" formatted="false">Esta fuente no tiene enlace directo y no se reproduce.</string>
+    <string name="t5d0e3ce0" formatted="false">Estrenos de %d</string>
+    <string name="tbead473a" formatted="false">Está en tu Ver más tarde</string>
+    <string name="t90e1bbe3" formatted="false">Explorar</string>
+    <string name="t31a9585f" formatted="false">Falta 1.</string>
+    <string name="t3c0e1472" formatted="false">Falta espacio en la tele. Borra una app que no uses e inténtalo de nuevo.</string>
+    <string name="ta222eb2c" formatted="false">Falta un permiso</string>
+    <string name="t70e9fe9e" formatted="false">Faltan %d.</string>
+    <string name="t22e7a869" formatted="false">Familia</string>
+    <string name="t3514482b" formatted="false">Fantasía</string>
+    <string name="t1ae2ce9b" formatted="false">Hecho en Portugal</string>
+    <string name="t71146029" formatted="false">Quedó sin instalar</string>
+    <string name="t6577da36" formatted="false">Ciencia ficción</string>
+    <string name="tf7cc8590" formatted="false">Ciencia ficción y fantasía</string>
+    <string name="t33e0cd33" formatted="false">Cine negro</string>
+    <string name="t40bcb41" formatted="false">Película</string>
+    <string name="t7d6d9d52" formatted="false">Películas</string>
+    <string name="tfea709e4" formatted="false">Películas de hasta 90 minutos</string>
+    <string name="t89e74edf" formatted="false">Películas brasileñas</string>
+    <string name="t8cdaeac3" formatted="false">Películas fuera de las plataformas</string>
+    <string name="t50a94ca6" formatted="false">Películas mejor valoradas</string>
+    <string name="t7a45f78b" formatted="false">Filtrar por género</string>
+    <string name="t7034149f" formatted="false">Filtrar por género: %s</string>
+    <string name="t3e1188f9" formatted="false">Filtros y orden</string>
+    <string name="t40e8dd6" formatted="false">Fuente</string>
+    <string name="t7dc32d5d" formatted="false">Fuentes</string>
+    <string name="t53e7bef1" formatted="false">Foto de %s</string>
+    <string name="t3f0723b3" formatted="false">Francés</string>
+    <string name="t494fdc49" formatted="false">Gestiona los perfiles en Ajustes</string>
+    <string name="tb22cc2fe" formatted="false">Guarda aquí las películas y series que quieres ver después. En la página de un título, elige «Ver más tarde»: se queda en esta lista, esperándote.</string>
+    <string name="t790dad76" formatted="false">Guardar</string>
+    <string name="t7fc875aa" formatted="false">Bélico</string>
+    <string name="t4dc6df64" formatted="false">Bélico y política</string>
+    <string name="t862f02b6" formatted="false">Género</string>
+    <string name="tb4d31179" formatted="false">Historia</string>
+    <string name="t4dabb352" formatted="false">Hay una versión nueva</string>
+    <string name="td748e0f6" formatted="false">Inmediato</string>
+    <string name="tdbc3a29" formatted="false">Infantil</string>
+    <string name="t82d06333" formatted="false">Inglés</string>
+    <string name="t24f0f102" formatted="false">Instalar</string>
+    <string name="t830d1b81" formatted="false">Inicio</string>
+    <string name="t4331d88f" formatted="false">Italiano</string>
+    <string name="tf671ac61" formatted="false">Japonés</string>
+    <string name="te5b16257" formatted="false">Ya existe una cuenta con este correo. Usa «Entrar».</string>
+    <string name="t8006498f" formatted="false">Ya tienes 5 perfiles.</string>
+    <string name="t6b34a51f" formatted="false">Subtítulos</string>
+    <string name="t87a83e02" formatted="false">Activado</string>
+    <string name="t9e9909b8" formatted="false">Idioma de la app</string>
+    <string name="t3f51083" formatted="false">Idioma de los subtítulos</string>
+    <string name="t48229fbb" formatted="false">Idioma del audio</string>
+    <string name="tfc38071" formatted="false">Idioma de audio preferido</string>
+    <string name="t4235b604" formatted="false">Ver más tarde</string>
+    <string name="t43f8a624" formatted="false">Más tarde</string>
+    <string name="tb61d91fe" formatted="false">Mayús</string>
+    <string name="t7b8a9bf5" formatted="false">Mantener OK</string>
+    <string name="t9b2442b1" formatted="false">Marcado como no visto.</string>
+    <string name="t3e8e134c" formatted="false">Marcado como visto.</string>
+    <string name="tab40a393" formatted="false">Marcar como visto</string>
+    <string name="tbcd3cf40" formatted="false">Marcar como vistos</string>
+    <string name="t336e903e" formatted="false">Marcar temporada como vista</string>
+    <string name="t24897f" formatted="false">Menú</string>
+    <string name="tbc34662c" formatted="false">Misterio</string>
+    <string name="t41d97809" formatted="false">Cambia al momento, sin botón de guardar.</string>
+    <string name="tb76c9cf0" formatted="false">Musical</string>
+    <string name="t915df901" formatted="false">Música</string>
+    <string name="ta066fbf6" formatted="false">Música y musical</string>
+    <string name="tee9696f6" formatted="false">En la lista</string>
+    <string name="t72697637" formatted="false">No se ha encontrado nada para \"%s\".</string>
+    <string name="td9b3e34d" formatted="false">Nada por aquí.</string>
+    <string name="tf5053327" formatted="false">Ninguno elegido</string>
+    <string name="t26cdc2e9" formatted="false">Ningún título coincide con estos filtros. Pulsa arriba para elegir otro.</string>
+    <string name="te8a9222f" formatted="false">Ningún título de este género.</string>
+    <string name="t20766582" formatted="false">No hay fuentes disponibles. Revisa tus addons.</string>
+    <string name="t818d3104" formatted="false">Al terminar, la tele te pedirá instalar.</string>
+    <string name="t252339" formatted="false">Nombre</string>
+    <string name="tedd6834" formatted="false">En cines</string>
+    <string name="t945e9b0e" formatted="false">En cines y estrenos</string>
+    <string name="t699bdeb2" formatted="false">Noticias</string>
+    <string name="t8b6d5dc5" formatted="false">Telenovela</string>
+    <string name="t65f77c1d" formatted="false">Nuevo ep.</string>
+    <string name="tf2450452" formatted="false">Nuevo episodio</string>
+    <string name="td5ef452" formatted="false">Nuevo perfil</string>
+    <string name="t8818baec" formatted="false">Algo ha fallado</string>
+    <string name="t79c9f57d" formatted="false">No se pudo abrir el instalador. Abre Downloader para instalar: %s</string>
+    <string name="t2195543e" formatted="false">No se han podido cargar los detalles.</string>
+    <string name="t3ad50d32" formatted="false">No se pudo cargar.</string>
+    <string name="t59b71c38" formatted="false">No se ha podido cargar. Reintentando…</string>
+    <string name="ta82129ff" formatted="false">No se ha podido cargar. Comprueba la conexión a internet.</string>
+    <string name="t5c11ab63" formatted="false">No se ha podido guardar.</string>
+    <string name="tc052c4c2" formatted="false">No se ha podido guardar. Volviendo a leer la lista.</string>
+    <string name="t3dcdf875" formatted="false">No se ha podido buscar. Comprueba la conexión a internet.</string>
+    <string name="t98b3038b" formatted="false">No se ha podido quitar.</string>
+    <string name="tebb44e3c" formatted="false">No hay nada nuevo que sugerir.</string>
+    <string name="te038b1b9" formatted="false">No repite lo que ya viste</string>
+    <string name="tfd80a8c5" formatted="false">El código tiene 12 letras y números.</string>
+    <string name="t8fbf0561" formatted="false">El archivo no coincide con el publicado. Inténtalo de nuevo.</string>
+    <string name="t820c685f" formatted="false">Tu lista de Ver más tarde está vacía</string>
+    <string name="t9dc" formatted="false">OK</string>
+    <string name="t8b830dab" formatted="false">OK muestra u oculta. Las flechas cambian el orden. Vale para este perfil en esta tele.</string>
+    <string name="t4d6a9abf" formatted="false">Ordenar:</string>
+    <string name="teb899a17" formatted="false">Los complementos de tu cuenta. Aquí solo se ven.</string>
+    <string name="t6754df09" formatted="false">Los cinco primeros también salen en el destacado.</string>
+    <string name="t69c349d5" formatted="false">Los guiones se ponen solos; no hay 0, O, 1 ni I.</string>
+    <string name="tf3f04b4d" formatted="false">Tus películas y series, en casa.</string>
+    <string name="t49031dd" formatted="false">Otra</string>
+    <string name="t511529f3" formatted="false">Otra fuente</string>
+    <string name="t8d760a36" formatted="false">Otras</string>
+    <string name="tcbc0c346" formatted="false">Contraseña</string>
+    <string name="tcc295e92" formatted="false">Contraseña (8 caracteres o más)</string>
+    <string name="tf6451562" formatted="false">Para empezar</string>
+    <string name="tdd6c7dce" formatted="false">Para ver en familia</string>
+    <string name="t8092d51d" formatted="false">Lo dejaste aquí</string>
+    <string name="tbc216f40" formatted="false">Parado en el min %d de %d min</string>
+    <string name="t53b5b6ef" formatted="false">Por orden cronológico</string>
+    <string name="t8e4855ec" formatted="false">Perfil</string>
+    <string name="t95348a91" formatted="false">Perfiles (%d de %d)</string>
+    <string name="t7119b138" formatted="false">Permite que FramePlay instale aplicaciones: abre el ajuste, actívalo y vuelve.</string>
+    <string name="tdc1bd57d" formatted="false">Buscar</string>
+    <string name="tf5f797a1" formatted="false">Buscar películas y series</string>
+    <string name="td2608d5d" formatted="false">Puedes volver a guardarlos en la ficha de cada uno.</string>
+    <string name="t5c7158d1" formatted="false">Popular ahora</string>
+    <string name="t20fd2cf8" formatted="false">Porque guardaste %s</string>
+    <string name="tf493110f" formatted="false">Porque viste %s</string>
+    <string name="tbb1f142b" formatted="false">Portugués</string>
+    <string name="t4c1ad2b1" formatted="false">Portugués (Brasil)</string>
+    <string name="t1ac4dd46" formatted="false">Rellena el correo y la contraseña.</string>
+    <string name="t89177634" formatted="false">Buscar actualización</string>
+    <string name="t8efe49ae" formatted="false">Lista</string>
+    <string name="tb72567c0" formatted="false">Cualquiera</string>
+    <string name="t4c586ccc" formatted="false">¿Quién está viendo?</string>
+    <string name="t9bd18ee" formatted="false">Quién puede crear una cuenta</string>
+    <string name="tb5f59eed" formatted="false">Reality show</string>
+    <string name="t8be3f26" formatted="false">Realities</string>
+    <string name="tecdc807e" formatted="false">Dirigido por %s</string>
+    <string name="ta44cb04e" formatted="false">Quitar</string>
+    <string name="td3733a73" formatted="false">¿Quitar %d título?</string>
+    <string name="t9af41a78" formatted="false">¿Quitar %d títulos?</string>
+    <string name="t60f07b90" formatted="false">Quitar de Seguir viendo</string>
+    <string name="t4ed9067" formatted="false">Quitar de Ver más tarde</string>
+    <string name="t8422248b" formatted="false">Quitar o marcar como visto</string>
+    <string name="tab784903" formatted="false">Quitado de Seguir viendo.</string>
+    <string name="t858dcfc0" formatted="false">Repite la contraseña</string>
+    <string name="t97e5a30f" formatted="false">Informar de un problema</string>
+    <string name="tb556aaff" formatted="false">Romance</string>
+    <string name="t4ba74cc" formatted="false">Ruso</string>
+    <string name="t273417" formatted="false">Salir</string>
+    <string name="t2c84e2ea" formatted="false">¿Cerrar sesión?</string>
+    <string name="ta149c2ee" formatted="false">Salir de la selección</string>
+    <string name="t17aa100e" formatted="false">Si algo ha ido mal, envía un informe enseguida: lleva el estado de la app y el registro reciente a quien cuida de FramePlay.</string>
+    <string name="tf8e0b625" formatted="false">Seleccionar varios</string>
+    <string name="t7ffed576" formatted="false">Sin complementos.</string>
+    <string name="t6ecd11d" formatted="false">Sin detalles</string>
+    <string name="t37931b07" formatted="false">No hay episodios disponibles.</string>
+    <string name="tc2bc41f" formatted="false">Sin películas en la lista</string>
+    <string name="t2702476d" formatted="false">Sin fuentes en %s: se muestran todas</string>
+    <string name="tce9159b7" formatted="false">Sin conexión</string>
+    <string name="t6ab85c85" formatted="false">Sin conexión. Inténtalo de nuevo.</string>
+    <string name="t3808a76" formatted="false">Sin series en la lista</string>
+    <string name="tcc3d360f" formatted="false">Similares</string>
+    <string name="t1fbeb7ce" formatted="false">Servicios en Inicio</string>
+    <string name="t466f1698" formatted="false">Sesión iniciada como %s.</string>
+    <string name="t4c59219" formatted="false">Acerca de</string>
+    <string name="t14571" formatted="false">Sonido</string>
+    <string name="t4c84b49" formatted="false">Subir</string>
+    <string name="t303cb4da" formatted="false">Superhéroes</string>
+    <string name="ta422bc01" formatted="false">Sorpresa</string>
+    <string name="ta5d1cd9a" formatted="false">Suspense</string>
+    <string name="t5e5169ad" formatted="false">Suspense y misterio</string>
+    <string name="t4fd4258" formatted="false">Serie</string>
+    <string name="t9aab091b" formatted="false">Series</string>
+    <string name="tbc3c5376" formatted="false">Series brasileñas</string>
+    <string name="tfb296ea3" formatted="false">Series coreanas</string>
+    <string name="t213738f6" formatted="false">Series de una temporada</string>
+    <string name="t82b26b8d" formatted="false">Series españolas</string>
+    <string name="t7c4d980c" formatted="false">Series fuera de las plataformas</string>
+    <string name="taaf7508b" formatted="false">Series mejor valoradas</string>
+    <string name="tca493546" formatted="false">Series para maratonear</string>
+    <string name="t67a832c9" formatted="false">Series turcas</string>
+    <string name="t8c4683a9" formatted="false">Solo entran los correos autorizados por el dueño. Si el tuyo aún no está, pide un código de invitación.</string>
+    <string name="t35873f53" formatted="false">Solo para correos autorizados</string>
+    <string name="td2df35e" formatted="false">Talk show</string>
+    <string name="ta59451d7" formatted="false">Telefilme</string>
+    <string name="t48acc77" formatted="false">Tiene que quedar al menos un servicio.</string>
+    <string name="t6a173338" formatted="false">Temporada %d</string>
+    <string name="t2ad28c0" formatted="false">Temporada desmarcada</string>
+    <string name="td382a61b" formatted="false">Temporada marcada como vista</string>
+    <string name="te71feae1" formatted="false">Reintentar</string>
+    <string name="tf5d5bedc" formatted="false">Cerrar sesión</string>
+    <string name="t951be634" formatted="false">Terror</string>
+    <string name="tbf0bc00f" formatted="false">Thriller y misterio</string>
+    <string name="tf60e7f7d" formatted="false">Reproducir la mejor</string>
+    <string name="t32b4a9e4" formatted="false">Todas las series</string>
+    <string name="t4d3b0cd" formatted="false">Todos</string>
+    <string name="t9cec5b5b" formatted="false">Todas las películas</string>
+    <string name="t41016c7a" formatted="false">Top 10 películas de hoy</string>
+    <string name="t14e6b9f8" formatted="false">Top 10 hoy</string>
+    <string name="tcf6cf651" formatted="false">Top 10 series de hoy</string>
+    <string name="t239c2d13" formatted="false">Tráiler</string>
+    <string name="t1bd5b2e3" formatted="false">Tráiler no disponible</string>
+    <string name="t3cfa570e" formatted="false">Cambiar de perfil</string>
+    <string name="t27f2ec" formatted="false">Todo</string>
+    <string name="t54f875e" formatted="false">Usa el correo y la contraseña con que entras en el móvil.</string>
+    <string name="t791ff282" formatted="false">Hará falta el correo y la contraseña para volver a entrar.</string>
+    <string name="ted74b5fc" formatted="false">Necesitarás tu código de invitación para volver a entrar.</string>
+    <string name="tf34e73cf" formatted="false">Ganadoras del Óscar</string>
+    <string name="t14f83" formatted="false">Ver</string>
+    <string name="taf02b7f3" formatted="false">Ver catálogo</string>
+    <string name="t2a497a52" formatted="false">Versión %s</string>
+    <string name="t4ed5e6d" formatted="false">Vista</string>
+    <string name="t4ed5e7b" formatted="false">Visto</string>
+    <string name="t990fce12" formatted="false">Atrás</string>
+    <string name="taff3f6b8" formatted="false">Atrás cierra los Ajustes</string>
+    <string name="t344038bf" formatted="false">Atrás cierra esta pantalla</string>
+    <string name="t3273853f" formatted="false">Atrás: otras formas de entrar</string>
+    <string name="t1316f801" formatted="false">Varios idiomas</string>
+    <string name="tad226d32" formatted="false">Western</string>
+    <string name="ta79b1ecb" formatted="false">ampliado</string>
+    <string name="tfa3d9371" formatted="false">y guardaste %s en Ver más tarde.</string>
+    <string name="t61bc925e" formatted="false">elegido</string>
+    <string name="t3ff22cc5" formatted="false">subtítulos PT</string>
+    <string name="tc2a5d472" formatted="false">nuevo episodio</string>
+    <string name="t4a7f18b4" formatted="false">no es 4K</string>
+    <string name="t799c08b8" formatted="false">«Adaptar la tele» ajusta la frecuencia de la pantalla a la de la película para evitar tirones.</string>
+    <string name="tad66c36" formatted="false">Audio</string>
+</resources>
