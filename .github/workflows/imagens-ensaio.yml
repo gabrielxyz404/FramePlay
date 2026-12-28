@@ -31,6 +31,6 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: timeout 1500 python3 tools/emulador.py "$RUNNER_TEMP/p.apk" "$RUNNER_TEMP/fotos" "0.1-teste" || true
+          script: timeout 1500 python3 tools/emulador.py "$RUNNER_TEMP/p.apk" "$RUNNER_TEMP/fotos" "0.1-teste" > "$RUNNER_TEMP/tudo.txt" 2>&1 || true
       - if: always()
-        run: t=$(cut -c1-300 "$RUNNER_TEMP/fotos/resultados.txt" | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g'); echo "::notice::$t"
+        run: t=$(tail -45 "$RUNNER_TEMP/tudo.txt" | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g'); echo "::notice::$t"
