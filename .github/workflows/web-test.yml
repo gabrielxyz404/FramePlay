@@ -122,6 +122,8 @@ jobs:
           prova linguas linguas.py   # interface em pt, en, es, fr e de (telemóvel 412 e Mac 1440): sem chaves por traduzir nem português escondido, sem transbordos, troca em Definições sem recarregar; grava capturas
           prova inicio-imagem inicio_imagem.py   # telemóvel: a imagem do destaque chega ao texto
           prova servico-destaque servico_destaque.py   # o destaque dos serviços roda; a foto com as cores dela
+          [ "$ENGINE" = chromium ] && prova destaque-dedo destaque_dedo.py   # o destaque dos serviços segue o dedo sem saltos (toques pelo Chrome DevTools)
+          [ "$ENGINE" = chromium ] && prova inicio-dedo inicio_dedo.py   # o destaque do Início, o menu e as folhas de baixo seguem o dedo
           prova filas-pontas filas_pontas.py   # as pontas das filas desvanecem-se só onde há mais para ver
           prova imagens-leves imagens_leves.py   # capas e fotos em WebP/AVIF, com o JPEG de sempre se falharem
           prova foto-destaque foto_destaque.py   # a foto mais nítida e a cara enquadrada no telemóvel
