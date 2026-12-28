@@ -1,0 +1,14 @@
+name: Medir imagens (não publica nada)
+on:
+  push:
+    branches: ['claude/project-thread-o4ndsq']
+    paths: ['.github/workflows/medir-imagens.yml', 'tools/medir-imagens.py']
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/medir-imagens.py
