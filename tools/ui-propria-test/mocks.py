@@ -1,5 +1,5 @@
 """Servidores simulados para os testes da UI própria: frameplay-contas, Cinemeta, addon de fontes e imagens. Os mesmos dados servem a app atual e a nova."""
-import json, hashlib, io, re
+import base64, json, hashlib, io, re
 from PIL import Image
 
 USER = {"_id": "u1", "email": "tester@example.com", "fbId": None, "avatar": None, "gdpr_consent": {"tos": True, "privacy": True, "marketing": False, "from": "web"},
@@ -133,8 +133,13 @@ WIKI_PEOPLE = {"Matthew McConaughey", "Anne Hathaway", "Jessica Chastain", "Chri
 WIKI_DISAMB = {"Christopher Nolan"}
 WIKI_FILM = {"Realizador Um"}
 
+LOGOS = {"netflix": 3.482, "disney": 2.325, "prime": 3.247, "hbo": 1.57, "appletv": 2.041, "paramount": 1.606, "globoplay": 4.462, "clarovideo": 1.736}
+def logo_svg(a):
+    s = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="100"><rect width="100%%" height="100%%" rx="12" fill="#fff"/></svg>' % (a * 100)
+    return "data:image/svg+xml;base64," + base64.b64encode(s.encode()).decode()
+
 class State:
-    def __init__(self): self.addons = json.loads(json.dumps(ADDONS)); self.addon_sets = []; self.catalog_fail = False; self.catalog_total = 250; self.puts = []; self.logins = 0; self.stream_hits = []; self.lib = library(); self.fail_login = False; self.search_fail = False; self.wiki_hits = []; self.wiki_fail = False; self.cat_hits = []; self.tmdb = {}; self.tmdb_hits = []; self.tmdb_fail = False
+    def __init__(self): self.addons = json.loads(json.dumps(ADDONS)); self.addon_sets = []; self.catalog_fail = False; self.catalog_total = 250; self.puts = []; self.logins = 0; self.stream_hits = []; self.logos_hits = []; self.logos_down = False; self.lib = library(); self.fail_login = False; self.search_fail = False; self.wiki_hits = []; self.wiki_fail = False; self.cat_hits = []; self.tmdb = {}; self.tmdb_hits = []; self.tmdb_fail = False
 
 def sugestoes(nome=None):
     return [{"id": "tt08%05d" % i, "type": "movie" if i % 3 else "series", "name": (nome or ("Sugestão %d" % i, "Suggestion %d" % i))[0], "en": (nome or ("Sugestão %d" % i, "Suggestion %d" % i))[1], "poster": "https://images.metahub.space/poster/small/tt08%05d/img" % i,
@@ -198,6 +203,16 @@ def install(ctx, st, site_host="localhost:8099", abertura=False, perfil="p1"):
                 else: st.libs[pid] = cur
         route.fulfill(status=200, headers={**CORS, "content-type": "application/json"}, body=json.dumps({"result": res}))
     ctx.route("https://frameplay-contas.frameplay-casa.workers.dev/api/**", api)
+    # logótipos dos serviços: retângulos com as proporções dos verdadeiros (que não estão no repositório). st.logos_down: o servidor falha; st.logos_hits: os pedidos
+    def logos(route):
+        if route.request.method == "OPTIONS": return route.fulfill(status=204, headers=CORS)
+        body = json.loads(route.request.post_data or "{}"); st.logos_hits.append(body)
+        if st.logos_down: return route.fulfill(status=500, headers=CORS, body="erro")
+        res = {"v": "t1", "igual": True} if body.get("v") == "t1" else {"v": "t1", "mapa": {k: {"web": "web/%s.svg" % k, "a": a} for k, a in LOGOS.items()},
+            "f": {**{"web/%s.svg" % k: logo_svg(a) for k, a in LOGOS.items()}, **{"marcas/%s.png" % k: logo_svg(2.4) for k in ("disney", "pixar", "marvel", "starwars", "natgeo")}}}
+        out = {"result": res} if body.get("authKey") else {"error": {"message": "Session does not exist", "code": 1}}
+        route.fulfill(status=200, headers={**CORS, "content-type": "application/json"}, body=json.dumps(out))
+    ctx.route("https://frameplay-logos.frameplay-casa.workers.dev/**", logos)
     ctx.route("https://api.strem.io/api/**", api)   # só para a main (ponto de comparação das provas «igual à main»); a app nova não lhe toca
 
     def cine(route):
@@ -298,4 +313,4 @@ def install(ctx, st, site_host="localhost:8099", abertura=False, perfil="p1"):
         u = route.request.url
         if u.startswith(("http://localhost", "http://127.0.0.1", "data:", "blob:")): return route.continue_()
         route.fulfill(status=204, headers=CORS, body="")
-    ctx.route(re.compile(r"^https://(?!api\.strem\.io|tmdb\.elfhosted\.com|frameplay-contas\.frameplay-casa\.workers\.dev|en\.wikipedia\.org|thumb\.wikimedia\.org|v3-cinemeta\.strem\.io|mock-streams2?\.test|fake-addon-[^/]*\.test|images\.(metahub\.space|justwatch\.com)|live\.metahub\.space).*"), other)
+    ctx.route(re.compile(r"^https://(?!api\.strem\.io|tmdb\.elfhosted\.com|frameplay-(?:contas|logos)\.frameplay-casa\.workers\.dev|en\.wikipedia\.org|thumb\.wikimedia\.org|v3-cinemeta\.strem\.io|mock-streams2?\.test|fake-addon-[^/]*\.test|images\.(metahub\.space|justwatch\.com)|live\.metahub\.space).*"), other)

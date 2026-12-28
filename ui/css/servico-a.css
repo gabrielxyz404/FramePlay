@@ -84,6 +84,7 @@ html[data-fp-svc="disney"][data-fp-marca="marvel"] .fp-svcpage .fp-ctab-body { b
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; height: 56px; padding: 0; }
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-back, html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-search { display: flex; grid-area: auto; justify-self: auto; width: 44px; height: 44px; margin: 0; border-radius: 22px; background: rgba(0, 0, 0, 0.42); color: #fff; }
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-title { grid-area: auto; height: 56px; }
+    html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-title:not(.has-logo) { line-height: 56px; }   /* sem logótipo: o nome fica ao centro dos botões */
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-vd-chips-row { padding: 0; background: var(--sb); }
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-ctabs { justify-content: safe center; gap: 6px; padding: 0 var(--vd-gut); }
     html:not([data-fp-app="mac"])[data-fp-svc] .fp-svcpage .fp-ctab { padding: 0 16px; }

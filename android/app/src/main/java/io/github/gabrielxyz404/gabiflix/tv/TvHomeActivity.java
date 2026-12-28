@@ -761,6 +761,7 @@ public class TvHomeActivity extends TvBase {
         if (builtLang != null && !builtLang.equals(Tr.lang())) { recreate(); return; }   // o perfil escolhido tem outra língua da app: a Início desenha-se de novo
         if (builtSig != null && !builtSig.equals(signature())) { recreate(); return; }   // outros serviços ou outra ordem
         if (android.os.SystemClock.elapsedRealtime() - prefetchedAt > Net.TTL_MS) prefetch();   // os catálogos recarregam-se sozinhos (a app fica dias aberta no Fire TV)
+        ServiceLogos.refresh(this, () -> { if (!isFinishing() && !isDestroyed()) for (int i = 0; i < N && i < rail.getChildCount(); i++) face((FrameLayout) rail.getChildAt(i), services.get(i), look(services.get(i).id)[0]); });
         if (sugDia != SugestoesRegra.hoje() || !sugPerfil.equals(Perfis.id() == null ? "" : Perfis.id())) loadSugestoes();   // outro dia, ou perfil escolhido agora
         rail.removeCallbacks(rotate);
         rail.postDelayed(rotate, ROTATE_MS);
@@ -846,21 +847,7 @@ public class TvHomeActivity extends TvBase {
             tile.setContentDescription(s.name);
             tile.setBackground(Ui.round(0xFF17171D, radius));
             tile.setForeground(Ui.focusRingGlow(this, Ui.duDp(this, 18), Ui.parseColor(s.color, look[0])));
-            android.graphics.Bitmap lb = ServiceLogos.bitmap(this, s.id);
-            if (lb != null) {
-                ImageView iv = new ImageView(this);
-                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                iv.setImageBitmap(lb);
-                boolean wide = ServiceLogos.aspect(lb) >= 2f;
-                iv.setPadding(Ui.du(this, 20), Ui.du(this, wide ? 16 : 9), Ui.du(this, 20), Ui.du(this, wide ? 16 : 9));
-                tile.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            } else {
-                TextView name = Ui.textPx(this, s.name, 26, true, look[0]);
-                name.setGravity(Gravity.CENTER);
-                name.setMaxLines(2);
-                name.setEllipsize(TextUtils.TruncateAt.END);
-                tile.addView(name, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            }
+            face(tile, s, look[0]);
             tile.setOnFocusChangeListener((v, has) -> {
                 float sc = has ? 1.1f : 1f;
                 v.animate().scaleX(sc).scaleY(sc).setDuration(110).start();
@@ -877,6 +864,26 @@ public class TvHomeActivity extends TvBase {
         rp.bottomMargin = Ui.du(this, 24);
         col.addView(rail, rp);
         return col;
+    }
+
+    /** o que o cartão do serviço mostra: o logótipo, ou o nome enquanto (ou se) não o há */
+    private void face(FrameLayout tile, Services.Service s, int cor) {
+        tile.removeAllViews();
+        android.graphics.Bitmap lb = ServiceLogos.bitmap(this, s.id);
+        if (lb != null) {
+            ImageView iv = new ImageView(this);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            iv.setImageBitmap(lb);
+            boolean wide = ServiceLogos.aspect(lb) >= 2f;
+            iv.setPadding(Ui.du(this, 20), Ui.du(this, wide ? 16 : 9), Ui.du(this, 20), Ui.du(this, wide ? 16 : 9));
+            tile.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        } else {
+            TextView name = Ui.textPx(this, s.name, 26, true, cor);
+            name.setGravity(Gravity.CENTER);
+            name.setMaxLines(2);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            tile.addView(name, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
     }
 
     /**
