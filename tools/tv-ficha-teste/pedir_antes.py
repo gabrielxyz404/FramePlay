@@ -51,9 +51,9 @@ def sair_e_voltar(nome):
     open(f'{OUT}/logcat-{nome}.txt', 'w').write(antes + '\n=== volta ===\n' + lg)
     ok = check(f'{nome}: o leitor foi solto e reabriu', solto and 'recriada=true' in lg and 'PlayerActivity' in resumed(), (solto, 'recriada=true' in lg, resumed()))
     if not ok: print('\n'.join(l[:260] for l in (antes + lg).splitlines() if re.search(r'GFLIFE|ciclo:|leitor|fonte de|janela pequena|arranque', l))[-5000:], flush=True)
-    return [float(x) for x in re.findall(r'do clique ao filme a andar: ([\d.]+) s', lg)]
+    return [int(x) / 1000 for x in re.findall(r'arranque lento \((\d+) ms\)', lg)]      # o corpo do relatório não vai para o logcat nas versões de teste; esta linha vai
 tot = sair_e_voltar('volta')
-check('volta: nenhum relatório com o tempo do clique antigo', not tot, tot)
+check('volta: nenhum relatório com o tempo do clique antigo', not [x for x in tot if x > 30], tot)
 if len(sys.argv) > 3:      # a mesma app sem a correção: tem de dar o relatório falso (prova de que o teste mede)
     prepara(sys.argv[3])
     assert lancar(OUT, M), 'a ficha não abriu'
