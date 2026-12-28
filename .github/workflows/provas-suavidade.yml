@@ -1,0 +1,39 @@
+name: Provas da suavidade (não publica nada)
+on:
+  push:
+    branches: ['claude/project-thread-o4ndsq']
+permissions:
+  contents: read
+concurrency: { group: 'suavidade-${{ github.sha }}', cancel-in-progress: true }
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env: { FRAMEPLAY_ABIS: 'x86,x86_64', FRAMEPLAY_BENCH: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: novo }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: base }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          set -o pipefail; mkdir apks
+          gradle -p novo/android testReleaseUnitTest assembleRelease --no-daemon -q 2>&1 | tail -30; cp novo/android/app/build/outputs/apk/release/app-release.apk apks/novo.apk
+          gradle -p base/android assembleRelease --no-daemon -q 2>&1 | tail -30; cp base/android/app/build/outputs/apk/release/app-release.apk apks/base.apk
+          pip -q install pillow numpy
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          ram-size: 1536M
+          heap-size: 256M
+          cores: 2
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash novo/tools/suavidade-tv.sh
