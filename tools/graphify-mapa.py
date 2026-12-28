@@ -25,7 +25,7 @@ import re
 import subprocess
 import sys
 
-REPO = os.environ.get("GRAPHIFY_FP_REPO", "gabrielxyz404/GABIFLIX")
+REPO = os.environ.get("GRAPHIFY_FP_REPO", "gabrielxyz404/FramePlay")
 BRANCH = "graphify-mapa"
 CACHE = os.path.expanduser(os.environ.get("GRAPHIFY_FP_DIR", "~/.cache/graphify-fp"))
 GRAPH = os.path.join(CACHE, "graph.json")
