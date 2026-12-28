@@ -40,18 +40,18 @@
         var top = el('header', 'fp-ini-top'); top.setAttribute('data-fp', 'ini-top');
         var menuBtn = el('button', 'fp-ini-round fp-ini-menubtn'); menuBtn.type = 'button'; menuBtn.setAttribute('aria-label', FP.t('Menu')); menuBtn.setAttribute('aria-haspopup', 'menu'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.appendChild(FP.svg(FP.ICON.menu, 20, false, 1.8));
         var menuPop = el('div', 'fp-menu'); menuPop.hidden = true; menuPop.setAttribute('role', 'menu');
-        function closeMenu() { menuPop.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.classList.remove('is-open'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', onKey, true); }
+        function closeMenu() { FP.menuFecha(menuPop); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.classList.remove('is-open'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', onKey, true); }
         function away(e) { if (!menuPop.contains(e.target) && !menuBtn.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeMenu(); } }
         function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); try { menuBtn.focus(); } catch (er) {} } }
         menuBtn.addEventListener('click', function (e) {
-            if (!menuPop.hidden) { closeMenu(); return; }
-            FP.menuV(menuPop, closeMenu); menuPop.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.classList.add('is-open');
+            if (FP.menuAberto(menuPop)) { closeMenu(); return; }
+            FP.menuV(menuPop, closeMenu); FP.menuAbre(menuPop); menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.classList.add('is-open');
             document.addEventListener('click', away, true); document.addEventListener('keydown', onKey, true);
             if (e.detail === 0) { var f = menuPop.querySelector('[role=menuitem]'); if (f) f.focus(); }
         });
         w.addEventListener('hashchange', closeMenu);
         var prevClose = FP.closeMenu;   // o Voltar da app fecha primeiro o menu aberto
-        FP.closeMenu = function () { if (!menuPop.hidden) { closeMenu(); return true; } return prevClose ? prevClose() : false; };
+        FP.closeMenu = function () { if (FP.menuAberto(menuPop)) { closeMenu(); return true; } return prevClose ? prevClose() : false; };
         later(function () { closeMenu(); w.removeEventListener('hashchange', closeMenu); FP.closeMenu = prevClose; });
         var lg = logo(); lg.addEventListener('click', function () { try { w.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { w.scrollTo(0, 0); } });
         if (mac) {   // Mac: nome à esquerda, campo de pesquisa ao centro e menu à direita; o DOM segue a ordem visual (o Tab vai da esquerda para a direita)
@@ -272,11 +272,11 @@
             var sl = slides[i];
             if (!sl.p) sl.p = titulo(i).then(function (m) {
                 if (pts[i]) { if (!m) pts[i].hidden = true; else { var lb = FP.t('Destaque {i} de {n}: {s}', { i: i + 1, n: N, s: sl.s.name || FP.nm(m) }); pts[i].setAttribute('aria-label', lb); pts[i].setAttribute('data-label', lb); } }
-                if (!m || !src(m)) return null;
+                if (!m || !src(m)) { sl.m = null; return null; }
                 return new Promise(function (res) {
                     var im = new Image(), done = false; im.className = 'fp-ini-bg'; im.alt = ''; im.draggable = false; im.decoding = 'async'; if (hiPri) { hiPri = false; im.setAttribute('fetchpriority', 'high'); }   // a primeira imagem tem prioridade; este mesmo elemento é o que fica no destaque (um só pedido por imagem)
                     sl.im = im;
-                    function fin(ok) { if (!done) { done = true; res(ok === false ? null : m); } }
+                    function fin(ok) { if (!done) { done = true; sl.m = ok === false ? null : m; res(ok === false ? null : m); } }
                     /* i === 0: o primeiro destaque do próximo arranque; o index.html pede já a imagem (preload) */ im.onload = function () { if (i === 0 && im.currentSrc === shown(m)) FP.ls.set('fp.hero0', shown(m)); fin(true); }; im.onerror = function () { if (im.src !== src(m) && src(m)) { im.src = src(m); marca(im, m); } else fin(false); }; setTimeout(function () { fin(true); }, 4000);   // se o tamanho pedido não existir, tenta a imagem original
                     im.src = shown(m);
                 });
@@ -332,17 +332,46 @@
             sl._off = lb._off; sl._bg = bg; marca(bg, m); stage.appendChild(sl); if (bg.complete && bg.naturalWidth) sl._bake();
             return sl;
         }
-        function show(i, m) {
+        function marcaPts(i) { for (var k = 0; k < pts.length; k++) { pts[k].classList.toggle('is-on', k === i); pts[k].setAttribute('aria-current', k === i ? 'true' : 'false'); } }
+        // ja: a folha nova já está no lugar (veio com o movimento): a antiga sai logo
+        function show(i, m, ja) {
             var s = slides[i].s, old = stage.querySelector('.fp-ini-slide:not(.is-next)'), sl = slides[i].sl || build(i, m), bg = sl._bg; slides[i].sl = null;
             box.style.setProperty('--ini-svc', s.color);
             if (old && old._off) old._off();
             slides.forEach(function (o, k) { if (o.sl && k !== i) { if (o.sl._off) o.sl._off(); o.sl.remove(); o.sl = null; } });   // montados e já não precisos (a pessoa foi para outro)
-            sl.classList.remove('is-next');   // troca seca, sem fade (um fade de um destaque do tamanho do ecrã dava ~1 s de quadros lentos no Android): o novo fica por cima e o antigo sai quando a imagem nova está pintada
-            if (old) { var gone = function () { if (old.parentNode) old.remove(); }; if (bg.complete && bg.naturalWidth) requestAnimationFrame(function () { requestAnimationFrame(gone); }); else { bg.addEventListener('load', function () { requestAnimationFrame(gone); }); setTimeout(gone, 1500); } }
-            for (var k = 0; k < pts.length; k++) { pts[k].classList.toggle('is-on', k === i); pts[k].setAttribute('aria-current', k === i ? 'true' : 'false'); }
+            sl.classList.remove('is-next', 'is-lado'); sl.style.transform = '';   // troca seca, sem fade (um fade de um destaque do tamanho do ecrã dava ~1 s de quadros lentos no Android): o novo fica por cima e o antigo sai quando a imagem nova está pintada
+            if (old && (ja || old === sl)) { if (old !== sl) old.remove(); }
+            else if (old) { if (mac && sl.animate && !reduced() && document.documentElement.getAttribute('data-fp-form') !== 'tablet') { sl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); setTimeout(function () { old.remove(); }, 440); }   // Mac, Windows e navegador: o novo aparece por cima do antigo
+            else { var gone = function () { if (old.parentNode) old.remove(); }; if (bg.complete && bg.naturalWidth) requestAnimationFrame(function () { requestAnimationFrame(gone); }); else { bg.addEventListener('load', function () { requestAnimationFrame(gone); }); setTimeout(gone, 1500); } } }
+            marcaPts(i);
             if (first) { first = false; }
             if (!box._ro && w.ResizeObserver) { var rw = 0; box._ro = new ResizeObserver(function () { var t = box.offsetWidth * 10000 + box.offsetHeight; if (t !== rw) { rw = t; [].forEach.call(stage.querySelectorAll('.fp-ini-slide'), function (c) { if (c._bake) c._bake(); }); } }); box._ro.observe(box); }   // a janela mudou de tamanho: o vidro refaz-se uma vez
         }
+        function assenta(j, m, dir, ja) {
+            var my = busy; idx = j; box.classList.remove('is-loading'); show(j, m, ja);
+            var nx = (j + (dir || 1) + N) % N;   // prepara já o seguinte, fora do quadro da troca
+            load(nx).then(function (m2) {
+                setTimeout(function () { if (my === busy && m2 && alive_() && !slides[nx].sl && idx !== nx) slides[nx].sl = build(nx, m2); }, 300);
+                if (tocavel()) setTimeout(function () { if (my === busy && alive_()) load((j - (dir || 1) + N) % N); }, 1200);   // e o do outro lado, para o dedo poder ir para os dois
+            });
+        }
+        // o destaque segue o dedo (js/deslize.js): só no telemóvel e no tablet
+        function tocavel() { return !(canHover && canHover.matches) && !document.documentElement.matches('[data-fp-app="mac"]:not([data-fp-form="tablet"])'); }
+        function viz(dir) { for (var k = 1; k < N; k++) { var j = (idx + dir * k + k * N) % N; if (slides[j].m === null) continue; return slides[j].m ? j : -1; } return -1; }
+        function lado(j) {
+            var o = slides[j], im = o.im; if (j < 0 || !o.m || (im && !(im.complete && im.naturalWidth))) return null;
+            if (!o.sl) o.sl = build(j, o.m); o.sl.style.transform = 'translate3d(200%,0,0)'; o.sl.classList.add('is-lado'); return { j: j, m: o.m, els: [o.sl] };
+        }
+        var dedo = FP.desliza(box, {
+            liga: function () { return tocavel() && idx >= 0; }, duas: function () { return slides.filter(function (o) { return o.m !== null; }).length > 2; },
+            atual: function () { return [].slice.call(stage.querySelectorAll('.fp-ini-slide:not(.is-next)')).slice(-1); },
+            vizinha: function (dir) { var j = viz(dir); return j < 0 ? null : lado(j); },
+            desmonta: function (v) { v.els[0].classList.remove('is-lado'); v.els[0].style.transform = ''; },
+            comeca: function () { busy++; clearTimeout(timer); timer = 0; swiped = Date.now(); },
+            troca: function (v, dir) { busy++; v.sentido = dir; marcaPts(v.j); },
+            fim: function (v) { swiped = 0; assenta(v.j, v.m, v.sentido, true); if (!timer) restart(); },
+            parada: function () { if (!timer) arm(); }, falta: function (dir) { go(idx + dir, dir, true); }
+        });
         function go(i, dir, user) {
             var tries = 0, my = ++busy;
             if (user) restart();
@@ -355,9 +384,9 @@
                         else { box.classList.remove('is-loading'); box.classList.add('is-empty'); stage.replaceChildren(emptyHero()); }
                         return;
                     }
-                    idx = j; box.classList.remove('is-loading'); show(j, m);
-                    var nx = (j + (dir || 1) + N) % N;   // prepara já o seguinte, fora do quadro da troca
-                    load(nx).then(function (m2) { setTimeout(function () { if (my === busy && m2 && alive_() && !slides[nx].sl && idx !== nx) slides[nx].sl = build(nx, m2); }, 300); });
+                    var v = tocavel() && idx >= 0 && j !== idx && (j === viz(dir || 1)) && lado(j);   // telemóvel e tablet: desliza, como com o dedo
+                    if (v && dedo.passa(dir || 1, v)) return;
+                    assenta(j, m, dir, false);
                 });
             })(i);
         }
@@ -381,7 +410,7 @@
         }
         function restart() { steps = 0; arm(); }
         var diaIni = FP.today(), aoAlto = w.innerHeight > w.innerWidth * 1.1;
-        function refaz() { slides.forEach(function (o, k) { if (o.sl) { if (o.sl._off) o.sl._off(); o.sl.remove(); } o.sl = o.p = o.im = null; o.s = SUG; if (pts[k]) pts[k].hidden = false; }); go(Math.max(0, idx), 1, true); }
+        function refaz() { dedo.para(); slides.forEach(function (o, k) { if (o.sl) { if (o.sl._off) o.sl._off(); o.sl.remove(); } o.sl = o.p = o.im = null; o.m = undefined; o.s = SUG; if (pts[k]) pts[k].hidden = false; }); go(Math.max(0, idx), 1, true); }
         // o tablet rodou: ao alto é o cartaz, deitado é a foto larga
         var onGira = function () { var a = w.innerHeight > w.innerWidth * 1.1; if (a !== aoAlto) { aoAlto = a; if (w.innerWidth > 700 || w.innerHeight > 700) refaz(); } };
         w.addEventListener('resize', onGira);
@@ -402,15 +431,15 @@
         box.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; down = true; touching = true; sx = e.clientX; sy = e.clientY; }, { passive: true });
         var lift = function () { touching = false; };
         box.addEventListener('pointerup', lift, { passive: true });
-        box.addEventListener('pointerup', function (e) {
-            if (!down) return; down = false;
+        box.addEventListener('pointerup', function (e) {   // caneta ou ecrã tátil num computador: sem folha que siga o dedo, troca ao largar
+            if (!down) return; down = false; if (tocavel() && e.pointerType === 'touch') return;
             var dx = e.clientX - sx, dy = e.clientY - sy;
             if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = Date.now(); go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true); }
         }, { passive: true });
         box.addEventListener('pointercancel', function () { down = false; touching = false; }, { passive: true });
         box.addEventListener('click', function (e) { if (Date.now() - swiped < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
         go(0, 1, false); restart();
-        box._stop = function () { stopped = true; clearTimeout(timer); timer = 0; steps = N; if (later_rm) later_rm(); document.removeEventListener('visibilitychange', onVis); w.removeEventListener('resize', onGira); if (heroIO) heroIO.disconnect(); if (box._ro) box._ro.disconnect(); busy++; slides.forEach(function (o) { if (o.sl && o.sl._off) o.sl._off(); }); var cur = stage.querySelector('.fp-ini-slide:not(.is-next)'); if (cur && cur._off) cur._off(); };
+        box._stop = function () { stopped = true; dedo.para(); clearTimeout(timer); timer = 0; steps = N; if (later_rm) later_rm(); document.removeEventListener('visibilitychange', onVis); w.removeEventListener('resize', onGira); if (heroIO) heroIO.disconnect(); if (box._ro) box._ro.disconnect(); busy++; slides.forEach(function (o) { if (o.sl && o.sl._off) o.sl._off(); }); var cur = stage.querySelector('.fp-ini-slide:not(.is-next)'); if (cur && cur._off) cur._off(); };
         return box;
     }
 })(window);

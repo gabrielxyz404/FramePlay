@@ -979,7 +979,7 @@ html[data-fp-app="mac"] .fp-svcpage .fp-top10-item { overflow: visible; }
     html:not([data-fp-app="mac"]) .fp-svcpage .fp-ctab {
         flex: none; display: flex; align-items: center; justify-content: center; position: relative; height: 44px; min-width: 44px; padding: 0 18px; box-sizing: border-box; overflow: hidden;
         border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 22px; background: transparent; color: #fff; font: 600 15px/1 Inter, PlusJakartaSans, system-ui, sans-serif; white-space: nowrap;
-        transition: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, color 0.2s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
     html:not([data-fp-app="mac"]) .fp-svcpage .fp-ctab:hover { color: #fff; }
     html:not([data-fp-app="mac"]) .fp-svcpage .fp-ctab.is-active, html:not([data-fp-app="mac"]) .fp-svcpage .fp-ctab.is-active:hover { background: #fff; border-color: #fff; color: #14141C; font-weight: 600; }

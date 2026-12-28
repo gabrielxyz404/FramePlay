@@ -293,10 +293,10 @@
     }
     // o destaque roda de 8 em 8 s, só enquanto se vê e sem ninguém a mexer nele; no telemóvel também se desliza com o dedo. A troca espera pela imagem nova: a antiga fica por baixo até lá
     function rodaHero(hero, list, ctx) {
-        var i = 0, timer = 0, visto = true, toque = null, pedido = 0, prontas = {}, feitas = {}, anda = null, calmo = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var i = 0, timer = 0, visto = true, pedido = 0, prontas = {}, feitas = {}, calmo = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function parado() {
             var ae = document.activeElement;
-            return document.hidden || !visto || toque || !!hero.querySelector('.fp-hero-actions:hover') && w.matchMedia('(hover: hover)').matches || (ae && hero.contains(ae) && ae.matches(':focus-visible'));
+            return document.hidden || !visto || larg0 || dedo.toca() || !!hero.querySelector('.fp-hero-actions:hover') && w.matchMedia('(hover: hover)').matches || (ae && hero.contains(ae) && ae.matches(':focus-visible'));
         }
         function arma() { clearTimeout(timer); if (!calmo && ctx.alive()) timer = setTimeout(function () { if (parado()) arma(); else vai(i + 1); }, 8000); }
         // cada foto transfere-se e descodifica-se uma só vez, e é esse mesmo elemento que vai para o ecrã: assim o nome e a foto mudam no mesmo instante
@@ -309,35 +309,35 @@
         }
         // as vizinhas (a seguinte e a anterior) ficam prontas antes de alguém deslizar
         function prepara() { if (!ctx.alive() || list.length < 2) return; var nada = function () {}; foto(list[(i + 1) % list.length]).then(function () { if (ctx.alive()) foto(list[(i - 1 + list.length) % list.length]).catch(nada); }, nada); }
-        // telemóvel: a foto e o nome de cada título andam sempre juntos, como uma folha; ao deslizar seguem o dedo, e a troca sozinha faz o mesmo movimento
+        // telemóvel: a foto e o nome de cada título andam sempre juntos, como uma folha que segue o dedo (js/deslize.js); a troca sozinha faz o mesmo movimento
+        var nomes = {};
         function folha() { return [].slice.call(hero.querySelectorAll('.fp-hero-bg, .fp-hero-inner')).filter(function (e) { return !e._lado; }); }
-        function poe(els, x) { els.forEach(function (e) { e.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; }); }
-        function monta(n, dir) {
-            var im = feitas[list[n].id], tmp = el('div'); if (!im) return null;
-            fillHero(tmp, list[n], ctx, '', im); im.style.transition = 'none';
-            var els = [im, tmp.querySelector('.fp-hero-inner')]; hero.classList.add('is-troca');
-            els.forEach(function (e) { e._lado = 1; }); poe(els, dir * hero.offsetWidth); els.forEach(function (e) { hero.appendChild(e); });
-            return { n: n, dir: dir, els: els };
+        function monta(n) {
+            var m = list[n], im = feitas[m.id], tmp, els; if (!im) return null;
+            if (!nomes[m.id]) { tmp = el('div'); fillHero(tmp, m, ctx, '', im); nomes[m.id] = tmp.querySelector('.fp-hero-inner'); }
+            im.style.transition = 'none'; im.classList.remove('is-velha'); im.classList.add('is-ready');
+            els = [im, nomes[m.id]]; hero.classList.add('is-troca'); els.forEach(function (e) { e._lado = 1; e.style.transform = 'translate3d(200%,0,0)'; hero.appendChild(e); });
+            return { n: n, els: els };
         }
-        function desmonta(v) { if (v) v.els.forEach(function (e) { e._lado = 0; e.remove(); }); }
-        function leva(els, de, para, ms) { poe(els, para); if (!calmo && els[0].animate) els.forEach(function (e) { e.animate([{ transform: 'translate3d(' + de + 'px,0,0)' }, { transform: 'translate3d(' + para + 'px,0,0)' }], { duration: ms, easing: 'cubic-bezier(0.22, 0.7, 0.2, 1)' }); }); }
-        // acaba já o movimento que estiver a meio (alguém voltou a tocar)
-        function acaba() { if (anda) { var f = anda; anda = null; clearTimeout(f.t); f.fim(); } }
-        function passa(n, dir, dx, v) {
-            acaba(); v = v || monta(n, dir); if (!v) return;
-            var W = hero.offsetWidth, sai = folha(), ms = calmo ? 0 : Math.max(160, 340 * (1 - Math.abs(dx) / W)); i = n;
-            sai.forEach(function (e) { if (e.classList.contains('fp-hero-bg')) e.classList.add('is-velha'); });
-            leva(sai, dx, -dir * W, ms); leva(v.els, dir * W + dx, 0, ms);
-            anda = { fim: function () { sai.forEach(function (e) { e.remove(); e.style.transform = ''; }); v.els.forEach(function (e) { e._lado = 0; }); arma(); prepara(); } };
-            anda.t = setTimeout(acaba, ms + 20);
-        }
+        function tira(els) { els.forEach(function (e) { e._lado = 0; e.remove(); e.style.transform = ''; }); }
+        var dedo = FP.desliza(hero, {
+            liga: function () { return flatUi() && list.length > 1; }, duas: function () { return list.length > 2; }, atual: folha,
+            vizinha: function (dir) { return monta((i + dir + list.length) % list.length); },
+            desmonta: function (v) { tira(v.els); },
+            comeca: function () { pedido++; clearTimeout(timer); },
+            troca: function (v) {
+                pedido++; clearTimeout(timer); i = v.n;
+                folha().forEach(function (e) { e._lado = 1; if (e.classList.contains('fp-hero-bg')) e.classList.add('is-velha'); }); v.els.forEach(function (e) { e._lado = 0; });
+            },
+            fim: function (v, sai) { tira(sai); arma(); prepara(); }, parada: function () { arma(); }, falta: function (dir) { vai(i + dir, dir); }
+        });
         function vai(n, sentido) {
             if (!ctx.alive()) return;
             var eu = ++pedido, m, limite; n = (n + list.length) % list.length; m = list[n];
             limite = setTimeout(function () { if (eu === pedido) { pedido++; arma(); } }, 6000);
             foto(m).then(function (im) {
                 clearTimeout(limite); if (eu !== pedido || !ctx.alive() || !hero.isConnected) return;
-                if (flatUi()) { if (n === i) arma(); else passa(n, sentido || 1, 0); return; }
+                if (flatUi()) { if (n === i || !dedo.passa(sentido || 1, monta(n))) arma(); return; }
                 var velha = hero.querySelector('.fp-hero-bg:not(.is-velha)'); i = n; if (velha === im) { arma(); return; }
                 fillHero(hero, m, ctx, '', im);
                 if (velha) { velha.classList.add('is-ready', 'is-velha'); hero.insertBefore(velha, hero.firstChild); setTimeout(function () { if (velha.classList.contains('is-velha')) velha.remove(); }, 700); }
@@ -347,32 +347,17 @@
                 if (eu === pedido && list.length > 1) arma();
             });
         }
-        var lado = null;   // a folha vizinha, montada enquanto o dedo desliza
-        function larga(fica) {
-            var t = toque; toque = null; if (!t || !t.anda) return null;
-            if (fica) { var v = lado; lado = null; leva(folha(), t.dx, 0, 220); if (v) { leva(v.els, v.dir * hero.offsetWidth + t.dx, v.dir * hero.offsetWidth, 220); setTimeout(function () { desmonta(v); }, 230); } arma(); }
-            return t;
-        }
-        hero.addEventListener('touchstart', function (e) { acaba(); toque = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, h: Date.now() } : null; }, { passive: true });
-        hero.addEventListener('touchmove', function (e) {
-            var t = toque, c = e.touches[0]; if (!t || !c || !flatUi() || list.length < 2) return;
-            var dx = c.clientX - t.x, dy = c.clientY - t.y;
-            if (!t.anda) { if (Math.abs(dx) < 8 || Math.abs(dx) < 1.3 * Math.abs(dy)) return; t.anda = true; pedido++; clearTimeout(timer); }
-            var dir = dx < 0 ? 1 : -1, W = hero.offsetWidth;
-            if (!lado || lado.dir !== dir) { desmonta(lado); lado = monta((i + dir + list.length) % list.length, dir); }
-            t.dx = lado ? dx : dx * 0.25;   // a foto do lado ainda não chegou: a folha só cede um pouco
-            poe(folha(), t.dx); if (lado) poe(lado.els, dir * W + t.dx);
-        }, { passive: true });
+        // tablet: o gesto troca de título (as fotos cruzam-se no lugar)
+        var larg0 = null;
+        hero.addEventListener('touchstart', function (e) { var c = e.touches[0]; larg0 = !flatUi() && e.touches.length === 1 ? { x: c.clientX, y: c.clientY, h: Date.now() } : null; }, { passive: true });
         hero.addEventListener('touchend', function (e) {
-            var t = toque, c = e.changedTouches[0]; if (!t || !c) { toque = null; return; }
-            var dx = c.clientX - t.x, dy = c.clientY - t.y, dir = dx < 0 ? 1 : -1, W = hero.offsetWidth, forte = Math.abs(dx) > W * 0.22 || (Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t.h) > 0.35);
-            if (!(forte && Math.abs(dx) > 1.3 * Math.abs(dy)) || list.length < 2) { larga(true); toque = null; return; }
-            clearTimeout(timer); var v = lado && lado.dir === dir ? lado : null, n = (i + dir + list.length) % list.length;
-            if (v) { toque = null; lado = null; pedido++; passa(n, dir, t.dx, v); } else { larga(true); toque = null; vai(n, dir); }
+            var t = larg0, c = e.changedTouches[0]; larg0 = null; if (!t || !c || list.length < 2) return;
+            var dx = c.clientX - t.x, dir = dx < 0 ? 1 : -1;
+            if (Math.abs(dx) > 1.3 * Math.abs(c.clientY - t.y) && (Math.abs(dx) > hero.offsetWidth * 0.22 || (Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t.h) > 0.35))) { clearTimeout(timer); vai(i + dir, dir); }
         }, { passive: true });
-        hero.addEventListener('touchcancel', function () { larga(true); toque = null; }, { passive: true });
+        hero.addEventListener('touchcancel', function () { larg0 = null; }, { passive: true });
         if ('IntersectionObserver' in w) { var io = new IntersectionObserver(function (es) { visto = es[es.length - 1].isIntersecting; }, { threshold: 0.35 }); io.observe(hero); ctx.cleanups.push(function () { io.disconnect(); }); }
-        ctx.cleanups.push(function () { clearTimeout(timer); });
+        ctx.cleanups.push(function () { clearTimeout(timer); dedo.para(); clearTimeout(timer); });
         arma();
         var primeira = hero.querySelector('.fp-hero-bg');   // só depois de a primeira foto estar no ecrã, para não lhe tirar rede
         if (primeira && !primeira.complete) { primeira.addEventListener('load', prepara, { once: true }); primeira.addEventListener('error', prepara, { once: true }); } else prepara();
@@ -528,11 +513,7 @@
                 scrim = el('div', 'fp-genre-scrim'); document.body.appendChild(scrim);
                 var handle = el('div', 'fp-genre-handle'); pop.appendChild(handle);
                 pop.appendChild(el('div', 'fp-genre-head', FP.t('Género')));
-                var y0 = null;   // arrastar o puxador para baixo fecha a folha
-                pop.addEventListener('pointerdown', function (e) { if (e.target.closest('.fp-genre-handle,.fp-genre-head')) y0 = e.clientY; });
-                pop.addEventListener('pointermove', function (e) { if (y0 != null && e.clientY - y0 > 0) pop.style.transform = 'translateY(' + (e.clientY - y0) + 'px)'; });
-                var end = function (e) { if (y0 == null) return; var d = e.clientY - y0; y0 = null; pop.style.transform = ''; if (d > 70) close(true); };
-                pop.addEventListener('pointerup', end); pop.addEventListener('pointercancel', end);
+                FP.puxa(pop, '.fp-genre-handle,.fp-genre-head', function () { close(true); });
             }
             var box = el('div', 'fp-genre-list'); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', FP.t('Género'));
             [{ i: null, name: FP.t(sec.title), n: list.length }].concat(opts).forEach(function (o, k) {

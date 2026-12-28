@@ -1,0 +1,27 @@
+/* Resposta ao toque e ao clique, igual em toda a app, e as entradas e saídas do menu.
+   :where() não pesa nada: quem já tem a sua resposta desenhada fica com ela; isto é só para o que não tinha nenhuma (ou mudava de repente). */
+:where(button, a[href], [role="button"], [role="tab"], [role="menuitem"]) { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease; }
+/* na ficha só se anima o que não obriga a pintar de novo; nas outras páginas as cores também passam devagar */
+:where(html:not([data-fp-route="detail"]) :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"])) { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease; }
+:where(button, [role="button"], [role="menuitem"]):where(:active:not(:disabled, [aria-disabled="true"])) { transform: scale(0.97); opacity: 0.82; }
+.fp-tab:active > * { transform: scale(0.92); opacity: 0.8; }
+.fp-tab > * { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease; }
+/* folhas que o dedo leva */
+.fp-ini-stage { overflow: hidden; }
+.fp-ini-slide.is-next.is-lado { visibility: visible; will-change: transform; }
+.fp-genre-handle, .fp-genre-head, .fp-mv-handle, .fp-mv-a-head { touch-action: none; }
+/* o menu também sai com movimento */
+.fp-menu.is-closing { pointer-events: none; animation: fp-menu-sai 0.16s ease-in both; }
+@keyframes fp-menu-sai { to { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@media (max-width: 700px) {
+    .fp-menu.fp-mv-a { animation-name: fp-menu-sobe; }
+    .fp-menu.fp-mv-a.is-closing { animation: fp-menu-desce 0.17s ease-in both; }
+}
+@keyframes fp-menu-sobe { from { opacity: 0; transform: translateY(100%); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes fp-menu-desce { to { opacity: 0; transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { :where(button, a[href], [role="button"], [role="tab"], [role="menuitem"]), :where(html:not([data-fp-route="detail"]) :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"])), .fp-tab > * { transition: none; } .fp-menu.fp-mv-a, .fp-menu.is-closing { animation: none; } }
+/* os que tinham a transição desligada por uma regra própria */
+.fp-svcpage .fp-ctab, .fp-vd-search, .fp-vd-back, .fp-pf-card, .fp-pf-link { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, color 0.2s ease, opacity 0.15s ease; }
+.fp-svcpage .fp-ctab:active, .fp-vd-search:active, .fp-pf-link:active { transform: scale(0.96); }
+.fp-pf-card:active { opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .fp-svcpage .fp-ctab, .fp-vd-search, .fp-vd-back, .fp-pf-card, .fp-pf-link { transition: none; } }

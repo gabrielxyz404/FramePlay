@@ -50,11 +50,6 @@
             var b = el('button', 'fp-mv-a-logout', FP.t('Iniciar sessão')); b.type = 'button'; b.setAttribute('data-fp', 'logout'); b.setAttribute('role', 'menuitem');
             b.addEventListener('click', function () { close(); FP.router.go('#/login'); }); pop.appendChild(b);
         }
-        // arrastar o puxador para baixo fecha a folha (telemóvel)
-        var y0 = null;
-        pop.addEventListener('pointerdown', function (e) { if (e.target.closest('.fp-mv-handle,.fp-mv-a-head')) y0 = e.clientY; });
-        pop.addEventListener('pointermove', function (e) { if (y0 != null && e.clientY - y0 > 0) pop.style.transform = 'translateY(' + (e.clientY - y0) + 'px)'; });
-        var end = function (e) { if (y0 == null) return; var d = e.clientY - y0; y0 = null; if (d > 80) close(); pop.style.transform = ''; };
-        pop.addEventListener('pointerup', end); pop.addEventListener('pointercancel', end);
+        if (!pop._puxa) { pop._puxa = 1; FP.puxa(pop, 'html:not([data-fp-app="mac"]) .fp-mv-handle, .fp-mv-a-head', function () { FP.menuFecha(pop, true); close(); }); }   // puxar para baixo fecha a folha (telemóvel)
     };
 })(window);

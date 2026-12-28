@@ -48,6 +48,8 @@
         cur = view;
         mount.replaceChildren(view.el);
         FP.shell(view.route || name || 'home', FP.api.signedIn());
+        // a página nova entra com um desvanecer curto (a ficha já tem o dela); a primeira de todas aparece logo
+        if (lastKey && name !== 'detail' && view.el.animate && !FP.calmo()) view.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
         lastKey = key;
         var y = scrolls[key] || 0;
         w.scrollTo(0, y);
