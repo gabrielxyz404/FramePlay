@@ -92,6 +92,6 @@ jobs:
             echo "Nada mudou."
           else
             git commit -m "Atualiza catálogos ($(date -u +%Y-%m-%d))"
-            git pull --rebase origin main
+            [ "$GITHUB_REF_NAME" != main ] || git pull --rebase origin main   # corrido à mão noutro ramo: guarda-se nele, sem o misturar com a main
             git push
           fi

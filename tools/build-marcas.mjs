@@ -180,15 +180,13 @@ async function main() {
         console.log(`${marca}: ${nw} da Wikipédia + ${ids.size - nw} da Wikidata`);
         const svc = M.svc || 'disney', daqui = new Set((extra.ids && extra.ids[marca]) || []), base0 = M.sozinha ? [] : (await json(`data/${svc}-${marca}.json`, { metas: [] })).metas, ja0 = new Set(base0.map(m => m.id));
         const base = base0.concat([...casa.values()].filter(m => daqui.has(m.id) && !ja0.has(m.id))), tem = new Set(base.map(m => m.id)), novos = [], sem = [];
-        for (const [id, f] of ids) {
-            if (tem.has(id) || (fora[marca] || []).some(x => x.toLowerCase() === f.nome.toLowerCase())) continue;
-            const nosso = casa.get(id);
-            let c = cache.t[id];
-            // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa)
-            const dias = c ? (Date.parse(hoje) - Date.parse(c.d)) / 864e5 : 1e9;
-            if (!c || dias >= (c.m ? 45 : 14) + Number(id.slice(-1))) {
-                try { c = cache.t[id] = { d: hoje, m: await noJustWatch(id, f) || await noCinemeta(id, f) }; } catch (e) { console.warn('  JustWatch', id, e.message.slice(0, 80)); if (!c) continue; }
-            }
+        const pede = [...ids].filter(([id, f]) => !tem.has(id) && !(fora[marca] || []).some(x => x.toLowerCase() === f.nome.toLowerCase()));
+        // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa). Três pedidos de cada vez
+        const velhos = pede.filter(([id]) => { const c = cache.t[id], dias = c ? (Date.parse(hoje) - Date.parse(c.d)) / 864e5 : 1e9; return !c || dias >= (c.m ? 45 : 14) + Number(id.slice(-1)); });
+        await Promise.all([0, 1, 2].map(async () => { for (let p; (p = velhos.shift());) try { cache.t[p[0]] = { d: hoje, m: await noJustWatch(...p) || await noCinemeta(...p) }; } catch (e) { console.warn('  JustWatch', p[0], e.message.slice(0, 80)); } }));
+        for (const [id, f] of pede) {
+            const nosso = casa.get(id), c = cache.t[id];
+            if (!c) continue;
             const nomes = [f.nome, c.m && c.m._en, c.m && c.m.name].map(x => String(x || '').toLowerCase());
             if ((fora[marca] || []).some(x => nomes.includes(x.toLowerCase())) || nomes.some(x => /^untitled |xxx|parody|\bporn/.test(x)) || (c.m && c.m._cm && c.m._year >= Number(hoje.slice(0, 4)) - (c.m.type === 'movie' ? 1 : 0))) continue;   // projetos anunciados ou cancelados
             if (nosso && (!c.m || c.m._cm)) novos.push({ ...nosso, _vt: 0 });
