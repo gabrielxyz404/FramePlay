@@ -579,5 +579,19 @@
 "Russo":"Russe",
 "Várias línguas":"Plusieurs langues",
 "Sem fontes em {a}: mostram-se todas":"Aucune source en {a} : toutes sont affichées",
-"Tocar a melhor em {a}":"Lire la meilleure en {a}"
+"Tocar a melhor em {a}":"Lire la meilleure en {a}",
+"Personagens":"Personnages",
+"Tudo da DC":"Tout DC",
+"Filmes, séries e animação":"Films, séries et animation",
+"Novo Universo DC":"Nouvel univers DC",
+"Universo Estendido":"Univers étendu",
+"Trilogia O Cavaleiro das Trevas":"Trilogie The Dark Knight",
+"Outros mundos":"Autres mondes",
+"Vertigo e outras histórias":"Vertigo et autres histoires",
+"Mulher-Maravilha":"Wonder Woman",
+"Joker e Harley Quinn":"Joker et Harley Quinn",
+"Lanterna Verde":"Green Lantern",
+"Liga da Justiça":"Ligue des justiciers",
+"Titãs":"Titans",
+"Esquadrão Suicida":"Suicide Squad"
 };
