@@ -431,6 +431,8 @@ public class TvHomeActivity extends TvBase {
         if (p >= 0 && p != recPos) showRec(p, false);
     }
 
+    private static final int HERO_MS = 260;   // o destaque novo aparece por cima do antigo
+
     /** mostra o destaque `pos`: o painel e a imagem mudam juntos, quando a imagem está pronta (com a tecla segurada só o último pedido é desenhado) */
     private void showRec(int pos, boolean now) {
         recPos = pos;
@@ -449,6 +451,8 @@ public class TvHomeActivity extends TvBase {
             // no tamanho da vista (no máximo 1280 px de largura) e fora da memória do Glide: só a imagem visível fica em memória. Texto e imagem trocam no mesmo quadro.
             final ImageView front = heroFront, back = front == heroA ? heroB : heroA;
             int vw = back.getWidth(), vh = heroArtLp != null && heroArtLp.height > 0 ? heroArtLp.height : back.getHeight();   // a altura pedida (a vista pode ainda não ter sido medida de novo)
+            front.animate().cancel(); front.setAlpha(1f);   // se ainda vinha a aparecer: a de trás vai ser esvaziada para receber a nova
+            back.animate().cancel();
             if (vw <= 0) vw = getResources().getDisplayMetrics().widthPixels - Ui.du(this, RAIL_PX);
             if (vh <= 0) vh = Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f);
             int w = Math.min(vw, 1920);   // 1 para 1 com a vista: a imagem não se redimensiona a cada quadro
@@ -466,12 +470,13 @@ public class TvHomeActivity extends TvBase {
                             heroImageUrl = url;
                             recReal = true;
                             ((View) back.getParent()).setBackground(null);
-                            front.setZ(0f); back.setZ(1f); back.setVisibility(View.VISIBLE);
+                            front.setZ(0f); back.setZ(1f); back.setAlpha(0f); back.setVisibility(View.VISIBLE);
                             heroFront = back;
-                            paintPanel(f);   // painel e imagem no mesmo quadro
-                            back.post(() -> {   // a antiga sai (e liberta o bitmap) só depois de a nova estar no ecrã
+                            paintPanel(f);   // o texto troca logo (a desvanecer do nada, num aparelho lento piscava); só a imagem desvanece
+                            // a nova aparece por cima da antiga; a antiga sai (e liberta o bitmap) só no fim. Num cancelamento o fim não corre: quem cancelou trata dela
+                            back.animate().alpha(1f).setDuration(HERO_MS).withEndAction(() -> {
                                 if (front != heroFront && alive()) { front.setVisibility(View.INVISIBLE); com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).clear(front); }
-                            });
+                            }).start();
                             return false;
                         }
                     }).into(back);
