@@ -1,0 +1,947 @@
+package app.frameplay.tv;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Início da TV («Trilho»): à esquerda o logo e os serviços do perfil (pela ordem das Definições), sempre à vista; à direita a recomendação (um destaque grande com o texto
+ * direto sobre a imagem, Ver e Mais tarde; até 5, um por cada um dos primeiros serviços) e, com histórico, «Continuar a ver». Em cima, à direita, Pesquisar, Mais Tarde,
+ * Surpresa e o perfil. Sem marcas de indicação: o foco é o único sinal.
+ * Comando: esquerda no conteúdo vai ao trilho (ao último serviço); direita no trilho volta ao sítio de onde se veio.
+ * Leve para o Fire TV: nada de desfoque, nada de entradas animadas (só o foco, 110 ms), uma só imagem grande em memória (a do destaque, sem a guardar no Glide)
+ * e o destaque só roda sozinho enquanto o foco está nele (com o foco nas filas de baixo não há troca de imagem a custar quadros).
+ */
+public class TvHomeActivity extends TvBase {
+
+    private static final int BG = 0xFF07070A;
+    private static final int RED = TvTopBar.RED;   // «Play» do logo e o toque de vermelho do fundo
+    private static final int RAIL_PX = 312;   // largura do trilho (px do desenho de 1080p)
+    private int N;
+    private static final int MAX_RECS = 5;
+    private static final int RECS = MAX_RECS;   // destaques: as cinco sugestões do dia para este perfil (Sugestoes); os destaques dos serviços ficam nas páginas deles
+    private long sugDia = -1;              // de que dia e de que perfil são as que estão no ecrã
+    private String sugPerfil = "";
+
+    private Abertura abertura;   // só no arranque a frio
+    LinearLayout rail;   // pacote: TvTestHooks (o trilho dos serviços)
+    private ImageView heroA, heroB, heroFront;   // duas imagens que se alternam: a nova aparece por cima da antiga, de uma vez, quando está pronta (sem piscar, sem animar)
+    private TextView heroTag, heroTitle, heroMeta;
+    String testTitle;   // só nos testes (gfTestHeroTitle): um título comprido no destaque
+    private boolean heroCompact;   // painel compactado (com o Continuar a ver o destaque encolhe): o título fica menor também nos destaques seguintes
+    private Ui.IconBtn heroPlay, heroLater;
+    private int heroPanelW;
+    private FrameLayout.LayoutParams heroArtLp;   // a caixa da imagem do destaque: altura do destaque + a cauda que desvanece por trás dos serviços
+    private final java.util.List<View> topBtns = new java.util.ArrayList<>();
+    private View back;                    // onde o foco estava no conteúdo: é para aí que a direita volta, vindo do trilho
+    private boolean backCont;             // esse sítio era um cartão do Continuar a ver (os cartões reciclam-se: guarda-se a posição)
+    private FrameLayout.LayoutParams panelLp;
+    private View topLast;                 // o botão do topo onde o foco esteve por último
+    private int lastFocused = 0;          // serviço selecionado por último (o foco volta a ele depois do destaque)
+    private int recPos = -1;              // o destaque que está no painel
+    private boolean recReal;              // o painel mostra um título de verdade (e não o aviso de "a carregar")
+    private String heroImageUrl = "";
+    private int heroSeq;                  // número do último pedido de destaque (os antigos desistem)
+    private LinearLayout contBox;         // "Continuar a ver" (só com histórico)
+    private RecyclerView contList;
+    private PosterAdapter contAdapter;
+    private static final long ROTATE_MS = 8000;
+    private final Runnable rotate = new Runnable() {
+        @Override public void run() {
+            if (!alive()) return;
+            if (onHero()) stepRec(1, false);   // só com o foco no destaque: com o foco em baixo não há troca de imagem durante a navegação
+            rail.postDelayed(this, ROTATE_MS);
+        }
+    };
+    private final Runnable warmNext = () -> {   // a imagem do destaque seguinte vai para o disco enquanto o foco descansa no destaque (nada novo no arranque)
+        if (!alive() || !onHero()) return;
+        int n = nextRec(recPos, 1);
+        Feature f = n >= 0 ? this.features.get(n) : null;
+        if (f != null && !f.image.equals(heroImageUrl)) {
+            try { com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).downloadOnly().load(f.image).submit(); } catch (Throwable ignored) {}
+        }
+    };
+
+    private boolean onHero() {
+        View f = getCurrentFocus();
+        return f != null && (f == heroPlay || f == heroLater);
+    }
+
+    /** um título em destaque; ty: que parte da foto fica à vista (0 = o cimo), medida para as caras não ficarem cortadas */
+    private static final class Feature { String title = "", image = "", info = "", type = "movie", tag = ""; float ty = 0.1f; JSONObject meta; }
+    private final ConcurrentHashMap<Integer, Feature> features = new ConcurrentHashMap<>();
+    private final java.util.Set<String> loading = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+    /** uma nova tentativa quando as sugestões não chegaram (2, 5 e 15 s, e quando a rede volta) */
+    private final Retry heroRetry = new Retry(this::loadSugestoes);
+    /** a fila "Continuar a ver": o mesmo, quando o pedido da biblioteca falhou (a fila que está no ecrã fica como está) */
+    private final Retry contRetry = new Retry(this::loadContinue);
+
+    /** as sugestões deste perfil: pinta já as guardadas e pede as de hoje (a app fica dias aberta: ao voltar noutro dia, ou com outro perfil, são outras) */
+    private void loadSugestoes() {
+        final Context c = getApplicationContext();
+        final String p = Perfis.id() == null ? "" : Perfis.id();
+        if (!sugPerfil.equals(p)) { features.clear(); sugDia = -1; }
+        sugPerfil = p;
+        if (features.isEmpty()) putSugestoes(Sugestoes.guardadas(c, false), -1);
+        if (sugDia == SugestoesRegra.hoje() || !loading.add("sug")) return;
+        Net.async(() -> Sugestoes.hoje(c), (l, e) -> {
+            loading.remove("sug");
+            if (!alive()) return;
+            if (!p.equals(Perfis.id() == null ? "" : Perfis.id())) { loadSugestoes(); return; }   // entretanto escolheu-se outro perfil
+            if (l == null) { heroRetry.fail(); return; }
+            heroRetry.ok();
+            putSugestoes(l, SugestoesRegra.hoje());
+        });
+    }
+
+    private void putSugestoes(java.util.List<JSONObject> l, long dia) {
+        if (l == null) return;
+        Feature antes = current();
+        features.clear();
+        for (int i = 0; i < l.size() && i < RECS; i++) { Feature f = fromMeta(l.get(i)); if (f != null) features.put(i, f); }
+        sugDia = dia;
+        Feature f = current();
+        if (recPos >= 0 && f != null && antes != null && antes.image.equals(f.image) && recReal) return;   // o que está no ecrã é o mesmo
+        int n = nextRec(-1, 1);
+        if (n >= 0) showRec(n, true);
+    }
+
+    /** o destaque a partir da ficha do catálogo (só os campos de que o Início precisa); sem nome ou sem imagem larga: nada */
+    private static Feature fromMeta(JSONObject m) {
+        if (m == null || m.optString("name").isEmpty()) return null;
+        String id = m.optString("id");
+        String bg = m.optString("background", "");
+        if (bg.isEmpty() && id.startsWith("tt")) bg = "http://0.invalid/" + id + "/img";
+        if (bg.isEmpty()) return null;
+        Feature f = new Feature();
+        f.title = m.optString("name");
+        f.image = bg;
+        f.info = m.optString("releaseInfo", "");
+        f.type = "series".equals(m.optString("type")) ? "series" : "movie";
+        f.ty = Math.max(0, Math.min(100, m.optInt("ty", 10))) / 100f;
+        JSONObject p = m.optJSONObject("porque");
+        f.tag = p == null ? (m.optBoolean("novo") ? Tr.t("Para começares") : Tr.t("Escolhido para ti")) : "later".equals(p.optString("kind")) ? Tr.f("Porque guardaste %s", p.optString("name")) : Tr.f("Porque viste %s", p.optString("name"));
+        try {
+            f.meta = new JSONObject().put("id", id).put("type", f.type).put("name", f.title).put("poster", m.optString("poster", "")).put("background", bg)
+                    .put("releaseInfo", f.info);
+            if (m.has("npt")) f.meta.put("npt", m.optString("npt"));
+        } catch (Exception e) { return null; }
+        return f;
+    }
+
+    /** cores de cada serviço: {texto, fundo do cartão} (as mesmas do desenho aprovado) */
+    static int[] look(String id) {
+        switch (id) {
+            case "marca0": return new int[]{0xFFFF4D55, 0xFF2A0D10};
+            case "marca1": return new int[]{0xFF7DB4FF, 0xFF0D1A33};
+            case "prime": return new int[]{0xFF4FD1E8, 0xFF0A2329};
+            case "marca2": return new int[]{0xFFB98CFF, 0xFF1E1233};
+            case "marca8": return new int[]{0xFFF4F4F6, 0xFF202027};
+            case "marca3": return new int[]{0xFF6FA0FF, 0xFF0E1A38};
+            case "marca4": return new int[]{0xFFE3D25A, 0xFF26240C};
+            case "marca5": return new int[]{0xFFFF6B5E, 0xFF2C110E};
+            default: return new int[]{0xFFE7C07A, 0xFF2A2213};
+        }
+    }
+
+    /**
+     * O esmaecimento do destaque desenhado DENTRO do bitmap (uma vez por imagem, ao carregar): véu escuro suave à esquerda e em baixo (o texto lê-se sobre qualquer
+     * imagem, sem caixa) e uma faixa clara de sombra em cima (logo e botões). Em vez de três vistas translúcidas por cima da imagem a cada quadro, a imagem é uma só textura opaca.
+     */
+    private static final class HeroScrim extends com.bumptech.glide.load.resource.bitmap.BitmapTransformation {
+        private static final String ID = "app.frameplay.tv.HeroScrim.v6";
+        private final int rgb;   // a cor do fundo: entra na chave da cache
+        HeroScrim(int rgb) { this.rgb = rgb; }
+        @Override protected android.graphics.Bitmap transform(@NonNull com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool pool, @NonNull android.graphics.Bitmap src, int ow, int oh) {
+            android.graphics.Bitmap out = pool.get(src.getWidth(), src.getHeight(), android.graphics.Bitmap.Config.RGB_565);   // metade da memória (e da textura) de um ARGB_8888; o degradê leva dither
+            out.setHasAlpha(false);
+            android.graphics.Canvas c = new android.graphics.Canvas(out);
+            c.drawBitmap(src, 0, 0, null);
+            float w = out.getWidth(), h = out.getHeight();
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.DITHER_FLAG);
+            final int k = rgb;   // a cor do fundo, sem opacidade
+            // esquerda: começa na cor do fundo (encosta no trilho), passa por trás do texto e desaparece até ~62 % da largura
+            p.setShader(new android.graphics.LinearGradient(0, 0, w * 0.62f, 0, new int[]{0xFF << 24 | k, 0xB0 << 24 | k, 0x80 << 24 | k, 0x30 << 24 | k, k},
+                    new float[]{0f, 0.14f, 0.48f, 0.80f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w * 0.62f, h, p);
+            // baixo: a imagem desce por trás de «Os teus serviços» (FADE) e escurece devagar até à cor do fundo, sem aresta nem faixa entre os dois
+            p.setShader(new android.graphics.LinearGradient(0, h * 0.40f, 0, h, new int[]{k, 0x30 << 24 | k, 0x70 << 24 | k, 0xB8 << 24 | k, 0xE8 << 24 | k, 0xFF << 24 | k},
+                    new float[]{0f, 0.25f, 0.5f, 0.72f, 0.88f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+            c.drawRect(0, h * 0.40f, w, h, p);
+            // cima: só uma faixa fina, para o logo e os botões do topo
+            p.setShader(new android.graphics.LinearGradient(0, 0, 0, h * 0.34f, 0x8C << 24 | k, k, android.graphics.Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h * 0.34f, p);
+            return out;
+        }
+        @Override public boolean equals(Object o) { return o instanceof HeroScrim && ((HeroScrim) o).rgb == rgb; }
+        @Override public int hashCode() { return ID.hashCode() + rgb; }
+        @Override public void updateDiskCacheKey(@NonNull java.security.MessageDigest md) { md.update((ID + (rgb == 0x07070A ? "" : "." + rgb)).getBytes(java.nio.charset.Charset.forName("UTF-8"))); }
+    }
+
+    @Override
+    protected void onCreate(Bundle b) {
+        Ui.warmFonts(this);   // as fontes (Inter da página de serviço e do logo) lêem-se já, em segundo plano, enquanto a base arranca: a primeira imagem do Início não espera por elas
+        super.onCreate(b);
+        if (app.frameplay.MainActivity.duplicateLauncher(this)) { finish(); return; }   // ícone tocado com o app (e o filme) já abertos: não cobre a tarefa
+        abertura = Abertura.preparar(this, b);   // arranque a frio: lê as imagens da abertura em paralelo com a construção da Início (montar() no fim do onCreate)
+        TvTestHooks.init(this);   // só em builds de teste (GF_BENCH): site, API e biblioteca de mentira
+        getSharedPreferences("gf-tv-ui", MODE_PRIVATE).edit().remove("amoled").apply();   // o modo «fundo preto puro» saiu
+        services = HomeServices.shown(this);
+        N = services.size();
+        builtSig = signature();
+        new Thread(app.frameplay.Site::resolve).start(); // descobre já qual endereço do site responde
+        getWindow().setBackgroundDrawable(null);   // sem fundo da janela: o destaque (imagem opaca) e a parte de baixo (fundo opaco) cobrem tudo, e não se pinta o ecrã inteiro duas vezes
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setClipChildren(false);
+
+        // ---------- 1) a recomendação: imagem grande até ao topo, o texto direto sobre ela (véu dentro do bitmap) e, por cima, o logo e os botões do topo ----------
+        FrameLayout hero = new FrameLayout(this);
+        FrameLayout artBox = new FrameLayout(this);   // as duas imagens ficam juntas aqui: o Z delas só ordena dentro desta caixa (o painel e o topo ficam sempre por cima)
+        heroA = new ImageView(this);
+        heroB = new ImageView(this);
+        for (ImageView iv : new ImageView[]{heroA, heroB}) {
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            iv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            artBox.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        artBox.setBackgroundColor(BG);   // só até chegar a primeira imagem (depois sai: a imagem é opaca e cobre tudo)
+        // a imagem fica FORA do destaque, por trás da página inteira: tem a altura do destaque + FADE, e desce por trás de «Os teus serviços» a desvanecer (o véu de baixo leva-a ao fundo)
+        final int fade = Ui.du(this, 170);
+        final FrameLayout.LayoutParams artLp = heroArtLp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f) + fade, Gravity.TOP);
+        heroB.setVisibility(View.INVISIBLE);
+        heroFront = heroA;
+        // sem vistas de véu por cima da imagem: o esmaecimento (esquerda, baixo, cima) vem desenhado dentro do próprio bitmap do destaque (HeroScrim), uma vez por imagem
+
+        final int sx = Ui.safeX(this), sy = Ui.safeY(this);
+        final int gutter = Ui.du(this, 32);   // entre o trilho e o conteúdo
+        // topo do conteúdo: só botões com nome, à direita, dentro da zona segura (o logo está no trilho)
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        top.setPadding(gutter, sy, sx - Ui.du(this, 22), Ui.du(this, 6));
+        top.setClipChildren(false);
+        top.setClipToPadding(false);
+        JSONObject who = Perfis.current();
+        String[][] defs = {{"search", Tr.t("Pesquisar")}, {"later", Tr.t("Mais Tarde")}, {"shuffle", Tr.t("Surpresa")},
+                {"account", who != null ? who.optString("name") : Conta.loggedIn(this) ? Tr.t("Perfil") : Tr.t("Entrar")}};
+        Runnable[] runs = {
+                () -> startActivity(new Intent(this, TvSearchActivity.class)),
+                () -> startActivity(new Intent(this, TvSearchActivity.class).putExtra("library", true)),
+                () -> startActivity(new Intent(this, TvSurpresaActivity.class)),
+                this::onAccount};
+        for (int i = 0; i < defs.length; i++) {
+            View v = TvTopBar.button(this, defs[i][0], defs[i][1]);
+            final Runnable r = runs[i];
+            v.setOnClickListener(x -> r.run());
+            top.addView(v);
+            topBtns.add(v);
+        }
+        topLast = topBtns.get(0);
+        for (View v : topBtns) v.setOnFocusChangeListener(chain(v.getOnFocusChangeListener(), (x, has) -> { if (has) topLast = x; }));
+        hero.addView(top, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
+
+        // o texto direto sobre a imagem (sem caixa nem vidro): a linha do serviço, o título, o ano e o tipo, e os dois botões
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setClipChildren(false);   // o botão selecionado cresce sem ser cortado
+        panel.setClipToPadding(false);
+        int pp = Ui.du(this, 12);
+        panel.setPadding(pp, pp, pp, pp);   // a folga deixa o botão selecionado crescer sem ser cortado pela vista
+        heroTag = Ui.textPx(this, "", 30, false, 0xE6FFFFFF);
+        heroTag.setSingleLine(true);
+        heroTag.setShadowLayer(8f, 0f, 2f, 0x99000000);
+        panel.addView(heroTag, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        heroTitle = Ui.textPx(this, "", 96, true, 0xFFFFFFFF);
+        heroTitle.setMaxLines(2);
+        heroTitle.setLineSpacing(0, 0.98f);
+        heroTitle.setEllipsize(TextUtils.TruncateAt.END);
+        heroTitle.setShadowLayer(14f, 0f, 3f, 0x99000000);   // sombra suave do texto: lê-se também sobre imagens claras (estática, não custa por quadro)
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tl.topMargin = Ui.du(this, 8);
+        panel.addView(heroTitle, tl);
+        heroMeta = Ui.textPx(this, "", 32, false, 0xE6FFFFFF);
+        heroMeta.setSingleLine(true);
+        heroMeta.setShadowLayer(8f, 0f, 2f, 0x99000000);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ml.topMargin = Ui.du(this, 8);
+        panel.addView(heroMeta, ml);
+        LinearLayout btns = new LinearLayout(this);
+        btns.setOrientation(LinearLayout.HORIZONTAL);
+        btns.setClipChildren(false);
+        heroPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"), true);
+        heroLater = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"), false);
+        btns.addView(heroPlay);
+        btns.addView(Ui.space(this, 8, 1));
+        btns.addView(heroLater);
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bl.topMargin = Ui.du(this, 20);
+        panel.addView(btns, bl);
+        heroPlay.setOnClickListener(v -> openRec());
+        heroLater.setOnClickListener(v -> toggleLater());
+        heroPanelW = Math.round(getResources().getDisplayMetrics().widthPixels * 0.54f);
+        FrameLayout.LayoutParams pl = panelLp = new FrameLayout.LayoutParams(heroPanelW, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.START);
+        pl.leftMargin = gutter - pp; pl.bottomMargin = Ui.du(this, 24) - pp;
+        hero.addView(panel, pl);
+        // sem cantos arredondados em baixo: o destaque vai de lado a lado e do topo, e desvanece para o fundo das filas
+        // o destaque ocupa o espaço que sobra e a página fica estática (tudo cabe no ecrã); o painel nunca sobe por cima do logo (ver o ajuste abaixo)
+        root.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        LinearLayout lower = new LinearLayout(this);   // o Continuar a ver
+        lower.setOrientation(LinearLayout.VERTICAL);
+        lower.setClipChildren(false);
+        // sem fundo próprio: a cauda da imagem do destaque desvanece por trás da fila
+        lower.setPadding(0, 0, 0, Math.max(0, sy - Ui.du(this, 12)));   // zona segura: a última fila termina a pelo menos 5 % da borda de baixo
+
+        // ---------- 3) Continuar a ver (só aparece com histórico) ----------
+        contBox = new LinearLayout(this);
+        contBox.setOrientation(LinearLayout.VERTICAL);
+        contBox.setClipChildren(false);
+        contBox.setPadding(0, Ui.du(this, 24), 0, 0);
+        contBox.setVisibility(View.GONE);
+        TextView ch = Ui.textPx(this, Tr.t("Continuar a ver"), 40, true, 0xFFE9E9EE);
+        LinearLayout.LayoutParams chl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chl.setMargins(gutter, 0, 0, Ui.du(this, 2));
+        contBox.addView(ch, chl);
+        contList = PosterAdapter.list(this);
+        contList.setClipChildren(false);
+        contList.setPadding(gutter - Ui.du(this, 14), 0, sx, 0);
+        PosterAdapter.Linear clm = new PosterAdapter.Linear(this, RecyclerView.HORIZONTAL);
+        PosterAdapter.armExtra(contList, clm, Ui.dp(this, 320));
+        contList.setLayoutManager(clm);
+        contList.setItemViewCacheSize(4);
+        contAdapter = new PosterAdapter(Ui.duDp(this, 344), Ui.duDp(this, 194)); // largo (16:9): a imagem de fundo do título; o texto fica numa base lisa por baixo
+        contAdapter.progress = true;
+        contAdapter.textBase = true;
+        contAdapter.opener = this::openContinue;
+        contAdapter.longPress = (item, pos) -> removeDialog(item);
+        contList.setAdapter(contAdapter);
+        contBox.addView(contList, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        lower.addView(contBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(lower, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // o destaque é a primeira secção da página: com o foco nos serviços ou no Continuar a ver, a página sobe e ele sai do ecrã; com o foco nos botões (ou no topo) volta.
+        // Só uma translação da coluna (sem novo desenho nem carregamentos); o fundo liso cobre o que fica a descoberto em baixo.
+        FrameLayout stage = new FrameLayout(this);
+        stage.setBackgroundColor(BG);
+        final FrameLayout page = new FrameLayout(this);   // a imagem (atrás) e a coluna (à frente) sobem juntas
+        page.setClipChildren(false);
+        final int railW = Ui.du(this, RAIL_PX);
+        artLp.leftMargin = railW;
+        page.addView(artBox, artLp);
+        FrameLayout.LayoutParams rl = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        rl.leftMargin = railW;
+        page.addView(root, rl);
+        page.addView(rail(sx, sy), new FrameLayout.LayoutParams(railW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START));
+        stage.addView(page, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // página estática: sem translação ao mover o foco; se o painel chegar aos botões do topo, compacta-se (título numa linha mais pequeno, sem a linha do ano)
+        final int[] step = new int[1];
+        final View.OnLayoutChangeListener gap = (v, l1, t1, r1, b1, ol, ot, or2, ob) -> {
+            // folga de 24 px (de desenho) entre os botões do topo e o painel: 1) título numa linha, mais pequeno e sem a linha do ano; 2) menos ar acima das filas
+            if (step[0] >= 2 || b1 <= t1 || panel.getHeight() == 0 || panel.getTop() + Ui.du(this, 12) >= top.getBottom() + Ui.du(this, 24)) return;
+            if (step[0]++ == 0) {
+                heroCompact = true;
+                heroTitle.setMaxLines(1);
+                heroTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, heroTitle.getTextSize() * 0.7f);
+                heroMeta.setVisibility(View.GONE);
+            } else {
+                contBox.setPadding(0, Ui.du(this, 12), 0, 0);
+            }
+            hero.post(hero::requestLayout);
+        };
+        hero.addOnLayoutChangeListener(gap);
+        panel.addOnLayoutChangeListener(gap);
+        hero.addOnLayoutChangeListener((v, l1, t1, r1, b1, ol, ot, or2, ob) -> {
+            // a imagem acompanha a altura do destaque, mais a cauda que desvanece, sem passar da altura inicial (sem histórico o destaque enche o ecrã e a imagem ocupava memória a mais)
+            int want = Math.min((b1 - t1) + fade, Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f) + fade);
+            if (b1 > t1 && artLp.height != want) {
+                artLp.height = want;
+                artBox.post(() -> {
+                    artBox.requestLayout();
+                    if (recPos >= 0 && alive()) { heroImageUrl = ""; showRec(recPos, true); }   // a imagem refaz-se no tamanho certo (do disco), para o véu de baixo acabar mesmo no fim da caixa
+                });
+            }
+        });
+        setContentView(stage);
+        if (Perfis.has() || !Conta.loggedIn(this)) loadSugestoes();
+        if (recPos < 0) showRec(0, true);
+        focusHero(0);
+        prefetch();
+        builtLang = Tr.lang();
+        if (abertura != null) abertura.montar();   // por cima da Início, que continua a carregar por baixo
+        // Um fecho com erro NÃO mostra nada aos pais (era uma janela com o rasto técnico): o CrashReporter já guardou o erro (java-*.txt) e envia-o sozinho
+        // no arranque seguinte. Aqui só se apaga o ficheiro antigo da TV, que ficava à espera de ser mostrado.
+        String crash = takeCrash(this);
+        if (crash != null) android.util.Log.w("GFCRASH", "o app tinha fechado com um erro (enviado pelo CrashReporter): " + crash.split("\n")[0]);
+        if (b == null) TvTestHooks.play(this, getIntent());   // ao desenhar-se de novo (recreate) não repete o pedido dos testes
+    }
+
+    private static View.OnFocusChangeListener chain(final View.OnFocusChangeListener a, final View.OnFocusChangeListener b) {
+        return (v, has) -> { if (a != null) a.onFocusChange(v, has); b.onFocusChange(v, has); };
+    }
+
+    private void prefetchSoon() { rail.postDelayed(this::prefetch, 1500); }
+
+    /** baixa já os dados das páginas que os leem inteiros (ao entrar, abrem na hora) */
+    private void prefetch() {
+        prefetchedAt = android.os.SystemClock.elapsedRealtime();
+        Net.async(() -> {
+            for (Services.Service s : new java.util.ArrayList<>(services)) try {
+                if (s.id.equals("cinemateca")) { Conta.data("cine-cinemas"); Conta.data("cine-classicos"); }
+                if (s.id.equals("marca0")) { Conta.data("marca0-top10-br-series"); Conta.data("marca0-top10-br-movie"); }
+            } catch (Exception ignored) {}
+            return true;
+        }, (ok, e) -> {});
+    }
+
+    // ---------- o destaque ----------
+
+    /** o destaque seguinte (dir = 1) ou anterior (-1) que tem título, a partir de `from`; -1 se não há nenhum */
+    private int nextRec(int from, int dir) {
+        for (int k = 1; k <= RECS; k++) {
+            int p = ((from + dir * k) % RECS + RECS) % RECS;
+            Feature f = features.get(p);
+            if (f != null && f.meta != null) return p;
+        }
+        return -1;
+    }
+
+    private void stepRec(int dir, boolean fromKey) {
+        int p = nextRec(recPos, dir);
+        if (p >= 0 && p != recPos) showRec(p, false);
+    }
+
+    /** mostra o destaque `pos`: o painel e a imagem mudam juntos, quando a imagem está pronta (com a tecla segurada só o último pedido é desenhado) */
+    private void showRec(int pos, boolean now) {
+        recPos = pos;
+        final int seq = ++heroSeq;
+        final Feature f = features.get(pos);
+        rail.removeCallbacks(warmNext);
+        if (f == null || f.meta == null) {   // ainda sem sugestões: o painel espera, e o «Ver» abre o primeiro serviço
+            recReal = false;
+            paintPanel(null);
+            return;
+        }
+        final String url = f.image;
+        final Runnable go = () -> {
+            if (!alive() || seq != heroSeq) return;
+            if (url.equals(heroImageUrl)) { recReal = true; paintPanel(f); return; }
+            // no tamanho da vista (no máximo 1280 px de largura) e fora da memória do Glide: só a imagem visível fica em memória. Texto e imagem trocam no mesmo quadro.
+            final ImageView front = heroFront, back = front == heroA ? heroB : heroA;
+            int vw = back.getWidth(), vh = heroArtLp != null && heroArtLp.height > 0 ? heroArtLp.height : back.getHeight();   // a altura pedida (a vista pode ainda não ter sido medida de novo)
+            if (vw <= 0) vw = getResources().getDisplayMetrics().widthPixels - Ui.du(this, RAIL_PX);
+            if (vh <= 0) vh = Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f);
+            int w = Math.min(vw, 1920);   // 1 para 1 com a vista: a imagem não se redimensiona a cada quadro
+            int h = Math.max(1, Math.round(w * (float) vh / vw));
+            com.bumptech.glide.Glide.with(TvImages.safe(back.getContext())).load(url)
+                    .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.ALL).skipMemoryCache(true)
+                    .format(com.bumptech.glide.load.DecodeFormat.PREFER_RGB_565).override(w, h).transform(new TvScrims.TopCrop(f.ty), new HeroScrim(BG & 0xFFFFFF)).dontAnimate()
+                    .listener(new com.bumptech.glide.request.RequestListener<android.graphics.drawable.Drawable>() {
+                        @Override public boolean onLoadFailed(com.bumptech.glide.load.engine.GlideException e, Object model, com.bumptech.glide.request.target.Target<android.graphics.drawable.Drawable> t, boolean first) {
+                            if (alive() && seq == heroSeq) { recReal = true; paintPanel(f); }   // sem a imagem nova: fica a anterior
+                            return true;
+                        }
+                        @Override public boolean onResourceReady(android.graphics.drawable.Drawable r, Object model, com.bumptech.glide.request.target.Target<android.graphics.drawable.Drawable> t, com.bumptech.glide.load.DataSource ds, boolean first) {
+                            if (!alive() || seq != heroSeq) return true;   // já foi pedido outro: esta não se desenha
+                            heroImageUrl = url;
+                            recReal = true;
+                            ((View) back.getParent()).setBackground(null);
+                            front.setZ(0f); back.setZ(1f); back.setVisibility(View.VISIBLE);
+                            heroFront = back;
+                            paintPanel(f);   // painel e imagem no mesmo quadro
+                            back.post(() -> {   // a antiga sai (e liberta o bitmap) só depois de a nova estar no ecrã
+                                if (front != heroFront && alive()) { front.setVisibility(View.INVISIBLE); com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).clear(front); }
+                            });
+                            return false;
+                        }
+                    }).into(back);
+        };
+        if (now) go.run(); else rail.postDelayed(go, 110);
+        rail.postDelayed(warmNext, 3500);
+    }
+
+    /** o título: numa linha a 96 px; se não couber, em duas linhas a 72 px */
+    private void setHeroTitle(String t) {
+        if (testTitle != null) t = testTitle;
+        float w = heroPanelW - 2 * Ui.du(this, 12);
+        heroTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 96 * Ui.scale(this));
+        heroTitle.setText(t);
+        if (heroTitle.getPaint().measureText(t) > w) heroTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 72 * Ui.scale(this));
+        if (heroCompact) heroTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, heroTitle.getTextSize() * 0.7f);   // o setTextSize acima desfazia a compactação a cada destaque
+    }
+
+    private void paintPanel(Feature f) {
+        SpannableString ts = new SpannableString("●  " + (f == null ? Tr.t("Escolhido para ti") : f.tag));
+        ts.setSpan(new ForegroundColorSpan(0xFFF2434D), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);   // o ponto na cor da app
+        heroTag.setText(ts);
+        if (f == null) {
+            setHeroTitle("FramePlay");
+            heroMeta.setText(Tr.t("Ver catálogo"));
+            heroLater.setVisibility(View.GONE);
+            return;
+        }
+        setHeroTitle(f.title);
+        String kind = "series".equals(f.type) ? Tr.t("Série") : Tr.t("Filme");
+        heroMeta.setText(f.info.isEmpty() ? kind : f.info + "  ·  " + kind);
+        heroLater.setVisibility(View.VISIBLE);
+        paintLater(Conta.inLibrary(this, TvImages.idOf(f.meta)));
+        if (TvPerf.on) android.util.Log.i("GFPERF", "home-hero|" + recPos + "|" + f.title);
+    }
+
+    private void paintLater(boolean in) { heroLater.setLabel(in ? Tr.t("Na lista") : Tr.t("Mais Tarde")); heroLater.setIcon(in ? "check" : "plus"); }
+
+    private Feature current() { return recPos < 0 ? null : features.get(recPos); }
+
+    /** «Ver»: abre a ficha do título (as fontes só se pedem lá); sem título, abre o catálogo do serviço */
+    private void openRec() {
+        if (recPos < 0) return;
+        Feature f = current();
+        if (f == null || f.meta == null) { openService(services.get(0).id); return; }
+        Intent i = new Intent(this, TvDetailActivity.class);
+        i.putExtra("meta", f.meta.toString());
+        startActivity(i);
+    }
+
+    private void openService(String id) {
+        Intent i = new Intent(this, TvCatalogActivity.class);
+        i.putExtra("service", id);
+        startActivity(i);
+    }
+
+    /** «Mais tarde»: põe o título na lista (ou tira, se já lá está), com os mesmos rótulos e a mesma gravação da ficha */
+    private void toggleLater() {
+        final Feature f = current();
+        if (f == null || f.meta == null) return;
+        if (!Conta.loggedIn(this)) { startActivity(new Intent(this, TvLoginActivity.class)); return; }
+        final boolean add = !Conta.inLibrary(this, TvImages.idOf(f.meta));
+        paintLater(add);
+        final Context c = getApplicationContext();
+        Net.async(() -> { Conta.setInLibrary(c, f.meta, add); return true; }, (ok, e) -> {
+            if (e != null && alive()) {
+                android.widget.Toast.makeText(this, Tr.t("Não foi possível guardar."), android.widget.Toast.LENGTH_SHORT).show();
+                if (current() == f) paintLater(Conta.inLibrary(this, TvImages.idOf(f.meta)));
+            }
+        });
+    }
+
+    private void focusHero(int tries) {
+        heroPlay.post(() -> {
+            if (!alive()) return;
+            heroPlay.requestFocus();
+            if (!drawn) { drawn = true; reportFullyDrawn(); }   // o Início já se pode usar: o foco está no destaque
+        });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        TvTestHooks.play(this, intent);
+    }
+
+    // ---------- Continuar a ver ----------
+
+    /**
+     * Busca o histórico (só com conta) e mostra a fila; sem nada em andamento a fila some. Se o PEDIDO falhar (o Fire TV acorda e o Wi-Fi ainda está a ligar,
+     * o servidor falha um instante) a fila que está no ecrã fica como está (antes uma falha era tratada como "lista vazia" e a fila desaparecia sem aviso) e o
+     * pedido repete-se sozinho, ao fim de 2, 5 e 15 s e quando a rede volta.
+     */
+    void loadContinue() {
+        if (!Conta.loggedIn(this)) { contRetry.ok(); showContinue(null); return; }
+        Context c = getApplicationContext();
+        Net.async(() -> Conta.continueWatching(c), (l, e) -> {
+            if (!alive()) return;
+            if (l == null) { contRetry.fail(); return; }
+            contRetry.ok();
+            showContinue(l);
+            // as listas de episódios (nome do episódio no cartão, passar ao seguinte): se chegaram coisas novas, a fila refaz-se uma vez
+            Conta.warmEpisodes(c, l, () -> { if (alive()) loadContinue(); });
+        });
+    }
+
+    @Override
+    protected void onNetworkBack() {
+        contRetry.kick();
+        heroRetry.kick();
+    }
+
+    private void showContinue(java.util.List<JSONObject> items) {
+        java.util.List<JSONObject> out = new java.util.ArrayList<>();
+        if (items != null) for (JSONObject it : items) {
+            try {
+                // cópia com a imagem larga (fundo do título) no lugar do pôster; o resto (id, tipo, onde parou) é o mesmo
+                JSONObject d = new JSONObject(it.toString());
+                String id = it.optString("_id");
+                if (id.startsWith("tt")) d.put("poster", "http://0.invalid/" + id + "/img");
+                out.add(d);
+            } catch (Exception ignored) {}
+            if (out.size() >= 20) break;
+        }
+        boolean had = contBox.getVisibility() == View.VISIBLE;
+        // nada mudou (título, episódio e minuto): não refaz a fila. Cada volta do player/ecrã chamava isto e o notifyDataSetChanged
+        // refazia os cartões (piscava) e podia levar o foco embora do cartão selecionado.
+        String sig = contSig(out);
+        if (had && sig.equals(lastContSig)) return;
+        lastContSig = sig;
+        if (TvPerf.on) android.util.Log.i("GFPERF", "cont-show|" + out.size() + "|" + sig);
+        View f = getCurrentFocus();
+        boolean focusInside = f != null && contList.findContainingItemView(f) != null;
+        contAdapter.set(out);
+        showContBox(!out.isEmpty());
+        if (had && out.isEmpty() && focusInside) heroPlay.requestFocus();
+    }
+
+    private String lastContSig = "";
+
+    private static String contSig(java.util.List<JSONObject> l) {
+        StringBuilder b = new StringBuilder();
+        for (JSONObject it : l) {
+            JSONObject st = it.optJSONObject("state");
+            b.append(it.optString("_id")).append('|').append(st != null ? st.optString("video_id", "") : "").append('|')
+                    .append(st != null ? st.optLong("timeOffset") / 30000 : 0).append('|').append(Conta.card(it)).append(',');
+        }
+        return b.toString();
+    }
+
+    /** clique num título do Continuar a ver: vai direto ao que falta ver (TvBase.openContinueItem) */
+    private void openContinue(JSONObject item) { openContinueItem(item); }
+
+    /** segurar OK num título do Continuar a ver: as mesmas opções do catálogo */
+    private void removeDialog(JSONObject item) {
+        JSONObject st = item.optJSONObject("state");
+        String sub = "";
+        if (st != null && st.optLong("duration") > 0) {
+            long off = st.optLong("timeOffset") / 60000, dur = st.optLong("duration") / 60000;
+            sub = Tr.f("Parou em %d min de %d min", off, dur);
+        }
+        new TvSheet(this, item, sub)
+                .action("✕   " + Tr.t("Remover do Continuar a ver"), () -> {
+                    int pos = contAdapter.items.indexOf(item);
+                    java.util.List<JSONObject> rest = new java.util.ArrayList<>(contAdapter.items);
+                    rest.remove(item);
+                    contAdapter.set(rest);
+                    lastContSig = contSig(rest);
+                    if (rest.isEmpty()) { showContBox(false); heroPlay.requestFocus(); }
+                    else focusCont(Math.min(Math.max(pos, 0), rest.size() - 1), 0);
+                    Context c = getApplicationContext();
+                    Net.async(() -> { Conta.rewind(c, item.optString("_id")); return true; }, (ok, e) -> {});
+                })
+                .action(Tr.t("Abrir a página (escolher outra fonte)"), () -> PosterAdapter.open(this, item))
+                .action(Tr.t("Cancelar"), null)
+                .show();
+    }
+
+    private int contFocus = 0;
+
+    private void focusCont(int pos, int tries) {
+        contList.post(() -> {
+            RecyclerView.ViewHolder h = contList.findViewHolderForAdapterPosition(pos);
+            if (h != null) h.itemView.requestFocus();
+            else if (tries < 10) { contList.scrollToPosition(pos); contList.postDelayed(() -> focusCont(pos, tries + 1), 30); }
+        });
+    }
+
+    /** sem a fila, o destaque fica com o ecrã todo e o texto sobe um pouco, para não ficar colado à borda de baixo */
+    private void showContBox(boolean on) {
+        contBox.setVisibility(on ? View.VISIBLE : View.GONE);
+        int bottom = Ui.du(this, on ? 24 : 190) - Ui.du(this, 12);
+        if (panelLp != null && panelLp.bottomMargin != bottom) { panelLp.bottomMargin = bottom; ((View) heroPlay.getParent().getParent()).requestLayout(); }
+    }
+
+    private boolean contShown() { return contBox.getVisibility() == View.VISIBLE && contAdapter.getItemCount() > 0; }
+
+    private void focusRail() {
+        if (rail.getChildCount() > 0) rail.getChildAt(Math.max(0, Math.min(lastFocused, rail.getChildCount() - 1))).requestFocus();
+    }
+
+    /** direita no trilho: volta ao sítio do conteúdo de onde se veio; se já não existe, ao «Ver» */
+    private void focusBack() {
+        if (backCont && contShown()) focusCont(Math.min(contFocus, contAdapter.getItemCount() - 1), 0);
+        else if (!backCont && back != null && back.isShown()) back.requestFocus();
+        else heroPlay.requestFocus();
+    }
+
+    /**
+     * Todas as setas do Início num só sítio. Trilho: cima e baixo pelos serviços, direita volta ao conteúdo. Destaque: esquerda no «Ver» vai ao trilho, baixo ao Continuar
+     * a ver, cima aos botões do topo. Nas pontas o foco não salta. true = a tecla ficou tratada.
+     */
+    private boolean arrow(int k) {
+        boolean left = k == KeyEvent.KEYCODE_DPAD_LEFT, right = k == KeyEvent.KEYCODE_DPAD_RIGHT, up = k == KeyEvent.KEYCODE_DPAD_UP, down = k == KeyEvent.KEYCODE_DPAD_DOWN;
+        if (!left && !right && !up && !down) return false;
+        View f = getCurrentFocus();
+        if (f == null) return false;
+        if (f.getParent() == rail) {
+            int i = rail.indexOfChild(f);
+            if (right) focusBack();
+            else if (up && i > 0) rail.getChildAt(i - 1).requestFocus();
+            else if (down && i < rail.getChildCount() - 1) rail.getChildAt(i + 1).requestFocus();
+            return true;
+        }
+        View card = contShown() ? contList.findContainingItemView(f) : null;
+        if (card != null) {
+            int p = contList.getChildAdapterPosition(card);
+            if (p >= 0) contFocus = p;
+            if (left && p == 0) { back = null; backCont = true; focusRail(); return true; }
+            if (up) { heroPlay.requestFocus(); return true; }
+            return down || right && p == contAdapter.getItemCount() - 1;
+        }
+        int t = topBtns.indexOf(f);
+        boolean later = heroLater.getVisibility() == View.VISIBLE;
+        if (left && (f == heroPlay || t == 0)) { back = f; backCont = false; focusRail(); return true; }
+        if (t >= 0) {
+            if (down) heroPlay.requestFocus();
+            else if (left) topBtns.get(t - 1).requestFocus();
+            else if (right && t < topBtns.size() - 1) topBtns.get(t + 1).requestFocus();
+            return true;
+        }
+        if (f != heroPlay && f != heroLater) return false;
+        if (up) topLast.requestFocus();
+        else if (down) { if (contShown()) focusCont(Math.min(contFocus, contAdapter.getItemCount() - 1), 0); }
+        else if (left) heroPlay.requestFocus();
+        else if (f == heroPlay && later) heroLater.requestFocus();
+        else stepRec(1, true);   // direita no fim: o destaque seguinte
+        return true;
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        if (e.getAction() == KeyEvent.ACTION_DOWN) touched = true;
+        if (abertura != null && abertura.ativa()) {   // qualquer tecla (OK, Voltar...) salta a abertura e não chega à Início
+            if (e.getAction() == KeyEvent.ACTION_DOWN) abertura.salta();
+            return true;
+        }
+        if (e.getAction() == KeyEvent.ACTION_DOWN && arrow(e.getKeyCode())) return true;
+        return super.dispatchKeyEvent(e);
+    }
+
+    private long lastBack;
+
+    @Override
+    public void onBackPressed() {
+        if (abertura != null && abertura.ativa()) { abertura.salta(); return; }
+        View f = getCurrentFocus();
+        if (f != null && f != heroPlay && heroPlay.getVisibility() == View.VISIBLE) {
+            heroPlay.requestFocus();
+            return;
+        }
+        long now = android.os.SystemClock.uptimeMillis();
+        if (lastBack != 0 && now - lastBack < 2500) { super.onBackPressed(); return; }
+        lastBack = now;
+        android.widget.Toast.makeText(this, Tr.t("Carrega outra vez em Voltar para sair."), android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // «Quem está a ver?» sempre ao abrir (e depois de entrar na conta): sem perfil escolhido nada se lê da biblioteca
+        if (Conta.loggedIn(this) && !Conta.isTestLogin(this) && !Perfis.has()) { startActivity(new Intent(this, TvProfilesActivity.class)); return; }
+        if (builtLang != null && !builtLang.equals(Tr.lang())) { recreate(); return; }   // o perfil escolhido tem outra língua da app: a Início desenha-se de novo
+        if (builtSig != null && !builtSig.equals(signature())) { recreate(); return; }   // outros serviços ou outra ordem
+        if (android.os.SystemClock.elapsedRealtime() - prefetchedAt > Net.TTL_MS) prefetch();   // os catálogos recarregam-se sozinhos (a app fica dias aberta no Fire TV)
+        if (sugDia != SugestoesRegra.hoje() || !sugPerfil.equals(Perfis.id() == null ? "" : Perfis.id())) loadSugestoes();   // outro dia, ou perfil escolhido agora
+        rail.removeCallbacks(rotate);
+        rail.postDelayed(rotate, ROTATE_MS);
+        if (recReal) { Feature f = current(); if (f != null && f.meta != null) paintLater(Conta.inLibrary(this, TvImages.idOf(f.meta))); }   // a ficha pode ter posto ou tirado o título da lista
+        // ao voltar de um título o Continuar a ver pode ter mudado. Se acabou de se ver um vídeo, o progresso está a ser entregue à conta: a fila refaz-se
+        // UMA vez, quando ele estiver gravado (onProgressSaved); pedir já a biblioteca era pedir tudo duas vezes (e a primeira trazia o estado de antes da gravação)
+        if (!progressPending()) loadContinue();
+        front = true;
+        touched = false;
+        avisoHandler.removeCallbacks(avisoCheck);
+        avisoCheck.run();
+        avisoMarcar.run();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (isFinishing()) Perfis.forgetCurrent();   // a app fechou: a próxima abertura volta a perguntar quem está a ver
+        if (abertura != null) abertura.limpar();
+        contRetry.cancel();
+        heroRetry.cancel();
+        super.onDestroy();
+    }
+
+    /** com outro ecrã por cima (ficha, página de serviço) a imagem do destaque sai da memória (bitmap e textura); ao voltar lê-se do disco no mesmo quadro */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (abertura != null) { abertura.limpar(); abertura = null; }
+        for (ImageView iv : new ImageView[]{heroA, heroB}) {
+            try { com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).clear(iv); } catch (Throwable ignored) {}
+            iv.setImageDrawable(null);
+        }
+        heroImageUrl = "";
+        ((View) heroA.getParent()).setBackgroundColor(BG);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (recPos >= 0 && recReal && heroImageUrl.isEmpty()) showRec(recPos, true);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        front = false;
+        avisoHandler.removeCallbacks(avisoCheck);
+        avisoHandler.removeCallbacks(avisoShow);
+        if (abertura != null) { abertura.limpar(); abertura = null; }
+        rail.removeCallbacks(rotate);
+        rail.removeCallbacks(warmNext);
+    }
+
+    @Override
+    protected void onProgressSaved() { loadContinue(); }
+
+    private boolean drawn;
+
+    /**
+     * O trilho: o logo em cima e um cartão por serviço (o logótipo sobre um fundo escuro), pela ordem do perfil. O grupo fica centrado na altura que sobra, por isso
+     * com menos serviços continua equilibrado. Vistas simples (no máximo nove): nada de listas recicladas.
+     */
+    private View rail(int sx, int sy) {
+        FrameLayout col = new FrameLayout(this);
+        col.setClipChildren(false);
+        TextView logo = TvPecas.marca(this, 46);
+        FrameLayout.LayoutParams lg = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
+        lg.leftMargin = Ui.du(this, 48); lg.topMargin = sy;
+        col.addView(logo, lg);
+        rail = new LinearLayout(this);
+        rail.setOrientation(LinearLayout.VERTICAL);
+        rail.setGravity(Gravity.CENTER_VERTICAL);
+        rail.setClipChildren(false);
+        int radius = Ui.du(this, 18);
+        for (int i = 0; i < N; i++) {
+            final Services.Service s = services.get(i);
+            final int index = i;
+            int[] look = look(s.id);
+            final FrameLayout tile = new FrameLayout(this);
+            tile.setId(View.generateViewId());
+            tile.setFocusable(true);
+            tile.setClickable(true);
+            tile.setContentDescription(s.name);
+            tile.setBackground(Ui.round(0xFF17171D, radius));
+            tile.setForeground(Ui.focusRingGlow(this, Ui.duDp(this, 18), Ui.parseColor(s.color, look[0])));
+            android.graphics.Bitmap lb = ServiceLogos.bitmap(this, s.id);
+            if (lb != null) {
+                ImageView iv = new ImageView(this);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv.setImageBitmap(lb);
+                boolean wide = ServiceLogos.aspect(lb) >= 2f;
+                iv.setPadding(Ui.du(this, 20), Ui.du(this, wide ? 16 : 9), Ui.du(this, 20), Ui.du(this, wide ? 16 : 9));
+                tile.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            } else {
+                TextView name = Ui.textPx(this, s.name, 26, true, look[0]);
+                name.setGravity(Gravity.CENTER);
+                name.setMaxLines(2);
+                name.setEllipsize(TextUtils.TruncateAt.END);
+                tile.addView(name, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+            tile.setOnFocusChangeListener((v, has) -> {
+                float sc = has ? 1.1f : 1f;
+                v.animate().scaleX(sc).scaleY(sc).setDuration(110).start();
+                if (has) lastFocused = index;
+            });
+            tile.setOnClickListener(v -> openService(s.id));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.du(this, 184), Ui.du(this, 80));
+            lp.leftMargin = Ui.du(this, 56);
+            lp.topMargin = i == 0 ? 0 : Ui.du(this, 14);
+            rail.addView(tile, lp);
+        }
+        FrameLayout.LayoutParams rp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        rp.topMargin = sy + Ui.du(this, 76);
+        rp.bottomMargin = Ui.du(this, 24);
+        col.addView(rail, rp);
+        return col;
+    }
+
+    /**
+     * Uma só família de letra no app da TV: Inter (500 normal, 600 semi, 800 extra negrito). O nome ficou («outfit») para não mexer em cada chamada, mas já não
+     * se lê o ficheiro da Outfit: menos uma fonte a ler no arranque.
+     */
+    static void outfit(TextView t, int weight) {
+        t.setTypeface(font(t.getContext(), weight));
+    }
+
+    static android.graphics.Typeface font(Context c, int weight) {
+        return weight >= 800 ? Ui.interXBold(c) : Ui.inter(c, weight >= 600);
+    }
+
+    private String builtLang;     // língua em que esta Início desenhou os textos
+    private String builtSig;      // serviços com que foi desenhada (as Definições podem mudá-los)
+    private java.util.List<Services.Service> services;   // os do perfil, na ordem dele (HomeServices)
+    private long prefetchedAt;
+
+    // o aviso de versão nova: só depois do perfil escolhido, com o Início à frente e antes de a pessoa carregar em algo (senão fica para a próxima vez)
+    private boolean front, touched;
+    private final android.os.Handler avisoHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable avisoShow = this::tryNotice;
+    /** (re)marca o aviso: ao chegar ao Início, quando a publicação acaba de ser lida e quando a janela ganha o foco. Se a versão nova já era conhecida
+     *  (volta à app, a outra página ou do leitor) aparece logo; acabada de ler, espera 1,5 s. */
+    private final Runnable avisoMarcar = () -> {
+        avisoHandler.removeCallbacks(avisoShow);
+        if (front) avisoHandler.postDelayed(avisoShow, AvisoTv.pending(this) != null && !touched ? 300 : 1500);
+    };
+
+    @Override
+    public void onWindowFocusChanged(boolean has) {
+        super.onWindowFocusChanged(has);
+        if (has) { touched = false; avisoMarcar.run(); }   // o Início voltou a ter o foco (fechou-se uma janela por cima): conta como chegar
+    }
+    private final Runnable avisoCheck = new Runnable() {
+        @Override public void run() {
+            AvisoTv.check(getApplicationContext(), avisoMarcar);
+            avisoHandler.postDelayed(this, AvisoTv.cada + 1000L);   // a regra está no AvisoTv
+        }
+    };
+
+    private void tryNotice() {
+        avisoHandler.removeCallbacks(avisoShow);
+        if (!front || touched || !alive()) return;
+        if (Conta.loggedIn(this) && !Conta.isTestLogin(this) && !Perfis.has()) return;
+        if (abertura != null && abertura.ativa()) { avisoHandler.postDelayed(avisoShow, 1000); return; }
+        if (!hasWindowFocus() || AvisoTv.pending(this) == null) return;   // com uma janela por cima, não
+        startActivity(new Intent(this, TvUpdateActivity.class));
+    }
+
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        touched = true;
+    }
+
+    private String signature() {
+        JSONObject p = Perfis.current();
+        return HomeServices.load(this).visible() + "|" + Conta.loggedIn(this) + "|" + (p == null ? "" : p.optString("name"));   // o nome do perfil está no topo
+    }
+
+    /** «Perfil»: com conta abre as Definições; sem conta, a entrada */
+    void onAccount() { onAccount(null); }
+
+    void onAccount(String page) {
+        if (!Conta.loggedIn(this)) { startActivity(new Intent(this, TvLoginActivity.class)); return; }
+        startActivity(new Intent(this, TvSettingsActivity.class).putExtra("page", page));
+    }
+
+    /** com conta, «Procurar atualização» vive em Definições > Sobre; sem conta continua no topo (é o único sítio onde se chega) */
+}

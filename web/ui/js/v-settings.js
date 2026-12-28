@@ -1,0 +1,190 @@
+
+(function (w) {
+    'use strict';
+    var FP = w.FP, el = FP.el;
+    var ZOOM = { k: 'interfaceScale', label: 'Zoom da interface', desc: 'Aumenta ou diminui tudo o que vês no ecrã.', opts: [[75, '75%'], [100, '100%'], [125, '125%'], [150, '150%'], [175, '175%']] };
+    function seg(row) {
+        var g = el('div', 'fp-set-seg'); g.setAttribute('role', 'radiogroup'); g.setAttribute('data-fp', 'set-' + row.k);
+        function paint() { var cur = FP.normScale ? FP.normScale(FP.settings.get(row.k)) : FP.settings.get(row.k); [].forEach.call(g.children, function (c) { var on = String(c.dataset.v) === String(cur); c.classList.toggle('is-on', on); c.setAttribute('aria-checked', on ? 'true' : 'false'); }); }
+        row.opts.forEach(function (o) { var b = el('button', 'fp-set-seg-b', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = o[0]; b.addEventListener('click', function () { FP.settings.set(row.k, o[0]); paint(); }); g.appendChild(b); });
+        paint(); return g;
+    }
+    function account() {
+        var c = el('div', 'fp-set-account'), av = el('div', 'fp-menu-avatar'), d = el('div', 'fp-set-acc-d'), si = FP.api.signedIn();
+        av.classList.toggle('is-anon', !si);
+        d.appendChild(el('div', 'fp-menu-mail', si ? (FP.api.email() || FP.t('Conta')) : FP.t('Utilizador anónimo')));
+        var out = el('button', 'fp-menu-logout'); out.type = 'button'; out.setAttribute('data-fp', 'set-logout'); out.appendChild(FP.line('logout')); out.appendChild(document.createTextNode(FP.api.local() ? FP.t('Sincronizar com uma conta') : FP.t('Terminar sessão')));
+        out.addEventListener('click', function () { if (!FP.api.local()) { FP.api.logout(); FP.store.lib = null; FP.store.addons = null; } FP.router.go('#/login'); });
+        d.appendChild(out); c.appendChild(av); c.appendChild(d); return c;
+    }
+    function versionLine() {
+        var m = (FP.win ? /FramePlayApp\/mac\/([\d.]+)/ : /FramePlayApp\/([\w.\-]+)/).exec(navigator.userAgent), v = el('div', 'fp-sa-d', 'FramePlay' + (m ? ' ' + m[1] : '')), n = 0, t0 = 0;
+        v.setAttribute('data-fp', 'set-version'); v.style.cssText = 'text-align:center;padding:18px 0;user-select:none;touch-action:manipulation';
+        v.addEventListener('pointerup', function () {
+            var now = Date.now(); if (now - t0 > 3000) n = 0; t0 = now; n++;
+            if (n < 7) return; n = 0; openSubtitleTest();
+        });
+        return v;
+    }
+    function diagnosticsLine() {
+        var N = w.FramePlayNative, b = el('button', 'fp-sa-d', FP.t('Copiar informações do PC'));
+        b.type = 'button'; b.setAttribute('data-fp', 'set-diag'); b.hidden = !(N && typeof N.copyDiagnostics === 'function');
+        b.style.cssText = 'display:block;margin:-10px auto 14px;padding:6px 10px;background:none;border:0;cursor:pointer;text-decoration:underline';
+        w.gfDiagDone = function (ok) { if (ok) b.textContent = FP.t('Copiado'); };
+        b.addEventListener('click', function () { N.copyDiagnostics(); });
+        return b;
+    }
+    function hasSubtitleTest() { var N = (w.FramePlayNative || w.FramePlayNative); return !!(N && typeof N.openSubtitleTest === 'function'); }
+    function openSubtitleTest() { if (hasSubtitleTest()) (w.FramePlayNative || w.FramePlayNative).openSubtitleTest(FP.api.authKey ? FP.api.authKey() : ''); }
+    function subtitleTestCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('button', 'fp-sa-card fp-sa-act'), ic = el('span', 'fp-sa-ic');
+        g.style.marginTop = '14px'; c.type = 'button'; c.setAttribute('data-fp', 'set-subtest'); c.style.touchAction = 'manipulation';
+        ic.appendChild(FP.line('subs')); c.appendChild(ic); c.appendChild(el('span', 'fp-sa-t', FP.t('Teste de legendas'))); c.appendChild(el('span', 'fp-sa-d', FP.t('Mede a sincronização automática das legendas em vários títulos.')));
+        c.addEventListener('click', openSubtitleTest); g.appendChild(c); return g;
+    }
+    function amoledCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card'), top = el('div', 'fp-sa-top'), ic = el('span', 'fp-sa-ic'), cw = el('div', 'fp-sa-ctl'), sg = el('div', 'fp-set-seg'), root = document.documentElement;
+        g.style.marginTop = '14px'; sg.setAttribute('role', 'radiogroup'); sg.setAttribute('data-fp', 'set-amoled');
+        ic.appendChild(FP.line('eye')); top.appendChild(ic); c.appendChild(top); c.appendChild(el('div', 'fp-sa-t', FP.t('Fundo preto puro'))); c.appendChild(el('div', 'fp-sa-d', FP.t('Fundo totalmente preto: mais contraste e menos bateria nos ecrãs OLED. Só neste aparelho.')));
+        function paint() { var on = root.hasAttribute('data-fp-amoled'); [].forEach.call(sg.children, function (b) { var is = (b.dataset.v === '1') === on; b.classList.toggle('is-on', is); b.setAttribute('aria-checked', is ? 'true' : 'false'); }); }
+        [['1', FP.t('Ligado')], ['0', FP.t('Desligado')]].forEach(function (o) { var b = el('button', 'fp-set-seg-b', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = o[0]; b.setAttribute('data-fp', 'amoled-' + o[0]); b.addEventListener('click', function () { FP.ls.set('fp.amoled', o[0]); root.toggleAttribute('data-fp-amoled', o[0] === '1'); paint(); }); sg.appendChild(b); });
+        paint(); cw.appendChild(sg); c.appendChild(cw); g.appendChild(c); return g;
+    }
+    function downloadsCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('button', 'fp-sa-card fp-sa-act'), ic = el('span', 'fp-sa-ic');
+        g.style.marginTop = '14px'; c.type = 'button'; c.setAttribute('data-fp', 'set-downloads');
+        ic.appendChild(FP.line('download')); c.appendChild(ic); c.appendChild(el('span', 'fp-sa-t', FP.t('Transferências'))); c.appendChild(el('span', 'fp-sa-d', FP.t('Vê o que transferiste para ver sem internet.')));
+        c.addEventListener('click', function () { FP.router.go('#/transferencias'); }); g.appendChild(c); return g;
+    }
+    function translateCard() {
+        var mac = /FramePlayApp\/mac/.test(navigator.userAgent), g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card'), top = el('div', 'fp-sa-top'), ic = el('span', 'fp-sa-ic'), cw = el('div', 'fp-sa-ctl'), sg = el('div', 'fp-set-seg');
+        g.style.marginTop = '14px'; if (FP.win) g.style.display = 'none'; sg.setAttribute('role', 'radiogroup'); sg.setAttribute('data-fp', 'set-traducaoAparelho');   
+        ic.appendChild(FP.line('subs')); top.appendChild(ic); c.appendChild(top); c.appendChild(el('div', 'fp-sa-t', FP.t('Tradução no aparelho')));
+        c.appendChild(el('div', 'fp-sa-d', mac ? FP.t('Quando um título não tem legenda em português, traduz a inglesa neste Mac com o tradutor da Apple (português do Brasil), em segundo plano. Só se usa como último recurso.')
+            : FP.t('Quando um título não tem legenda em português, traduz a inglesa neste telemóvel, em segundo plano. Na primeira vez descarrega um modelo de 36 MB. Só se usa como último recurso.')));
+        function paint() { var on = FP.settings.get('traducaoAparelho') !== false; [].forEach.call(sg.children, function (b) { var is = (b.dataset.v === '1') === on; b.classList.toggle('is-on', is); b.setAttribute('aria-checked', is ? 'true' : 'false'); }); }
+        [['1', FP.t('Ligada')], ['0', FP.t('Desligada')]].forEach(function (o) { var b = el('button', 'fp-set-seg-b', o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = o[0]; b.addEventListener('click', function () { FP.settings.set('traducaoAparelho', o[0] === '1'); paint(); }); sg.appendChild(b); });
+        paint(); cw.appendChild(sg); c.appendChild(cw); g.appendChild(c); return g;
+    }
+    function langCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card'), top = el('div', 'fp-sa-top'), ic = el('span', 'fp-sa-ic'), cw = el('div', 'fp-sa-ctl'), sg = el('div', 'fp-set-seg fp-set-lang');
+        g.style.marginBottom = '14px'; sg.setAttribute('role', 'radiogroup'); sg.setAttribute('data-fp', 'set-lingua');
+        ic.appendChild(FP.line('settings')); top.appendChild(ic); c.appendChild(top); c.appendChild(el('div', 'fp-sa-t', FP.t('Língua da app'))); c.appendChild(el('div', 'fp-sa-d', FP.t('A língua dos botões, menus e mensagens. Os títulos, as sinopses e as legendas ficam como vêm.')));
+        var cur = FP.langPref();
+        [['auto', FP.t('Automática')]].concat(FP.langs.map(function (l) { return [l, FP.langName(l)]; })).forEach(function (o) {
+            var b = el('button', 'fp-set-seg-b' + (o[0] === cur ? ' is-on' : ''), o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', o[0] === cur ? 'true' : 'false'); b.dataset.v = o[0]; b.setAttribute('data-fp', 'lang-' + o[0]);
+            if (o[0] !== 'auto') b.setAttribute('lang', o[0]);
+            b.addEventListener('click', function () { if (o[0] !== FP.langPref()) { FP.setLang(o[0]); if (FP.profiles) FP.profiles.savePref({ appLang: o[0] }); } }); sg.appendChild(b);
+        });
+        cw.appendChild(sg); c.appendChild(cw); g.appendChild(c); return g;
+    }
+    var AUDIO_LANGS = [['', 'Nenhuma'], ['pt', 'Português'], ['en', 'Inglês'], ['de', 'Alemão'], ['es', 'Espanhol'], ['fr', 'Francês'], ['it', 'Italiano']];
+    function audioCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card'), top = el('div', 'fp-sa-top'), ic = el('span', 'fp-sa-ic'), cw = el('div', 'fp-sa-ctl'), sg = el('div', 'fp-set-seg fp-set-lang');
+        g.style.marginTop = '14px'; sg.setAttribute('role', 'radiogroup'); sg.setAttribute('data-fp', 'set-audioLang');
+        ic.appendChild(FP.line('audio')); top.appendChild(ic); c.appendChild(top); c.appendChild(el('div', 'fp-sa-t', FP.t('Língua do áudio preferida')));
+        c.appendChild(el('div', 'fp-sa-d', FP.t('Na escolha de fontes, as que têm esta língua de áudio aparecem primeiro e «Tocar a melhor» prefere-as. Só conta entre as fontes 4K e 1080p.')));
+        function now() { return FP.profiles ? FP.profiles.audioLang() : FP.settings.get('audioLang') || ''; }
+        function paint() { var cur = now(); [].forEach.call(sg.children, function (b) { var on = b.dataset.v === cur; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); }); }
+        AUDIO_LANGS.forEach(function (o) {
+            var b = el('button', 'fp-set-seg-b', FP.t(o[1])); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = o[0]; b.setAttribute('data-fp', 'audio-' + (o[0] || 'none'));
+            b.addEventListener('click', function () {
+                if (o[0] === now()) return;
+                if (!FP.profiles) { FP.settings.set('audioLang', o[0]); paint(); return; }
+                FP.profiles.saveAudio(o[0]).catch(function () { paint(); if (FP.toast) FP.toast('error', FP.t('Não foi possível guardar'), FP.t('Verifica a ligação e tenta de novo.')); });
+                paint();
+            }); sg.appendChild(b);
+        });
+        paint(); cw.appendChild(sg); c.appendChild(cw); g.appendChild(c); return g;
+    }
+    var SUB_LANGS = [['', 'Nenhuma'], ['pt', 'Português'], ['en', 'Inglês'], ['de', 'Alemão'], ['es', 'Espanhol'], ['fr', 'Francês'], ['it', 'Italiano']];
+    function segOf(name, opts, cur, onPick, label) {
+        var g = el('div', 'fp-set-seg fp-set-lang'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', label); g.setAttribute('data-fp', name);
+        opts.forEach(function (o) {
+            var b = el('button', 'fp-set-seg-b' + (o[0] === cur ? ' is-on' : ''), o[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', o[0] === cur ? 'true' : 'false'); b.dataset.v = o[0]; b.setAttribute('data-fp', name + '-' + (o[0] || 'none'));
+            b.addEventListener('click', function () { cur = o[0]; [].forEach.call(g.children, function (c) { var on = c.dataset.v === cur; c.classList.toggle('is-on', on); c.setAttribute('aria-checked', on ? 'true' : 'false'); }); onPick(o[0]); }); g.appendChild(b);
+        });
+        return g;
+    }
+    function profilesCard(body, setTitle) {
+        var P = FP.profiles, wrap = el('div', 'fp-sa-grid'), card = el('div', 'fp-sa-card fp-sa-wide'); wrap.appendChild(card); wrap.setAttribute('data-fp', 'set-perfis');
+        function title() { setTitle(FP.t('Perfis ({n} de {m})', { n: P.list().length, m: P.MAX })); }
+        function listView() {
+            title(); card.replaceChildren();
+            var l = el('div', 'fp-pfs-list');
+            P.list().forEach(function (p) {
+                var r = el('button', 'fp-pfs-row'); r.type = 'button'; r.setAttribute('data-fp', 'perfil-' + p.id); r.setAttribute('aria-label', p.name);
+                r.appendChild(FP.avatar(p.avatar)); r.appendChild(el('span', 'fp-pfs-name', p.name));
+                r.appendChild(el('span', 'fp-pfs-r', (p.id === P.id() ? FP.t('Em uso') + ' · ' : '') + FP.t('Editar') + ' ›')); r.addEventListener('click', function () { editor(p); }); l.appendChild(r);
+            });
+            if (P.list().length < P.MAX) {
+                var a = el('button', 'fp-pfs-row fp-pfs-add'); a.type = 'button'; a.setAttribute('data-fp', 'perfil-novo');
+                var plus = FP.avatar('a1'); plus.removeAttribute('data-avatar'); plus.textContent = '+'; a.appendChild(plus); a.appendChild(el('span', 'fp-pfs-name', FP.t('Adicionar perfil'))); a.addEventListener('click', function () { editor(null); }); l.appendChild(a);
+            }
+            card.appendChild(l);
+        }
+        function editor(p) {
+            var isNew = !p, d = p ? { name: p.name, avatar: p.avatar, appLang: p.appLang, audioLang: p.audioLang, subLang: p.subLang } : { name: '', avatar: freeAvatar(), appLang: FP.langPref(), audioLang: '', subLang: 'pt' };
+            card.replaceChildren();
+            var f = el('div', 'fp-pfs-ed'), back = el('button', 'fp-pfs-back', '‹ ' + FP.t('Perfis')); back.type = 'button'; back.setAttribute('data-fp', 'perfil-voltar'); back.addEventListener('click', listView); f.appendChild(back);
+            var ab = el('button', 'fp-pf-bigav'); ab.type = 'button'; ab.setAttribute('data-fp', 'pf-pick-avatar');
+            function paint() { ab.replaceChildren(FP.avatar(d.avatar), el('span', 'fp-pf-bigav-l', FP.t('Escolher imagem'))); }
+            paint(); ab.addEventListener('click', function () { FP.avatarSheet(d.avatar, function (id) { d.avatar = id; paint(); ab.focus(); }); }); f.appendChild(ab);
+            var nl = el('div'); nl.appendChild(el('div', 'fp-pfs-lab', FP.t('Nome')));
+            var inp = el('input', 'fp-pf-input'); inp.type = 'text'; inp.maxLength = 20; inp.value = d.name; inp.setAttribute('data-fp', 'pf-name'); inp.setAttribute('aria-label', FP.t('Nome')); inp.autocomplete = 'off'; nl.appendChild(inp); f.appendChild(nl);
+            var err = el('div', 'fp-pf-err'); err.setAttribute('role', 'alert'); err.hidden = true;
+            var l1 = el('div'); l1.appendChild(el('div', 'fp-pfs-lab', FP.t('Língua da app'))); l1.appendChild(segOf('pf-app', [['auto', FP.t('Automática')]].concat(FP.langs.map(function (x) { return [x, FP.langName(x)]; })), d.appLang, function (v) { d.appLang = v; }, FP.t('Língua da app'))); f.appendChild(l1);
+            var l2 = el('div'); l2.appendChild(el('div', 'fp-pfs-lab', FP.t('Língua do áudio'))); l2.appendChild(segOf('pf-audio', SUB_LANGS.map(function (o) { return [o[0], FP.t(o[1])]; }), d.audioLang, function (v) { d.audioLang = v; }, FP.t('Língua do áudio'))); f.appendChild(l2);
+            var l3 = el('div'); l3.appendChild(el('div', 'fp-pfs-lab', FP.t('Legendas'))); l3.appendChild(segOf('pf-subs', SUB_LANGS.map(function (o) { return [o[0], FP.t(o[1])]; }), d.subLang, function (v) { d.subLang = v; }, FP.t('Legendas'))); f.appendChild(l3);
+            f.appendChild(err);
+            var acts = el('div', 'fp-pfs-acts'), ok = el('button', 'fp-pf-btn is-main', isNew ? FP.t('Criar perfil') : FP.t('Guardar')); ok.type = 'button'; ok.setAttribute('data-fp', 'pf-save');
+            ok.addEventListener('click', function () {
+                var nm = inp.value.replace(/\s+/g, ' ').trim(); err.hidden = true;
+                if (!nm) { err.textContent = FP.t('Escreve um nome.'); err.hidden = false; inp.focus(); return; }
+                d.name = nm; ok.disabled = true;
+                (isNew ? P.create(d) : P.update(p.id, d)).then(listView, function (e) { ok.disabled = false; err.textContent = e && e.api && e.api.code === 10 ? FP.t('Já tens 5 perfis.') : FP.t('Sem ligação. Tenta outra vez.'); err.hidden = false; });
+            });
+            acts.appendChild(ok); f.appendChild(acts);
+            if (!isNew) {
+                var del = el('button', 'fp-pf-btn fp-pfs-del', FP.t('Apagar perfil')); del.type = 'button'; del.setAttribute('data-fp', 'pf-delete');
+                del.addEventListener('click', function () {
+                    FP.confirmBox(FP.t('Apagar o perfil {n}? A lista e o histórico deste perfil perdem-se.', { n: p.name }), FP.t('Apagar'), function () {
+                        P.remove(p.id).then(function (was) { if (was) FP.router.go('#/perfis'); else listView(); }, function () { err.textContent = FP.t('Sem ligação. Tenta outra vez.'); err.hidden = false; });
+                    }, 'pf-confirm-delete');
+                }); acts.appendChild(del);
+            }
+            card.appendChild(f);
+        }
+        function freeAvatar() { var used = P.list().map(function (x) { return x.avatar; }); return FP.avatarIds.filter(function (a) { return used.indexOf(a) < 0; })[0] || 'a1'; }
+        listView(); body.appendChild(wrap);
+        P.load().then(function () { if (card.querySelector('.fp-pfs-list')) listView(); }, function () {});
+    }
+    function sections() {
+        var s = [{ id: 'conta', title: FP.t('Conta') }];
+        if (FP.api.signedIn() && FP.profiles) s.push({ id: 'perfis', title: FP.t('Perfis ({n} de {m})', { n: FP.profiles.list().length, m: FP.profiles.MAX }) });
+        s.push({ id: 'interface', title: FP.t('Interface') });
+        if (hasSubtitleTest() || FP.hasNative()) s.push({ id: 'leitor', title: FP.t('Leitor') });
+        return s;
+    }
+    function zoomCard() {
+        var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card'), top = el('div', 'fp-sa-top'), ic = el('span', 'fp-sa-ic'), cw = el('div', 'fp-sa-ctl');
+        ic.appendChild(FP.line('zoom')); top.appendChild(ic); c.appendChild(top); c.appendChild(el('div', 'fp-sa-t', FP.t(ZOOM.label))); c.appendChild(el('div', 'fp-sa-d', FP.t(ZOOM.desc)));
+        cw.appendChild(seg(ZOOM)); c.appendChild(cw); g.appendChild(c); return g;
+    }
+    FP.router.add('settings', function () {
+        var page = el('div', 'fp-set fp-sa'), tabs = el('div', 'fp-sa-tabs'), body = el('div', 'fp-sa-body'), list = sections();
+        tabs.setAttribute('role', 'tablist');
+        function show(id) {
+            if (!list.some(function (x) { return x.id === id; })) id = 'conta';
+            [].forEach.call(tabs.children, function (t) { var on = t.dataset.id === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+            body.replaceChildren();
+            if (id === 'conta') { var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card fp-sa-wide'); c.appendChild(account()); g.appendChild(c); body.appendChild(g); if (FP.dl && FP.dl.supported()) body.appendChild(downloadsCard()); body.appendChild(versionLine()); if (FP.win) body.appendChild(diagnosticsLine()); }
+            else if (id === 'perfis') { profilesCard(body, function (t) { var tb = tabs.querySelector('[data-id=perfis]'); if (tb) tb.textContent = t; }); }
+            else if (id === 'interface') { body.appendChild(langCard()); body.appendChild(zoomCard()); body.appendChild(amoledCard()); body.appendChild(audioCard()); }
+            else if (id === 'leitor') { if (FP.hasNative()) body.appendChild(translateCard()); if (hasSubtitleTest()) body.appendChild(subtitleTestCard()); }
+        }
+        list.forEach(function (s) { var t = el('button', 'fp-sa-tab', s.title); t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.id = s.id; t.setAttribute('data-fp', 'tab-' + s.id); t.addEventListener('click', function () { show(s.id); }); tabs.appendChild(t); });
+        page.appendChild(tabs); page.appendChild(body); show((/[?&]sec=(\w+)/.exec(location.hash) || [])[1] || 'conta');
+        return { el: page, destroy: function () {} };
+    });
+})(window);

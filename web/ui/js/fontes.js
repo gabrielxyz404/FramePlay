@@ -1,0 +1,248 @@
+
+(function (w) {
+    'use strict';
+    var FP = w.FP;
+    var W = 'a-z0-9\\u00e0-\\u00ff';
+    var B = '(?:^|[^' + W + '])', E = '(?![' + W + '])';       
+    function rx(src) { return new RegExp(src, 'i'); }
+    var SVC_BRACKET = rx('\\[\\s*(RD|TB|AD|PM|DL|OC|ED|PKP)\\s*(\\+|⚡|⬇\\uFE0F?|download|cached)?\\s*\\]');
+    var SVC_LOOSE = rx(B + '(RD|TB|AD|PM|DL)\\s*(\\+|⚡|⬇\\uFE0F?|download)(?![' + W + '+])');
+    var SVC_START = rx('^\\s*(RD|TB)' + E);
+    var SIZE = rx('(\\d+(?:[.,]\\d+)?)\\s*(GB|GiB|MB|MiB)(?![a-z])');
+    var PT = rx('🇧🇷|🇵🇹|\\bdublado\\b|\\bdual\\b|pt[-_. ]?br|\\bportugu');
+    var SUBS_PT = rx('(legendas?|subs?|subtitles?)(?:[^\\n]{0,23}[^' + W + '\\n])(pt|por|portugu)|' + B + '(pt|por|portugu)[^\\n]{0,24}(legendas?|subs?|subtitles?)');
+    var Q4K = rx(B + '(2160p|4k|uhd)' + E);
+    var Q1080 = rx(B + '(1080[pi]|fullhd|fhd)' + E);
+    var Q720 = rx(B + '720p' + E);
+    var QSD = rx(B + '(480p|576p|sd|dvdrip|dvdscr|cam|camrip|telesync)' + E);
+    var ATMOS = rx('atmos');
+    var CH71 = /(?:^|[^0-9])7[. ]1(?![0-9])/, CH51 = /(?:^|[^0-9])5[. ]1(?![0-9])/, CH20 = /(?:^|[^0-9])2[. ]0(?![0-9])/;
+    var TRUEHD = rx('true[ ._-]?hd');
+    var DTS = rx(B + 'dts' + E);
+    var REMUX = rx('remux');
+    var BLURAY = rx('blu[-. ]?ray|bdrip|brrip|' + B + 'bd(?:25|50|remux)?' + E);
+    var WEBDL = rx('web[-. ]?dl'), WEBRIP = rx('web[-. ]?rip'), WEB = rx(B + 'web' + E);
+    var HDTV = rx('hdtv|pdtv'), DVD = rx('dvd[-. ]?rip|dvdscr');
+    var HEVC = rx(B + '(x265|h[. ]?265|hevc)' + E), AV1 = rx(B + 'av1' + E);
+    var UNCACHED = rx('uncached|not[ -]cached|' + B + 'download' + E);
+    var CACHED = rx(B + '(cached|instant|imediato)' + E);
+    var UPACC = /[\u00c0-\u00d6\u00d8-\u00de]/g;
+    function txt(v) { return String(v == null ? '' : v); }
+    function parse(st) {
+        var name = txt(st && st.name).replace(/\n/g, ' ').trim();
+        var title = txt(st && (st.description != null && st.description !== '' ? st.description : st.title)).trim();
+        var rawName = name, rawTitle = title, low = (name + '\n' + title).toLowerCase();
+        name = name.replace(UPACC, '\u00b7'); title = title.replace(UPACC, '\u00b7');
+        var all = name + '\n' + title;
+        var it = { st: st, addon: txt(st && st.addon && st.addon.name).trim(), service: '', cached: false, quality: '', qRank: 0, sizeGb: 0, pt: false,
+            hdrFmt: '', audio: '', langs: [], subsPt: false, type: '', upscaled: false, not4k: false, measuredH: 0, key: '', gRank: 0, qEff: 0, verText: rawName + ' ' + rawTitle };
+        var flag = null, m;
+        if ((m = SVC_BRACKET.exec(all))) { it.service = m[1].toUpperCase(); flag = m[2]; }
+        else if ((m = SVC_LOOSE.exec(name))) { it.service = m[1].toUpperCase(); flag = m[2]; }
+        else if ((m = SVC_START.exec(name))) it.service = m[1].toUpperCase();
+        else if (low.indexOf('real-debrid') >= 0 || low.indexOf('realdebrid') >= 0 || low.indexOf('real debrid') >= 0) it.service = 'RD';
+        else if (low.indexOf('torbox') >= 0) it.service = 'TB';
+        else if (low.indexOf('alldebrid') >= 0 || low.indexOf('all-debrid') >= 0) it.service = 'AD';
+        else if (low.indexOf('premiumize') >= 0) it.service = 'PM';
+        else if (low.indexOf('debrid-link') >= 0 || low.indexOf('debridlink') >= 0) it.service = 'DL';
+        if (flag != null) {
+            var f = flag.toLowerCase();
+            it.cached = !(f.indexOf('⬇') === 0 || f === 'download');
+        } else if (UNCACHED.test(name)) it.cached = false;
+        else it.cached = true;   
+        if (flag == null && CACHED.test(all)) it.cached = true;
+        if (Q4K.test(all)) { it.quality = '4K'; it.qRank = 4; }
+        else if (Q1080.test(all)) { it.quality = '1080p'; it.qRank = 3; }
+        else if (Q720.test(all)) { it.quality = '720p'; it.qRank = 2; }
+        else if (QSD.test(all)) { it.quality = 'SD'; it.qRank = 1; }
+        var z = SIZE.exec(title) || SIZE.exec(name);
+        if (z) {
+            var v = parseFloat(z[1].replace(',', '.'));
+            if (!isNaN(v)) it.sizeGb = z[2].toUpperCase().charAt(0) === 'M' ? v / 1024 : v;
+        }
+        var vs = st && st.behaviorHints && +st.behaviorHints.videoSize;   
+        if (!(it.sizeGb > 0) && vs > 0) it.sizeGb = vs / 1073741824;
+        it.pt = PT.test(all);
+        it.langs = st ? FP.sources.langCodes(FP.sources.langs(st)) : [];   
+        it.subsPt = SUBS_PT.test(all);
+        var ch = CH71.test(all) ? '7.1' : CH51.test(all) ? '5.1' : CH20.test(all) ? '2.0' : '';
+        if (ATMOS.test(all)) it.audio = ch ? 'Atmos ' + ch : 'Atmos';
+        else if (ch) it.audio = ch;
+        else if (TRUEHD.test(all)) it.audio = 'TrueHD';
+        else if (DTS.test(all)) it.audio = 'DTS';
+        var ty = '';
+        if (REMUX.test(all)) ty = 'REMUX';
+        else if (BLURAY.test(all)) ty = 'BluRay';
+        else if (WEBDL.test(all)) ty = 'WEB-DL';
+        else if (WEBRIP.test(all)) ty = 'WEBRip';
+        else if (WEB.test(all)) ty = 'WEB';
+        else if (HDTV.test(all)) ty = 'HDTV';
+        else if (DVD.test(all)) ty = 'DVDRip';
+        if (ty !== 'REMUX') {
+            if (HEVC.test(all)) ty = ty ? ty + ' x265' : 'x265';
+            else if (AV1.test(all)) ty = ty ? ty + ' AV1' : 'AV1';
+        }
+        it.type = ty;
+        it.hdrFmt = FP.sources.hdr({ name: rawName, description: rawTitle });   
+        if (it.qRank === 4) {
+            var R = FP.sources.res;
+            it.key = R.streamKey(st);
+            it.measuredH = R.measured(it.key);
+            it.not4k = it.measuredH > 0 && it.measuredH < 2000;
+            it.upscaled = !it.not4k && R.upscaled(rawName, rawTitle, st && st.behaviorHints && st.behaviorHints.filename);
+        }
+        applyTier(it);
+        return it;
+    }
+    function applyTier(it) {
+        var q = it.qRank;
+        if (it.not4k) q = it.measuredH >= 1000 ? 3 : it.measuredH >= 700 ? 2 : 1;
+        it.qEff = it.upscaled ? 3.5 : q;
+        it.gRank = it.upscaled ? 3.5 : groupRank(q);
+    }
+    var SVC = { RD: 'Real-Debrid', TB: 'TorBox', AD: 'AllDebrid', PM: 'Premiumize', DL: 'Debrid-Link', OC: 'Offcloud', ED: 'EasyDebrid', PKP: 'PikPak' };
+    function serviceName(code) { return SVC.hasOwnProperty(code) ? SVC[code] : ''; }
+    function stateLabel(it) { return it.cached ? '⚡ Imediato' : 'A preparar'; }
+    function join(p) { return p.join(' · '); }
+    function kindLine(it) {
+        var p = [];
+        if (it.not4k) p.push('não é 4K');
+        if (it.hdrFmt) p.push(it.hdrFmt); else if (it.qRank === 4 && !it.not4k) p.push('SDR');
+        if (it.audio) p.push(it.audio);
+        if (it.subsPt) p.push('legendas PT');
+        return p.length ? join(p) : 'Sem detalhes';
+    }
+    function metaLine(it, noPt) {
+        var p = [];
+        if (it.type) p.push(it.type);
+        var sz = sizeLabel(it.sizeGb);
+        if (sz) p.push(sz);
+        if (it.pt && !noPt) p.push('PT');
+        return join(p);
+    }
+    function langLine(it) { return it.langs.join('/'); }
+    var audioPref = '';
+    function setAudioPref(c) { audioPref = String(c || '').toLowerCase(); }
+    function langMatch(it) {
+        if (!audioPref) return false;
+        for (var i = 0; i < it.langs.length; i++) { var c = it.langs[i]; if (c.toLowerCase() === audioPref || (audioPref === 'pt' && c === 'PT-BR')) return true; }
+        return false;
+    }
+    function high(it) { return it.qEff >= 3; }
+    function visible(items, done) {
+        var hi = items.filter(high);
+        return hi.length || !done ? hi : items.slice();
+    }
+    function sizeLabel(gb) {
+        if (!(gb > 0)) return '';
+        if (gb < 1) return Math.round(gb * 1024) + ' MB';
+        var r = Number(Math.round(Number(gb + 'e1')) + 'e-1');
+        var s = r.toFixed(1);
+        if (s.slice(-2) === '.0') s = s.slice(0, -2);
+        return s.replace('.', ',') + ' GB';
+    }
+    function groupOf(q) { return q === 3.5 ? '4K (ampliado)' : q >= 4 ? '4K' : q === 3 ? '1080p' : q === 2 ? '720p' : 'Outras'; }
+    function groupRank(q) { return q >= 2 ? q : 0; }
+    function hdrRank(it) {
+        var h = it.hdrFmt;
+        if (h.indexOf('DV +') === 0) return 5;
+        if (h === 'HDR10+' || h === 'Dolby Vision') return 4;
+        if (h === 'HDR10') return 3;
+        if (h === 'HDR') return 2;
+        return h ? 1 : 0;
+    }
+    function audioRank(it) {
+        var a = it.audio;
+        if (a.indexOf('Atmos') === 0) return 4;
+        if (a === '7.1') return 3;
+        if (a === '5.1' || a === 'TrueHD' || a === 'DTS') return 2;
+        return a ? 1 : 0;
+    }
+    function sizeTier(it) {
+        if (!(it.sizeGb > 0)) return 0;
+        if (it.sizeGb > 40) return 2;
+        var q = it.not4k ? Math.floor(it.qEff) : it.qRank;
+        var min = q >= 4 ? 6 : q === 3 ? 1.5 : q === 2 ? 0.6 : 0;
+        return it.sizeGb < min ? 1 : 0;
+    }
+    function sizeFit(it) {
+        if (!(it.sizeGb > 0)) return 1;
+        var q = it.not4k ? Math.floor(it.qEff) : it.qRank;
+        var min = q >= 4 ? 15 : q === 3 ? 4 : q === 2 ? 0.6 : 0, max = q >= 4 ? 40 : q === 3 ? 15 : q === 2 ? 4 : 1e9;
+        return it.sizeGb < min ? 3 : it.sizeGb > max ? 2 : 0;
+    }
+    function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+    var busy = {}, anyBusy = false;
+    function setBusy(b) { busy = b || {}; anyBusy = !!(busy.RD || busy.TB); }
+    function inUse(it) { return !!busy[it.service]; }
+    function otherDebrid(it) { return (it.service === 'RD' || it.service === 'TB') && !inUse(it); }
+    var VER_MARK = /(?:^|[^a-z0-9])(director'?s?[ ._-]?cut|extended|unrated|uncut|final[ ._-]?cut|redux|ultimate[ ._-]?(?:cut|edition)|special[ ._-]?edition|vs\.?|versus|remaster(?:ed)?|imax)(?![a-z0-9])/g;
+    var ctxTitle = '';
+    function normV(x) { return String(x || '').toLowerCase().replace(/\u2019/g, "'").replace(/_/g, ' '); }
+    function versionMark(text, title) {
+        var s = normV(text), t = normV(title), m;
+        VER_MARK.lastIndex = 0;
+        while ((m = VER_MARK.exec(s))) {
+            var g = m[1] === 'vs.' ? 'vs' : m[1];
+            if (t.indexOf(g.replace(/\./g, ' ').trim()) < 0) return g;
+        }
+        return '';
+    }
+    function setTitle(t) { ctxTitle = String(t || ''); }
+    function otherVer(it) { return !!ctxTitle && !!it.verText && versionMark(it.verText, ctxTitle) !== ''; }
+    function compareBest(a, b) {
+        if (inUse(a) !== inUse(b)) return inUse(a) ? -1 : 1;
+        if (a.cached !== b.cached) return a.cached ? 1 : -1;
+        if (anyBusy && otherDebrid(a) !== otherDebrid(b)) return otherDebrid(a) ? 1 : -1;
+        var la = langMatch(a), lb = langMatch(b);
+        if (la !== lb) return la ? 1 : -1;   
+        if (a.qEff !== b.qEff) return cmp(a.qEff, b.qEff);
+        var ta = sizeFit(a), tb = sizeFit(b);
+        if (ta !== tb) return cmp(tb, ta);
+        if (hdrRank(a) !== hdrRank(b)) return cmp(hdrRank(a), hdrRank(b));
+        if (audioRank(a) !== audioRank(b)) return cmp(audioRank(a), audioRank(b));
+        var oa = otherVer(a), ob = otherVer(b);
+        if (oa !== ob) return oa ? -1 : 1;
+        return ta === 2 ? cmp(b.sizeGb, a.sizeGb) : cmp(a.sizeGb, b.sizeGb);
+    }
+    var TOP_N = 5;
+    function secRank(it) { var q = it.qEff; return q >= 4 ? 4 : q >= 3 ? 3 : q >= 2 ? 2 : 0; }
+    function nearDup(a, b) {
+        if (inUse(a) !== inUse(b) || a.not4k !== b.not4k || a.quality !== b.quality || a.hdrFmt !== b.hdrFmt || a.audio !== b.audio || a.langs.join(',') !== b.langs.join(',') || a.type !== b.type || a.cached !== b.cached) return false;
+        var x = a.sizeGb, y = b.sizeGb;
+        if (!(x > 0) || !(y > 0)) return !(x > 0) && !(y > 0);
+        return Math.abs(x - y) <= 0.01 * Math.max(x, y);
+    }
+    function sections(items, done) {
+        var vis = visible(items, done), out = [];
+        [4, 3, 2, 0].forEach(function (r) {
+            var l = vis.filter(function (it) { return secRank(it) === r; });
+            if (!l.length) return;
+            l = l.map(function (it, i) { return { it: it, i: i }; }).sort(function (x, y) { return compareBest(y.it, x.it) || x.i - y.i; }).map(function (x) { return x.it; });
+            var top = [], used = l.filter(inUse).length;   
+            l.forEach(function (it) {
+                if (top.length >= TOP_N || (!inUse(it) && top.length >= TOP_N - Math.min(2, used))) return;
+                if (!top.some(function (t) { return nearDup(t, it); })) top.push(it);
+            });
+            out.push({ rank: r, label: r === 4 ? '4K' : r === 3 ? '1080p' : r === 2 ? '720p' : 'Outras', total: l.length, items: top });
+        });
+        return out;
+    }
+    function best(list) {
+        var b = null;
+        (list || []).forEach(function (x) { if (b === null || compareBest(x, b) > 0) b = x; });
+        return b;
+    }
+    function groups(items) {
+        var out = [];
+        [4, 3.5, 3, 2, 0].forEach(function (r) {
+            var l = items.filter(function (it) { return it.gRank === r; });
+            if (!l.length) return;
+            out.push({ rank: r, label: groupOf(r), items: l.slice().sort(function (x, y) { return compareBest(y, x); }) });
+        });
+        return out;
+    }
+    function usable(st) { return !!st && /^https?:\/\//i.test(st.url || '') && !st.externalUrl && !st.ytId; }
+    FP.fontes = { applyTier: applyTier, parse: parse, serviceName: serviceName, stateLabel: stateLabel, kindLine: kindLine, metaLine: metaLine, langLine: langLine, setAudioPref: setAudioPref, langMatch: langMatch, high: high, visible: visible, sections: sections, secRank: secRank, sizeLabel: sizeLabel, groupOf: groupOf, groupRank: groupRank,
+        hdrRank: hdrRank, audioRank: audioRank, sizeTier: sizeTier, sizeFit: sizeFit, compareBest: compareBest, setBusy: setBusy, inUse: inUse, setTitle: setTitle, versionMark: versionMark, best: best, groups: groups, usable: usable };
+})(window);
