@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 1,7,15 * * *'   # três vezes por dia: o GitHub atrasa os agendamentos várias horas, e com um só o dia começava com as listas da véspera
   workflow_dispatch:
+    inputs:
+      so_marcas:
+        description: 'Só as páginas das marcas (Marvel, National Geographic, DC), sem refazer os catálogos'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -23,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: catalogos
+  group: catalogos-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -36,34 +41,43 @@ jobs:
         with:
           node-version: 20
       - name: Buscar catálogos do Brasil e de Portugal
+        if: ${{ !inputs.so_marcas }}
         run: node tools/build-catalogs.mjs
-      - name: Marvel e National Geographic completos (também o que o Disney+ não tem)
+      - name: Marvel, National Geographic e DC completos (também o que o Disney+ e a HBO Max não têm)
         continue-on-error: true   # sem isto ficam só os títulos do Disney+
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: node tools/build-marcas.mjs
       - name: Índice de pesquisa (nomes em português)
+        if: ${{ !inputs.so_marcas }}
         run: node tools/build-search-index.mjs
       - name: Validar ids IMDb no Cinemeta (cache em data/imdb-cache.json)
+        if: ${{ !inputs.so_marcas }}
         run: node tools/validar-imdb.mjs
       - name: Nomes em todas as línguas para a pesquisa (Wikidata, uma vez por dia)
+        if: ${{ !inputs.so_marcas }}
         continue-on-error: true   # sem isto fica o ficheiro anterior; sem ficheiro nenhum pesquisa-se só em português e inglês
         timeout-minutes: 15
         run: python3 tools/build-nomes-pesquisa.py
       - name: Filas da Início de cada serviço (sem títulos repetidos)
+        if: ${{ !inputs.so_marcas }}
         run: node tools/build-filas.mjs
       - name: Destaques da Início (arquivo pequeno)
+        if: ${{ !inputs.so_marcas }}
         run: node tools/build-destaques.mjs
       - name: Melhor foto e enquadramento dos destaques (telemóvel)
+        if: ${{ !inputs.so_marcas }}
         continue-on-error: true   # sem isto a app usa a foto de sempre
         timeout-minutes: 12
         run: |
           pip install -q --disable-pip-version-check opencv-python-headless==4.12.0.88
           python3 tools/fotos-destaque.py
       - name: Títulos para as sugestões da Início (só com foto boa)
+        if: ${{ !inputs.so_marcas }}
         continue-on-error: true   # sem isto fica o ficheiro anterior; sem ficheiro nenhum a Início mostra os destaques dos serviços
         timeout-minutes: 34
         run: python3 tools/build-sugestoes.py 26
       - name: Cartazes desfocados de origem trocados por outros nítidos
+        if: ${{ !inputs.so_marcas }}
         continue-on-error: true   # sem isto fica o cartaz do JustWatch
         timeout-minutes: 12
         run: |
