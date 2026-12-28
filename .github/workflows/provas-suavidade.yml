@@ -54,3 +54,28 @@ jobs:
               s=0; OUT=/tmp/o/$t SHOTS=/tmp/o/$t BASE=http://localhost:8098 timeout 400 python3 $t.py > /tmp/$t.m.log 2>&1 || s=$?; echo "NA MAIN $t ($s)"; [ $s = 0 ] || grep -iE 'falha|FAIL|erro|Error|BUG ' /tmp/$t.m.log | tail -12
             fi
           done; exit $r
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: principal }
+      - env: { FRAMEPLAY_VERSION: 0.0.1, FRAMEPLAY_BUILD: 1, FRAMEPLAY_ARCH: x86_64 }
+        run: |
+          mv principal /tmp/principal; ./mac/build.sh > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          xattr -cr mac/build/FramePlay.app; python3 tools/mac-capa-teste/gerar_mock.py /tmp/mock.js
+          (nohup python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &); (cd /tmp/principal && nohup python3 -m http.server 8098 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2
+          A=$PWD/mac/build/FramePlay.app; RONDAS=2 python3 tools/mac-fluidez-teste/medir.py antes=$A=http://127.0.0.1:8098 depois=$A=http://127.0.0.1:8099
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env: { PYTHONUTF8: 1, ENGINE: chromium, BASE: 'http://localhost:8099', BASE_OLD: 'http://localhost:8099', PYTHONPATH: . }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install playwright pillow numpy
+          (python -m http.server 8099 >/dev/null 2>&1 &); sleep 3; cd tools/ui-propria-test
+          printf 'import sys, runpy\nfrom playwright.sync_api import BrowserType\no = BrowserType.launch\nBrowserType.launch = lambda s, **k: o(s, **dict(k, channel="msedge"))\nsys.argv = sys.argv[1:]\nrunpy.run_path(sys.argv[0], run_name="__main__")\n' > edge.py
+          r=0; for t in inicio_dedo destaque_dedo servico_nova servico_final tudo_clicavel; do mkdir -p o/$t; s=0; OUT=o/$t SHOTS=o/$t timeout 400 python edge.py $t.py > $t.log 2>&1 || s=$?; if [ $s = 0 ]; then echo "CERTO $t"; else r=1; echo "ERRADO $t ($s)"; grep -iE 'falha|FAIL|Error' $t.log | tail -12; fi; done; exit $r

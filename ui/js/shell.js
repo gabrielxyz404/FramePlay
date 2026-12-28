@@ -164,7 +164,7 @@
         homeBtn = el('button', 'fp-top-home'); homeBtn.type = 'button'; homeBtn.setAttribute('aria-label', FP.t('Início')); homeBtn.title = FP.t('Início'); homeBtn.setAttribute('data-fp', 'top-home'); homeBtn.hidden = true;
         // Mac: o nome «Frame»+«Play» (as mesmas classes do Início) no lugar do cubo antigo; leva ao Início
         var hw = el('span', 'fp-ini-wm fp-top-wm'); hw.setAttribute('aria-hidden', 'true'); hw.setAttribute('translate', 'no'); hw.appendChild(el('span', 'fp-ini-wm-a', 'Frame')); hw.appendChild(el('span', 'fp-ini-wm-b', 'Play')); homeBtn.appendChild(hw);
-        homeBtn.addEventListener('click', function () { if (location.hash === '#/' || location.hash === '' || location.hash === '#') { try { w.scrollTo(0, 0); } catch (e) {} } else FP.router.go('#/'); });
+        homeBtn.addEventListener('click', function () { if (location.hash === '#/' || location.hash === '' || location.hash === '#') { try { w.scrollTo({ top: 0, behavior: FP.calmo() ? 'auto' : 'smooth' }); } catch (e) { w.scrollTo(0, 0); } } else FP.router.go('#/'); });
         svcSlot = el('span', 'fp-top-svc'); svcSlot.hidden = true; applySvc();
         top.appendChild(backBtn); top.appendChild(nfTitle); top.appendChild(homeBtn); top.appendChild(logoBox); top.appendChild(svcSlot); top.appendChild(searchBar); top.appendChild(space); if (FP.app === 'mac' || (!FP.app && !FP.phone())) top.appendChild(fs); top.appendChild(menu); top.appendChild(menuPop);
         // Início do Mac: o cabeçalho diz "Pesquisar" (abre a pesquisa)

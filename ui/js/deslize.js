@@ -115,7 +115,7 @@
         });
         function fim(e) {
             if (!t) return; var s = t, H = pop.offsetHeight, v = e.timeStamp - s.ut > 80 ? 0 : s.v; t = null;
-            if (e.type === 'pointerup' && v > -0.2 && (s.d > Math.min(110, H * 0.3) || (s.d > 12 && v > 0.45))) anima(s.d, H, Math.min(260, tempo(H - s.d, v)), function () { fecha(true); });
+            if (e.type === 'pointerup' && v > -0.2 && (s.d > Math.min(110, H * 0.3) || (s.d > 44 && v > 0.45))) anima(s.d, H, Math.min(260, tempo(H - s.d, v)), function () { fecha(true); });
             else if (s.d) anima(s.d, 0, FP.calmo() ? 0 : 240);
         }
         pop.addEventListener('pointerup', fim); pop.addEventListener('pointercancel', fim);

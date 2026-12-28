@@ -226,8 +226,9 @@ html[data-fp-app="mac"] .fp-top-btn:hover { opacity: 1; background: rgba(255, 25
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-menu, html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-fs { margin: 0 0 0 4px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-menu.is-open { background: none; opacity: 1; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-back { margin: 0 4px 0 -8px; }
-html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-home:not([hidden]) { width: auto; height: 36px; margin: 0 6px 0 0; padding: 0 6px; border-radius: 8px; transition: none; }
+html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-home:not([hidden]) { width: auto; height: 36px; margin: 0 6px 0 0; padding: 0 6px; border-radius: 8px; transition: opacity 0.15s ease; }
 html[data-fp-app="mac"] .fp-top-home:hover, html[data-fp-app="mac"] .fp-top-home:active { transform: none; }
+html[data-fp-app="mac"] .fp-top-home:active { opacity: 0.6; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top-wm { font-size: 22px; font-weight: 600; pointer-events: none; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-logo { height: 36px; gap: 0; padding-left: 0; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-logo-title { position: relative; padding-left: 15px; margin-left: 4px; font: 600 18px Outfit, PlusJakartaSans, system-ui, sans-serif; letter-spacing: 0; color: rgba(255, 255, 255, 0.92); }
