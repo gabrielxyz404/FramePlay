@@ -41,6 +41,7 @@ check('OK abre o leitor nessa fonte', 'PlayerActivity' in resumed() and bool(c) 
 
 # 3. sair com HOME (o leitor é solto ao fim de 10 s) e voltar: a tela recria-se e o relatório não pode contar desde o clique de há mais de 30 s
 def sair_e_voltar(nome):
+    sh('shell', 'appops', 'set', PKG, 'PICTURE_IN_PICTURE', 'ignore'); time.sleep(1)      # o emulador abre a janela pequena ao sair e o leitor não chega a ser solto
     key('HOME'); time.sleep(20)
     antes = shs('logcat', '-d'); solto = 'leitor solto ao sair' in antes
     sh('logcat', '-c')
