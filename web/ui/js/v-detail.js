@@ -197,7 +197,7 @@
                 if (n) out.push(n === 1 ? t('1 temporada') : t('{n} temporadas', { n: n }));
             }
             var nota = m.imdbRating || ligacoes(m, 'imdb', [])[0];
-            if (nota) out.push('IMDb ' + nota);
+            if (nota) out.push('IMDb ' + nota); else if (m.tmdbNota) out.push('TMDB ' + m.tmdbNota);
             var c = classificacao(m);
             if (c) out.push({ classe: c });
             return out;
@@ -262,8 +262,18 @@
             var m = meta || dica || {};
             return [m.releaseInfo || m.year, duracao(m.runtime)].filter(Boolean).join(' \u00b7 ');
         }
+        function semAddons() {
+            var f = FP.folha({ titulo: t('Falta um addon para ver') });
+            f.raiz.setAttribute('data-fp', 'sem-addons');
+            f.caixa.appendChild(el('p', 'fp-falta-t', t('O FramePlay mostra-te os filmes e as séries, mas não traz os vídeos. Um addon é um serviço à parte que diz à app onde está o vídeo.')));
+            var a = botao('fp-falta-b is-main', 'falta-addon'); a.textContent = t('Juntar um addon');
+            a.addEventListener('click', function () { f.fechar(true); FP.router.go('#/addons'); });
+            f.caixa.appendChild(a);
+            if (idTrailer(meta)) { var b = botao('fp-falta-b', 'falta-trailer'); b.textContent = t('Ver o trailer'); b.addEventListener('click', function () { f.fechar(); trailer(); }); f.caixa.appendChild(b); }
+        }
         function abrirJanela(vid, sozinho) {
             if (!vid || morto) return;
+            if (FP.store.addons && !FP.store.addons.some(function (a) { return FP.addons.serves(a, 'stream', tipo, vid); })) { semAddons(); return; }
             FP.closeSheet();
             pedirFontes(vid);
             if (temLeitor() && !sozinho && FP.fontesView) janelaCartoes(vid);
@@ -637,7 +647,7 @@
             if (v && https(v.thumbnail) && !emLargo) c.push({ url: v.thumbnail, nivel: 5 });
             function junta(o, base) {
                 if (!o) return;
-                var fundo = https(o.background), cartaz = https(o.poster);
+                var fundo = https(o.background), cartaz = https(o.limpo) || https(o.poster);
                 if (ret) { if (cartaz) c.push({ url: cartaz, nivel: base + 1 }); if (fundo) c.push({ url: fundo, nivel: base }); }
                 else { if (fundo) c.push({ url: fundo, nivel: base + 1 }); if (cartaz) c.push({ url: cartaz, nivel: base - 1, cartaz: true }); }
             }

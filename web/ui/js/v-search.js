@@ -37,7 +37,7 @@
     }
     function catalogos(addons) {
         var out = [];
-        (addons || []).forEach(function (a) {
+        FP.casa.with(addons).forEach(function (a) {
             var base = FP.addons.base(a), m = a.manifest || {};
             var tem = (m.resources || []).some(function (r) { return r === 'catalog' || (r && r.name === 'catalog'); });
             if (!/^https?:\/\//i.test(base) || !tem) return;
@@ -117,7 +117,11 @@
             var s = el('section', 'fq-sec');
             s.appendChild(el('h2', 'fq-h', FP.t('Géneros')));
             var l = el('div', 'fq-fichas');
-            GENEROS.forEach(function (g) { l.appendChild(ficha(FP.t(g), 'search-genre', g)); });
+            GENEROS.forEach(function (g) {
+                var b = ficha(FP.t(g), 'search-genre', g), en = { 'Ação': 'Action', 'Comédia': 'Comedy', 'Drama': 'Drama', 'Terror': 'Horror', 'Ficção científica': 'Sci-Fi', 'Animação': 'Animation' }[g];
+                if (FP.casa.on) { var c = b.cloneNode(true); c.addEventListener('click', function () { FP.router.go('#/descobrir/movie/populares/' + en); }); b = c; }
+                l.appendChild(b);
+            });
             s.appendChild(l); caixa.appendChild(s);
         }
         function pintarInicio(focar) {

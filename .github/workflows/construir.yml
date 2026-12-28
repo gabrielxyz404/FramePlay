@@ -18,6 +18,21 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.9'}
+      - name: Pôr a chave do TMDB
+        env: {TMDB_KEY: '${{ secrets.TMDB_KEY }}'}
+        run: |
+          python3 - <<'P'
+          import json, os, re, urllib.request, urllib.error
+          k = re.sub(r'\s', '', os.environ.get('TMDB_KEY', ''))
+          if not k:
+              print('::warning::Falta o segredo TMDB_KEY: a app abre sem catálogo'); raise SystemExit
+          u, h = 'https://api.themoviedb.org/3/configuration', {}
+          if len(k) > 40: h['Authorization'] = 'Bearer ' + k
+          else: u += '?api_key=' + k
+          try: urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20); print('::notice::Chave do TMDB aceite')
+          except urllib.error.HTTPError as e: print('::error::O TMDB recusou a chave (%d)' % e.code); raise SystemExit(1)
+          open('web/ui/js/chave.js', 'w').write('(function (w) { w.FP_CHAVE = %s; })(window);\n' % json.dumps(k))
+          P
       - name: Compilar
         run: |
           export FRAMEPLAY_VERSION_NAME="0.1.${{ github.run_number }}" FRAMEPLAY_VERSION_CODE="${{ github.run_number }}" FRAMEPLAY_SIGN_EXTERNAL="$TEM_CHAVE"
@@ -38,5 +53,5 @@ jobs:
       - name: Publicar a edição de teste
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          gh release view teste >/dev/null 2>&1 || gh release create teste --prerelease --title "FramePlay (teste)" --notes "Edição de teste para telemóvel e tablet Android. Abre vazia: cada pessoa junta os seus addons."
+          gh release view teste >/dev/null 2>&1 || gh release create teste --prerelease --title "FramePlay (teste)" --notes "Edição de teste para telemóvel e tablet Android. Os vídeos vêm só dos addons de cada pessoa."
           gh release upload teste "$RUNNER_TEMP/FramePlay.apk" --clobber

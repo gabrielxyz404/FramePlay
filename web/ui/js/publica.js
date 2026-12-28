@@ -229,7 +229,11 @@
         page.appendChild(el('p', null, FP.t('O FramePlay é software livre, distribuído sob a licença GPL versão 2. Toca num componente para ler a licença.')));
         var versao = /FramePlayApp\/(?:mac\/)?([\w.\-]+)/.exec(navigator.userAgent);   
         page.appendChild(el('p', 'fp-sobre-teste', FP.t('Edição pública de teste') + (versao ? ' · ' + versao[1] : '')));
-        if (FP.TMDB_URL) page.appendChild(el('p', null, 'This product uses the TMDB API but is not endorsed or certified by TMDB.'));
+        if (FP.casa.on) {
+            page.appendChild(el('p', null, FP.t('Os títulos, os cartazes e as sinopses do Início vêm do TMDB. Os vídeos vêm só dos addons que juntares.')));
+            var marca = FP.img('../images/tmdb.svg', true); marca.alt = 'TMDB'; marca.className = 'fp-tmdb'; page.appendChild(marca);
+            page.appendChild(el('p', null, 'This product uses the TMDB API but is not endorsed or certified by TMDB.'));
+        }
         page.appendChild(el('h2', null, FP.t('Componentes')));
         LIC.forEach(function (l) {
             var b = el('button', 'fp-sobre-item'); b.type = 'button'; b.appendChild(el('b', null, l[0])); b.appendChild(el('span', null, l[1] + ' · ' + l[2]));
@@ -263,9 +267,24 @@
         var b = el('button', 'fp-pub-btn', FP.t('Sobre e licenças')); b.type = 'button'; b.addEventListener('click', function () { FP.router.go('#/sobre'); }); page.appendChild(b);
         return { el: page };
     }
+    function porResolver(fn) {   // «tmdb:123» abre-se com o código «tt…», que é o que os addons conhecem
+        return function (a) {
+            if (!/^tmdb:\d+$/.test(a[1] || '') || !FP.casa.on || FP.casa.semCodigo === a[1]) return fn(a);
+            var vivo = true, dica = FP.hint && FP.hint[a[1]];
+            FP.casa.resolve(a[0], a[1]).then(function (id) {
+                if (!vivo) return;
+                if (id === a[1]) { FP.casa.semCodigo = id; FP.router.refresh(); return; }
+                if (dica) FP.hint[id] = Object.assign({}, dica, { id: id });
+                w.location.replace('#/detail/' + a[0] + '/' + encodeURIComponent(id) + (a[2] ? '/' + encodeURIComponent(a[2]) : ''));
+            });
+            var p = el('main', 'fp-d is-narrow'); p.setAttribute('data-fp', 'detail-espera');
+            return { el: p, route: 'detail', destroy: function () { vivo = false; } };
+        };
+    }
     var add = FP.router.add;
     FP.router.add = function (name, fn) {
         if (name === 'login' && !FP.API_BASE) return add(name, fechadas);
+        if (name === 'detail') return add(name, porResolver(fn));
         add(name, name !== 'settings' ? fn : function (a) { var v = fn(a); return v && v.el ? card(v) : v; });
     };
     add('sobre', sobre);
@@ -282,10 +301,10 @@
             var segue = function () { if (FP.store.addons === null) FP.store.addons = []; return FP.addons.meta(type, id); };
             return FP.store.addonsNow().then(segue, function () { return Promise.reject(new Error('sem ficha')); });
         }
-        var k = type + '/' + id, path = '/meta/' + encodeURIComponent(type) + '/' + encodeURIComponent(id);
+        var k = FP.lang() + type + '/' + id, path = '/meta/' + encodeURIComponent(type) + '/' + encodeURIComponent(id);
         if (cache[k]) return Promise.resolve(cache[k]);
         var urls = donos(type, id).map(function (a) { return FP.addons.base(a) + path + '.json'; });
-        if (FP.TMDB_URL) urls.unshift(FP.TMDB_URL + path + '.json?lang=' + FP.lang());
+        if (FP.casa.on && /^(tt\d|tmdb:)/.test(id)) urls.unshift(FP.casa.base + path + '.json');
         function tenta(i) {
             if (i >= urls.length) {
                 var h = FP.hint && FP.hint[id];
@@ -305,7 +324,7 @@
                 var extra = c.extra || [];
                 if (extra.some(function (x) { return x.isRequired; })) return;
                 var g = extra.filter(function (x) { return x.name === 'genre'; })[0];
-                out.push({ url: base + '/catalog/' + encodeURIComponent(c.type) + '/' + encodeURIComponent(c.id), type: c.type, name: c.name || c.id, addon: FP.addons.nameOf(a), genres: (g && g.options) || [] });
+                out.push({ url: base + '/catalog/' + encodeURIComponent(c.type) + '/' + encodeURIComponent(c.id), type: c.type, id: c.id, casa: !!a.casa, name: c.name || c.id, addon: FP.addons.nameOf(a), genres: (g && g.options) || [] });
             });
         });
         return out;
@@ -321,7 +340,7 @@
         pedidos[url] = { t: Date.now(), v: v };
         return v;
     }
-    function meus() { return catalogos(FP.store.addons).slice(0, 12); }
+    function meus() { return catalogos(FP.casa.with(FP.store.addons)).slice(0, 18); }
     function todos() { return FP.store.addonsNow().then(function () { return Promise.all(meus().map(function (c) { return pede(c, ''); })); }).then(function (l) { return [].concat.apply([], l); }); }
     function trailerDe(m) {
         var l = m.trailerStreams || [], t = l.filter(function (x) { return x && x.lang === FP.lang(); })[0] || l[0];
@@ -348,6 +367,7 @@
             return Promise.all(l.slice(0, 3).map(function (c) { return pede(c, genre); })).then(function (r) { var all = [].concat.apply([], r); return all.length ? all : null; });
         },
         probe: function () {
+            if (FP.casa.on) { FP.trailers = FP.pubTrailers; return Promise.resolve(true); }
             return trailers().then(function (l) { FP.trailers = l.length ? FP.pubTrailers : undefined; return l.length > 0; }, function () { return false; });
         }
     };

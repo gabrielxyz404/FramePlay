@@ -8,6 +8,7 @@
         clock: 'M12 3.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4zM12 7.8V12l3 2',
         check: 'M5 12.6 9.4 17 19 7.4',
         fs: 'M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15',
+        discover: 'M12 3.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4zM15.4 8.6l-2 4.8-4.800 2 2-4.800z',
         settings: 'M10.3 4h3.4l.5 2.2 1.9 1.1 2.1-.7 1.7 3-1.6 1.4v2l1.6 1.4-1.7 3-2.1-.7-1.9 1.1-.5 2.2h-3.4l-.5-2.2-1.9-1.1-2.1.7-1.7-3 1.6-1.4v-2L4.1 9.6l1.7-3 2.1.7 1.9-1.1zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
         addons: 'M4.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6zM16.5 4v7M13 7.5h7',
         refresh: 'M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5',
@@ -136,10 +137,10 @@
         botao(FP.t('Remover de Continuar a ver'), 'trash', 'cw-remove', function () { FP.store.rewind(item._id).catch(function () {}); }).setAttribute('data-foco', '');
         botao(FP.t('Cancelar'), 'close', 'cw-cancel');
     };
-    var TITULOS = { home: 'Início', settings: 'Definições', library: 'Mais tarde', addons: 'Addons', trailers: 'Trailers', search: 'Pesquisar', sobre: 'Sobre e licenças' };
-    var COM_ABAS = { home: 1, library: 1, search: 1, addons: 1, trailers: 1 };
+    var TITULOS = { home: 'Início', descobrir: 'Descobrir', settings: 'Definições', library: 'Mais tarde', addons: 'Addons', trailers: 'Trailers', search: 'Pesquisar', sobre: 'Sobre e licenças' };
+    var COM_ABAS = { home: 1, descobrir: 1, library: 1, search: 1, addons: 1, trailers: 1 };
     var SEM_TAB = { library: 1, search: 1, addons: 1 };
-    var ABAS = [['home', '#/', 'home', 'Início'], ['clock', '#/library', 'library', 'Mais tarde'], ['search', '#/search', 'search', 'Pesquisar']];
+    var ABAS = [['home', '#/', 'home', 'Início'], ['discover', '#/descobrir', 'descobrir', 'Descobrir'], ['clock', '#/library', 'library', 'Mais tarde'], ['search', '#/search', 'search', 'Pesquisar']];
     var LADO = ABAS.concat([['settings', '#/settings', 'settings', 'Definições']]);
     var ui = null, rotaActual = '', comSessao = false, relogio = 0;
     function ponte() { return w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.gfmac; }

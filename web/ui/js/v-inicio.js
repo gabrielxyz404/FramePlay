@@ -41,9 +41,9 @@
             idx = i; var s = slides[i], m = s.m;
             if (offLater) offLater();
             var sl = el('div', 'fp-ini-slide'), bg = el('img', 'fp-ini-bg'); bg.alt = ''; bg.decoding = 'async'; bg.onerror = function () { bg.remove(); };
-            bg.src = m.background || m.poster; sl.appendChild(bg);
+            bg.src = (FP.phone() && m.limpo) || m.background || m.poster; sl.appendChild(bg);
             var panel = el('div', 'fp-ini-panel'), badges = el('div', 'fp-ini-badges');
-            badges.appendChild(el('span', 'fp-ini-tag', s.cat.name)); badges.appendChild(el('span', 'fp-ini-badge', m.type === 'series' ? FP.t('Série') : FP.t('Filme'))); panel.appendChild(badges);
+            badges.appendChild(el('span', 'fp-ini-tag', s.cat.casa && s.cat.id === 'populares' ? FP.t('Popular esta semana') : s.cat.name)); badges.appendChild(el('span', 'fp-ini-badge', m.type === 'series' ? FP.t('Série') : FP.t('Filme'))); panel.appendChild(badges);
             var title = el('h2', 'fp-ini-title' + (m.name.length > 34 ? ' is-xl' : m.name.length > 20 ? ' is-long' : ''), m.name); panel.appendChild(title);
             var meta = [m.releaseInfo || m.year].concat((m.genres || []).slice(0, 2).map(FP.genre)).filter(Boolean).join(' · '); if (meta) panel.appendChild(el('div', 'fp-ini-meta', meta));
             var act = el('div', 'fp-ini-actions');
@@ -75,10 +75,12 @@
         b.addEventListener('click', function () { FP.openTitle({ id: m.id, type: m.type || type, name: m.name, poster: m.poster, background: m.background }); });
         return b;
     }
-    function row(title, sub) {
+    FP.cartaoPub = card;
+    function row(title, sub, todos) {
         var sec = el('section', 'fp-ini-sec'); sec.setAttribute('aria-label', title);
         var h = el('h2', 'fp-ini-h', title); if (sub) h.appendChild(el('span', 'fp-pub-sub', sub));
-        sec.appendChild(h);
+        if (todos) { var cab = el('div', 'fp-pub-cab'), v = el('a', 'fp-pub-todos', FP.t('Ver tudo')); v.href = todos; v.setAttribute('data-fp', 'ver-tudo'); v.setAttribute('aria-label', FP.t('Ver tudo') + ': ' + title); cab.appendChild(h); cab.appendChild(v); sec.appendChild(cab); }
+        else sec.appendChild(h);
         var track = el('div', 'fp-ini-track fp-pub-track'); sec.appendChild(track);
         return { sec: sec, track: track };
     }
@@ -86,7 +88,8 @@
         var mac = !FP.phone(), root = document.documentElement;
         root.setAttribute('data-fp-ini', mac ? 'mac' : 'phone');
         var page = el('main', 'fp-ini fp-pub is-nohero ' + (mac ? 'fp-ini-mac' : 'fp-ini-phone')); page.setAttribute('data-fp', 'inicio');
-        var cleanups = [], alive = true, run = 0, genre = '', big = null;
+        var cleanups = [], alive = true, run = 0, genre = '', big = null, casa = FP.casa.on, so = '';
+        if (casa) page.classList.add('is-casa');
         var top = el('header', 'fp-ini-top is-solid'); top.setAttribute('data-fp', 'ini-top');
         var menuBtn = el('button', 'fp-ini-round fp-ini-menubtn'); menuBtn.type = 'button'; menuBtn.setAttribute('aria-label', FP.t('Menu')); menuBtn.setAttribute('aria-haspopup', 'menu'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('data-fp', 'menu-btn'); menuBtn.appendChild(FP.line('menu'));
         var menuPop = el('div', 'fp-menu'); menuPop.hidden = true; menuPop.setAttribute('role', 'menu');
@@ -123,20 +126,24 @@
         function extras(has) {
             if (sur) { if (sur._off) sur._off(); sur.remove(); sur = null; }
             if (!has || !FP.surpresa) return;
+            if (casa && !mac) { sur = el('button', 'fp-ini-round fp-ini-sorte'); sur.type = 'button'; sur.setAttribute('data-fp', 'ini-surpresa'); sur.setAttribute('aria-label', FP.t('Surpresa')); sur.appendChild(FP.svg('M3.500 7h3.800l9.400 10h3.800M3.500 17h3.800l2.800-3M13.900 10l2.800-3h3.800M18 4.500 20.500 7 18 9.500M18 14.500l2.500 2.500-2.500 2.500', 22, false, 1.8)); sur.addEventListener('click', FP.surpresa.open); top.appendChild(sur); return; }
             sur = FP.surpresa.entry(mac);
             if (mac) top.insertBefore(sur, top.querySelector('.fp-ini-find'));
             else page.insertBefore(sur, cw.sec);
         }
         function clearHero() { if (big) { big._stop(); big.remove(); big = null; } page.classList.add('is-nohero'); top.classList.add('is-solid'); }
+        var heroRun = 0;
         function paintHero(cats) {
+            var mine = ++heroRun;
+            if (casa) cats = cats.filter(function (c) { return c.casa; });
             Promise.all(cats.map(function (c) { return FP.pub.fetch(c, ''); })).then(function (lists) {
-                if (!alive) return;
+                if (!alive || (casa && mine !== heroRun)) return;
                 clearHero();
                 var slides = choose(cats, lists);
                 extras(lists.some(function (l) { return l.length; }));
                 if (!slides.length) return;
-                Promise.all(slides.map(function (s) { return s.m.background ? null : FP.addons.meta(s.m.type, s.m.id).then(function (f) { if (f && f.background) s.m = Object.assign({}, s.m, { background: f.background }); }, function () {}); })).then(function () {
-                    if (!alive) return;
+                Promise.all(slides.map(function (s) { return s.m.background && !casa ? null : FP.addons.meta(s.m.type, s.m.id).then(function (f) { if (f && (f.background || f.limpo)) s.m = Object.assign({}, s.m, { background: f.background || s.m.background, limpo: f.limpo, id: f.id || s.m.id }); }, function () {}); })).then(function () {
+                    if (!alive || mine !== heroRun) return;
                     clearHero(); big = hero(slides); page.insertBefore(big, page.firstChild); page.classList.remove('is-nohero'); solid();
                 });
             });
@@ -145,12 +152,12 @@
         w.addEventListener('scroll', solid, { passive: true });
         cleanups.push(function () { w.removeEventListener('scroll', solid); if (big) big._stop(); if (sur && sur._off) sur._off(); });
         if (mac) { var tb = el('button', 'fp-sur-pill is-trailers'); tb.type = 'button'; tb.hidden = true; tb.setAttribute('data-fp', 'ini-trailers'); tb.appendChild(FP.svg(FP.pubTrailers.icon, 18, false, 1.8)); tb.appendChild(el('span', null, 'Trailers')); tb.addEventListener('click', function () { FP.router.go('#/trailers'); }); top.insertBefore(tb, top.querySelector('.fp-ini-find')); }
-        var chips = el('div', 'fp-pub-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', FP.t('Géneros')); chips.hidden = true; page.appendChild(chips);
+        var chips = el('div', 'fp-pub-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', FP.t('Géneros')); chips.hidden = true; page.appendChild(chips); if (casa) page.insertBefore(chips, cw.sec);
         var body = el('div', 'fp-pub-rows'); page.appendChild(body);
         function note(title, text, label, hash) {
             var box = el('div', 'fp-pub-empty'); box.setAttribute('data-fp', 'pub-empty');
             box.appendChild(el('h2', 'fp-pub-empty-t', title)); box.appendChild(el('p', 'fp-pub-empty-s', text));
-            if (label) { var b = el('button', 'fp-pub-btn', label); b.type = 'button'; b.setAttribute('data-fp', 'pub-empty-go'); b.addEventListener('click', function () { FP.router.go(hash); }); box.appendChild(b); }
+            if (label) { var b = el('button', 'fp-pub-btn', label); b.type = 'button'; b.setAttribute('data-fp', 'pub-empty-go'); b.addEventListener('click', function () { if (hash) FP.router.go(hash); else { paintHero(tipoCats()); paintRows(tipoCats()); } }); box.appendChild(b); }
             body.replaceChildren(box);
         }
         function paintRows(cats) {
@@ -158,7 +165,7 @@
             var use = (genre ? cats.filter(function (c) { return c.genres.indexOf(genre) >= 0; }) : cats).slice(0, MAX_ROWS);
             body.replaceChildren(); news.sec.hidden = true; body.appendChild(news.sec);
             use.forEach(function (c) {
-                var r = row(c.name + ' · ' + typeName(c.type), c.addon); r.sec.hidden = true; body.appendChild(r.sec); slots.push(r); left++;
+                var r = c.casa ? row(c.name, '', '#/descobrir/' + c.type + '/' + c.id) : row(c.name + ' · ' + typeName(c.type), c.addon); r.sec.hidden = true; body.appendChild(r.sec); slots.push(r); left++;
                 FP.pub.fetch(c, genre).then(function (metas) {
                     if (!alive || my !== run) return;
                     metas.forEach(function (m) { r.track.appendChild(card(m, c.type)); });
@@ -168,25 +175,14 @@
                     if (--left) return;
                     found.sort(function (a, b) { return year(b.m) - year(a.m); });
                     found.slice(0, MAX_CARDS).forEach(function (x) { news.track.appendChild(card(x.m, x.type)); });
-                    news.sec.hidden = !found.length;
+                    news.sec.hidden = casa || !found.length;
+                    if (!got && casa) { note(FP.t('Não foi possível carregar o Início'), FP.t('Verifica a ligação à internet e tenta outra vez.'), FP.t('Tentar outra vez'), ''); return; }
                     if (!got) note(FP.t('Sem resultados'), FP.t('Os teus addons não responderam com nenhum título.'), FP.t('Ver os addons'), '#/addons');
                 });
             });
         }
-        function welcome() {
-            var box = el('div', 'fp-pub-empty'); box.setAttribute('data-fp', 'pub-empty');
-            box.appendChild(el('h2', 'fp-pub-empty-t', FP.t('Ainda não tens addons')));
-            box.appendChild(el('p', 'fp-pub-empty-s', FP.t('Um addon é um serviço à parte, feito por terceiros, que dá à app catálogos, fichas, fontes ou legendas. A app não traz nenhum.')));
-            var steps = el('form', 'fp-pub-steps');
-            ['Copia o endereço do addon (termina em manifest.json).', 'Cola-o aqui em baixo e toca em «Juntar».'].forEach(function (t, i) { var p = el('div', 'fp-pub-step'); p.appendChild(el('b', null, String(i + 1))); p.appendChild(el('span', null, FP.t(t))); steps.appendChild(p); });
-            var input = el('input', 'fp-pub-input'); input.type = 'url'; input.placeholder = 'https://…/manifest.json'; input.setAttribute('aria-label', FP.t('Endereço do addon')); input.setAttribute('data-fp', 'pub-addon-url'); input.autocomplete = 'off'; input.spellcheck = false;
-            var b = el('button', 'fp-pub-btn', FP.t('Juntar')); b.type = 'submit'; b.setAttribute('data-fp', 'pub-empty-go');
-            steps.appendChild(input); steps.appendChild(b);
-            steps.addEventListener('submit', function (e) { e.preventDefault(); var u = input.value.trim(); FP.router.go(u ? '#/addons?addon=' + encodeURIComponent(u) : '#/addons'); });
-            box.appendChild(steps);
-            if (FP.api.local()) box.appendChild(el('p', 'fp-pub-local', FP.t('Os teus addons, a lista e o progresso ficam neste aparelho. Não precisas de conta.')));
-            body.replaceChildren(box);
-        }
+        function welcome() { note(FP.t('Ainda não tens addons'), FP.t('Um addon é um serviço à parte, feito por terceiros, que dá à app catálogos, fichas, fontes ou legendas. A app não traz nenhum.'), FP.t('Ver os addons'), '#/addons'); }
+        function tipoCats() { return FP.pub.catalogs().filter(function (c) { return !so || c.type === so; }); }
         var sig = null;
         function paint() {
             var addons = FP.store.addons;
@@ -196,6 +192,21 @@
             sig = key;
             var cats = FP.pub.catalogs();
             FP.pub.probe().then(function (yes) { var t = top.querySelector('.is-trailers'); if (alive && t) t.hidden = !yes; });
+            if (casa) {
+                chips.replaceChildren(); chips.hidden = false;
+                [['', 'Tudo'], ['movie', 'Filmes'], ['series', 'Séries']].forEach(function (x) {
+                    var b = el('button', 'fp-pub-chip' + (so === x[0] ? ' is-on' : ''), FP.t(x[1])); b.type = 'button'; b.setAttribute('data-fp', 'ini-tipo-' + (x[0] || 'tudo')); b.setAttribute('aria-pressed', so === x[0] ? 'true' : 'false');
+                    b.addEventListener('click', function () {
+                        if (so === x[0]) return;
+                        so = x[0];
+                        [].forEach.call(chips.children, function (y) { y.classList.toggle('is-on', y === b); y.setAttribute('aria-pressed', y === b ? 'true' : 'false'); });
+                        paintHero(tipoCats()); paintRows(tipoCats());
+                    });
+                    chips.appendChild(b);
+                });
+                paintHero(tipoCats()); paintRows(tipoCats());
+                return;
+            }
             if (!addons.length) { chips.hidden = true; clearHero(); extras(false); welcome(); return; }
             if (!cats.length) { chips.hidden = true; clearHero(); extras(false); note(FP.t('Sem catálogos'), FP.t('Os teus addons não têm catálogos para mostrar aqui. Podes usar a pesquisa ou juntar um addon com catálogos.'), FP.t('Ver os addons'), '#/addons'); return; }
             var names = [];
