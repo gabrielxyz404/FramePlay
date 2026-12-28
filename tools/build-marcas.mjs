@@ -192,7 +192,7 @@ async function main() {
             if (nosso && (!c.m || c.m._cm)) novos.push({ ...nosso, _vt: 0 });
             else if (c.m && (c.m._cm || !/metahub/.test(c.m.poster))) { novos.push(c.m); if (ensaio) c.m._w = f.w; } else sem.push(`${f.nome} (${f.ano})`);
         }
-        const tudo = juntar(base, novos.filter(m => !m._year || m._year <= Number(hoje.slice(0, 4)) + 1));
+        const tudo = juntar(base, novos.filter(m => (!m._year && !M.sozinha) || m._year <= Number(hoje.slice(0, 4)) + 1));
         for (const m of novos) { if (m._desc) desc[m.id] = m._desc.trim(); if (m._br) br[m.id] = m._br.trim(); }
         console.log(`${marca}: ${base0.length} (+${base.length - base0.length} da casa) -> ${tudo.length}; sem capa ou fora do JustWatch: ${sem.length}`);
         if (ensaio) {
