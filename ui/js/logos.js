@@ -1,29 +1,45 @@
-// Logótipos dos serviços. Um único sítio: privado/servicos/mapa.json (id -> ficheiro) na pasta da versão privada.
-// Sem a pasta (versão pública), ou sem um dos ficheiros, quem chama volta ao que já mostrava (a letra ou o nome).
-// O CineTime tem logótipo próprio (ui/img/cinetime.svg), que não depende da pasta privada.
+// Logótipos dos serviços. Não estão no site nem no repositório: a conta entrega-os a quem tem sessão iniciada (cloudflare/logos) e ficam guardados neste aparelho.
+// Sem sessão, ou sem rede na primeira vez, quem chama volta ao que já mostrava (a letra ou o nome).
+// O CineTime tem logótipo próprio (ui/img/cinetime.svg), que não depende da conta.
 (function (w) {
     'use strict';
-    var FP = w.FP, cur = document.currentScript, el = FP.el;
+    var FP = w.FP, cur = document.currentScript, el = FP.el, CACHE = 'fp.logos', DIA = 864e5;
     var CT_ASPECT = 5.08;   // largura/altura de ui/img/cinetime.svg
-    var PRIV = cur && cur.src ? new URL('../../privado/servicos/', cur.src).href : '';
     var OWN = cur && cur.src ? { cinemateca: { url: new URL('../img/cinetime.svg', cur.src).href, a: CT_ASPECT } } : {};
-    var map = null, waiting = [];
+    var map = null, files = {}, waiting = [], sess = null, falhou = 0, bc = {};
 
-    function done(m) { map = m || {}; var q = waiting; waiting = []; q.forEach(function (f) { f(); }); }
-    if (PRIV) {
-        try {
-            fetch(PRIV + 'mapa.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { done(j); }, function () { done(null); });
-        } catch (e) { done(null); }
-    } else done(null);
+    function usa(c) { map = (c && c.mapa) || {}; files = (c && c.f) || {}; bc = {}; var q = waiting; waiting = []; q.forEach(function (f) { f(); }); }
+    function pede(key, c) {
+        FP.fetchJSON(FP.LOGOS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ authKey: key, alvo: 'web', v: c ? c.v : '' }), timeout: 12000 }).then(function (r) {
+            r = r && r.result;
+            if (sess !== key) return;   // saiu da conta entretanto
+            if (!r || (!r.igual && !(r.mapa && r.f))) throw new Error('sem logótipos');
+            var n = r.igual ? c : r; n.t = Date.now();
+            FP.ls.setJSON(CACHE, n);
+            if (!r.igual) usa(n);
+        }).catch(function () { if (sess === key && !c) { falhou = Date.now(); usa(null); } });
+    }
+    // acompanha a sessão: entrar pede os logótipos, sair esquece-os; se o pedido falhou, volta a tentar passado um minuto
+    function sync() {
+        var key = FP.api.authKey();
+        if (key === sess && !(falhou && Date.now() - falhou > 60000)) return;
+        sess = key; falhou = 0; map = null; files = {}; bc = {};
+        if (!key) { usa(null); return; }
+        var c = FP.ls.getJSON(CACHE, null);
+        if (!(c && c.mapa && c.f)) c = null;
+        if (c) usa(c);
+        if (!c || !(Date.now() - c.t < DIA)) pede(key, c);
+    }
 
     // { url, a } (a = largura/altura do desenho) ou null
     function find(id) {
         if (OWN[id]) return OWN[id];
         var m = map && map[id];
-        return m && m.web ? { url: PRIV + m.web, a: m.a || 1 } : null;
+        return m && files[m.web] ? { url: files[m.web], a: m.a || 1 } : null;
     }
     // chama cb(logo|null) já, se o mapa chegou, ou assim que chegar (o tamanho do sítio é fixo: nada mexe quando o logótipo entra)
     function when(id, cb) {
+        sync();
         if (map) cb(find(id)); else waiting.push(function () { cb(find(id)); });
     }
     // <img> do logótipo; se o ficheiro falhar, onMiss() (a imagem sai)
@@ -55,27 +71,18 @@
         if (w > o.wMax) { w = o.wMax; h = w / a; }
         return { w: w, h: h };
     }
-    // Logótipos das marcas (hoje as do Disney+: disney, pixar, marvel, starwars, natgeo), opcionais: privado/servicos/marcas/<id>.svg ou .png.
-    // Se o mapa.json tiver a secção «marcas» ({ "pixar": "marcas/pixar.svg" } ou { "pixar": { "web": "...", "a": 2.9 } }) usa só o que lá estiver; sem a secção, procura <id>.svg e depois <id>.png.
-    // Sem a pasta privada, sem o ficheiro ou se falhar: cb(null) e quem chama fica com o texto. A proporção sai do próprio ficheiro, se o mapa não a der.
-    var bc = {};
+    // Logótipos das marcas (hoje as do Disney+: disney, pixar, marvel, starwars, natgeo): marcas/<id>.png. Sem o ficheiro, cb(null) e quem chama fica com o texto. A proporção sai do próprio ficheiro.
     function brand(id, cb) {
-        var c = bc[id];
-        if (c && c.done) { cb(c.lg); return; }
-        if (c) { c.q.push(cb); return; }
-        c = bc[id] = { done: false, lg: null, q: [cb] };
-        function fin(lg) { c.done = true; c.lg = lg; var q = c.q; c.q = []; q.forEach(function (f) { f(lg); }); }
         when('', function () {
-            if (!PRIV || !map || !Object.keys(map).length) { fin(null); return; }
-            var m = map.marcas && map.marcas[id], files = m ? [typeof m === 'string' ? m : m.web] : (map.marcas ? [] : ['marcas/' + id + '.svg', 'marcas/' + id + '.png']);
-            var a0 = m && typeof m === 'object' && m.a > 0 ? m.a : 0;
-            (function next(i) {
-                if (i >= files.length || !files[i]) { fin(null); return; }
-                var im = new Image();
-                im.onload = function () { var a = a0 || (im.naturalWidth > 0 && im.naturalHeight > 0 ? im.naturalWidth / im.naturalHeight : 0); fin(a > 0 ? { url: PRIV + files[i], a: a } : null); };
-                im.onerror = function () { next(i + 1); };
-                im.src = PRIV + files[i];
-            })(0);
+            var url = files['marcas/' + id + '.png'], c = bc[id];
+            if (!url) { cb(null); return; }
+            if (c && c.done) { cb(c.lg); return; }
+            if (c) { c.q.push(cb); return; }
+            c = bc[id] = { done: false, lg: null, q: [cb] };
+            var im = new Image();
+            function fin() { c.done = true; c.lg = im.naturalWidth > 0 && im.naturalHeight > 0 ? { url: url, a: im.naturalWidth / im.naturalHeight } : null; var q = c.q; c.q = []; q.forEach(function (f) { f(c.lg); }); }
+            im.onload = im.onerror = fin;
+            im.src = url;
         });
     }
     FP.logos = { find: find, when: when, img: img, put: put, fit: fit, brand: brand };

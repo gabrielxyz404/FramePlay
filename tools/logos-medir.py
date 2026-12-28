@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Mede os logótipos dos serviços (privado/servicos/web/*) para o peso visual da página de serviço.
+"""Mede os logótipos dos serviços (web/* da pasta dada; os ficheiros não estão no repositório) para o peso visual da página de serviço.
 Para cada um: proporção do ficheiro, proporção da tinta (caixa à volta do que não é transparente), margens transparentes e densidade (fração da caixa da tinta que é tinta, pelo alfa).
 Imprime a linha DENS para colar em ui/js/logos.js (FP.logos.fit usa-a; sem ela usa a densidade de referência). SVG precisa de rsvg-convert.
-Uso: python3 tools/logos-medir.py [privado/servicos]"""
+Uso: python3 tools/logos-medir.py PASTA   (com mapa.json e web/)"""
 import json, os, subprocess, sys, io
 from PIL import Image
 import numpy as np
-raiz = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'privado', 'servicos')
+raiz = sys.argv[1]
 mapa = json.load(open(os.path.join(raiz, 'mapa.json')))
 dens = {}
 for sid, m in mapa.items():

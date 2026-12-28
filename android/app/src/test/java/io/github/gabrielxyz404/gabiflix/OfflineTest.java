@@ -231,7 +231,6 @@ public class OfflineTest {
     public void copiaDaUiSoParaOSite() {
         assertEquals("offline/ui/index.html", OfflineSite.asset(Site.NOVO + "ui/?gfoff=1", null));
         assertEquals("offline/ui/js/app.js", OfflineSite.asset(Site.ANTIGO + "ui/js/app.js?v=1", null));
-        assertEquals("servicos/mapa.json", OfflineSite.asset(Site.NOVO + "privado/servicos/mapa.json", null));
         assertNull(OfflineSite.asset(Site.NOVO + "data/destaques.json", null));
         assertNull(OfflineSite.asset(Site.NOVO + "ui/../x", null));
         assertNull(OfflineSite.asset("https://exemplo.test/ui/index.html", null));
