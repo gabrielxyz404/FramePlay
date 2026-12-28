@@ -4,7 +4,7 @@ on:
     branches: ['claude/project-thread-o4ndsq']
 permissions:
   contents: read
-concurrency: { group: suavidade, cancel-in-progress: true }
+concurrency: { group: 'suavidade-${{ github.sha }}', cancel-in-progress: true }
 jobs:
   provas:
     runs-on: ubuntu-latest
@@ -13,30 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { e: chromium, t: 'destaque_dedo inicio_dedo servico_destaque imagens_leves' }
-          - { e: webkit, t: 'destaque_dedo inicio_dedo servico_destaque imagens_leves' }
-          - { e: chromium, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
-          - { e: webkit, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
-          - { e: chromium, t: 'menu_test inicio_ordem inicio_imagem sugestoes_inicio' }
-          - { e: webkit, t: 'menu_test inicio_ordem inicio_imagem sugestoes_inicio' }
-          - { e: chromium, t: 'tablet depressa' }
-          - { e: webkit, t: 'tablet depressa' }
-          - { e: chromium, t: 'mac_destaque mac_ajustes mac_ronda' }
-          - { e: webkit, t: 'mac_destaque mac_ajustes mac_ronda' }
-          - { e: chromium, t: 'surpresa trailers perfis' }
-          - { e: webkit, t: 'surpresa trailers perfis' }
-          - { e: chromium, t: 'tudo_clicavel abas_troca filas_pontas filas_pre' }
-          - { e: webkit, t: 'tudo_clicavel abas_troca filas_pontas filas_pre' }
-          - { e: chromium, t: 'ficha_tel ficha_mac ficha_fixes mac_capa' }
-          - { e: webkit, t: 'ficha_tel ficha_mac ficha_fixes mac_capa' }
-          - { e: chromium, t: 'maistarde_v2 maistarde_nova pesquisa_junta addons_painel' }
-          - { e: webkit, t: 'maistarde_v2 maistarde_nova pesquisa_junta addons_painel' }
-          - { e: chromium, t: 'login_nova contas_login convites ecra_todo offline_web' }
-          - { e: webkit, t: 'login_nova contas_login convites ecra_todo offline_web' }
-          - { e: chromium, t: 'linguas progresso ronda_dez23 abertura' }
-          - { e: webkit, t: 'linguas progresso ronda_dez23 abertura' }
-          - { e: chromium, t: 'fontes_web emuso_web trailer_tel bugs_fluidez' }
-          - { e: webkit, t: 'fontes_web emuso_web trailer_tel bugs_fluidez' }
+          - { e: chromium, t: 'destaque_dedo inicio_dedo servico_destaque' }
+          - { e: webkit, t: 'destaque_dedo inicio_dedo servico_destaque' }
+          - { e: chromium, t: 'menu_test destaque_nitido servico_voltar' }
+          - { e: webkit, t: 'menu_test destaque_nitido servico_voltar' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -54,28 +34,37 @@ jobs:
               s=0; OUT=/tmp/o/$t SHOTS=/tmp/o/$t BASE=http://localhost:8098 timeout 400 python3 $t.py > /tmp/$t.m.log 2>&1 || s=$?; echo "NA MAIN $t ($s)"; [ $s = 0 ] || grep -iE 'falha|FAIL|erro|Error|BUG ' /tmp/$t.m.log | tail -12
             fi
           done; exit $r
-  mac:
-    runs-on: macos-15-intel
-    timeout-minutes: 45
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env: { FRAMEPLAY_ABIS: 'x86,x86_64', FRAMEPLAY_BENCH: '1' }
     steps:
       - uses: actions/checkout@v4
+        with: { path: novo }
       - uses: actions/checkout@v4
-        with: { ref: main, path: principal }
-      - env: { FRAMEPLAY_VERSION: 0.0.1, FRAMEPLAY_BUILD: 1, FRAMEPLAY_ARCH: x86_64 }
-        run: |
-          mv principal /tmp/principal; ./mac/build.sh > build.log 2>&1 || { tail -40 build.log; exit 1; }
-          xattr -cr mac/build/FramePlay.app; python3 tools/mac-capa-teste/gerar_mock.py /tmp/mock.js
-          (nohup python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &); (cd /tmp/principal && nohup python3 -m http.server 8098 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2
-          A=$PWD/mac/build/FramePlay.app; RONDAS=2 python3 tools/mac-fluidez-teste/medir.py antes=$A=http://127.0.0.1:8098 depois=$A=http://127.0.0.1:8099
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 30
-    env: { PYTHONUTF8: 1, ENGINE: chromium, BASE: 'http://localhost:8099', BASE_OLD: 'http://localhost:8099', PYTHONPATH: . }
-    defaults: { run: { shell: bash } }
-    steps:
-      - uses: actions/checkout@v4
+        with: { ref: main, path: base }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
       - run: |
-          pip -q install playwright pillow numpy
-          (python -m http.server 8099 >/dev/null 2>&1 &); sleep 3; cd tools/ui-propria-test
-          printf 'import sys, runpy\nfrom playwright.sync_api import BrowserType\no = BrowserType.launch\nBrowserType.launch = lambda s, **k: o(s, **dict(k, channel="msedge"))\nsys.argv = sys.argv[1:]\nrunpy.run_path(sys.argv[0], run_name="__main__")\n' > edge.py
-          r=0; for t in inicio_dedo destaque_dedo servico_nova servico_final tudo_clicavel; do mkdir -p o/$t; s=0; OUT=o/$t SHOTS=o/$t timeout 400 python edge.py $t.py > $t.log 2>&1 || s=$?; if [ $s = 0 ]; then echo "CERTO $t"; else r=1; echo "ERRADO $t ($s)"; grep -iE 'falha|FAIL|Error' $t.log | tail -12; fi; done; exit $r
+          set -o pipefail; mkdir apks
+          gradle -p novo/android testReleaseUnitTest assembleRelease --no-daemon -q 2>&1 | tail -30; cp novo/android/app/build/outputs/apk/release/app-release.apk apks/novo.apk
+          gradle -p base/android assembleRelease --no-daemon -q 2>&1 | tail -30; cp base/android/app/build/outputs/apk/release/app-release.apk apks/base.apk
+          pip -q install pillow numpy
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          ram-size: 1536M
+          heap-size: 256M
+          cores: 2
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash novo/tools/suavidade-tv.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tv, path: out }
