@@ -27,6 +27,10 @@ with sync_playwright() as p:
                 a = abre(s, t); r = volta(); pg.wait_for_timeout(500); d = pg.evaluate(TAB)
                 check(f"{prof}, {modo}: {t} volta ao Início do serviço", a[1] == t and d[0] == "#/servico/" + s and d[1] == "Início" and not d[2] and d[3] == 0, [a, r, d])
                 volta(); pg.wait_for_timeout(700); h = pg.evaluate("location.hash"); check(f"{prof}, {modo}: do Início do serviço ({t}) volta à página inicial", h in ("#/", ""), h)
+        if prof == "phone":   # a fila dos separadores esconde-se a rolar; ao passar para uma lista curta (Pixar, Séries: a página cabe toda no ecrã) tem de voltar
+            abre("disney", "Pixar"); pg.wait_for_timeout(300); H = "document.querySelector('.fp-vd-top').classList.contains('is-chips-hidden')"; e = pg.evaluate(H)
+            pg.evaluate("[].find.call(document.querySelectorAll('.fp-sub-b'),e=>e.dataset.n==='Séries').click()"); pg.wait_for_timeout(1800); f = pg.evaluate("[scrollY,document.documentElement.scrollHeight-innerHeight]")
+            check("phone: Pixar, Séries: a fila dos separadores volta a aparecer", e and not pg.evaluate(H), [e, f]); check("phone: sem estrelas por cima dos botões da Pixar", pg.evaluate("getComputedStyle(document.querySelector('.fp-ctab-body')).backgroundImage") == "none")
         check(prof + ": sem erros", not errs, errs[:2]); ctx.close()
     b.close()
 print("FALHAS:", len(bad)); sys.exit(1 if bad else 0)
