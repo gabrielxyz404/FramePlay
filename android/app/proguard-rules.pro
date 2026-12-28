@@ -7,7 +7,7 @@
 
 # JNI: classes com métodos nativos e o tradutor nativo (a biblioteca chama de volta pelo nome)
 -keepclasseswithmembernames class * { native <methods>; }
--keep class app.frameplay.NativeBergamot { *; }
+-keep class io.frameplay.NativeBergamot { *; }
 
 # pontes JavaScript (WebView do telemóvel e o leitor de trailers da TV): só os métodos anotados são chamados pela página
 -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }

@@ -11,7 +11,7 @@ import websocket
 from PIL import Image, ImageDraw
 
 PUBLICA, OUT, VERSAO = sys.argv[1:4]
-BASE = 'app.frameplay'
+BASE = 'io.frameplay'
 PKG = BASE + '.player'
 ADDON = 'https://addon-inventado.test'
 VIDEO = 'http://10.0.2.2:8000/prova.mkv'

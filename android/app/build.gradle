@@ -9,11 +9,11 @@ def signExternal = System.getenv('FRAMEPLAY_SIGN_EXTERNAL') == '1'
 def bench = System.getenv('FRAMEPLAY_BENCH') == '1'
 
 android {
-    namespace 'app.frameplay'
+    namespace 'io.frameplay'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'app.frameplay.player'
+        applicationId 'io.frameplay.player'
         minSdk Integer.parseInt(System.getenv('FRAMEPLAY_MINSDK') ?: '21')   // FRAMEPLAY_MINSDK só serve para experimentar outro valor na prova de Lint (tv-compat-teste.yml); sem ela, 21
         targetSdk 34
         // destino privado dos relatórios (opcional; sem isto vale o tópico antigo): ver tools/relatorios/LEIAME.md

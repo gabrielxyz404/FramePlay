@@ -50,7 +50,7 @@ struct SinaisGuardados {
 
 extern "C" {
 
-JNIEXPORT jlong JNICALL Java_app_frameplay_NativeBergamot_nCreate(JNIEnv* env, jclass, jstring cfg) {
+JNIEXPORT jlong JNICALL Java_io_frameplay_NativeBergamot_nCreate(JNIEnv* env, jclass, jstring cfg) {
   if (g_used) { throwJava(env, "bergamot: só um modelo por processo"); return 0; }
   g_used = true;
   SinaisGuardados sinais;
@@ -74,7 +74,7 @@ JNIEXPORT jlong JNICALL Java_app_frameplay_NativeBergamot_nCreate(JNIEnv* env, j
   return 0;
 }
 
-JNIEXPORT jobjectArray JNICALL Java_app_frameplay_NativeBergamot_nTranslate(JNIEnv* env, jclass, jlong hp, jobjectArray src) {
+JNIEXPORT jobjectArray JNICALL Java_io_frameplay_NativeBergamot_nTranslate(JNIEnv* env, jclass, jlong hp, jobjectArray src) {
   Handle* h = reinterpret_cast<Handle*>(hp);
   if (!h) { throwJava(env, "bergamot: modelo não carregado"); return nullptr; }
   try {
@@ -106,12 +106,12 @@ JNIEXPORT jobjectArray JNICALL Java_app_frameplay_NativeBergamot_nTranslate(JNIE
   return nullptr;
 }
 
-JNIEXPORT void JNICALL Java_app_frameplay_NativeBergamot_nDestroy(JNIEnv*, jclass, jlong hp) {
+JNIEXPORT void JNICALL Java_io_frameplay_NativeBergamot_nDestroy(JNIEnv*, jclass, jlong hp) {
   delete reinterpret_cast<Handle*>(hp);
 }
 
 // pico de memória residente do processo (KB; no Linux e no Android o ru_maxrss vem em KB)
-JNIEXPORT jlong JNICALL Java_app_frameplay_NativeBergamot_nPeakRssKb(JNIEnv*, jclass) {
+JNIEXPORT jlong JNICALL Java_io_frameplay_NativeBergamot_nPeakRssKb(JNIEnv*, jclass) {
   struct rusage ru;
   if (getrusage(RUSAGE_SELF, &ru) != 0) return -1;
   return static_cast<jlong>(ru.ru_maxrss);

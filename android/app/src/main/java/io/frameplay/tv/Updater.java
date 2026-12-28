@@ -1,0 +1,38 @@
+package io.frameplay.tv;
+
+import android.app.Activity;
+import android.content.Context;
+import android.widget.Toast;
+
+import com.bumptech.glide.Glide;
+
+import io.frameplay.AppUpdate;
+
+/** Botão Atualizar da TV: busca a versão nova do app (e recarrega os catálogos). A busca, o download e a instalação são do AppUpdate (partilhado com o celular). */
+final class Updater {
+    private Updater() {}
+
+    static void run(Activity a) {
+        android.util.Log.i("GFUpdate", "TV: procura a release \"" + AppUpdate.TAG_TV + "\"");   // só a release da TV conta para esta app (a do telemóvel é outra)
+        Toast.makeText(a, Tr.t("A procurar atualização…"), Toast.LENGTH_SHORT).show();
+        Context app = a.getApplicationContext();
+        Net.async(() -> AppUpdate.fetch(AppUpdate.TAG_TV), (res, err) -> {
+            if (a.isFinishing() || a.isDestroyed()) return;
+            refreshData(app);
+            long mine = AppUpdate.versionCode(a);
+            long latest = res != null ? res.latest : -1;
+            String url = res != null ? res.url : null;
+            if (res == null || url == null) { Toast.makeText(a, Tr.t("Catálogos atualizados. (Sem acesso às versões agora.)"), Toast.LENGTH_LONG).show(); return; }
+            if (latest <= mine) { Toast.makeText(a, Tr.t("Catálogos atualizados. O app já está na versão mais recente."), Toast.LENGTH_LONG).show(); return; }
+            AvisoTv.found = res;
+            a.startActivity(new android.content.Intent(a, TvUpdateActivity.class));
+        });
+    }
+
+    /** esquece o que estava guardado: catálogos, addons e biblioteca vêm de novo */
+    static void refreshData(Context c) {
+        Net.clearCache();
+        Conta.forget();
+        TvImages.lowMemory(c);
+    }
+}
