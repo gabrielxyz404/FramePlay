@@ -32,4 +32,13 @@ public class LinkCacheTest {
         assertEquals("file:///x.mkv", LinkCache.resolve("file:///x.mkv"));
         assertEquals(2, n.get());
     }
+
+    @Test public void sabeSeJaEstavaProntoAntesDeAbrir() throws Exception {
+        LinkCache.ask = u -> "https://cdn/g.mkv";
+        assertFalse(LinkCache.readyBefore("https://a/3", 0));
+        LinkCache.resolve("https://a/3");
+        assertFalse(LinkCache.readyBefore("https://a/3", 60_000));   // acabou de chegar: foi pedido ao abrir
+        Thread.sleep(60);
+        assertTrue(LinkCache.readyBefore("https://a/3", 20));
+    }
 }

@@ -135,7 +135,7 @@ final class SourcePicker {
         bs.addState(new int[]{android.R.attr.state_focused}, bon);
         bs.addState(new int[]{}, Ui.round(0xFFD92D35, u(30)));
         bestBtn.setBackground(bs);
-        bestBtn.setOnFocusChangeListener((v, has) -> { v.setScaleX(has ? 1.05f : 1f); v.setScaleY(has ? 1.05f : 1f); });
+        bestBtn.setOnFocusChangeListener((v, has) -> { if (has) warmSoon(bestItem); v.setScaleX(has ? 1.05f : 1f); v.setScaleY(has ? 1.05f : 1f); });
         bestBtn.setOnClickListener(v -> { if (bestItem != null) choose(bestItem, true); });
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, u(104));
         bl.leftMargin = u(24);
@@ -365,7 +365,7 @@ final class SourcePicker {
 
     void show() { TvBase.abre(a, d); grid.post(askUse); }
     void dismiss() { TvBase.larga(d); if (d.isShowing()) d.dismiss(); }
-    void onDismiss(Runnable r) { d.setOnDismissListener(x -> { grid.removeCallbacks(askUse); r.run(); }); }
+    void onDismiss(Runnable r) { d.setOnDismissListener(x -> { grid.removeCallbacks(askUse); grid.removeCallbacks(warmNow); r.run(); }); }
 
     private TextView px(Context c, String s, float px, int color, int weight) {
         TextView t = new TextView(c);
@@ -391,7 +391,7 @@ final class SourcePicker {
         for (Conta.Source s : all) {
             if (s.torrent || s.url == null) continue;   // sem Real-Debrid/TorBox não toca
             SourceItem it = parsed.get(s);
-            if (it == null) parsed.put(s, it = SourceItem.parse(s).applyMeasured(it0(s)));
+            if (it == null) parsed.put(s, it = SourceItem.parse(s).applyMeasured(it0(a, s)));
             parsedAll.add(it);
         }
         Map<String, Integer> have = new java.util.LinkedHashMap<>();
@@ -424,6 +424,7 @@ final class SourcePicker {
         else if (!none) emptyBox.setVisibility(View.GONE);
         final SourceItem best = bestItem;
         if (grid.isComputingLayout()) grid.post(() -> cards.set(rows, best)); else cards.set(rows, best);
+        if (!moved) warmSoon(best);
         if (!focusedOnce && !shown.isEmpty()) { focusedOnce = true; focusFirstSource(); }
     }
 
@@ -534,9 +535,38 @@ final class SourcePicker {
     }
 
     /** a altura que o leitor já mediu para esta fonte (0 = nunca): a fonte que dizia 4K e não era volta como "não é 4K" */
-    private int it0(Conta.Source s) {
+    private static int it0(Context a, Conta.Source s) {
         try { String k = io.github.gabrielxyz404.gabiflix.SourceRes.key("", s.title, 0); return k.isEmpty() ? 0 : io.github.gabrielxyz404.gabiflix.Not4kStore.height(a, k); }
         catch (Throwable t) { return 0; }
+    }
+
+    /** a fonte que esta janela vai pôr em «Tocar a melhor», com ela ainda fechada (a ficha pede já esse ficheiro); null se não há nenhuma pronta. Fora da thread da tela */
+    static SourceItem bestFor(Context c, List<Conta.Source> all) {
+        List<SourceItem> l = new ArrayList<>();
+        for (Conta.Source s : all) if (s != null && !s.torrent && s.url != null) l.add(SourceItem.parse(s).applyMeasured(it0(c, s)));
+        return SourceItem.bestReady(l, c.getSharedPreferences("gf-fontes-aud", Context.MODE_PRIVATE).getString(audKey(), ""));
+    }
+
+    // ---------- o ficheiro pedido antes do OK ----------
+    private static final long WARM_MS = 700L;   // parado este tempo numa fonte: quem só passa por ela não pede nada
+    private static final int WARM_MAX = 4;      // por janela: não encher o serviço de pedidos
+    private final java.util.Set<String> warmed = new java.util.HashSet<>();
+    private SourceItem toWarm;
+    private final Runnable warmNow = new Runnable() {
+        @Override public void run() {
+            if (TvBase.janelaAVir(d)) { grid.postDelayed(this, 200); return; }
+            SourceItem it = toWarm;
+            if (!d.isShowing() || it == null || !it.cached || it.inUse() || warmed.size() >= WARM_MAX || !warmed.add(it.src.url)) return;
+            io.github.gabrielxyz404.gabiflix.LinkCache.warm(it.src.url);
+        }
+    };
+
+    /** a fonte onde o comando está (ou a melhor): o serviço demora segundos a dar o ficheiro, por isso pede-se já e o OK encontra-o pronto */
+    private void warmSoon(SourceItem it) {
+        if (it == null || it == toWarm) return;
+        toWarm = it;
+        grid.removeCallbacks(warmNow);
+        grid.postDelayed(warmNow, WARM_MS);
     }
 
     /** o foco começa na fonte recomendada («★ MELHOR»; sem preferência de áudio é a 1.ª da secção 4K) */
@@ -747,6 +777,7 @@ final class SourcePicker {
     private final class Card extends LinearLayout {
         final TextView size, kind, meta, state;
         final View raio;
+        private SourceItem item;
 
         Card(Context c) {
             super(c);
@@ -790,6 +821,7 @@ final class SourcePicker {
         }
 
         void bind(SourceItem it, boolean isBest) {
+            item = it;
             SourceTags g = SourceTags.of(it.src.name, it.src.title);
             String z = SourceItem.sizeLabel(it.sizeGb);
             int sp = z.lastIndexOf(' ');
@@ -826,6 +858,7 @@ final class SourcePicker {
         @Override
         protected void onFocusChanged(boolean gained, int direction, android.graphics.Rect prev) {
             super.onFocusChanged(gained, direction, prev);
+            if (gained && moved) warmSoon(item);   // antes de a pessoa mexer vale a melhor (doUpdate)
             float sc = gained ? 1.03f : 1f;
             animate().scaleX(sc).scaleY(sc).setDuration(110).start();
             if (android.os.Build.VERSION.SDK_INT >= 21) setTranslationZ(gained ? u(8) : 0);

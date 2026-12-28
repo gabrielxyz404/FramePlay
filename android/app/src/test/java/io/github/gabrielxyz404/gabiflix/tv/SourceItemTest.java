@@ -95,4 +95,16 @@ public class SourceItemTest {
         assertEquals("18 GB", SourceItem.sizeLabel(18)); assertEquals("4,5 GB", SourceItem.sizeLabel(4.5));
         assertEquals("52,8 GB", SourceItem.sizeLabel(52.8)); assertEquals("", SourceItem.sizeLabel(0));
     }
+
+    @Test public void melhorProntaParaPedirAntes() {
+        SourceItem k4 = p("[RD+] Torrentio 4k", "Filme.2026.2160p.WEB-DL.x265\n💾 18 GB\nEnglish");
+        SourceItem hd = p("[TB+] Torrentio 1080p", "Filme.2026.1080p.WEB-DL.x264\n💾 6 GB\n🇩🇪");
+        SourceItem porBaixar = p("[RD download] Torrentio 4k", "Filme.2026.2160p.BluRay.x265\n💾 20 GB\nEnglish");
+        assertSame(k4, SourceItem.bestReady(Arrays.asList(hd, porBaixar, k4), ""));
+        assertSame(SourceItem.best(Arrays.asList(hd, porBaixar, k4)), SourceItem.bestReady(Arrays.asList(hd, porBaixar, k4), ""));
+        assertSame(hd, SourceItem.bestReady(Arrays.asList(hd, porBaixar, k4), "DE"));   // a língua guardada na janela
+        assertSame(k4, SourceItem.bestReady(Arrays.asList(hd, porBaixar, k4), "JA"));   // não existe neste título: todas
+        assertNull(SourceItem.bestReady(Arrays.asList(porBaixar), ""));   // nunca põe o serviço a descarregar
+        assertNull(SourceItem.bestReady(new ArrayList<>(), ""));
+    }
 }

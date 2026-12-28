@@ -601,6 +601,7 @@ public class TvDetailActivity extends TvBase {
             if (vid != null) {
                 Conta.prefetchStreams(getApplicationContext(), meta.optString("type"), vid);
                 warmContinue(vid);
+                warmBest(vid);
                 watchBadges(vid);
             }
         } catch (Throwable ignored) {}
@@ -621,6 +622,23 @@ public class TvDetailActivity extends TvBase {
             Conta.Source m = Conta.matchSame(cur, all);   // a mesma escolha que resumeDirect faz
             if (m != null && m.url != null) { done[0] = true; io.github.gabrielxyz404.gabiflix.LinkCache.warm(m.url); }
         });
+    }
+
+    private String warmedBest = "";
+    /** o botão diz «Assistir»: quando todos os addons responderam, pede já o ficheiro da fonte que «Tocar a melhor» vai abrir (o serviço chega a demorar 10 s a dá-lo) */
+    private void warmBest(final String vid) {
+        if (vid.equals(warmedBest) || continues(vid)) return;
+        boolean on = Conta.observeStreams(meta.optString("type"), vid, (all, finished) -> {
+            if (!finished || all == null || all.isEmpty() || isFinishing() || picker != null || !vid.equals(mainVideo())) return;   // com a janela aberta é ela que pede (SourcePicker.warmSoon)
+            SourceItem.setTitle(meta.optString("name"));   // os mesmos critérios da janela de fontes
+            SourceItem.setAudioPref(AudioPref.current(this));
+            final List<Conta.Source> copy = new ArrayList<>(all);
+            Net.async(() -> SourcePicker.bestFor(getApplicationContext(), copy), (best, e) -> {
+                if (best == null || isFinishing() || picker != null) return;
+                EmUso.ask(this, s -> { if (!isFinishing() && !s.busy().contains(best.service)) io.github.gabrielxyz404.gabiflix.LinkCache.warm(best.src.url); });
+            });
+        });
+        if (on) warmedBest = vid;
     }
 
     private boolean continues(String vid) {
