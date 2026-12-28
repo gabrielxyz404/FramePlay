@@ -706,8 +706,8 @@
             if (curTop) curTop.classList.toggle('is-solid', y > 24);
             if (pendingY) { acc = 0; return; }   // a repor a posição: nada a esconder
             var max = document.documentElement.scrollHeight - w.innerHeight;
-            if (y < 0 || y > max - 1) return;   // elasticidade do iOS nas pontas: não conta
-            if (y <= 24) { acc = y; chipsHide(false); return; }
+            if (y <= 24) { acc = Math.max(0, y); chipsHide(false); return; }   // antes da ponta de baixo: numa página curta (Pixar, Séries) o topo é também o fundo, e a fila ficava escondida para sempre
+            if (y > max - 1) return;   // elasticidade do iOS na ponta de baixo: não conta
             if (d > 0) { acc += d; if (acc > 24) chipsHide(true); } else if (d < -0.5) { acc = 0; chipsHide(false); }
         }
         function onScroll() { if (!tick) tick = requestAnimationFrame(step); }
@@ -833,7 +833,7 @@
             var chips = el('div', 'fp-vd-chips'), chipsRow = el('div', 'fp-vd-chips-row');
             chipsRow.appendChild(bar); chips.appendChild(chipsRow); topBox.appendChild(chips);
             curTop = topBox; hid = false; acc = 0; lastY = w.scrollY; topBox.classList.toggle('is-solid', lastY > 24);
-            box.classList.toggle('has-hero', tab === 'Início');
+            box.classList.toggle('has-hero', tab === 'Início'); box.classList.toggle('is-de-marca', !!(s.id === 'disney' && brandId(tab)));
             fadeEnds(bar);
             var sl = el('label', 'fp-vd-field'); sl.appendChild(FP.svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', 15, false, 1.8));
             var si = el('input'); si.type = 'search'; si.name = 'q'; si.placeholder = FP.t('Pesquisar…'); si.setAttribute('aria-label', FP.t('Pesquisar')); si.setAttribute('enterkeyhint', 'search'); si.setAttribute('autocomplete', 'off'); si.spellcheck = false;

@@ -11,9 +11,20 @@ import collections, concurrent.futures, datetime, glob, json, math, os, threadin
 AQUI = os.path.dirname(os.path.abspath(__file__)); DIR = 'data'; CACHE = f'{DIR}/fotos-cache.json'; DIAS = 30; V = 4; FRACA = 50   # abaixo disto a foto está desfocada
 LARG = 412 / 650   # largura/altura da fatia que o telemóvel mostra
 
-def janela(caras, aspeto):
-    """(nota, fx): a fatia que apanha melhor as caras. Caras inteiras somam (mais as grandes, as do meio e as que não ficam por baixo dos logótipos do topo); caras cortadas descontam"""
-    larg = min(1.0, LARG / aspeto); melhor = (0.0, None)
+def colunas(cinza):
+    """48 colunas de lado a lado: onde a foto tem mesmo imagem (e não preto ou cor lisa)"""
+    h, w = cinza.shape; f = cinza[int(h * 0.1):int(h * 0.75)]
+    return [float(f[:, int(k * w / 48):int((k + 1) * w / 48)].std()) >= 14 for k in range(48)]
+
+def tapada(cols, x0, x1):
+    """a parte (0 a 1) entre x0 e x1 que tem imagem"""
+    d = [c for k, c in enumerate(cols) if x0 <= (k + 0.5) / len(cols) <= x1]
+    return sum(d) / len(d) if d else 1.0
+
+def janela(caras, aspeto, cols=None):
+    """(nota, fx): a fatia que apanha melhor as caras. Caras inteiras somam (mais as grandes, as do meio e as que não ficam por baixo dos logótipos do topo); caras cortadas descontam.
+    Com «cols», entre fatias com caras perde a que tem uma metade vazia: a do «Verity» punha as pessoas a um canto e meio ecrã preto"""
+    larg = min(1.0, LARG / aspeto); melhor = (0.0, None); alto = 0.0
     for i in range(101):
         x0 = i / 100 * (1 - larg); x1 = x0 + larg; s = 0.0
         for x, y, l, a, c in caras:
@@ -21,7 +32,8 @@ def janela(caras, aspeto):
             dentro = max(0.0, min(x1, x + l) - max(x0, x)) / l
             if dentro >= 0.98: s += peso * (1 - 0.35 * abs((x + l / 2 - x0) / larg - 0.5) * 2)
             elif dentro > 0.02: s -= peso * 0.8 * min(1, dentro * 2)
-        if s > melhor[0] + 1e-9: melhor = (s, i)
+        e = s * (0.4 + 0.6 * min(tapada(cols, x0, x0 + larg / 2), tapada(cols, x0 + larg / 2, x1))) if cols else s
+        if s > 0 and e > alto + 1e-9: alto = e; melhor = (s, i)
     # empates: o meio do intervalo com a mesma nota já sai do peso ao centro
     return melhor
 
@@ -72,7 +84,7 @@ def mede(u):
     p = cv2.resize(a, (960, round(960 * h / w)), interpolation=cv2.INTER_AREA)
     d = cv2.FaceDetectorYN.create(f'{AQUI}/modelos/yunet_2023mar.onnx', '', (p.shape[1], p.shape[0]), 0.75, 0.3, 50); _, f = d.detect(p); H, W = p.shape[:2]
     caras = [] if f is None else [(float(c[0]) / W, float(c[1]) / H, float(c[2]) / W, float(c[3]) / H, float(c[-1])) for c in f]
-    s, fx = janela(caras, w / h); det = float(cv2.Laplacian(cinza, cv2.CV_64F).var()); kb = len(b) / 1024
+    s, fx = janela(caras, w / h, colunas(cinza)); det = float(cv2.Laplacian(cinza, cv2.CV_64F).var()); kb = len(b) / 1024
     fino = float(cv2.Laplacian(cv2.cvtColor(cv2.resize(a, (3200, round(3200 * h / w)), interpolation=cv2.INTER_AREA if w > 3200 else cv2.INTER_CUBIC), cv2.COLOR_BGR2GRAY), cv2.CV_64F).var()) if h >= 1300 else 0.0
     ch = cheia(cinza, fx); maior = max([c[3] for c in caras], default=0.0)
     if kb > 1600: return None   # pesada de mais para dados móveis

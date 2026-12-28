@@ -10,5 +10,9 @@ class T(unittest.TestCase):
     def test_duas_caras_juntas_ficam_as_duas(self):
         s, fx = F.janela([(.4, .15, .12, .3, .9), (.56, .15, .12, .3, .9)], A); self.assertTrue(dentro(fx, .4, .12) and dentro(fx, .56, .12))
     def test_sem_caras_fica_o_ponto_de_sempre(self): self.assertIsNone(F.janela([], A)[1])
+    def test_metade_vazia_perde(self):
+        cols = [.45 < (k + .5) / 48 < .7 for k in range(48)]; caras = [(.5, .15, .12, .3, .9), (.46, .3, .04, .1, .9)]   # as pessoas ao meio e preto dos dois lados, com uma cara pequena que puxa a fatia
+        s, fx = F.janela(caras, A, cols); larg = F.LARG / A; c = fx / 100 * (1 - larg) + larg / 2; self.assertTrue(dentro(fx, .5, .12) and abs(c - .575) < .06, (fx, c))
+    def test_foto_cheia_fica_igual(self): c = [(.6, .2, .12, .28, .9)]; self.assertEqual(F.janela(c, A), F.janela(c, A, [True] * 48))
     def test_foto_desfocada_perde(self): self.assertGreater(F.nota(.17, 140, 556), F.nota(.26, 5, 38))
 unittest.main()
