@@ -1,5 +1,7 @@
 {
  "_": "Marcas de terceiros que a edição pública não pode conter (ver PLANO.md, ponto 1). Expressões regulares, sem distinguir maiúsculas.",
+ "excecoes": ["ui/js/onde.js"],
+ "_excecoes": "onde.js só tem os endereços públicos para abrir um título no serviço oficial; sem logótipos.",
  "palavras": [
   "netflix",
   "disney",

@@ -112,7 +112,7 @@
         if (fichas[k]) return fichas[k];
         var tv = tipo === 'series', via = tv ? '/tv/' : '/movie/', c = lingua()[0].slice(0, 2);
         var p = fichas[k] = numero(tipo, id).then(function (n) {
-            return tmdb(via + n, { append_to_response: 'external_ids,videos,images,' + (tv ? 'aggregate_credits' : 'credits'), include_image_language: c + ',en,null', include_video_language: c + ',en' }).then(function (d) {
+            return tmdb(via + n, { append_to_response: 'external_ids,videos,images,watch/providers,' + (tv ? 'aggregate_credits' : 'credits'), include_image_language: c + ',en,null', include_video_language: c + ',en' }).then(function (d) {
                 var tt = (d.external_ids && d.external_ids.imdb_id) || d.imdb_id || '';
                 liga(tipo, n, tt);
                 var fim = /^tt\d+$/.test(id) ? id : /^tt\d+$/.test(tt) ? tt : 'tmdb:' + n;
@@ -128,6 +128,7 @@
                     cast: elenco.map(function (x) { return x.name; }), director: real_.map(function (x) { return x.name; }),
                     app_extras: { cast: elenco.map(function (x) { return { name: x.name, character: x.character || ((x.roles || [])[0] || {}).character || '', photo: img(x.profile_path, 'w185') }; }), directors: real_.slice(0, 2).map(function (x) { return { name: x.name, photo: img(x.profile_path, 'w185') }; }) },
                     trailers: tr ? [{ source: tr.key, type: 'Trailer' }] : [], trailerStreams: tr ? [{ title: tr.name, ytId: tr.key, lang: tr.iso_639_1 }] : [],
+                    wikidata: (d.external_ids && d.external_ids.wikidata_id) || '', onde: (d['watch/providers'] || {}).results || {},
                     tmdbNota: d.vote_count >= 20 ? d.vote_average.toFixed(1) : '', videos: []
                 };
                 var pedidos = [];
@@ -191,6 +192,7 @@
         resolve: function (tipo, id) { return !ativa || !/^tmdb:\d+$/.test(id) ? Promise.resolve(id) : ficha(tipo, id).then(function (m) { return m.id; }, function () { return id; }); }
     };
     if (!ativa) return;
+    FP.data.where = function (id, tipo) { return ficha(tipo, id).then(function (m) { return FP.onde ? FP.onde.services(m).map(function (x) { return { name: x.name }; }) : []; }, function () { return []; }); };
     var S = FP.store, por = S.setInLibrary, tem = S.inLibrary;
     S.inLibrary = function (id) {
         if (tem.call(S, id)) return true;

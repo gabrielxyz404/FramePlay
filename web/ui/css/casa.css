@@ -63,3 +63,13 @@ html[data-fp-ini="phone"] .is-casa .fp-ini-title.is-xl { font-size: 24px; }
     .is-casa:not(.is-nohero) > .fp-pub-chips { margin-top: 6px; }
 }
 @media (min-width: 701px) and (max-height: 520px) { html[data-fp-ini] .is-casa .fp-pub-hero .fp-ini-title { font-size: 34px; } }
+.fp-onde-pais { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0 4px 6px; font-size: 14px; color: var(--fp-t2); }
+.fp-onde-pais select { max-width: 60%; min-height: 40px; padding: 0 10px; border: 1px solid var(--fp-line); border-radius: 10px; background: var(--fp-s3); color: var(--fp-t1); font-size: 14px; }
+.fp-onde-h { margin: 12px 4px 8px; font-size: 14px; font-weight: 600; color: var(--fp-t2); }
+.fp-onde-b { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; margin-bottom: 8px; padding: 0 16px; border-radius: 12px; background: var(--fp-t1); color: var(--fp-bg); font-weight: 600; text-align: left; }
+.fp-onde-h ~ .fp-onde-h ~ .fp-onde-b { background: var(--fp-s3); color: var(--fp-t1); }
+.fp-onde-b:disabled { opacity: .6; }
+.fp-onde-nada { margin: 14px 4px; color: var(--fp-t2); }
+.fp-onde-jw { margin: 6px 4px 0; font-size: 12px; color: var(--fp-t3); }
+.fp-onde-fim { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--fp-line); }
+.fp-onde-fim p { margin: 0 4px 10px; font-size: 14px; color: var(--fp-t2); }

@@ -20,7 +20,7 @@ def responde(route,estado={}):
     m=re.match(r'/(movie|tv)/(\d+)$',p)
     if m:
         n=int(m[2]); pag=(n%1000)//100; i=n%100; d=item(l,i,tv,pag); k=l[i%len(l)][0]
-        d.update({'genres':[{'id':d['genre_ids'][0],'name':'x'}],'vote_average':8.1,'external_ids':{'imdb_id':'' if i==7 else 'tt%07d'%n},'runtime':118,'episode_run_time':[45],'in_production':True,'last_air_date':'2026-10-01',
+        d.update({'genres':[{'id':d['genre_ids'][0],'name':'x'}],'vote_average':8.1,'external_ids':{'imdb_id':'' if i==7 else 'tt%07d'%n,'wikidata_id':'Q%d'%n},'runtime':118,'watch/providers':{'results':{'LU':{'link':'https://www.themoviedb.org/movie/%d/watch?locale=LU'%n,'flatrate':[{'provider_id':8,'provider_name':'Netflix'},{'provider_id':1796,'provider_name':'Netflix Standard with Ads'},{'provider_id':337,'provider_name':'Disney Plus'}],'rent':[{'provider_id':2,'provider_name':'Apple TV Store'}]},'PT':{}}},'episode_run_time':[45],'in_production':True,'last_air_date':'2026-10-01',
           'images':{'posters':[{'iso_639_1':None,'width':2000,'file_path':'/%s-c.jpg'%k}]},'videos':{'results':[{'site':'YouTube','type':'Trailer','key':'abcdefghijk','iso_639_1':'en','official':True,'name':'Trailer'}]}})
         c={'cast':[{'name':'Ana Teste','character':'Rita'},{'name':'Rui Teste','roles':[{'character':'Leo'}]}],'crew':[{'name':'Eva Teste','job':'Director'}]}
         d['credits']=d['aggregate_credits']=c

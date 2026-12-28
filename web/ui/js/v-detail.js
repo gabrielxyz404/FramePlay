@@ -262,7 +262,8 @@
             var m = meta || dica || {};
             return [m.releaseInfo || m.year, duracao(m.runtime)].filter(Boolean).join(' \u00b7 ');
         }
-        function semAddons() {
+        function semAddons(semFontes) {
+            if (FP.casa.on && FP.onde) { FP.onde.open(meta, idTrailer(meta) ? trailer : null, !!semFontes); return; }
             var f = FP.folha({ titulo: t('Falta um addon para ver') });
             f.raiz.setAttribute('data-fp', 'sem-addons');
             f.caixa.appendChild(el('p', 'fp-falta-t', t('O FramePlay mostra-te os filmes e as séries, mas não traz os vídeos. Um addon é um serviço à parte que diz à app onde está o vídeo.')));
@@ -299,7 +300,11 @@
             doc.addEventListener('keydown', tecla);
             folha = {
                 video: vid, fechar: fechar,
-                actualizar: function () { var f = fontes[vid]; if (f) vista.update(f.lista, f.fim); },
+                actualizar: function () {
+                    var f = fontes[vid]; if (!f) return;
+                    if (f.fim && !f.lista.length && FP.casa.on && FP.onde && FP.onde.services(meta).length) { setTimeout(function () { if (aberta && !morto) { fechar(); semAddons(true); } }, 0); return; }
+                    vista.update(f.lista, f.fim);
+                },
                 aviso: function (s) { vista.setNotice(s); }
             };
             folha.actualizar();
@@ -903,7 +908,7 @@
             sinopsePt = d && typeof d === 'object' ? d.description || null : d;
             sinopseOk = true; agendar();
         }, function () { sinopseOk = true; agendar(); });
-        Promise.resolve(FP.data.where(id)).then(function (l) { if (!morto && l && l.length) { onde = l; agendar(); } }, function () {});
+        Promise.resolve(FP.data.where(id, tipo)).then(function (l) { if (!morto && l && l.length) { onde = l; agendar(); } }, function () {});
         return {
             el: main,
             route: 'detail',

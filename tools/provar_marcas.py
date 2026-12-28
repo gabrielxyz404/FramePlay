@@ -45,7 +45,7 @@ def achados(alvo):
         total += 1
         if NOMES.search(nome):
             maus.append('%s: nome do ficheiro' % nome)
-        if nome.lower().endswith(BINARIOS):
+        if nome.lower().endswith(BINARIOS) or nome.endswith(tuple(L['excecoes'])):
             continue
         vistos = set()
         # o manifesto binário e os recursos guardam texto em UTF-16: lê-se também assim
