@@ -39,7 +39,15 @@ export const MARCAS = {
 
 // ---------- a DC por universos e por personagens ----------
 // universos: «Nome original|ano», pela ordem em que se veem; personagens: pelo nome original (os títulos novos entram sozinhos)
+// capas: a foto de cada universo ou personagem, «Nome original|ano|posição horizontal em %»; filas: a ordem na página; destaques: os que rodam no topo; porta: as fotos da entrada no Início da HBO Max
 export const GRUPOS_DC = {
+    filas: ['dcu', 'batman', 'dceu', 'superman', 'elseworlds', 'arrowverse', 'esquadrao', 'liga', 'titas', 'classicos', 'vertigo'],
+    destaques: ['Superman|2025', 'The Batman|2022', 'Supergirl|2026', 'The Penguin|2024', 'Joker|2019', 'Lanterns|2026', 'The Dark Knight|2008'],
+    porta: ['The Batman|2022|50', 'Superman|2025|50', 'Joker|2019|50', 'Supergirl|2026|50'],
+    capas: {
+        dcu: 'Superman|2025|50', dceu: 'Justice League|2017|50', trevas: 'The Dark Knight|2008|50', elseworlds: 'Joker|2019|50', arrowverse: 'Arrow|2012|50', classicos: 'Superman|1978|50', vertigo: 'Watchmen|2009|50',
+        batman: 'The Batman|2022|50', superman: 'Man of Steel|2013|50', 'mulher-maravilha': 'Wonder Woman|2017|50', joker: 'Joker|2019|50', flash: 'The Flash|2023|50', supergirl: 'Supergirl|2026|50', aquaman: 'Aquaman|2018|50', lanterna: 'Green Lantern|2011|50', liga: "Zack Snyder's Justice League|2021|50", titas: 'Titans|2018|50', esquadrao: 'The Suicide Squad|2021|50', shazam: 'Black Adam|2022|50'
+    },
     universos: [
         ['dcu', 'Novo Universo DC', ['Creature Commandos|2024', 'Superman|2025', 'Peacemaker|2022', 'Supergirl|2026', 'Lanterns|2026', 'Clayface|2026']],
         ['dceu', 'Universo Estendido', ['Man of Steel|2013', 'Batman v Superman: Dawn of Justice|2016', 'Suicide Squad|2016', 'Wonder Woman|2017', 'Justice League|2017', "Zack Snyder's Justice League|2021", 'Aquaman|2018', 'Shazam!|2019', 'Birds of Prey|2020', 'Wonder Woman 1984|2020', 'The Suicide Squad|2021', 'Black Adam|2022', 'Shazam! Fury of the Gods|2023', 'The Flash|2023', 'Blue Beetle|2023', 'Aquaman and the Lost Kingdom|2023']],
@@ -59,8 +67,9 @@ const chave = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[
 export function gruposDC(lista) {
     const nomes = m => [m._en, m.en, m._orig, m.name].filter(Boolean), ano = m => Number(String(m._year || m.releaseInfo || '').slice(0, 4));
     const acha = x => { const [n, y] = x.split('|'), k = chave(n); return lista.filter(m => Math.abs(ano(m) - y) <= 1 && nomes(m).some(a => chave(a) === k || (k.length > 9 && chave(a).startsWith(k)))).sort((a, b) => Math.abs(ano(a) - y) - Math.abs(ano(b) - y) || (b._vt || 0) - (a._vt || 0))[0]; };
-    const g = (id, title, l) => ({ id, title, ids: [...new Set(l.filter(Boolean).map(m => m.id))] });
+    const g = (id, title, l) => { const c = GRUPOS_DC.capas[id], m = c && acha(c); return { id, title, ids: [...new Set(l.filter(Boolean).map(x => x.id))], ...(m ? { capa: m.id, x: Number(c.split('|')[2]) } : {}) }; };
     return {
+        filas: GRUPOS_DC.filas, destaques: GRUPOS_DC.destaques.map(acha).filter(Boolean).map(m => m.id), porta: GRUPOS_DC.porta.map(x => [acha(x), Number(x.split('|')[2])]).filter(x => x[0]).map(x => [x[0].id, x[1]]),
         universos: GRUPOS_DC.universos.map(([id, t, l]) => g(id, t, l.map(acha))).filter(x => x.ids.length),
         personagens: GRUPOS_DC.personagens.map(([id, t, re]) => g(id, t, lista.filter(m => nomes(m).slice(0, 2).some(a => re.test(a))))).filter(x => x.ids.length)
     };

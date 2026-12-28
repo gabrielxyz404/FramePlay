@@ -8,12 +8,15 @@
     var TABS = {
         netflix: ['Início', 'Filmes', 'Séries'],
         disney: ['Início', 'Filmes', 'Séries', 'Disney', 'Pixar', 'Marvel', 'Star Wars', 'National Geographic'],
-        prime: ['Início', 'Filmes', 'Séries'], hbo: ['Início', 'Filmes', 'Séries'], appletv: ['Início', 'Filmes', 'Séries'], paramount: ['Início', 'Filmes', 'Séries'],
+        prime: ['Início', 'Filmes', 'Séries'], hbo: ['Início', 'Filmes', 'Séries', 'DC'], appletv: ['Início', 'Filmes', 'Séries'], paramount: ['Início', 'Filmes', 'Séries'],
         globoplay: ['Início', 'Filmes', 'Séries'], clarovideo: ['Início', 'Filmes', 'Séries'],
         cinemateca: ['Início', 'Nos cinemas', 'Clássicos', 'Filmes', 'Séries']
     };
     var DISNEY_BRANDS = [['Disney', 'disney'], ['Pixar', 'pixar'], ['Marvel', 'marvel'], ['Star Wars', 'starwars'], ['National Geographic', 'natgeo']];
     function brandId(name) { for (var i = 0; i < DISNEY_BRANDS.length; i++) if (DISNEY_BRANDS[i][0] === name) return DISNEY_BRANDS[i][1]; return ''; }
+    // a marca que um separador mostra: as do Disney+ e a DC dentro da HBO Max. «Tudo» no seletor só existe onde há um catálogo completo da marca (Marvel e DC)
+    function marcaDe(s, tab) { return s.id === 'disney' ? brandId(tab) : s.id === 'hbo' && tab === 'DC' ? 'dc' : ''; }
+    function temTudo(tab) { return tab === 'Marvel' || tab === 'DC'; }
     var SERVICE_IDS = ['netflix', 'disney', 'prime', 'hbo', 'appletv', 'paramount', 'globoplay', 'clarovideo'];
     var ROW_MAX = 30, GRID_BATCH = 60;
     // Géneros: cada título dos catálogos completos traz "g": [números] (tools/build-catalogs.mjs, GENRE_IDS); os mesmos números e nomes estão na TV (TvGenres.java).
@@ -90,6 +93,7 @@
     }
     function loadCatalog(sec) {
         if (sec.list) return Promise.resolve(sec.list);
+        if (sec.dc) return Promise.all([dcGrupos(), loadCatalog({ file: sec.file })]).then(function (r) { return doGrupo(acha(r[0].personagens, sec.dc), r[1]); });
         if (sec.timeline) return marvelTimeline();
         var key = sec.file || '';
         if (!cache[key]) {
@@ -98,6 +102,14 @@
         }
         return cache[key];
     }
+    // DC (HBO Max): os universos e as personagens vêm de data/hbo-dc-grupos.json (tools/build-marcas.mjs), só com os códigos; os títulos são os de data/hbo-dc.json
+    var dcP = null;
+    function dcGrupos() {
+        if (!dcP) { dcP = FP.json(FP.DATA + 'hbo-dc-grupos.json?v=' + FP.dataVer); dcP.catch(function () { dcP = null; }); }
+        return dcP;
+    }
+    function acha(l, id) { for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+    function doGrupo(g, list) { if (!g) return []; var por = {}; list.forEach(function (m) { por[m.id] = m; }); return g.ids.map(function (id) { return por[id]; }).filter(Boolean); }
     // Marvel: a linha do tempo vem de data/marvel-anos.json (a ordem da história, do livro oficial): para cada entrada procura-se o título em todo o catálogo da Marvel, pelo código IMDb e, se faltar, pelo título original; só entram os que existem, pela ordem do ficheiro (o ano que se mostra é o de lançamento do catálogo, em «_anoH»)
     function ynorm(t) { return String(t || '').toLowerCase().replace("marvel's", '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ''); }
     var yearsP = null;
@@ -157,6 +169,7 @@
                 }
             }
         }
+        if (marcaDe(s, tab) === 'dc') return [{ dcTopo: true, fixo: true }, { title: sub, file: 'hbo-dc' + (sub === 'Filmes' ? '-movie' : sub === 'Séries' ? '-series' : ''), dc: dcPer, grid: true, noTitle: true }];
         switch (tab) {
             case 'Início': return [{ filas: s.id }];
             case 'Filmes': return [{ title: 'Todos os filmes', file: s.id + '-movie', grid: true, byGenre: true }];
@@ -167,6 +180,8 @@
 
     // ---------- peças ----------
     var restore = null;   // ao voltar de um título: devolve a aba, a posição da lista e o género escolhido (só na memória: ao entrar de novo no serviço abre em "Todos")
+    var dcPer = '';       // DC: a personagem escolhida (vazio = todas)
+    var DCV = (function () { try { return localStorage.getItem('fp.dc') || 'a'; } catch (e) { return 'a'; } })();
     var curSub = null;    // devolve o Filmes/Séries das marcas da página aberta
     // o sítio da página onde se está ou, se ela ainda está a repor o sítio de antes (abrir e voltar depressa), esse: senão guardava-se um sítio a meio do caminho
     var curY = null;
@@ -222,8 +237,8 @@
         return { h: h, s: mx ? d / mx : 0 };
     }
     function paintBase(s, tab) {
-        var r = document.documentElement, base = BASE[s.id], mv = s.id === 'disney' && tab === 'Marvel';
-        if (mv) base = '#13060a'; r.toggleAttribute('data-fp-marca', mv); if (mv) r.setAttribute('data-fp-marca', 'marvel');   // Marvel: tema vermelho (fundo preto avermelhado; o resto em service.css)
+        var r = document.documentElement, base = BASE[s.id], mv = s.id === 'disney' && tab === 'Marvel', dc = marcaDe(s, tab) === 'dc';
+        if (mv) base = '#13060a'; r.toggleAttribute('data-fp-marca', mv); if (mv) r.setAttribute('data-fp-marca', 'marvel'); if (dc) r.setAttribute('data-fp-marca', 'dc');   // Marvel: tema vermelho (fundo preto avermelhado; o resto em service.css)
         if (!base) { var hs = hexHsl(s.color), sat = Math.round(Math.min(0.62, Math.max(0.3, hs.s * 0.6)) * 100); base = 'hsl(' + Math.round(hs.h) + ' ' + sat + '% 8.5%)'; }
         // ao entrar, a cor assenta de uma vez: animar propriedades herdadas na raiz refazia o estilo da página inteira a cada quadro durante 0,6 s, quando as filas aparecem
         if (r.getAttribute('data-amb') !== 'servico') { r.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { r.style.transition = ''; }); }); }
@@ -618,6 +633,48 @@
         }); }
     }
 
+    // ---------- DC (HBO Max) ----------
+    function dcFoto(m, cls) {
+        var im = el('img', cls); im.alt = ''; im.draggable = false; im.loading = 'lazy'; im.decoding = 'async';
+        im.onload = function () { im.classList.add('is-ready'); }; im.onerror = function () { var b = FP.backdrop(m.id); if (b && im.getAttribute('src') !== b) im.src = b; else im.remove(); };
+        im.src = FP.leve(FP.grande(m.background || FP.backdrop(m.id))); return im;
+    }
+    function dcTopo(ctx, hero, escolhe) {
+        var box = el('div', 'fp-dc is-' + DCV); ctx.busy++;
+        Promise.all([dcGrupos(), loadCatalog({ file: 'hbo-dc' })]).then(function (r) {
+            ctx.busy--; if (!ctx.alive()) return;
+            var g = r[0], todos = r[1], por = {}; todos.forEach(function (m) { por[m.id] = m; });
+            function fila(x, i) { var l = doGrupo(x, todos); if (l.length > 2) box.appendChild(renderSection({ title: x.title, list: l, id: 'dc-' + x.id }, ctx, null, i > 2)); }
+            if (DCV === 'a') {
+                var hl = g.destaques.map(function (id) { return por[id]; }).filter(Boolean), dl = destaques(hl.length ? hl : todos); if (hero) hero(dl[0] || false, '', dl);
+                g.filas.forEach(function (id, i) { fila(acha(g.universos, id) || acha(g.personagens, id), i); });
+            } else if (DCV === 'b') {
+                var tr = el('div', 'fp-dc-herois'); tr.setAttribute('role', 'group'); tr.setAttribute('aria-label', FP.t('Personagens'));
+                var pinta = function () { [].forEach.call(tr.children, function (b) { var on = b.getAttribute('data-p') === dcPer; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); };
+                [{ id: '', title: 'DC' }].concat(g.personagens).forEach(function (x) {
+                    var b = el('button', 'fp-dc-heroi' + (x.id ? '' : ' is-todos')), m = por[x.capa]; b.type = 'button'; b.setAttribute('data-p', x.id); b.setAttribute('data-fp', 'dc-heroi');
+                    if (m) { var im = dcFoto(m, 'fp-dc-heroi-f'); if (x.x != null) im.style.objectPosition = x.x + '% 50%'; b.appendChild(im); }
+                    b.appendChild(el('span', 'fp-dc-heroi-n', FP.t(x.title))); if (!x.id) b.appendChild(el('span', 'fp-dc-heroi-s', FP.t('Tudo')));
+                    b.addEventListener('click', function () { var n = x.id === dcPer ? '' : x.id; if (n === dcPer) return; dcPer = n; pinta(); escolhe(); });
+                    tr.appendChild(b);
+                });
+                pinta(); box.appendChild(tr);
+            } else {
+                g.universos.forEach(function (x, i) {
+                    var l = doGrupo(x, todos), m = por[x.capa] || l[0]; if (l.length < 3) return;
+                    var cap = el('section', 'fp-dc-cap'), top = el('div', 'fp-dc-cap-top'), anos = l.map(function (t) { return Number(String(t.releaseInfo).slice(0, 4)); }).sort();
+                    var im = dcFoto(m, 'fp-dc-cap-f'); if (x.x != null) im.style.objectPosition = x.x + '% 30%'; top.appendChild(im);
+                    top.appendChild(el('h2', 'fp-dc-cap-t', FP.t(x.title))); top.appendChild(el('div', 'fp-dc-cap-m', FP.t('{n} títulos', { n: l.length }) + ' · ' + anos[0] + (anos[anos.length - 1] > anos[0] ? '\u2013' + anos[anos.length - 1] : ''))); cap.appendChild(top);
+                    cap.appendChild(renderSection({ title: x.title, noTitle: true, id: 'dc-' + x.id, numbered: true, timeline: true, list: l.map(function (t) { return Object.assign({}, t, { _anoH: String(t.releaseInfo).slice(0, 4) }); }) }, ctx, null, i > 1));
+                    box.appendChild(cap);
+                });
+            }
+            if (DCV !== 'b') box.appendChild(el('h2', 'fp-row-title fp-dc-tudo', FP.t('Tudo da DC')));
+            ctx.settle();
+        }).catch(function () { ctx.busy--; if (ctx.alive() && hero) hero(false); });   // sem os grupos fica o seletor e a grelha completa
+        return box;
+    }
+
     // ---------- Continuar a ver (deste serviço) ----------
     function continuePoster(it, ctx) {
         var b = posterEl({ id: it._id, type: it.type, name: it.name, poster: it.poster }, false, ctx);
@@ -662,7 +719,7 @@
         var tab = restore && restore.svc === s.id ? restore.tab : 'Início', pendingY = restore && restore.svc === s.id ? restore.y : 0;
         var sel = restore && restore.svc === s.id && restore.sel ? restore.sel : {};
         var rsub = restore && restore.svc === s.id ? restore.sub : '';
-        var sub = rsub === 'Séries' || rsub === 'Filmes' || rsub === 'Tudo' ? rsub : (tab === 'Marvel' ? 'Tudo' : 'Filmes');   // marcas do Disney+: o que o seletor mostra (Tudo só na Marvel, e é o padrão)
+        var sub = rsub === 'Séries' || rsub === 'Filmes' || rsub === 'Tudo' ? rsub : (temTudo(tab) ? 'Tudo' : 'Filmes');   // marcas do Disney+: o que o seletor mostra (Tudo só na Marvel, e é o padrão)
         curSub = function () { return sub; };
         var meuY = curY = function () { return alive ? pendingY : 0; };
         curSel = sel;
@@ -718,7 +775,7 @@
 
         // seletor Filmes | Séries das marcas do Disney+, em pílulas do mesmo estilo dos separadores
         function subPicker() {
-            var mv = tab === 'Marvel', g = el('div', 'fp-sub' + (mv ? ' is-seg' : '')); g.setAttribute('role', 'tablist'); g.setAttribute('aria-label', mv ? FP.t('Tudo, filmes ou séries') : FP.t('Filmes ou séries'));   // Marvel: seletor segmentado Tudo | Filmes | Séries
+            var mv = temTudo(tab), g = el('div', 'fp-sub' + (mv ? ' is-seg' : '')); g.setAttribute('role', 'tablist'); g.setAttribute('aria-label', mv ? FP.t('Tudo, filmes ou séries') : FP.t('Filmes ou séries'));   // Marvel: seletor segmentado Tudo | Filmes | Séries
             (mv ? ['Tudo', 'Filmes', 'Séries'] : ['Filmes', 'Séries']).forEach(function (n) {
                 var b = el('button', 'fp-sub-b' + (n === sub ? ' is-active' : ''), FP.t(n)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', n === sub ? 'true' : 'false'); b.setAttribute('data-fp', 'sub'); b.dataset.n = n;
                 b.addEventListener('click', function () { if (n === sub) return; sub = n; pendingY = 0; if (subHost && subHost.gen === gen) renderSub(g); else render(true); });
@@ -737,7 +794,7 @@
             while (picker.nextSibling) host.body.removeChild(picker.nextSibling);
             subVis = FP.visWatcher();
             var c2 = Object.assign({}, base, { vis: subVis, busy: 0, cleanups: subCl, alive: function () { return base.alive() && sg === subGen; } });
-            sectionsFor(s, tab, sub).forEach(function (sec) { if (!sec.numbered) host.body.appendChild(renderSection(sec, c2)); });
+            sectionsFor(s, tab, sub).forEach(function (sec) { if (!sec.numbered && !sec.fixo) host.body.appendChild(renderSection(sec, c2)); });
             if (Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
             setTimeout(function () { if (sg === subGen) host.body.style.minHeight = ''; }, 1200);   // a grelha nova já tem altura; a página pode voltar a encolher
         }
@@ -759,6 +816,15 @@
                 g.appendChild(c);
             });
             return g;
+        }
+
+        // Início da HBO Max: a entrada da DC, por baixo do destaque (como as marcas no Disney+)
+        function dcPorta(bar) {
+            var c = el('button', 'fp-dc-porta'), my = gen; c.type = 'button'; c.setAttribute('data-fp', 'marca'); c.setAttribute('data-marca', 'dc'); c.setAttribute('aria-label', 'DC');
+            var fs = el('span', 'fp-dc-porta-f'); c.appendChild(fs); c.appendChild(el('span', 'fp-dc-porta-n', 'DC')); c.appendChild(el('span', 'fp-dc-porta-s', FP.t('Filmes, séries e animação'))); c.appendChild(FP.svg('M9 5l7 7-7 7', 20, false, 2));
+            c.addEventListener('click', function () { var t = bar.querySelector('[data-tab="DC"]'); if (t) { t.click(); w.scrollTo(0, 0); } });
+            Promise.all([dcGrupos(), loadCatalog({ file: 'hbo-dc' })]).then(function (r) { if (!alive || my !== gen) return; r[0].porta.forEach(function (p) { var m = r[1].filter(function (x) { return x.id === p[0]; })[0]; if (m) { var im = dcFoto(m, 'fp-dc-porta-i'); im.style.objectPosition = p[1] + '% 25%'; fs.appendChild(im); } }); }).catch(function () {});
+            return c;
         }
 
         function render(tabSwitch) {
@@ -811,7 +877,7 @@
                 b.addEventListener('click', function () {
                     if (t === tab) return;
                     var kb = document.activeElement === b && b.matches(':focus-visible');   // com teclado, o foco volta ao separador novo (a página refaz-se por inteiro)
-                    tab = t; sub = t === 'Marvel' ? 'Tudo' : (sub === 'Tudo' ? 'Filmes' : sub); pendingY = 0; render(true);
+                    tab = t; dcPer = ''; sub = temTudo(t) ? 'Tudo' : (sub === 'Tudo' ? 'Filmes' : sub); pendingY = 0; render(true);
                     if (kb) { var nb = page.querySelector('.fp-ctab.is-active'); if (nb) try { nb.focus({ preventScroll: true }); } catch (e) {} }
                 });
                 // Disney+: nas marcas, o logótipo (se houver sessão e o ficheiro da marca) no lugar do texto; sem ele fica o texto
@@ -833,7 +899,7 @@
             var chips = el('div', 'fp-vd-chips'), chipsRow = el('div', 'fp-vd-chips-row');
             chipsRow.appendChild(bar); chips.appendChild(chipsRow); topBox.appendChild(chips);
             curTop = topBox; hid = false; acc = 0; lastY = w.scrollY; topBox.classList.toggle('is-solid', lastY > 24);
-            box.classList.toggle('has-hero', tab === 'Início'); box.classList.toggle('is-de-marca', !!(s.id === 'disney' && brandId(tab)));
+            var comHero = tab === 'Início' || (marcaDe(s, tab) === 'dc' && DCV === 'a'); box.classList.toggle('has-hero', comHero); box.classList.toggle('is-de-marca', !!marcaDe(s, tab));
             fadeEnds(bar);
             var sl = el('label', 'fp-vd-field'); sl.appendChild(FP.svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', 15, false, 1.8));
             var si = el('input'); si.type = 'search'; si.name = 'q'; si.placeholder = FP.t('Pesquisar…'); si.setAttribute('aria-label', FP.t('Pesquisar')); si.setAttribute('enterkeyhint', 'search'); si.setAttribute('autocomplete', 'off'); si.spellcheck = false;
@@ -847,9 +913,9 @@
                 setFade(bar);
             });
             var body = el('div', 'fp-ctab-body'), hero = null;
-            if (tab === 'Início') { hero = el('div', 'fp-hero'); fillHero(hero, null, ctx); body.appendChild(hero); if (s.id === 'disney') body.appendChild(brandTiles(bar)); }   // o «Continuar a ver» fica só no Início da app, não nas páginas de serviço
+            if (comHero) { hero = el('div', 'fp-hero'); fillHero(hero, null, ctx); body.appendChild(hero); if (s.id === 'disney') body.appendChild(brandTiles(bar)); if (s.id === 'hbo' && tab === 'Início') body.appendChild(dcPorta(bar)); }   // o «Continuar a ver» fica só no Início da app, não nas páginas de serviço
             var heroDone = false;
-            var isBrand = s.id === 'disney' && !!brandId(tab), subDone = false;
+            var isBrand = !!marcaDe(s, tab), subDone = false;
             function showHero(m, label, list) { if (heroDone) return; if (m) heroDone = true; fillHero(hero, m, ctx, label || ''); if (m && list && list.length > 1) rodaHero(hero, list, ctx); }
             // o destaque é sempre da primeira fila; as outras só servem se essa falhar (antes ficava a que respondesse primeiro, e mudava de abertura para abertura)
             var reserva = null, falhou = false;
@@ -860,6 +926,7 @@
             }
             sectionsFor(s, tab, sub).forEach(function (sec, n) {
                 if (sec.filas) { body.appendChild(renderFilas(sec, ctx, heroDa(n))); return; }
+                if (sec.dcTopo) { body.appendChild(dcTopo(ctx, heroDa(n), function () { if (subHost && subHost.gen === gen) renderSub(body.querySelector('.fp-sub')); })); return; }
                 if (isBrand && !subDone && !sec.numbered) { subDone = true; var pk = subPicker(); body.appendChild(pk); subHost = { gen: my, body: body }; }   // a «Ordem cronológica» (Marvel) fica por cima; o seletor vem antes da grelha
                 body.appendChild(renderSection(sec, ctx, heroDa(n)));
             });
