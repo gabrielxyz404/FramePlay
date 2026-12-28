@@ -1098,7 +1098,7 @@ public class MainActivity extends Activity {
                             i.putExtra("gfOffline", 1);
                             if (x.optJSONArray("subsLocais") != null) i.putExtra("gfSubsLocais", OfflineBridge.localSubs(MainActivity.this, x.optJSONArray("subsLocais")));
                         }
-                        // ver por Real-Debrid: a transferência por ele espera até voltar do leitor
+                        // ver por serviço: a transferência por ele espera até voltar do leitor
                         else if ("rd".equals(x.optString("provider"))) OfflineService.holdRd = true;
                     }
                 } catch (Exception ignored) {}

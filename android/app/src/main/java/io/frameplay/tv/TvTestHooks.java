@@ -139,16 +139,16 @@ final class TvTestHooks {
                     {"Marca17", "[TB+] Marca17\n4k", "Filme.2024.NaoE4K.2160p.WEB-DL.x265-GRP.mkv\n👤 30 💾 7.5 GB ⚙️ TPB"},
                     {"Marca17", "[RD+] Marca17\n1080p", "Filme.2024.1080p.WEB-DL.mkv\n👤 120 💾 2.4 GB ⚙️ TPB"}};
             for (String[] x : f) { Conta.Source s = new Conta.Source(); s.addon = x[0]; s.name = x[1]; s.title = x[2]; s.url = "http://x/" + l.size(); l.add(s); }
-            if (i.getBooleanExtra("gfTestPickerMany", false)) {   // só nos testes: 185 fontes TorBox como num filme popular (muitas 4K, várias 1080p, algumas 720p; alemão, «HI», tamanho no texto ou só no videoSize; bandeiras de língua na maioria)
+            if (i.getBooleanExtra("gfTestPickerMany", false)) {   // só nos testes: 185 fontes serviço como num filme popular (muitas 4K, várias 1080p, algumas 720p; alemão, «HI», tamanho no texto ou só no videoSize; bandeiras de língua na maioria)
                 l.clear();
                 String[] hdrs = {"DV.HDR10", "HDR10", "HDR", "", "HDR10+"}, auds = {"TrueHD.Atmos.7.1", "DDP5.1.Atmos", "DTS-HD.MA.5.1", "DDP5.1", "AAC2.0", "DD5.1"};
                 for (int n = 0; n < 185; n++) {
                     String q = n < 60 ? "2160p" : n < 140 ? "1080p" : "720p";
                     double gb = q.equals("2160p") ? 8 + (n * 37 % 70) * 0.9 : q.equals("1080p") ? 1.2 + (n * 29 % 40) * 0.35 : 0.8 + (n % 9) * 0.2;
                     String t = "Shelter.2026." + (n % 13 == 5 ? "German.DL." : "") + q + ".WEB-DL." + (q.equals("2160p") ? hdrs[n % 5] + "." : "") + auds[n % 6] + (n % 17 == 3 ? ".HI" : "") + ".x265-GRP";
-                    if (n % 7 != 0) t += "\n👤 " + (5 + n % 90) + " 💾 " + String.format(java.util.Locale.ROOT, "%.1f", gb) + " GB ⚙️ TorBox";
+                    if (n % 7 != 0) t += "\n👤 " + (5 + n % 90) + " 💾 " + String.format(java.util.Locale.ROOT, "%.1f", gb) + " GB ⚙️ serviço";
                     if (n % 9 != 0) t += (n % 7 != 0 ? " " : "\n") + (n % 5 == 0 ? "🇩🇪 / 🇬🇧" : n % 8 == 0 ? "🇬🇧 / 🇫🇷" : n % 13 == 5 ? "🇩🇪" : "🇬🇧");   // como os addons: a bandeira da língua do áudio (poucas sem nenhuma)
-                    Conta.Source sc = new Conta.Source(); sc.addon = "TorBox"; sc.name = "[TB+] TorBox\n" + (q.equals("2160p") ? "4k" : q); sc.title = t; sc.url = "http://x/m" + n;
+                    Conta.Source sc = new Conta.Source(); sc.addon = "serviço"; sc.name = "[TB+] serviço\n" + (q.equals("2160p") ? "4k" : q); sc.title = t; sc.url = "http://x/m" + n;
                     if (n % 7 == 0) sc.videoSize = (long) (gb * 1073741824L);   // em alguns o tamanho só vem em behaviorHints.videoSize (todas as fontes têm tamanho)
                     l.add(sc);
                 }
@@ -157,7 +157,7 @@ final class TvTestHooks {
                 AudioPref.set(a, i.getStringExtra("gfTestAudioPref"));
                 try { if (Perfis.current() != null) Perfis.current().put("audioLang", i.getStringExtra("gfTestAudioPref")); } catch (org.json.JSONException ignored) { }
             }
-            // só nos testes: outro aparelho a ver (rd) ou o TorBox cheio (tb), sem servidor
+            // só nos testes: outro aparelho a ver (rd) ou o serviço cheio (tb), sem servidor
             String em = i.getStringExtra("gfTestEmUso");
             if (em == null) EmUso.testState = null;
             else {

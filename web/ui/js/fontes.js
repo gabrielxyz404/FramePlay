@@ -40,11 +40,7 @@
         if ((m = SVC_BRACKET.exec(all))) { it.service = m[1].toUpperCase(); flag = m[2]; }
         else if ((m = SVC_LOOSE.exec(name))) { it.service = m[1].toUpperCase(); flag = m[2]; }
         else if ((m = SVC_START.exec(name))) it.service = m[1].toUpperCase();
-        else if (low.indexOf('real-debrid') >= 0 || low.indexOf('realdebrid') >= 0 || low.indexOf('real debrid') >= 0) it.service = 'RD';
-        else if (low.indexOf('torbox') >= 0) it.service = 'TB';
-        else if (low.indexOf('alldebrid') >= 0 || low.indexOf('all-debrid') >= 0) it.service = 'AD';
-        else if (low.indexOf('premiumize') >= 0) it.service = 'PM';
-        else if (low.indexOf('debrid-link') >= 0 || low.indexOf('debridlink') >= 0) it.service = 'DL';
+        it.service = '';
         if (flag != null) {
             var f = flag.toLowerCase();
             it.cached = !(f.indexOf('⬇') === 0 || f === 'download');
@@ -100,7 +96,7 @@
         it.qEff = it.upscaled ? 3.5 : q;
         it.gRank = it.upscaled ? 3.5 : groupRank(q);
     }
-    var SVC = { RD: 'Real-Debrid', TB: 'TorBox', AD: 'AllDebrid', PM: 'Premiumize', DL: 'Debrid-Link', OC: 'Offcloud', ED: 'EasyDebrid', PKP: 'PikPak' };
+    var SVC = {};
     function serviceName(code) { return SVC.hasOwnProperty(code) ? SVC[code] : ''; }
     function stateLabel(it) { return it.cached ? '⚡ Imediato' : 'A preparar'; }
     function join(p) { return p.join(' · '); }

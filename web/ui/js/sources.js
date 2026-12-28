@@ -15,14 +15,13 @@
         if (f.ytId) return 'https://www.youtube.com/watch?v=' + encodeURIComponent(f.ytId);
         return f.url || '';
     }
-    var SERVICOS = { RD: 'Real-Debrid', TB: 'TorBox', AD: 'AllDebrid', PM: 'Premiumize', DL: 'Debrid-Link', OC: 'Offcloud', ED: 'EasyDebrid', PKP: 'PikPak' };
+    var SERVICOS = {};
     var SELO = /\[\s*(RD|TB|AD|PM|DL|OC|ED|PKP)\s*(\+|⚡\uFE0F?|⬇\uFE0F?|download)?\s*\]/i;
     var SELO_NO_INICIO = new RegExp('^' + SELO.source + '\\s*', 'i');
     function parse(f) {
         var t = tudo(f), m = SELO.exec(t), service = '', marca = '';
         if (m) { service = m[1].toUpperCase(); marca = texto(m[2]).toLowerCase(); }
-        else if (/real-?debrid/i.test(t)) service = 'RD';
-        else if (/torbox/i.test(t)) service = 'TB';
+        service = '';
         var quality = '', rank = 0;
         if (/\b(2160p|4k|uhd)\b/i.test(t)) { quality = '4K'; rank = 4; }
         else if (/\b1080p\b/i.test(t)) { quality = '1080p'; rank = 3; }

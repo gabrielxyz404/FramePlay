@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * Resultados do teste de legendas: JSON + resumo legível. NUNCA leva endereços de addons, chaves do Real-Debrid/TorBox, tokens ou links de vídeo:
+ * Resultados do teste de legendas: JSON + resumo legível. NUNCA leva endereços de addons, chaves do serviço/serviço, tokens ou links de vídeo:
  * todo o texto passa por clean(), os títulos vão como código IMDb + nome e as fontes só como "RD 1080p". Sem Android (provado na JVM).
  */
 final class SubTestReport {
@@ -17,7 +17,7 @@ final class SubTestReport {
 
     private static final Pattern URL = Pattern.compile("(?i)(https?|ftp)://\\S+|\\b[a-z0-9.-]+\\.(com|net|org|io|tv|me|xyz|app|fun|dev|cc|to|co|info|ws|site|club|top)/\\S*");
     private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_\\-]{24,}");
-    private static final Pattern KEYVAL = Pattern.compile("(?i)(api[_-]?key|token|apikey|auth|password|senha|key|secret|real-?debrid|torbox|debrid)\\s*[=:]\\s*\\S+");
+    private static final Pattern KEYVAL = Pattern.compile("(?i)(api[_-]?key|token|apikey|auth|password|senha|key|secret|debrid)\\s*[=:]\\s*\\S+");
     /** "?x=abc&y=def" ou "&x=abc" soltos (restos de endereços) e caminhos de manifestos de addons */
     private static final Pattern QUERY = Pattern.compile("[?&][A-Za-z0-9_.\\-]+=\\S*");
     private static final Pattern MANIFEST = Pattern.compile("(?i)\\S*manifest\\.json\\S*");

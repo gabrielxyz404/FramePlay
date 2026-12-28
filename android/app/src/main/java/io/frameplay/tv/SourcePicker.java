@@ -64,7 +64,7 @@ final class SourcePicker {
     private boolean focusedOnce;
     private String sub = "";
     private int count, total;
-    // «em uso» noutro aparelho (EmUso): aviso no topo e fontes marcadas; um Real-Debrid ocupado não abre (o TorBox cheio pede confirmação)
+    // «em uso» noutro aparelho (EmUso): aviso no topo e fontes marcadas; um serviço ocupado não abre (o serviço cheio pede confirmação)
     private final TextView banner;
     private EmUso.State use = EmUso.NONE;
     private List<Conta.Source> lastAll;
@@ -186,7 +186,7 @@ final class SourcePicker {
         emptyBox.setOrientation(LinearLayout.VERTICAL);
         emptyBox.setGravity(Gravity.CENTER);
         emptyBox.setVisibility(View.GONE);
-        TextView emptyTv = px(a, Tr.t("Nenhuma fonte disponível. Verifica o Real-Debrid/TorBox nos addons."), 32, 0xFFB8B8C2, 500);
+        TextView emptyTv = px(a, Tr.t("Nenhuma fonte disponível. Verifica os teus addons."), 32, 0xFFB8B8C2, 500);
         emptyTv.setGravity(Gravity.CENTER);
         emptyBox.addView(emptyTv, new LinearLayout.LayoutParams(u(1200), ViewGroup.LayoutParams.WRAP_CONTENT));
         emptyBtn = Ui.button(a, Tr.t("Tentar de novo"), 0xFFFFFFFF, 0xFF000000);
@@ -272,7 +272,7 @@ final class SourcePicker {
         v.setLayoutParams(lp);
     }
 
-    /** escolher uma fonte: um Real-Debrid não abre enquanto outro aparelho o usa (pergunta-se outra vez nesse momento); nada se para do outro lado */
+    /** escolher uma fonte: um serviço não abre enquanto outro aparelho o usa (pergunta-se outra vez nesse momento); nada se para do outro lado */
     private void choose(SourceItem it, boolean best) {
         if (asking) return;
         if (!"RD".equals(it.service)) {
@@ -389,7 +389,7 @@ final class SourcePicker {
     private void doUpdate(List<Conta.Source> all, boolean finished) {
         List<SourceItem> parsedAll = new ArrayList<>();
         for (Conta.Source s : all) {
-            if (s.torrent || s.url == null) continue;   // sem Real-Debrid/TorBox não toca
+            if (s.torrent || s.url == null) continue;   // sem serviço/serviço não toca
             SourceItem it = parsed.get(s);
             if (it == null) parsed.put(s, it = SourceItem.parse(s).applyMeasured(it0(s)));
             parsedAll.add(it);
@@ -840,6 +840,6 @@ final class SourcePicker {
 
     private static String serviceChipLabel(String code) {
         if (code == null || code.isEmpty()) return "";
-        return code.equals("RD") ? "RD" : code.equals("TB") ? "TorBox" : SourceItem.serviceName(code).isEmpty() ? code : SourceItem.serviceName(code);
+        return code.equals("RD") ? "RD" : code.equals("TB") ? "serviço" : SourceItem.serviceName(code).isEmpty() ? code : SourceItem.serviceName(code);
     }
 }

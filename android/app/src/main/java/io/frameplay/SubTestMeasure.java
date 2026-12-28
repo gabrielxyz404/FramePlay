@@ -265,8 +265,6 @@ final class SubTestMeasure implements SubTestEngine.Measurer {
         String all = name + " " + title, low = all.toLowerCase(Locale.ROOT);
         Matcher m = SVC.matcher(all);
         if (m.find()) { s.svc = m.group(1).toUpperCase(Locale.ROOT); s.cached = m.group(2) != null && (m.group(2).equals("+") || m.group(2).equals("⚡")); }
-        else if (low.contains("real-debrid") || low.contains("realdebrid")) s.svc = "RD";
-        else if (low.contains("torbox")) s.svc = "TB";
         s.q = low.contains("2160") || low.contains("4k") || low.contains("uhd") ? 2160 : low.contains("1080") ? 1080 : low.contains("720") ? 720 : low.contains("480") ? 480 : 0;
         Matcher z = SIZE.matcher(all);
         if (z.find()) { double v = Double.parseDouble(z.group(1).replace(',', '.')); s.gb = z.group(2).toLowerCase(Locale.ROOT).startsWith("g") ? v : v / 1024.0; }

@@ -10,7 +10,7 @@ final class SourceSwap {
 
     private static final java.util.regex.Pattern DEBRID = java.util.regex.Pattern.compile("\\[\\s*(RD|TB)\\s*(\\+|⚡|cached)?\\s*\\]", java.util.regex.Pattern.CASE_INSENSITIVE);
 
-    /** Real-Debrid / TorBox primeiro: pronta na hora (+) vale mais; sem marca de serviço, nada (a qualidade igual, 4K -> 4K, já vem de EpisodeFlow.similarity) */
+    /** serviço / serviço primeiro: pronta na hora (+) vale mais; sem marca de serviço, nada (a qualidade igual, 4K -> 4K, já vem de EpisodeFlow.similarity) */
     static int debridBonus(EpisodeFlow.Src c) {
         java.util.regex.Matcher m = DEBRID.matcher(c.name + " " + c.title);
         if (!m.find()) return 0;

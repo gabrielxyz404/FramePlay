@@ -1,5 +1,5 @@
 {
- "_": "Marcas de terceiros que a edição pública não pode conter (ver PLANO.md, ponto 1). Expressões regulares, sem distinguir maiúsculas. Real-Debrid/TorBox não entram: a app só lê os nomes no texto das fontes dos addons da pessoa.",
+ "_": "Marcas de terceiros que a edição pública não pode conter (ver PLANO.md, ponto 1). Expressões regulares, sem distinguir maiúsculas.",
  "palavras": [
   "netflix",
   "disney",
@@ -19,6 +19,10 @@
   "natgeo",
   "justwatch",
   "torrentio",
+  "real-?debrid",
+  "torbox",
+  "alldebrid",
+  "premiumize",
   "tugasubs",
   "opensubtitles ?pro"
  ],

@@ -73,11 +73,7 @@ final class SourceItem {
         if (m.find()) { it.service = m.group(1).toUpperCase(Locale.ROOT); flag = m.group(2); }
         else if ((m = SVC_LOOSE.matcher(name)).find()) { it.service = m.group(1).toUpperCase(Locale.ROOT); flag = m.group(2); }
         else if ((m = SVC_START.matcher(name)).find()) it.service = m.group(1).toUpperCase(Locale.ROOT);
-        else if (low.contains("real-debrid") || low.contains("realdebrid") || low.contains("real debrid")) it.service = "RD";
-        else if (low.contains("torbox")) it.service = "TB";
-        else if (low.contains("alldebrid") || low.contains("all-debrid")) it.service = "AD";
-        else if (low.contains("premiumize")) it.service = "PM";
-        else if (low.contains("debrid-link") || low.contains("debridlink")) it.service = "DL";
+        it.service = "";   // edição neutra: não mostra nem trata de forma diferente nenhum serviço
         if (flag != null) {
             String f = flag.toLowerCase(Locale.ROOT);
             it.cached = !(f.startsWith("⬇") || f.equals("download"));
@@ -153,14 +149,6 @@ final class SourceItem {
 
     static String serviceName(String code) {
         switch (code) {
-            case "RD": return "Real-Debrid";
-            case "TB": return "TorBox";
-            case "AD": return "AllDebrid";
-            case "PM": return "Premiumize";
-            case "DL": return "Debrid-Link";
-            case "OC": return "Offcloud";
-            case "ED": return "EasyDebrid";
-            case "PKP": return "PikPak";
             default: return "";
         }
     }

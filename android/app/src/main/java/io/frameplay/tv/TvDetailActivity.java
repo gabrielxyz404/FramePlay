@@ -1306,7 +1306,7 @@ public class TvDetailActivity extends TvBase {
 
     private SourcePicker picker;
 
-    /** janela das fontes: provedores em cima, fontes (Real-Debrid / TorBox e qualidade) em baixo */
+    /** janela das fontes: provedores em cima, fontes (serviço / serviço e qualidade) em baixo */
     private void sources(String videoId) {
         if (janelaAVir()) return;   // o segundo OK de uma série deles
         if (!Conta.loggedIn(this)) {

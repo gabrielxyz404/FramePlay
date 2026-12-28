@@ -20,10 +20,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * «Em uso»: o Real-Debrid só aceita 1 reprodução de cada vez por conta (o TorBox 5) e a conta é partilhada por várias pessoas.
+ * «Em uso»: o serviço só aceita 1 reprodução de cada vez por conta (o serviço 5) e a conta é partilhada por várias pessoas.
  * Duas metades; nenhuma para nem corta o que os outros veem, e sem rede não há aviso nem bloqueio:
  * 1. diz à conta o que este aparelho está a tocar, a partir do ciclo de vida da PlayerActivity (chamado pelo App; o leitor não sabe de nada);
- * 2. pergunta o que está a tocar nos outros aparelhos, para a janela de fontes avisar (e não abrir um Real-Debrid ocupado).
+ * 2. pergunta o que está a tocar nos outros aparelhos, para a janela de fontes avisar (e não abrir um serviço ocupado).
  * Serve a TV (conta e perfil do Java) e o telemóvel (a página entrega a identidade com o vídeo: {@link #web}).
  */
 public final class EmUso {
@@ -52,19 +52,19 @@ public final class EmUso {
             return out;
         }
 
-        /** o aviso do topo da janela de fontes (e a mensagem ao escolher uma fonte Real-Debrid ocupada); vazio quando nada está cheio */
+        /** o aviso do topo da janela de fontes (e a mensagem ao escolher uma fonte serviço ocupada); vazio quando nada está cheio */
         String banner() {
             Set<String> b = busy();
-            if (b.contains("RD") && b.contains("TB")) return Tr.t("O Real-Debrid e o TorBox estão em uso.");
-            if (b.contains("RD")) return Tr.t("O Real-Debrid está em uso. Escolhe uma fonte TorBox.");
-            if (b.contains("TB")) return Tr.t("O TorBox está em uso (5 reproduções). Escolhe uma fonte Real-Debrid.");
+            if (b.contains("RD") && b.contains("TB")) return Tr.t("Fonte em uso noutro aparelho.");
+            if (b.contains("RD")) return Tr.t("Fonte em uso noutro aparelho.");
+            if (b.contains("TB")) return Tr.t("Fonte em uso noutro aparelho.");
             return "";
         }
     }
 
     static final State NONE = new State(new ArrayList<Use>());
 
-    static String confirmText() { return Tr.t("O TorBox já está em uso noutro aparelho e pode não funcionar. Continuar?"); }
+    static String confirmText() { return Tr.t("A fonte já está em uso noutro aparelho e pode não funcionar. Continuar?"); }
 
     /** «rd», «tb» ou null: o mesmo reconhecimento das etiquetas dos cartões (nome e descrição do stream) */
     static String providerOf(String name, String title) {

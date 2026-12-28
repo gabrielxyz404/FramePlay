@@ -23,7 +23,7 @@ final class ReportSanitizer {
         // 2) cabeçalhos e pares chave=valor / \"chave\":\"valor\"
         {"(?i)\\b(authorization|proxy-authorization)\\b(\\s*[:=]\\s*)(?:(?:bearer|basic|token)\\s+)?[^\\s\"',;]+", "$1$2<segredo>"},
         {"(?i)\\bbearer\\s+[A-Za-z0-9._~+/=-]{8,}", "Bearer <segredo>"},
-        {"(?i)(\\b[\\w.-]*(?:api[_-]?key|apikey|auth[_-]?key|authkey|access[_-]?token|refresh[_-]?token|token|secret|passw(?:or)?d|pwd|passkey|credential|cookie|session[_-]?id|signature|debrid|torbox|premiumize|offcloud|putio)[\\w.-]*|\\b(?:key|auth|sig|sid|username|login))(\"?\\s*[:=]\\s*\"?)[^\\s\"',;&|}\\]]+", "$1$2<segredo>"},
+        {"(?i)(\\b[\\w.-]*(?:api[_-]?key|apikey|auth[_-]?key|authkey|access[_-]?token|refresh[_-]?token|token|secret|passw(?:or)?d|pwd|passkey|credential|cookie|session[_-]?id|signature|debrid|serviço|serviço|serviço|putio)[\\w.-]*|\\b(?:key|auth|sig|sid|username|login))(\"?\\s*[:=]\\s*\"?)[^\\s\"',;&|}\\]]+", "$1$2<segredo>"},
         // 3) utilizador:senha@anfitrião sem esquema, e-mails
         {"(?<![\\w/])[\\w.%+~-]+:[^\\s@/]+@(?=[\\w-]+\\.)", "<credenciais>@"},
         {"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+", "<email>"},

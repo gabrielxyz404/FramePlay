@@ -136,7 +136,7 @@
     <string name="t87fa58d4" formatted="false">Especial</string>
     <string name="tbe6b0d01" formatted="false">Esse código não serve. Confirma-o ou pede um novo.</string>
     <string name="t1346c31f" formatted="false">Esta conta não está autorizada no FramePlay.</string>
-    <string name="t604dc2f2" formatted="false">Esta fonte é torrent: só toca com Real-Debrid no addon.</string>
+    <string name="t8f0d6a76" formatted="false">Esta fonte não tem ligação direta e não toca.</string>
     <string name="t5d0e3ce0" formatted="false">Estreias de %d</string>
     <string name="tbead473a" formatted="false">Está no teu Mais tarde</string>
     <string name="t90e1bbe3" formatted="false">Explorar</string>
@@ -208,7 +208,7 @@
     <string name="tf5053327" formatted="false">Nenhum escolhido</string>
     <string name="t26cdc2e9" formatted="false">Nenhum título corresponde a estes filtros. Carrega em cima para escolher outro.</string>
     <string name="te8a9222f" formatted="false">Nenhum título deste género.</string>
-    <string name="t2566acaa" formatted="false">Nenhuma fonte disponível. Verifica o Real-Debrid/TorBox nos addons.</string>
+    <string name="t20766582" formatted="false">Nenhuma fonte disponível. Verifica os teus addons.</string>
     <string name="t818d3104" formatted="false">No fim, a TV pede-te para instalar.</string>
     <string name="t252339" formatted="false">Nome</string>
     <string name="tedd6834" formatted="false">Nos cinemas</string>
@@ -230,10 +230,6 @@
     <string name="t98b3038b" formatted="false">Não foi possível remover.</string>
     <string name="tebb44e3c" formatted="false">Não há nada novo para sugerir.</string>
     <string name="te038b1b9" formatted="false">Não repete o que já viste</string>
-    <string name="te7ec535d" formatted="false">O Real-Debrid e o TorBox estão em uso.</string>
-    <string name="t8d5163ae" formatted="false">O Real-Debrid está em uso. Escolhe uma fonte TorBox.</string>
-    <string name="t346229af" formatted="false">O TorBox está em uso (5 reproduções). Escolhe uma fonte Real-Debrid.</string>
-    <string name="t38de2fcb" formatted="false">O TorBox já está em uso noutro aparelho e pode não funcionar. Continuar?</string>
     <string name="tfd80a8c5" formatted="false">O código tem 12 letras e números.</string>
     <string name="t8fbf0561" formatted="false">O ficheiro chegou diferente do publicado. Tenta outra vez.</string>
     <string name="t820c685f" formatted="false">O teu Mais Tarde está vazio</string>

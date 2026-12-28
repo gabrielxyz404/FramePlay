@@ -136,7 +136,7 @@
     <string name="t87fa58d4" formatted="false">Especial</string>
     <string name="tbe6b0d01" formatted="false">Ese código no sirve. Compruébalo o pide uno nuevo.</string>
     <string name="t1346c31f" formatted="false">Esta cuenta no está autorizada en FramePlay.</string>
-    <string name="t604dc2f2" formatted="false">Esta fuente es un torrent: solo se reproduce con Real-Debrid en el addon.</string>
+    <string name="t8f0d6a76" formatted="false">Esta fuente no tiene enlace directo y no se reproduce.</string>
     <string name="t5d0e3ce0" formatted="false">Estrenos de %d</string>
     <string name="tbead473a" formatted="false">Está en tu Ver más tarde</string>
     <string name="t90e1bbe3" formatted="false">Explorar</string>
@@ -208,7 +208,7 @@
     <string name="tf5053327" formatted="false">Ninguno elegido</string>
     <string name="t26cdc2e9" formatted="false">Ningún título coincide con estos filtros. Pulsa arriba para elegir otro.</string>
     <string name="te8a9222f" formatted="false">Ningún título de este género.</string>
-    <string name="t2566acaa" formatted="false">No hay fuentes disponibles. Comprueba Real-Debrid/TorBox en los addons.</string>
+    <string name="t20766582" formatted="false">No hay fuentes disponibles. Revisa tus addons.</string>
     <string name="t818d3104" formatted="false">Al terminar, la tele te pedirá instalar.</string>
     <string name="t252339" formatted="false">Nombre</string>
     <string name="tedd6834" formatted="false">En cines</string>
@@ -230,10 +230,6 @@
     <string name="t98b3038b" formatted="false">No se ha podido quitar.</string>
     <string name="tebb44e3c" formatted="false">No hay nada nuevo que sugerir.</string>
     <string name="te038b1b9" formatted="false">No repite lo que ya viste</string>
-    <string name="te7ec535d" formatted="false">Real-Debrid y TorBox están en uso.</string>
-    <string name="t8d5163ae" formatted="false">Real-Debrid está en uso. Elige una fuente TorBox.</string>
-    <string name="t346229af" formatted="false">TorBox está en uso (5 reproducciones). Elige una fuente Real-Debrid.</string>
-    <string name="t38de2fcb" formatted="false">TorBox ya está en uso en otro dispositivo y puede no funcionar. ¿Continuar?</string>
     <string name="tfd80a8c5" formatted="false">El código tiene 12 letras y números.</string>
     <string name="t8fbf0561" formatted="false">El archivo no coincide con el publicado. Inténtalo de nuevo.</string>
     <string name="t820c685f" formatted="false">Tu lista de Ver más tarde está vacía</string>

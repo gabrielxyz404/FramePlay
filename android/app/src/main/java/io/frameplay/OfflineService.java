@@ -40,7 +40,7 @@ public final class OfflineService extends Service {
     private static final int NOTE_ID = 4207;
 
     private static OfflineStore store;
-    /** o utilizador está a ver por Real-Debrid neste telemóvel: a transferência por ele espera */
+    /** o utilizador está a ver por serviço neste telemóvel: a transferência por ele espera */
     static volatile boolean holdRd;
     /** o leitor está aberto: não se descarrega o modelo de tradução ao mesmo tempo que ele */
     static volatile boolean playerOpen;
@@ -480,7 +480,7 @@ public final class OfflineService extends Service {
         return r == null ? null : r.optString("playId", null);
     }
 
-    /** outro aparelho (ou este, a ver) está no Real-Debrid? Sem resposta não há bloqueio (como na janela de fontes) */
+    /** outro aparelho (ou este, a ver) está no serviço? Sem resposta não há bloqueio (como na janela de fontes) */
     private static boolean rdBusy(JSONObject sec) {
         JSONObject em = sec.optJSONObject("emUso");
         if (em == null) return false;

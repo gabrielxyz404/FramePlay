@@ -23,9 +23,7 @@
         var busy = {};
         if (rd.length >= 1) busy.RD = true;
         if (tb.length >= TB_MAX) busy.TB = true;
-        var banner = busy.RD && busy.TB ? FP.t('O Real-Debrid e o TorBox estão em uso.')
-            : busy.RD ? FP.t('O Real-Debrid está em uso. Escolhe uma fonte TorBox.')
-                : busy.TB ? FP.t('O TorBox está em uso (5 reproduções). Escolhe uma fonte Real-Debrid.') : '';
+        var banner = '';
         return { busy: busy, banner: banner };
     }
     function fetchState() {
@@ -44,7 +42,7 @@
         if (!p || !FP.api.signedIn()) return Promise.resolve(false);
         return fresh().then(function (s) { return !!s.busy[p.toUpperCase()]; });
     }
-    function confirmText() { return FP.t('O TorBox já está em uso noutro aparelho e pode não funcionar. Continuar?'); }
+    function confirmText() { return FP.t('A fonte já está em uso noutro aparelho e pode não funcionar. Continuar?'); }
     var ses = null, queue = Promise.resolve();
     function chain(fn) { queue = queue.then(fn).catch(function () {}); }
     function call(method, body) { return FP.api.call(method, body); }

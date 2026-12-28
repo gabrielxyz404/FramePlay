@@ -62,7 +62,7 @@ final class SourceLangs {
         new Rule("🇷🇺", null, "russian|russo", "rus"),
     };
     private static final Pattern MULTI = word("multi(?:[ ._-]?(?:audios?|[aá]udios?|lang(?:uages?)?|idiomas?))?|ml|dual[ ._-]?[aá]udio|dual[ ._-]?lang(?:uage)?");
-    // "DL" (dual language) nos releases alemães = alemão + inglês; não confundir com «WEB-DL» nem com o selo [DL] do Debrid-Link
+    // "DL" (dual language) nos releases alemães = alemão + inglês; não confundir com «WEB-DL» nem com o selo [DL] do serviço
     private static final Pattern WEBDL_TXT = Pattern.compile("web[-._ ]?dl");
     private static final Pattern SVC_TAG = Pattern.compile("\\[\\s*(?:rd|tb|ad|pm|dl|oc|ed|pkp)\\s*(?:\\+|\u26a1|\u2b07\\uFE0F?|download|cached)?\\s*\\]|(?:^|[^" + L + "])dl\\s*(?:\\+|\u26a1|\u2b07\\uFE0F?|download)");
     private static final Pattern DL = word("dl");

@@ -136,7 +136,7 @@
     <string name="t87fa58d4" formatted="false">Spécial</string>
     <string name="tbe6b0d01" formatted="false">Ce code ne fonctionne pas. Vérifie-le ou demandes-en un nouveau.</string>
     <string name="t1346c31f" formatted="false">Ce compte n\'est pas autorisé sur FramePlay.</string>
-    <string name="t604dc2f2" formatted="false">Cette source est un torrent : elle ne se lit qu\'avec Real-Debrid dans l\'addon.</string>
+    <string name="t8f0d6a76" formatted="false">Cette source n\'a pas de lien direct et ne peut pas être lue.</string>
     <string name="t5d0e3ce0" formatted="false">Nouveautés %d</string>
     <string name="tbead473a" formatted="false">Dans votre liste Plus tard</string>
     <string name="t90e1bbe3" formatted="false">Explorer</string>
@@ -208,7 +208,7 @@
     <string name="tf5053327" formatted="false">Aucun choisi</string>
     <string name="t26cdc2e9" formatted="false">Aucun titre ne correspond à ces filtres. Appuie vers le haut pour en choisir un autre.</string>
     <string name="te8a9222f" formatted="false">Aucun titre de ce genre.</string>
-    <string name="t2566acaa" formatted="false">Aucune source disponible. Vérifie Real-Debrid/TorBox dans les addons.</string>
+    <string name="t20766582" formatted="false">Aucune source disponible. Vérifie tes addons.</string>
     <string name="t818d3104" formatted="false">À la fin, la TV te demandera d\'installer.</string>
     <string name="t252339" formatted="false">Nom</string>
     <string name="tedd6834" formatted="false">Au cinéma</string>
@@ -230,10 +230,6 @@
     <string name="t98b3038b" formatted="false">Impossible de retirer.</string>
     <string name="tebb44e3c" formatted="false">Rien de nouveau à proposer.</string>
     <string name="te038b1b9" formatted="false">Ne propose jamais ce que vous avez déjà vu</string>
-    <string name="te7ec535d" formatted="false">Real-Debrid et TorBox sont en cours d\'utilisation.</string>
-    <string name="t8d5163ae" formatted="false">Real-Debrid est en cours d\'utilisation. Choisis une source TorBox.</string>
-    <string name="t346229af" formatted="false">TorBox est en cours d\'utilisation (5 lectures). Choisis une source Real-Debrid.</string>
-    <string name="t38de2fcb" formatted="false">TorBox est déjà utilisé sur un autre appareil et risque de ne pas fonctionner. Continuer ?</string>
     <string name="tfd80a8c5" formatted="false">Le code comporte 12 lettres et chiffres.</string>
     <string name="t8fbf0561" formatted="false">Le fichier ne correspond pas à celui publié. Réessaie.</string>
     <string name="t820c685f" formatted="false">Ta liste Plus tard est vide</string>
