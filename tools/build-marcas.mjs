@@ -181,9 +181,9 @@ async function main() {
         const svc = M.svc || 'disney', daqui = new Set((extra.ids && extra.ids[marca]) || []), base0 = M.sozinha ? [] : (await json(`data/${svc}-${marca}.json`, { metas: [] })).metas, ja0 = new Set(base0.map(m => m.id));
         const base = base0.concat([...casa.values()].filter(m => daqui.has(m.id) && !ja0.has(m.id))), tem = new Set(base.map(m => m.id)), novos = [], sem = [];
         const pede = [...ids].filter(([id, f]) => !tem.has(id) && !(fora[marca] || []).some(x => x.toLowerCase() === f.nome.toLowerCase()));
-        // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa). Três pedidos de cada vez
+        // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa). Um de cada vez: gql() espaça os pedidos para o JustWatch não os recusar
         const velhos = pede.filter(([id]) => { const c = cache.t[id], dias = c ? (Date.parse(hoje) - Date.parse(c.d)) / 864e5 : 1e9; return !c || dias >= (c.m ? 45 : 14) + Number(id.slice(-1)); });
-        await Promise.all([0, 1, 2].map(async () => { for (let p; (p = velhos.shift());) try { cache.t[p[0]] = { d: hoje, m: await noJustWatch(...p) || await noCinemeta(...p) }; } catch (e) { console.warn('  JustWatch', p[0], e.message.slice(0, 80)); } }));
+        for (const p of velhos) try { cache.t[p[0]] = { d: hoje, m: await noJustWatch(...p) || await noCinemeta(...p) }; } catch (e) { console.warn('  JustWatch', p[0], e.message.slice(0, 80)); }
         for (const [id, f] of pede) {
             const nosso = casa.get(id), c = cache.t[id];
             if (!c) continue;
