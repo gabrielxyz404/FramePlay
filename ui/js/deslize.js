@@ -9,9 +9,12 @@
     function poe(els, x) { x = certo(x); els.forEach(function (e) { e.style.transform = x ? em(x) : ''; }); }
     function leva(els, de, para, ms) {
         poe(els, para); if (!ms || !els.length || !els[0].animate) return [];
-        var agora = document.timeline && document.timeline.currentTime;
-        // todas arrancam no mesmo instante: cada uma à sua conta, a foto e o nome podiam ficar um quadro desencontrados (Safari)
-        return els.map(function (e) { var m = e.animate([{ transform: em(de) }, { transform: em(para) }], { duration: ms, easing: CURVA }); if (agora != null) m.startTime = agora; return m; });
+        return els.map(function (e) { return e.animate([{ transform: em(de) }, { transform: em(para) }], { duration: ms, easing: CURVA }); });
+    }
+    // todas começam no mesmo instante: cada uma à sua conta, a foto e o nome podiam ficar um quadro desencontrados (Safari)
+    function juntas(mov) {
+        if (mov.length < 2 || !mov[0].ready) return;
+        Promise.all(mov.map(function (m) { return m.ready; })).then(function () { var s = Math.max.apply(null, mov.map(function (m) { return m.startTime; })); if (s > 0) mov.forEach(function (m) { if (m.startTime !== s) m.startTime = s; }); }, function () {});
     }
     // quanto demora o resto do caminho para a folha sair à velocidade (pontos por ms) a que o dedo ia
     function tempo(resto, v) { return FP.calmo() ? 0 : v > 0.05 ? Math.max(180, Math.min(450, INICIO * resto / v)) : 300; }
@@ -42,7 +45,7 @@
             if (f.mov.length) { try { x = new DOMMatrix(getComputedStyle(f.els[0]).transform).m41; } catch (e) {} }
             f.mov.forEach(function (a) { a.cancel(); }); f.fim(); return x;
         }
-        function comeca(els, mov, ms, fim) { anda = { els: els, mov: mov, fim: fim }; anda.t = setTimeout(para, ms + 20); }
+        function comeca(els, mov, ms, fim) { juntas(mov); anda = { els: els, mov: mov, fim: fim }; anda.t = setTimeout(para, ms + 20); }
         function volta(x, vs) {
             var W = larg(), els = o.atual(), ms = FP.calmo() ? 0 : 240, mov = leva(els, x, 0, ms); vs = vs || [];
             vs.forEach(function (v) { mov = mov.concat(leva(v.els, v.dir * W + x, v.dir * W, ms)); });
