@@ -204,7 +204,7 @@ with sync_playwright() as p:
             pg.emulate_media(reduced_motion="reduce"); pg.wait_for_timeout(100)
             check(f"{tag}: com movimento reduzido a fila não anima", pg.evaluate("getComputedStyle(document.querySelector('.fp-vd-chips-row')).transitionDuration") in ("0s", "0s, 0s", "0s, 0s, 0s"))
             pg.emulate_media(reduced_motion="no-preference")
-            # Disney+: seletor Filmes | Séries nas marcas (a marca mostra o logótipo se o ficheiro existir em privado/servicos/marcas/, senão o texto: o seletor é o mesmo)
+            # Disney+: seletor Filmes | Séries nas marcas (a marca mostra o logótipo se houver sessão, senão o texto: o seletor é o mesmo)
             abrir(pg, "disney"); marca(pg, "Marvel"); pg.wait_for_timeout(1500)
             sb = pg.evaluate("(function(){var b=[].map.call(document.querySelectorAll('.fp-sub-b'),function(e){return e.textContent});var t=document.querySelector('.fp-row-title');return [b,t&&t.textContent,[].map.call(document.querySelectorAll('.fp-row-title'),function(e){return e.textContent})]})()")
             check(f"{tag}: Marvel: seletor Tudo | Filmes | Séries (Tudo por defeito)", sb[0] == ["Tudo", "Filmes", "Séries"] and pg.evaluate("document.querySelector('.fp-sub-b.is-active').textContent") == "Tudo", sb)
@@ -228,7 +228,7 @@ with sync_playwright() as p:
             pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(600); abrir(pg, "disney"); pg.wait_for_timeout(1000)
             lg = pg.evaluate("[].map.call(document.querySelectorAll('.fp-marca .fp-lg'), function(i){ var r = i.getBoundingClientRect(), t = i.closest('.fp-marca').getBoundingClientRect(); return [i.closest('.fp-marca').getAttribute('aria-label'), r.width, r.height, t.width] })")
             if lg: check(f"{tag}: logótipos das marcas nos blocos visíveis, até 34 px de altura e dentro do bloco", all(8 <= x[2] <= 34.5 and 8 <= x[1] <= x[3] for x in lg), lg)
-            else: print("INFO logótipos das marcas ausentes (privado/servicos/marcas/ não existe): (b) não avaliado", lg, flush=True)
+            else: print("INFO logótipos das marcas ausentes (sem sessão): (b) não avaliado", lg, flush=True)
         if prof == "mac" and tag == "mac1440":
             # pior caso de legibilidade: imagem do destaque muito clara (quase branca); o vidro do Mac (película 0,21, mesma transparência) tem de dar >= 4,5:1 ao texto branco
             import io

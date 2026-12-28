@@ -814,7 +814,7 @@
                     tab = t; sub = t === 'Marvel' ? 'Tudo' : (sub === 'Tudo' ? 'Filmes' : sub); pendingY = 0; render(true);
                     if (kb) { var nb = page.querySelector('.fp-ctab.is-active'); if (nb) try { nb.focus({ preventScroll: true }); } catch (e) {} }
                 });
-                // Disney+: nas marcas, o logótipo (se o ficheiro existir em privado/servicos/marcas/) no lugar do texto; sem ele fica o texto
+                // Disney+: nas marcas, o logótipo (se houver sessão e o ficheiro da marca) no lugar do texto; sem ele fica o texto
                 var bid = s.id === 'disney' ? brandId(t) : '';
                 if (bid) FP.logos.brand(bid, function (lg) {
                     if (!lg || !alive || my !== gen) return;

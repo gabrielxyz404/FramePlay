@@ -21,7 +21,6 @@ final class OfflineSite {
         if (q >= 0) rest = rest.substring(0, q);
         if (rest.isEmpty() || rest.endsWith("/")) rest += "index.html";
         if (rest.contains("..") || rest.contains("%") || rest.contains("\\") || rest.startsWith("/")) return null;
-        if (rest.startsWith("privado/servicos/")) return "servicos/" + rest.substring("privado/servicos/".length());
         if (rest.startsWith("ui/") || rest.startsWith("fonts/") || rest.startsWith("images/") || rest.startsWith("favicons/")) return "offline/" + rest;
         return null;
     }

@@ -32,7 +32,7 @@ final class Conta {
     static void useTestApi(String base) {
         if (base == null || !base.startsWith("http://10.0.2.2")) return;
         if (!base.endsWith("/")) base += "/";
-        API = base + "api/"; CINEMETA = base + "cinemeta"; TMDB = base + "tmdb/";
+        API = base + "api/"; ServiceLogos.API = base + "logos"; CINEMETA = base + "cinemeta"; TMDB = base + "tmdb/";
         CastPhotos.useTestBase(base);   // a Wikipédia de mentira (fotos do elenco) está no mesmo servidor de teste
     }
 
@@ -86,6 +86,7 @@ final class Conta {
 
     static void logout(Context c) {
         prefs(c).edit().clear().apply();
+        ServiceLogos.clear(c);
         addons = null;
         LIB.clear();
         Perfis.clear();

@@ -142,6 +142,7 @@ jobs:
           prova addons addons_painel.py
           prova limpar limpar_stremio.py
           prova contas-login contas_login.py
+          prova logos-conta logos_conta.py   # logótipos dos serviços: só com sessão, guardados no aparelho, nomes quando não os há
           prova convites convites.py   # contas por código (telemóvel 360 e 412, tablet, Mac): «Código de convite», «O meu código» do convidado e a lista «Convites» do dono (criar, nome, cancelar, novo código, bloquear); servidor de mentira
           prova raiz raiz_leve.py
           prova subtest subtest_botao.py
