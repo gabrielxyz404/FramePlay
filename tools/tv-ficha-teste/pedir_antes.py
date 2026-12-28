@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prova (emulador Android TV): o ficheiro é pedido ao serviço ANTES de abrir o leitor, e o relatório de arranque não conta o tempo de um clique antigo.
-Uso: pedir_antes.py APK SAIDA   (com o mock.py a correr na porta 8300)"""
+Uso: pedir_antes.py APK SAIDA [APK_SEM_A_CORREÇÃO]   (com o mock.py a correr na porta 8300)"""
 import sys, os, re, time
 from comum import *
 apk, OUT = sys.argv[1], sys.argv[2]
@@ -11,6 +11,7 @@ def check(nome, ok, extra=''):
     print(linha, flush=True)
     open(f'{OUT}/pedir-antes.txt', 'a').write(linha + '\n')
     if not ok: FALHAS.append(nome)
+    return ok
 def pedidos(n0=0): return [x for x in mock_log() if x.get('api') == 'video'][n0:]
 def adiantado(x): return x.get('range') == 'bytes=0-0'      # LinkCache pergunta só por um byte; o leitor pede o ficheiro
 M = dict(id='tt1000001', type='movie', name='Runner')
@@ -39,15 +40,24 @@ c = [x for x in pedidos(n0)[len(a) + len(b):] if not adiantado(x)]
 check('OK abre o leitor nessa fonte', 'PlayerActivity' in resumed() and bool(c) and all(x['q'] == alvo for x in c), (resumed(), c[:3]))
 
 # 3. sair com HOME (o leitor é solto ao fim de 10 s) e voltar: a tela recria-se e o relatório não pode contar desde o clique de há mais de 30 s
-key('HOME'); time.sleep(20)
-solto = 'leitor solto ao sair' in shs('logcat', '-d')
-sh('logcat', '-c')
-sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LEANBACK_LAUNCHER', '1'); time.sleep(15); shot(OUT, '5-voltou')
-lg = shs('logcat', '-d')
-open(f'{OUT}/logcat-volta.txt', 'w').write(lg)
-check('volta: o leitor foi solto e reabriu', solto and 'recriada=true' in lg and 'PlayerActivity' in resumed(), (solto, 'recriada=true' in lg, resumed()))
-tot = [float(x) for x in re.findall(r'do clique ao filme a andar: ([\d.]+) s', lg)]
+def sair_e_voltar(nome):
+    key('HOME'); time.sleep(20)
+    antes = shs('logcat', '-d'); solto = 'leitor solto ao sair' in antes
+    sh('logcat', '-c')
+    sh('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LEANBACK_LAUNCHER', '1'); time.sleep(18); shot(OUT, f'5-voltou-{nome}')
+    lg = shs('logcat', '-d')
+    open(f'{OUT}/logcat-{nome}.txt', 'w').write(antes + '\n=== volta ===\n' + lg)
+    ok = check(f'{nome}: o leitor foi solto e reabriu', solto and 'recriada=true' in lg and 'PlayerActivity' in resumed(), (solto, 'recriada=true' in lg, resumed()))
+    if not ok: print('\n'.join(l[:260] for l in (antes + lg).splitlines() if re.search(r'GFLIFE|ciclo:|leitor|fonte de|janela pequena|arranque', l))[-5000:], flush=True)
+    return [float(x) for x in re.findall(r'do clique ao filme a andar: ([\d.]+) s', lg)]
+tot = sair_e_voltar('volta')
 check('volta: nenhum relatório com o tempo do clique antigo', not tot, tot)
+if len(sys.argv) > 3:      # a mesma app sem a correção: tem de dar o relatório falso (prova de que o teste mede)
+    prepara(sys.argv[3])
+    assert lancar(OUT, M), 'a ficha não abriu'
+    key('DPAD_CENTER'); time.sleep(4); key('DPAD_CENTER'); time.sleep(12)
+    tot = sair_e_voltar('sem a correção')
+    check('sem a correção: aparece o relatório falso', bool(tot) and max(tot) > 30, tot)
 check('sem falhas fatais', not fatais(), fatais()[:2])
 print(f'{len(FALHAS)} falhas')
 sys.exit(1 if FALHAS else 0)

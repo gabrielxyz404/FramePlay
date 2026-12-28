@@ -21,9 +21,13 @@ jobs:
           mkdir -p apks media
           gradle -p android assembleRelease --no-daemon -q 2>&1 | tail -40
           cp android/app/build/outputs/apk/release/app-release.apk apks/novo.apk
+          F=android/app/src/main/java/io/github/gabrielxyz404/gabiflix/PlayerActivity.java
+          sed -i '/if (savedInstanceState != null) { getIntent().removeExtra("gfClickAt")/d' $F && ! git diff --quiet
+          gradle -p android assembleRelease --no-daemon -q 2>&1 | tail -40
+          cp android/app/build/outputs/apk/release/app-release.apk apks/sem.apk
           pip install pillow
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          ffmpeg -loglevel error -f lavfi -i testsrc2=size=640x360:rate=24 -f lavfi -i sine=frequency=440 -t 300 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart media/test.mp4
+          ffmpeg -loglevel error -f lavfi -i testsrc=size=320x180:rate=5 -f lavfi -i sine=frequency=440 -t 5880 -c:v libx264 -preset ultrafast -g 25 -pix_fmt yuv420p -c:a aac -b:a 32k -movflags +faststart media/test.mp4
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           MOCK_LAT_MS=150 nohup python3 tools/tv-ficha-teste/mock.py 8300 media >/tmp/mock.log 2>&1 &
@@ -38,7 +42,7 @@ jobs:
           heap-size: 256M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tools/tv-ficha-teste/pedir_antes.py apks/novo.apk out
+          script: python3 tools/tv-ficha-teste/pedir_antes.py apks/novo.apk out apks/sem.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out, path: out }
