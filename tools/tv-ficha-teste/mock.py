@@ -214,7 +214,7 @@ class H(BaseHTTPRequestHandler):
         if p == '/stub/iframe_api.js':
             return self.raw(open(os.path.join(HERE, 'iframe_stub.js'), 'rb').read(), 'application/javascript')
         if p.startswith('/video/') and MEDIA:
-            if 's=' in self.path: LOG.append({'api': 'video', 'q': self.path.split('?', 1)[1][:40]})
+            if 's=' in self.path: LOG.append({'api': 'video', 'q': self.path.split('?', 1)[1][:40], 'range': self.headers.get('Range', '')})
             f = os.path.join(MEDIA, os.path.basename(p))
             if os.path.exists(f):
                 data = open(f, 'rb').read(); rng = self.headers.get('Range')
