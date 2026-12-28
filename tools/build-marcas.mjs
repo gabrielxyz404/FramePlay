@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { gql, POPULAR_Q, sparql, toMeta, clean } from './build-catalogs.mjs';
 
-const CACHE = 'data/cache/marcas.json', UA = 'FramePlay-catalogos/1.0 (https://github.com/gabrielxyz404/GABIFLIX)';
+const CACHE = 'data/cache/marcas.json', UA = 'FramePlay-catalogos/1.0 (https://github.com/gabrielxyz404/FramePlay)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const json = async (f, or) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return or; } };
 

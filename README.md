@@ -2,7 +2,7 @@
 
 FramePlay é uma app de streaming para ver filmes e séries: catálogos dos serviços, pesquisa, biblioteca ("Mais Tarde"), continuar a ver, escolha de fontes e legendas em português. Existe como site (instalável), aplicação para Android (telemóvel e TV) e aplicação para Mac.
 
-**Abrir a app:** https://gabrielxyz404.github.io/GABIFLIX/
+**Abrir a app:** https://gabrielxyz404.github.io/FramePlay/
 
 ## O que está neste repositório
 

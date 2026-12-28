@@ -255,7 +255,7 @@ export async function sparql(q, tries = 4) {
                 headers: {
                     'content-type': 'application/x-www-form-urlencoded',
                     'accept': 'application/sparql-results+json',
-                    'user-agent': 'GabiFlixCatalogBuilder/1.0 (https://github.com/gabrielxyz404/GABIFLIX)'
+                    'user-agent': 'GabiFlixCatalogBuilder/1.0 (https://github.com/gabrielxyz404/FramePlay)'
                 },
                 body: 'format=json&query=' + encodeURIComponent(q)
             });

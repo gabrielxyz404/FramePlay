@@ -15,7 +15,7 @@ import collections, datetime, json, os, re, sys, time, unicodedata, urllib.parse
 
 SAI = "data/pesquisa-nomes.json"
 LINGUAS = ("en", "pt", "pt-br", "es", "fr", "de", "it")
-AGENTE = "FramePlay-catalogos/1.0 (https://github.com/gabrielxyz404/GABIFLIX)"
+AGENTE = "FramePlay-catalogos/1.0 (https://github.com/gabrielxyz404/FramePlay)"
 ARTIGOS = {"a", "o", "as", "os", "um", "uma", "the", "an", "el", "la", "le", "les", "los", "las", "l", "der", "die", "das", "il", "lo", "gli", "i"}
 
 
