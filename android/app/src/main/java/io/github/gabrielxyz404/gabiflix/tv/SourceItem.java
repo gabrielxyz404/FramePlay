@@ -402,4 +402,24 @@ final class SourceItem {
         if (l != null) for (SourceItem x : l) if (b == null || compareBest(x, b) > 0) b = x;
         return b;
     }
+
+    /**
+     * A fonte que «Tocar a melhor» vai abrir quando todos os addons já responderam, com a língua guardada na janela de fontes (vazio = todas; uma que este título não tem
+     * não conta, como na janela). Só se está pronta no serviço: pedir uma por preparar punha-a a descarregar na conta sem ninguém a ter escolhido. null = nenhuma.
+     */
+    static SourceItem bestReady(List<SourceItem> all, String lang) {
+        List<SourceItem> l = all;
+        if (lang != null && !lang.isEmpty()) {
+            boolean has = false;
+            for (SourceItem it : visible(all, true)) if (SourceTags.langCodes(it.langs).contains(lang)) has = true;
+            if (has) {
+                l = new ArrayList<>();
+                for (SourceItem it : all) if (SourceTags.langCodes(it.langs).contains(lang)) l.add(it);
+            }
+        }
+        List<SourceItem> shown = new ArrayList<>();
+        for (Section sc : sections(l, true)) shown.addAll(sc.items);
+        SourceItem b = best(shown);
+        return b != null && b.cached ? b : null;
+    }
 }

@@ -848,7 +848,7 @@ public class PlayerActivity extends Activity {
         b.append("perfil=").append(CrashReporter.perfil).append(" lingua=").append(subLang).append(" audio=").append(CrashReporter.audioLang).append('\n');
         b.append("começou no minuto ").append(startMs / 60000).append(" | o filme estava em ").append(filmMs / 1000).append(" s ao arrancar\n");
         long lk = LinkCache.tookMs(url);
-        b.append("serviço da fonte a dar o ficheiro: ").append(lk < 0 ? "?" : lk / 1000.0 + " s").append(" (o resto do tempo é o servidor do ficheiro a enviar)\n");
+        b.append("serviço da fonte a dar o ficheiro: ").append(lk < 0 ? "?" : lk / 1000.0 + " s").append(LinkCache.readyBefore(url, player) ? " (pedido antes: já estava pronto ao abrir o leitor)" : "").append(" (o resto do tempo é o servidor do ficheiro a enviar)\n");
         synchronized (perfSteps) { b.append("fases do leitor:\n"); for (String s : perfSteps) b.append("  ").append(s).append('\n'); }
         b.append(SubtitleSync.recent(25, "fonte", "SOURCE", "seek", "arranque", "tempo"));
         glog("arranque lento (" + (total < 0 ? player : total) + " ms): enviado o relatório ARRANQUE");
@@ -893,6 +893,8 @@ public class PlayerActivity extends Activity {
         if (uiL != null && !uiL.isEmpty()) Textos.lingua(this, uiL);   // a língua da app (a do site); na TV não vem e vale a do perfil (Tr)
         perfT0 = SystemClock.elapsedRealtime();
         android.util.Log.i("GFLIFE", "PlayerActivity.onCreate recriada=" + (savedInstanceState != null));   // a prova de que uma mudança de configuração não recria o player
+        // a tela recriada (voltar de segundo plano, processo morto, recreate) não vem de um clique novo: contar desde o primeiro dava arranques de minutos ou horas
+        if (savedInstanceState != null) { getIntent().removeExtra("gfClickAt"); getIntent().removeExtra("gfSrcHow"); }
         url = getIntent().getStringExtra(EXTRA_URL);
         String[] extraSubs = getIntent().getStringArrayExtra(EXTRA_SUBS);
         if (extraSubs != null) subs = extraSubs;

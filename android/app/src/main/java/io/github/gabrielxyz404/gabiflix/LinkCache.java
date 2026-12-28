@@ -55,6 +55,9 @@ public final class LinkCache {
     /** quanto demorou o serviço a dar o ficheiro (ms), para o relatório de arranque; -1 = não se sabe */
     static long tookMs(String u) { synchronized (MAP) { E e = MAP.get(u); return e != null && e.done ? e.ms : -1; } }
 
+    /** o ficheiro já estava pronto há mais de ms? (pedido antes de abrir o leitor: a espera pelo serviço não contou para quem carregou) */
+    static boolean readyBefore(String u, long ms) { synchronized (MAP) { E e = MAP.get(u); return e != null && e.done && System.currentTimeMillis() - e.at > ms; } }
+
     /** o destino deixou de servir (expirou): o próximo pedido volta a perguntar */
     static void drop(String u) { synchronized (MAP) { E e = MAP.get(u); if (e != null && e.done) MAP.remove(u); } }
 
