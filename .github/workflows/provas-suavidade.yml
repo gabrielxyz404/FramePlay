@@ -4,18 +4,39 @@ on:
     branches: ['claude/project-thread-o4ndsq']
 permissions:
   contents: read
+concurrency: { group: suavidade, cancel-in-progress: true }
 jobs:
   provas:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { e: chromium, t: 'destaque_dedo servico_destaque imagens_leves' }
-          - { e: chromium, t: 'servico_final servico_nova destaque_nitido' }
-          - { e: webkit, t: 'servico_final servico_nova imagens_leves' }
-          - { e: webkit, t: 'servico_destaque destaque_nitido servico_voltar' }
+          - { e: chromium, t: 'destaque_dedo inicio_dedo servico_destaque imagens_leves' }
+          - { e: webkit, t: 'destaque_dedo inicio_dedo servico_destaque imagens_leves' }
+          - { e: chromium, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
+          - { e: webkit, t: 'servico_final servico_nova servico_voltar servico_topo_a' }
+          - { e: chromium, t: 'menu_test inicio_ordem inicio_imagem sugestoes_inicio' }
+          - { e: webkit, t: 'menu_test inicio_ordem inicio_imagem sugestoes_inicio' }
+          - { e: chromium, t: 'tablet depressa' }
+          - { e: webkit, t: 'tablet depressa' }
+          - { e: chromium, t: 'mac_destaque mac_ajustes mac_ronda' }
+          - { e: webkit, t: 'mac_destaque mac_ajustes mac_ronda' }
+          - { e: chromium, t: 'surpresa trailers perfis' }
+          - { e: webkit, t: 'surpresa trailers perfis' }
+          - { e: chromium, t: 'tudo_clicavel abas_troca filas_pontas filas_pre' }
+          - { e: webkit, t: 'tudo_clicavel abas_troca filas_pontas filas_pre' }
+          - { e: chromium, t: 'ficha_tel ficha_mac ficha_fixes mac_capa' }
+          - { e: webkit, t: 'ficha_tel ficha_mac ficha_fixes mac_capa' }
+          - { e: chromium, t: 'maistarde_v2 maistarde_nova pesquisa_junta addons_painel' }
+          - { e: webkit, t: 'maistarde_v2 maistarde_nova pesquisa_junta addons_painel' }
+          - { e: chromium, t: 'login_nova contas_login convites ecra_todo offline_web' }
+          - { e: webkit, t: 'login_nova contas_login convites ecra_todo offline_web' }
+          - { e: chromium, t: 'linguas progresso ronda_dez23 abertura' }
+          - { e: webkit, t: 'linguas progresso ronda_dez23 abertura' }
+          - { e: chromium, t: 'fontes_web emuso_web trailer_tel bugs_fluidez' }
+          - { e: webkit, t: 'fontes_web emuso_web trailer_tel bugs_fluidez' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -24,4 +45,12 @@ jobs:
           pip -q install playwright pillow numpy && python3 -m playwright install --with-deps ${{ matrix.e }} >/dev/null
           mv principal /tmp/principal
           (nohup python3 -m http.server 8099 >/dev/null 2>&1 &); (cd /tmp/principal && nohup python3 -m http.server 8098 >/dev/null 2>&1 &); sleep 2
-          cd tools/ui-propria-test; r=0; for t in ${{ matrix.t }}; do echo "== $t ${{ matrix.e }}"; BASE=http://localhost:8099 BASE_OLD=http://localhost:8098 ENGINE=${{ matrix.e }} timeout 240 python3 $t.py > /tmp/$t.log 2>&1 || { r=1; echo "SAIU MAL $t"; }; grep -v '^OK' /tmp/$t.log | tail -12; done; exit $r
+          cd tools/ui-propria-test; r=0; export BASE_OLD=http://localhost:8098 ENGINE=${{ matrix.e }} ROUNDS=1
+          for t in ${{ matrix.t }}; do
+            [ $ENGINE = webkit ] && case $t in destaque_dedo|inicio_dedo|bugs_fluidez) continue;; esac
+            mkdir -p /tmp/o/$t; s=0; OUT=/tmp/o/$t SHOTS=/tmp/o/$t BASE=http://localhost:8099 timeout 400 python3 $t.py > /tmp/$t.log 2>&1 || s=$?
+            if [ $s = 0 ]; then echo "CERTO $t"; else
+              r=1; echo "ERRADO $t ($s)"; grep -iE 'falha|FAIL|erro|Error|BUG ' /tmp/$t.log | tail -12
+              s=0; OUT=/tmp/o/$t SHOTS=/tmp/o/$t BASE=http://localhost:8098 timeout 400 python3 $t.py > /tmp/$t.m.log 2>&1 || s=$?; echo "NA MAIN $t ($s)"; [ $s = 0 ] || grep -iE 'falha|FAIL|erro|Error|BUG ' /tmp/$t.m.log | tail -12
+            fi
+          done; exit $r

@@ -148,16 +148,16 @@
         var fs = el('button', 'fp-top-btn fp-top-fs'); fs.type = 'button'; fs.setAttribute('aria-label', FP.t('Ecrã inteiro')); fs.title = FP.t('Ecrã inteiro'); fs.appendChild(icon('fs', 24)); fs.addEventListener('click', function () { if (FP.app === 'mac') sendMac('fullscreen'); else try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} });
         var menu = el('button', 'fp-top-btn fp-top-menu'); menu.type = 'button'; menu.setAttribute('aria-label', FP.t('Menu')); menu.setAttribute('aria-expanded', 'false'); menu.appendChild(el('i', 'fp-burger'));
         menuPop = el('div', 'fp-menu'); menuPop.hidden = true; menuPop.setAttribute('role', 'menu');
-        function closeMenu() { top.classList.remove('is-menu-open'); menuPop.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', onKey, true); }
+        function closeMenu() { top.classList.remove('is-menu-open'); FP.menuFecha(menuPop); menu.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); document.removeEventListener('click', away, true); document.removeEventListener('keydown', onKey, true); }
         // toque/clique fora fecha o menu sem accionar o que estava por baixo
         function away(e) { if (!menuPop.contains(e.target) && !menu.contains(e.target)) { e.preventDefault(); e.stopPropagation(); closeMenu(); } }
         function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); try { menu.focus(); } catch (er) {} } }
-        FP.closeMenu = function () { if (menuPop.hidden) return false; closeMenu(); return true; };
+        FP.closeMenu = function () { if (!FP.menuAberto(menuPop)) return false; closeMenu(); return true; };
         w.addEventListener('hashchange', closeMenu);
         menu.addEventListener('click', function (e) {
-            if (!menuPop.hidden) { closeMenu(); return; }
+            if (FP.menuAberto(menuPop)) { closeMenu(); return; }
             FP.menuV(menuPop, closeMenu);
-            top.classList.add('is-menu-open'); menuPop.hidden = false; menu.setAttribute('aria-expanded', 'true'); menu.classList.add('is-open'); document.addEventListener('click', away, true); document.addEventListener('keydown', onKey, true);
+            top.classList.add('is-menu-open'); FP.menuAbre(menuPop); menu.setAttribute('aria-expanded', 'true'); menu.classList.add('is-open'); document.addEventListener('click', away, true); document.addEventListener('keydown', onKey, true);
             if (e.detail === 0) { var f = menuPop.querySelector('[role=menuitem]'); if (f) f.focus(); }
         });
         // Mac: sem barra lateral; o cubo da app fica no topo, à esquerda (leva ao Início), e na página de um serviço o logótipo dele vem a seguir, depois de um separador
