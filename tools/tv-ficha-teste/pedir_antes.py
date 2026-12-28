@@ -31,6 +31,7 @@ key('DPAD_CENTER'); time.sleep(5); shot(OUT, '2-janela')
 a = pedidos(n0)
 check('janela: a melhor fonte é pedida antes do OK', any(x['q'] == 's=a1' and adiantado(x) for x in a) and all(adiantado(x) for x in a), a)
 key('DPAD_RIGHT'); time.sleep(3); shot(OUT, '3-outra-fonte')
+if len(pedidos(n0)) == len(a): key('DPAD_LEFT'); time.sleep(3)      # o emulador lento repete a tecla e vai parar à fonte por preparar, que nunca se pede: volta uma
 b = pedidos(n0)[len(a):]
 check('janela: parar noutra fonte pede essa', len(b) >= 1 and b[0]['q'] != 's=a1' and all(adiantado(x) for x in b), b)
 check('janela: nunca pede fontes por preparar', all(x['q'] not in ('s=a3', 's=b3') for x in pedidos(n0)), [x['q'] for x in pedidos(n0)])
