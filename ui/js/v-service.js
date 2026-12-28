@@ -181,10 +181,10 @@
     function posterEl(m, numbered, ctx, ahead) {
         var b = el('button', 'fp-poster is-filled'); b.type = 'button'; b.setAttribute('aria-label', m.name || FP.t('Título')); b.setAttribute('data-fp', 'poster'); b.setAttribute('data-id', m.id); if (m.type) b.setAttribute('data-type', m.type);
         var img = el('img'); img.alt = ''; img.loading = ahead ? 'eager' : 'lazy'; img.decoding = 'async';
-        img.onload = function () { b.classList.add('img-ready'); if (ctx.vis) ctx.vis.unwatch(b); if (ahead && img.decode) img.decode().catch(function () {}); };   // descodificada antes de entrar no ecrã: a rolagem não paga a descodificação
+        img.onload = function () { if (!b.classList.contains('img-ready')) FP.nitida(img, m.poster); b.classList.add('img-ready'); if (ctx.vis) ctx.vis.unwatch(b); if (ahead && img.decode) img.decode().catch(function () {}); };   // descodificada antes de entrar no ecrã: a rolagem não paga a descodificação
         img.onerror = function () { img.remove(); b.classList.add('no-img'); if (ctx.vis) ctx.vis.unwatch(b); };
         var src = m.poster;
-        src = FP.leve(src);
+        src = FP.leve(src, true);
         if (src) { if (ahead) img.setAttribute('data-src', src); else img.src = src; if (ctx.vis) ctx.vis.watch(b); } else b.classList.add('no-img');
         b.appendChild(img);
         b.appendChild(el('span', 'fp-poster-name', m.name || ''));
@@ -302,7 +302,7 @@
         // cada foto transfere-se e descodifica-se uma só vez, e é esse mesmo elemento que vai para o ecrã: assim o nome e a foto mudam no mesmo instante
         function foto(m) {
             return prontas[m.id] || (prontas[m.id] = new Promise(function (sim, nao) {
-                var im = el('img', 'fp-hero-bg'); im.alt = ''; im.draggable = false; im.decoding = 'async';
+                var im = el('img', 'fp-hero-bg'); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low');   // vem de reserva: não passa à frente das capas
                 im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).then(ja, ja); function ja() { feitas[m.id] = im; sim(im); } };
                 var de = FP.grande(m.background || FP.backdrop(m.id)), alt = [de, FP.backdrop(m.id)], hd = FP.fotoDe(m); im.onerror = function () { var a = alt.shift(); while (a && im.getAttribute('src') === FP.leve(a)) a = alt.shift(); if (a) { im.src = a; FP.foca(im, m, a); } else nao(); }; im.src = hd || FP.leve(de); FP.foca(im, m, hd);
             }));

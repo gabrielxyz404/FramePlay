@@ -199,12 +199,37 @@
     var JW = /^(https:\/\/images\.justwatch\.com\/(poster|backdrop)\/\d+\/s\d+\/img)$/;
     /* Um cartaz de lista chega a 425 pontos num telemóvel e o de origem tem 332 (via-se esticado): aí pede-se o de 592. Nos outros ecrãs 332 chega. Quem poupa dados fica com o de sempre. */
     var MAIOR = window.innerWidth <= 700 && (window.devicePixelRatio || 1) >= 2 && !(navigator.connection && navigator.connection.saveData);
-    FP.leve = function (u) {
-        if (MAIOR && typeof u === 'string') u = u.replace(/^(https:\/\/images\.justwatch\.com\/poster\/\d+\/)s332(\/img)$/, '$1s592$2').replace(/^(https:\/\/images\.metahub\.space\/poster\/)small\//, '$1medium/');
+    // rapida: o mesmo formato leve, mas no tamanho de origem (332), que o servidor quase sempre já tem pronto; ver FP.nitida
+    FP.leve = function (u, rapida) {
+        if (MAIOR && !rapida && typeof u === 'string') u = u.replace(/^(https:\/\/images\.justwatch\.com\/poster\/\d+\/)s332(\/img)$/, '$1s592$2').replace(/^(https:\/\/images\.metahub\.space\/poster\/)small\//, '$1medium/');
         var m = typeof u === 'string' && JW.exec(u); return m ? m[1] + (m[2] === 'poster' && AVIF ? '.avif' : '.webp') : u;
     };
+    /* Cartazes das filas no telemóvel: o de 592 pesa o dobro e o JustWatch muitas vezes só o prepara na altura do pedido (medido: 0,27 s contra 0,14 s até ao 1.º byte, e até 0,8 s), e as capas ficavam
+       vazias. Por isso mostra-se logo o de 332 e só os que estão mesmo à vista passam depois ao de 592, poucos de cada vez e sem nunca ficarem em branco: se o grande falhar, fica o que lá está. */
+    var fila = [], aVir = 0, olho = null, pausa = 0;
+    function proxima() {
+        while (aVir < 3 && fila.length) (function (im) {
+            var g = new Image(), u = im._nitida; im._nitida = ''; olho.unobserve(im); if (!u || !im.isConnected) return;
+            var fim = function (ok) { aVir--; if (ok && im.isConnected) im.src = u; proxima(); };
+            aVir++; g.decoding = 'async'; g.fetchPriority = 'low'; g.onerror = function () { fim(false); };
+            g.onload = function () { if (g.decode) g.decode().then(function () { fim(true); }, function () { fim(false); }); else fim(true); }; g.src = u;
+        })(fila.shift());
+    }
+    FP.nitida = function (im, origem) {
+        var u = FP.leve(origem); if (!MAIOR || !u || u === im.getAttribute('src') || !('IntersectionObserver' in window)) return;
+        if (!olho) olho = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {   // quem sai do ecrã antes da sua vez sai da fila: numa rolagem rápida só contam as capas onde se parou
+                var k = fila.indexOf(e.target);
+                if (e.isIntersecting && e.target._nitida) { if (k < 0) fila.push(e.target); } else { if (k >= 0) fila.splice(k, 1); if (!e.target.isConnected) olho.unobserve(e.target); }
+            });
+            clearTimeout(pausa); pausa = setTimeout(proxima, 200);
+        });
+        im._nitida = u; olho.observe(im);
+    };
     // no telemóvel vê-se uma fatia ao alto: usa-se a foto mais nítida (hd) e o ponto que apanha as caras (fx, de 0 a 100), medidos por tools/fotos-destaque.py. No tablet e no computador a foto vê-se toda: «background» já é a melhor foto larga
-    FP.fotoDe = function (m) { return (m && window.innerWidth <= 700 && /^https:\/\//.test(m.hd || '') && m.hd) || ''; };
+    FP.fotoDe = function (m) { return (m && window.innerWidth <= 700 && /^https:\/\//.test(m.hd || '') && movel(m.hd)) || ''; };
+    // a foto original do TMDB chega a 2,5 MB (metade passa de 1,1 MB); a mesma a 1920 pontos fica por uns 0,4 MB e chega para a fatia que o telemóvel mostra
+    function movel(u) { return u.replace(/^(https:\/\/image\.tmdb\.org\/t\/p\/)original\//, '$1w1920/'); }
     // o cartaz grande (cz) das sugestões da Início, para o telemóvel e o tablet ao alto: já nasce ao alto, por isso enche a largura sem cortar nada dos lados
 FP.cartazDe = function (m) {
         if (!m || !(window.innerWidth <= 700 || window.innerHeight > window.innerWidth * 1.1) || !/^https:\/\//.test(m.cz || '')) return '';
@@ -212,7 +237,7 @@ FP.cartazDe = function (m) {
     };
     // a foto larga de um destaque em ecrã grande: as que ainda não foram medidas pedem-se ao menos no tamanho maior (o JustWatch dá 1440 de origem e também tem 1920)
     FP.grande = function (u) { return u && window.innerWidth > 700 ? u.replace(/^(https:\/\/images\.justwatch\.com\/backdrop\/\d+\/)s\d+(\/img)/, '$1s1920$2') : u; };
-    FP.foca = function (im, m, foto) { im.style.objectPosition = foto && m && foto === m.hd && m.fx >= 0 && m.fx <= 100 ? m.fx + '% 25%' : ''; };
+    FP.foca = function (im, m, foto) { im.style.objectPosition = foto && m && m.hd && foto === movel(m.hd) && m.fx >= 0 && m.fx <= 100 ? m.fx + '% 25%' : ''; };
     // se a versão leve falhar, volta-se ao JPEG de sempre antes de quem a pediu dar por ela
     window.addEventListener('error', function (e) {
         var t = e.target, m = t && t.tagName === 'IMG' && /^(https:\/\/images\.justwatch\.com\/.*\/img)\.(avif|webp)$/.exec(t.getAttribute('src') || '');
