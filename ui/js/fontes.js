@@ -37,6 +37,18 @@
     var UPACC = /[\u00c0-\u00d6\u00d8-\u00de]/g;
     function txt(v) { return String(v == null ? '' : v); }
 
+    // o servidor de um link direto: a última linha do texto («Título / T01 EP01 / Dublado / ✨ Magix»). Addons como a FenixFlix dão o mesmo episódio em vários servidores,
+    // com ficheiros diferentes, e só isso os distingue. '' = não há, ou a fonte diz o tamanho. As mesmas regras em SourceServer.java
+    var SV_EDGES = /^[^0-9A-Za-z\u00c0-\u024f]+|[^0-9A-Za-z\u00c0-\u024f]+$/g, SV_LABEL = /^[0-9A-Za-z\u00c0-\u024f][0-9A-Za-z\u00c0-\u024f .+_-]{1,23}$/;
+    var SV_OTHER = /(^|[ .+_-])(dub|dubbed|dublado|dublada|dobrado|leg|legendado|legendada|legendas|sub|subs|subbed|dual|multi|audio|nacional|original|portugues|portuguese|brazilian|english|ingles|spanish|espanol|french|german|italian|pt|br|en|\d{3,4}p|4k|uhd|fhd|hd|sd|cam|hdr|sdr|web|webrip|web-dl|bluray|remux|x26[45]|h26[45]|hevc|av1|aac|mp4|mkv|m3u8|hls|[st]\d+|ep?\d+)($|[ .+_-])/i;
+    function serverOf(title, hasSize) {
+        if (hasSize) return '';
+        var l = txt(title).trim().split(/\s*\n\s*/);
+        if (l.length < 3) return '';
+        var s = l[l.length - 1].replace(SV_EDGES, '');
+        return SV_LABEL.test(s) && !SV_OTHER.test(s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ? s : '';
+    }
+
     // st: { name, description } (ou title). Devolve a fonte interpretada.
     function parse(st) {
         var name = txt(st && st.name).replace(/\n/g, ' ').trim();
@@ -45,7 +57,7 @@
         // o Java não dobra maiúsculas acentuadas ("É" não é letra para ele); o /i do JS dobra: trocam-se por um separador para as duas lerem igual
         name = name.replace(UPACC, '\u00b7'); title = title.replace(UPACC, '\u00b7');
         var all = name + '\n' + title;
-        var it = { st: st, addon: txt(st && st.addon && st.addon.name).trim(), service: '', cached: false, quality: '', qRank: 0, sizeGb: 0, pt: false,
+        var it = { st: st, addon: txt(st && st.addon && st.addon.name).trim(), service: '', server: '', cached: false, quality: '', qRank: 0, sizeGb: 0, pt: false,
             hdrFmt: '', audio: '', langs: [], subsPt: false, type: '', upscaled: false, not4k: false, measuredH: 0, key: '', gRank: 0, qEff: 0, verText: rawName + ' ' + rawTitle };
         // serviço de debrid e se já está pronto
         var flag = null, m;
@@ -76,6 +88,7 @@
         }
         var vs = st && st.behaviorHints && +st.behaviorHints.videoSize;   // sem tamanho no texto: o do addon (bytes)
         if (!(it.sizeGb > 0) && vs > 0) it.sizeGb = vs / 1073741824;
+        it.server = serverOf(rawTitle, it.sizeGb > 0);
         it.pt = PT.test(all);
         it.langs = st ? FP.sources.langCodes(FP.sources.langs(st)) : [];   // a língua do áudio (PT-BR, EN, DE...; "Multi"); vazio = não se sabe (as mesmas regras de SourceLangs.java)
         it.subsPt = SUBS_PT.test(all);
@@ -255,7 +268,7 @@
     var TOP_N = 5;
     function secRank(it) { var q = it.qEff; return q >= 4 ? 4 : q >= 3 ? 3 : q >= 2 ? 2 : 0; }
     function nearDup(a, b) {
-        if (inUse(a) !== inUse(b) || a.not4k !== b.not4k || a.quality !== b.quality || a.hdrFmt !== b.hdrFmt || a.audio !== b.audio || a.langs.join(',') !== b.langs.join(',') || a.type !== b.type || a.cached !== b.cached) return false;
+        if (inUse(a) !== inUse(b) || a.not4k !== b.not4k || a.quality !== b.quality || a.hdrFmt !== b.hdrFmt || a.audio !== b.audio || a.langs.join(',') !== b.langs.join(',') || a.type !== b.type || a.cached !== b.cached || a.server !== b.server) return false;
         var x = a.sizeGb, y = b.sizeGb;
         if (!(x > 0) || !(y > 0)) return !(x > 0) && !(y > 0);
         return Math.abs(x - y) <= 0.01 * Math.max(x, y);

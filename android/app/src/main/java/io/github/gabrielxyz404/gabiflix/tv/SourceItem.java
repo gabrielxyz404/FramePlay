@@ -1,6 +1,7 @@
 package io.github.gabrielxyz404.gabiflix.tv;
 
 import io.github.gabrielxyz404.gabiflix.SourceRes;
+import io.github.gabrielxyz404.gabiflix.SourceServer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.regex.Pattern;
 final class SourceItem {
     Conta.Source src;
     String service = "";    // RD, TB, AD, PM, DL, … (vazio: desconhecido, sem selo)
+    String server = "";     // o servidor de um link direto (Magix, Atlas); vazio: não há
     boolean cached;         // pronto no serviço (toca na hora)
     String quality = "";    // 4K, 1080p, 720p, SD (vazio: desconhecida)
     int qRank;              // 4, 3, 2, 1 (SD), 0 (desconhecida)
@@ -105,6 +107,7 @@ final class SourceItem {
             } catch (NumberFormatException ignored) {}
         }
         if (it.sizeGb <= 0 && s.videoSize > 0) it.sizeGb = s.videoSize / 1073741824.0;   // sem tamanho no texto: o do addon (behaviorHints.videoSize, em bytes)
+        it.server = SourceServer.of(s.title, it.sizeGb > 0);
         it.pt = PT.matcher(all).find();
         it.subsPt = SUBS_PT.matcher(all).find();
         // áudio
@@ -223,6 +226,7 @@ final class SourceItem {
         if (!svc.isEmpty()) p.add(svc);
         String ad = src == null || src.addon == null ? "" : src.addon.trim();
         if (!ad.isEmpty()) p.add(ad);
+        if (!server.isEmpty()) p.add(server);
         return join(p);
     }
 
@@ -360,7 +364,7 @@ final class SourceItem {
 
     private static boolean nearDuplicate(SourceItem a, SourceItem b) {
         if (a.inUse() != b.inUse() || a.not4k != b.not4k || !a.quality.equals(b.quality) || !a.hdrFmt.equals(b.hdrFmt) || !a.audio.equals(b.audio) || !a.langs.equals(b.langs)
-                || !a.type.equals(b.type) || a.cached != b.cached) return false;
+                || !a.type.equals(b.type) || a.cached != b.cached || !a.server.equals(b.server)) return false;
         double x = a.sizeGb, y = b.sizeGb;
         if (x <= 0 || y <= 0) return x <= 0 && y <= 0;
         return Math.abs(x - y) <= 0.01 * Math.max(x, y);
