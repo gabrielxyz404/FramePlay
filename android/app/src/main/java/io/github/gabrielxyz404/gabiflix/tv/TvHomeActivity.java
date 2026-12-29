@@ -94,8 +94,6 @@ public class TvHomeActivity extends TvBase {
     private final java.util.Set<String> loading = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
     /** uma nova tentativa quando as sugestões não chegaram (2, 5 e 15 s, e quando a rede volta) */
     private final Retry heroRetry = new Retry(this::loadSugestoes);
-    /** a imagem do destaque falhou: volta a pedir a do título que está no painel */
-    private final Retry fotoRetry = new Retry(() -> { if (alive() && recPos >= 0) showRec(recPos, true); });
     /** a fila "Continuar a ver": o mesmo, quando o pedido da biblioteca falhou (a fila que está no ecrã fica como está) */
     private final Retry contRetry = new Retry(this::loadContinue);
 
@@ -445,7 +443,6 @@ public class TvHomeActivity extends TvBase {
             return;
         }
         final String url = f.image;
-        if (heroImageUrl.isEmpty()) { recReal = true; paintPanel(f); }   // ainda sem imagem nenhuma no ecrã: o nome não espera por ela (pode demorar ou nunca chegar)
         final Runnable go = () -> {
             if (!alive() || seq != heroSeq) return;
             if (url.equals(heroImageUrl)) { recReal = true; paintPanel(f); return; }
@@ -461,20 +458,17 @@ public class TvHomeActivity extends TvBase {
                     .format(com.bumptech.glide.load.DecodeFormat.PREFER_RGB_565).override(w, h).transform(new TvScrims.TopCrop(f.ty), new HeroScrim(BG & 0xFFFFFF)).dontAnimate()
                     .listener(new com.bumptech.glide.request.RequestListener<android.graphics.drawable.Drawable>() {
                         @Override public boolean onLoadFailed(com.bumptech.glide.load.engine.GlideException e, Object model, com.bumptech.glide.request.target.Target<android.graphics.drawable.Drawable> t, boolean first) {
-                            Feature agora = pedido(url);
-                            if (agora != null) { recReal = true; paintPanel(agora); fotoRetry.fail(); }   // sem a imagem nova: fica a anterior, e volta a pedir-se
+                            if (alive() && seq == heroSeq) { recReal = true; paintPanel(f); }   // sem a imagem nova: fica a anterior
                             return true;
                         }
                         @Override public boolean onResourceReady(android.graphics.drawable.Drawable r, Object model, com.bumptech.glide.request.target.Target<android.graphics.drawable.Drawable> t, com.bumptech.glide.load.DataSource ds, boolean first) {
-                            Feature agora = pedido(url);
-                            if (agora == null) return true;   // já foi pedido outro título: esta não se desenha
-                            fotoRetry.ok();
+                            if (!alive() || seq != heroSeq) return true;   // já foi pedido outro: esta não se desenha
                             heroImageUrl = url;
                             recReal = true;
                             ((View) back.getParent()).setBackground(null);
                             front.setZ(0f); back.setZ(1f); back.setVisibility(View.VISIBLE);
                             heroFront = back;
-                            paintPanel(agora);   // painel e imagem no mesmo quadro
+                            paintPanel(f);   // painel e imagem no mesmo quadro
                             back.post(() -> {   // a antiga sai (e liberta o bitmap) só depois de a nova estar no ecrã
                                 if (front != heroFront && alive()) { front.setVisibility(View.INVISIBLE); com.bumptech.glide.Glide.with(TvImages.safe(getApplicationContext())).clear(front); }
                             });
@@ -484,15 +478,6 @@ public class TvHomeActivity extends TvBase {
         };
         if (now) go.run(); else rail.postDelayed(go, 110);
         rail.postDelayed(warmNext, 3500);
-    }
-
-    /**
-     * o destaque em que se está, se for o desta imagem; null se já é outro. Compara o endereço e não o número do pedido: quando se pede outra vez a imagem que ainda
-     * está a carregar, o Glide fica com o pedido antigo (e só avisa o ouvinte dele), e pelo número a imagem era deitada fora e o destaque ficava vazio
-     */
-    private Feature pedido(String url) {
-        Feature f = alive() ? current() : null;
-        return f != null && f.meta != null && url.equals(f.image) ? f : null;
     }
 
     /** o título: numa linha a 96 px; se não couber, em duas linhas a 72 px */
@@ -597,7 +582,6 @@ public class TvHomeActivity extends TvBase {
     protected void onNetworkBack() {
         contRetry.kick();
         heroRetry.kick();
-        fotoRetry.kick();
     }
 
     private void showContinue(java.util.List<JSONObject> items) {
@@ -798,7 +782,6 @@ public class TvHomeActivity extends TvBase {
         if (abertura != null) abertura.limpar();
         contRetry.cancel();
         heroRetry.cancel();
-        fotoRetry.cancel();
         super.onDestroy();
     }
 
