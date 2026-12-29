@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2026-12-29T00:11:34.073Z",
+  "updatedAt": "2026-12-29T02:06:32.473Z",
   "countries": [
     "BR",
     "PT"
@@ -57,7 +57,7 @@
     "cine-cinemas": 85,
     "cine-classicos": 300,
     "cine-movie": 82,
-    "cine-series": 172,
+    "cine-series": 173,
     "netflix-top10-br-movie": 10,
     "netflix-top10-br-series": 10,
     "netflix-top10-pt-movie": 10,
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2513
+    "eur": 2512
   }
 }
