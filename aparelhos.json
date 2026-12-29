@@ -1,0 +1,679 @@
+{
+ "windows": {
+  "tudo": {
+   "Início|abrir": {
+    "ms": 21,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Início|parado": {
+    "cpu": 0.06,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 6,
+    "estilos": 27,
+    "disposicoes": 2
+   },
+   "Netflix|abrir": {
+    "ms": 39,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Netflix|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 8,
+    "estilos": 2,
+    "disposicoes": 2
+   },
+   "Netflix|rolar": {
+    "cpu": 0.93,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 187,
+    "estilos": 86,
+    "disposicoes": 41
+   },
+   "Netflix|separador": {
+    "ms": 26,
+    "pior": 33
+   },
+   "Ficha|abrir": {
+    "ms": 85,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Ficha|parado": {
+    "cpu": 0.06,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 18,
+    "estilos": 301,
+    "disposicoes": 0
+   },
+   "Ficha|rolar": {
+    "cpu": 0.46,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 24,
+    "estilos": 88,
+    "disposicoes": 0
+   },
+   "Pesquisa|abrir": {
+    "ms": 68,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Pesquisa|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 6,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Pesquisa|rolar": {
+    "cpu": 0.33,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 47,
+    "estilos": 34,
+    "disposicoes": 10
+   },
+   "Mais Tarde|abrir": {
+    "ms": 27,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Mais Tarde|parado": {
+    "cpu": 0.01,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 3,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "erros": {
+    "n": 0
+   }
+  },
+  "sem vidro": {
+   "Início|abrir": {
+    "ms": 33,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Início|parado": {
+    "cpu": 0.07,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 27,
+    "disposicoes": 2
+   },
+   "Netflix|abrir": {
+    "ms": 51,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Netflix|parado": {
+    "cpu": 0.04,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 9,
+    "estilos": 6,
+    "disposicoes": 2
+   },
+   "Netflix|rolar": {
+    "cpu": 0.99,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 185,
+    "estilos": 86,
+    "disposicoes": 41
+   },
+   "Netflix|separador": {
+    "ms": 28,
+    "pior": 33
+   },
+   "Ficha|abrir": {
+    "ms": 60,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Ficha|parado": {
+    "cpu": 0.07,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 21,
+    "estilos": 301,
+    "disposicoes": 0
+   },
+   "Ficha|rolar": {
+    "cpu": 0.45,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 30,
+    "estilos": 86,
+    "disposicoes": 0
+   },
+   "Pesquisa|abrir": {
+    "ms": 68,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Pesquisa|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Pesquisa|rolar": {
+    "cpu": 0.33,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 46,
+    "estilos": 34,
+    "disposicoes": 10
+   },
+   "Mais Tarde|abrir": {
+    "ms": 26,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Mais Tarde|parado": {
+    "cpu": 0.03,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 5,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "erros": {
+    "n": 0
+   }
+  },
+  "sem sombras": {
+   "Início|abrir": {
+    "ms": 24,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Início|parado": {
+    "cpu": 0.06,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 5,
+    "estilos": 27,
+    "disposicoes": 2
+   },
+   "Netflix|abrir": {
+    "ms": 39,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Netflix|parado": {
+    "cpu": 0.03,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 5,
+    "disposicoes": 2
+   },
+   "Netflix|rolar": {
+    "cpu": 0.9,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 163,
+    "estilos": 85,
+    "disposicoes": 36
+   },
+   "Netflix|separador": {
+    "ms": 32,
+    "pior": 33
+   },
+   "Ficha|abrir": {
+    "ms": 69,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Ficha|parado": {
+    "cpu": 0.09,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 19,
+    "estilos": 301,
+    "disposicoes": 0
+   },
+   "Ficha|rolar": {
+    "cpu": 0.39,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 23,
+    "estilos": 86,
+    "disposicoes": 0
+   },
+   "Pesquisa|abrir": {
+    "ms": 68,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Pesquisa|parado": {
+    "cpu": 0.03,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 6,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Pesquisa|rolar": {
+    "cpu": 0.36,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 44,
+    "estilos": 35,
+    "disposicoes": 10
+   },
+   "Mais Tarde|abrir": {
+    "ms": 41,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Mais Tarde|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "erros": {
+    "n": 0
+   }
+  },
+  "sem máscaras": {
+   "Início|abrir": {
+    "ms": 33,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Início|parado": {
+    "cpu": 0.08,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 8,
+    "estilos": 27,
+    "disposicoes": 2
+   },
+   "Netflix|abrir": {
+    "ms": 43,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Netflix|parado": {
+    "cpu": 0.05,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 13,
+    "estilos": 3,
+    "disposicoes": 2
+   },
+   "Netflix|rolar": {
+    "cpu": 1.05,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 207,
+    "estilos": 86,
+    "disposicoes": 38
+   },
+   "Netflix|separador": {
+    "ms": 32,
+    "pior": 34
+   },
+   "Ficha|abrir": {
+    "ms": 65,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Ficha|parado": {
+    "cpu": 0.08,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 24,
+    "estilos": 301,
+    "disposicoes": 0
+   },
+   "Ficha|rolar": {
+    "cpu": 0.48,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 33,
+    "estilos": 88,
+    "disposicoes": 0
+   },
+   "Pesquisa|abrir": {
+    "ms": 70,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Pesquisa|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Pesquisa|rolar": {
+    "cpu": 0.33,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 42,
+    "estilos": 35,
+    "disposicoes": 10
+   },
+   "Mais Tarde|abrir": {
+    "ms": 41,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Mais Tarde|parado": {
+    "cpu": 0.02,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 6,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "erros": {
+    "n": 0
+   }
+  },
+  "sem animações": {
+   "Início|abrir": {
+    "ms": 31,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Início|parado": {
+    "cpu": 0.07,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 5,
+    "estilos": 27,
+    "disposicoes": 2
+   },
+   "Netflix|abrir": {
+    "ms": 39,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Netflix|parado": {
+    "cpu": 0.03,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 7,
+    "estilos": 2,
+    "disposicoes": 2
+   },
+   "Netflix|rolar": {
+    "cpu": 0.83,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 101,
+    "estilos": 32,
+    "disposicoes": 30
+   },
+   "Netflix|separador": {
+    "ms": 32,
+    "pior": 33
+   },
+   "Ficha|abrir": {
+    "ms": 66,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Ficha|parado": {
+    "cpu": 0.04,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 14,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Ficha|rolar": {
+    "cpu": 0.52,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 27,
+    "estilos": 23,
+    "disposicoes": 0
+   },
+   "Pesquisa|abrir": {
+    "ms": 66,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Pesquisa|parado": {
+    "cpu": 0.05,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 13,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "Pesquisa|rolar": {
+    "cpu": 0.35,
+    "p50": 16.7,
+    "p95": 16.8,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 53,
+    "estilos": 8,
+    "disposicoes": 8
+   },
+   "Mais Tarde|abrir": {
+    "ms": 41,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "soma_tarefas": 0
+   },
+   "Mais Tarde|parado": {
+    "cpu": 0.03,
+    "p50": 16.7,
+    "p95": 16.7,
+    "max": 16.8,
+    "maus_%": 0.0,
+    "tarefas_longas": 0,
+    "pior_tarefa": 0,
+    "pagina_ms_por_s": 6,
+    "estilos": 0,
+    "disposicoes": 0
+   },
+   "erros": {
+    "n": 0
+   }
+  }
+ }
+}
