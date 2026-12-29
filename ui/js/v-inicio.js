@@ -261,7 +261,7 @@
         function src(m) { return m.background || FP.backdrop(m.id) || ''; }
         // o JustWatch serve o mesmo fundo em vários tamanhos: fica o de 1440 também no telemóvel (o de 718 tinha de ser ampliado umas 6 vezes para encher um ecrã a 3x e ficava desfocado)
         function sized(u, n) { return u && /images\.justwatch\.com\/backdrop\/\d+\/s\d+\/img/.test(u) ? u.replace(/\/s\d+\/img/, '/s' + n + '/img') : u; }
-        function shown(m) { return FP.cartazDe(m) || FP.fotoDe(m) || FP.leve(sized(src(m), w.innerWidth > 700 ? 1920 : 1440)); }
+        function shown(m) { return FP.cartazDe(m) || FP.fotoDe(m) || FP.leve(FP.leveTablet(sized(src(m), w.innerWidth > 700 ? 1920 : 1440))); }
         // cartaz ao alto (telemóvel) ou, se ele falhar, a foto larga de sempre: a classe muda com a imagem que lá está
         function marca(im, m) { var u = im.getAttribute('src'), c = !!m.cz && (u === m.cz || u === FP.cartazDe(m)), s = im.closest('.fp-ini-slide'); im.classList.toggle('is-cz', c); if (s) s.classList.toggle('is-cartaz', c);
             // foto larga das sugestões (computador e tablet deitado): o ponto que deixa as caras inteiras e fora do texto, medido por tools/build-sugestoes.py
@@ -352,7 +352,7 @@
             var nx = (j + (dir || 1) + N) % N;   // prepara já o seguinte, fora do quadro da troca
             load(nx).then(function (m2) {
                 setTimeout(function () { if (my === busy && m2 && alive_() && !slides[nx].sl && idx !== nx) slides[nx].sl = build(nx, m2); }, 300);
-                if (tocavel()) setTimeout(function () { if (my === busy && alive_()) load((j - (dir || 1) + N) % N); }, 1200);   // e o do outro lado, para o dedo poder ir para os dois
+                if (tocavel()) setTimeout(function () { if (my === busy && alive_()) { var pv = (j - (dir || 1) + N) % N; load(pv).then(function (m3) { if (my === busy && m3 && alive_() && !slides[pv].sl && idx !== pv) slides[pv].sl = build(pv, m3); }); } }, 1200);   // e o do outro lado, para o dedo poder ir para os dois
             });
         }
         // o destaque segue o dedo (js/deslize.js): só no telemóvel e no tablet
