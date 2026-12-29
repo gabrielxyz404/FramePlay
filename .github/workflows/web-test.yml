@@ -62,16 +62,19 @@ jobs:
         motor: ${{ inputs.so && fromJSON('["chromium"]') || fromJSON('["chromium","webkit"]') }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: "${{ inputs.so && 1 || 0 }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Playwright (Python)
         run: |
           pip install playwright pillow numpy >/dev/null
+          # só umas provas: chega o Chrome que já vem na máquina (a instalação pode demorar mais do que as provas)
+          if [ -n "${{ inputs.so && 'sim' || '' }}" ]; then echo "CHROME_EXE=$(command -v google-chrome)" >> "$GITHUB_ENV"; exit 0; fi
           python3 -m playwright install --with-deps ${{ matrix.motor }} >/dev/null
       - name: Servir o ramo (8099) e a main (8098)
         run: |
           nohup python3 -m http.server 8099 >/tmp/srv.log 2>&1 &
+          if [ -n "${{ inputs.so && 'sim' || '' }}" ]; then sleep 1; exit 0; fi   # provas que só abrem o ramo
           git worktree add --detach /tmp/principal origin/main
           (cd /tmp/principal && nohup python3 -m http.server 8098 >/tmp/srv-principal.log 2>&1 &)
           # referência de fluidez da rolagem da página de serviço: a versão anterior ao desenho novo (9ffae1f51)

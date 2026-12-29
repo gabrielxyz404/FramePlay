@@ -34,6 +34,6 @@ def candidatas():   # escolha das fotos: as largas de cada personagem e universo
             if m and m.get("background"): h += f"<div style='width:230px'><img src='{m['background']}' style='width:230px;height:129px;object-fit:cover;display:block'>{(m.get('en') or m['name'])[:26]} {m.get('releaseInfo')}</div>"
         h += "</div>"
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1640, "height": 900}); pg.set_content(h); pg.wait_for_timeout(9000); pg.screenshot(path=f"{OUT}/candidatas.jpg", type="jpeg", quality=75, full_page=True); b.close()
+        b = p.chromium.launch(**({"executable_path": os.environ["CHROME_EXE"]} if os.environ.get("CHROME_EXE") else {})); pg = b.new_page(viewport={"width": 1640, "height": 900}); pg.set_content(h); pg.wait_for_timeout(9000); pg.screenshot(path=f"{OUT}/candidatas.jpg", type="jpeg", quality=75, full_page=True); b.close()
 if not os.environ.get("IMG_MOCK"): candidatas()
 with ThreadPoolExecutor(3) as ex: list(ex.map(uma, [(v, p) for v in "abc" for p in ("phone", "mac")]))
