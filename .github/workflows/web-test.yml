@@ -16,12 +16,17 @@ on:
         description: 'Correr todas as provas e os passos de fluidez (sem escolher pelos ficheiros mudados)'
         type: boolean
         default: false
+      so:
+        description: 'Só estas provas, no Chromium (nomes separados por espaços)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
   regras:
+    if: ${{ !inputs.so }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -54,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: [chromium, webkit]
+        motor: ${{ inputs.so && fromJSON('["chromium"]') || fromJSON('["chromium","webkit"]') }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -63,6 +68,8 @@ jobs:
       - name: Playwright (Python)
         run: |
           pip install playwright pillow numpy >/dev/null
+          # só umas provas: o Chromium sem as bibliotecas do sistema, que já vêm com o Chrome da máquina (instalá-las pode demorar mais do que as provas)
+          if [ -n "${{ inputs.so && 'sim' || '' }}" ]; then python3 -m playwright install chromium >/dev/null; exit 0; fi
           python3 -m playwright install --with-deps ${{ matrix.motor }} >/dev/null
       - name: Servir o ramo (8099) e a main (8098)
         run: |
@@ -77,7 +84,9 @@ jobs:
         id: sel
         env:
           TUDO: ${{ inputs.tudo }}
+          SO: ${{ inputs.so }}
         run: |
+          if [ -n "$SO" ]; then printf '%s\n' $SO > /tmp/provas-sel.txt; exit 0; fi
           # falha para o lado seguro: se o cálculo der erro, o script escolhe tudo
           if [ "$TUDO" = true ]; then python3 tools/provas-selecionar.py --tudo
           else python3 tools/provas-selecionar.py || { echo "::warning::seleção falhou, corre tudo"; python3 tools/provas-selecionar.py --tudo; }
@@ -128,6 +137,7 @@ jobs:
           prova imagens-leves imagens_leves.py   # capas e fotos em WebP/AVIF, com o JPEG de sempre se falharem
           prova foto-destaque foto_destaque.py   # a foto mais nítida e a cara enquadrada no telemóvel
           prova sugestoes-inicio sugestoes_inicio.py   # o destaque da Início com as sugestões de cada perfil
+          prova servico-dc servico_dc.py   # a página da DC dentro da HBO Max
           prova servico-voltar servico_voltar.py   # Voltar numa marca do Disney+ leva ao Início do serviço
           prova pesquisa-junta pesquisa_junta.py   # os resultados aparecem todos de uma vez
           prova depressa depressa.py   # as páginas dos serviços usadas depressa

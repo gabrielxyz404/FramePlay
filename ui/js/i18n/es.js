@@ -545,5 +545,13 @@
 "Russo":"Ruso",
 "Várias línguas":"Varios idiomas",
 "Sem fontes em {a}: mostram-se todas":"Sin fuentes en {a}: se muestran todas",
-"Tocar a melhor em {a}":"Reproducir la mejor en {a}"
+"Tocar a melhor em {a}":"Reproducir la mejor en {a}",
+"Tudo da DC":"Todo DC",
+"Novo Universo DC":"Nuevo Universo DC",
+"Universo Estendido":"Universo Extendido",
+"Outros mundos":"Otros mundos",
+"Vertigo e outras histórias":"Vertigo y otras historias",
+"Liga da Justiça":"Liga de la Justicia",
+"Titãs":"Titans",
+"Esquadrão Suicida":"Escuadrón Suicida"
 };

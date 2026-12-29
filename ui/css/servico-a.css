@@ -138,3 +138,10 @@ html[data-fp-route="servico"][data-fp-svc][data-fp-marca="marvel"] .fp-svcpage .
 }
 @media (min-width: 701px) and (max-height: 600px) { html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-hero { height: 420px; } }
 @media (prefers-reduced-motion: reduce) { .fp-marca { transition: none; } }
+
+/* ---------- DC, dentro da HBO Max: o roxo, os cantos direitos e os filetes finos da HBO ---------- */
+html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg { border-radius: 0; background: #21123f; }
+html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b { border-radius: 0; color: #d9caf5; }
+html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b.is-active { background: var(--tb); color: var(--tf); }
+/* título por cima da grelha completa */
+html[data-fp-svc="hbo"] .fp-svcpage .fp-dc-tudo { margin: 0 0 12px; }

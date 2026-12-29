@@ -1,5 +1,5 @@
 {
- "_nota": "Acertos à mão de tools/build-marcas.mjs. fora: títulos que as listas trazem mas não são de personagens da Marvel nem do National Geographic. mais: páginas da Wikipédia inglesa a juntar. ids: títulos que já estão nos nossos catálogos (Disney+) e são da marca, mas a Wikidata não o diz.",
+ "_nota": "Acertos à mão de tools/build-marcas.mjs. fora: títulos que as listas trazem mas não são de personagens da Marvel, do National Geographic nem da DC. mais: páginas da Wikipédia inglesa a juntar. ids: títulos que já estão nos nossos catálogos (Disney+) e são da marca, mas a Wikidata não o diz.",
  "fora": {
   "marvel": [
    "Kingsman: The Secret Service",
@@ -37,6 +37,24 @@
    "Archer",
    "ON3P 7",
    "Party Like..."
+  ],
+  "dc": [
+   "The Boys",
+   "The Lego Movie",
+   "The Shadow",
+   "MADtv",
+   "MAD",
+   "Up the Academy",
+   "Spider-Man",
+   "Bat Pussy",
+   "Urumeen",
+   "Chase Me",
+   "Election in Japan 2",
+   "Sgt. Rock",
+   "Scalped",
+   "Hop Harrigan: America's Ace of the Airways",
+   "Waller",
+   "Constantine 2"
   ]
  },
  "mais": {

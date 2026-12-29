@@ -588,5 +588,13 @@
 "Russo":"Russisch",
 "Várias línguas":"Mehrere Sprachen",
 "Sem fontes em {a}: mostram-se todas":"Keine Quellen auf {a}: alle werden gezeigt",
-"Tocar a melhor em {a}":"Beste Quelle abspielen: {a}"
+"Tocar a melhor em {a}":"Beste Quelle abspielen: {a}",
+"Tudo da DC":"Alles von DC",
+"Novo Universo DC":"Neues DC-Universum",
+"Universo Estendido":"Extended Universe",
+"Outros mundos":"Andere Welten",
+"Vertigo e outras histórias":"Vertigo und andere Geschichten",
+"Liga da Justiça":"Justice League",
+"Titãs":"Titans",
+"Esquadrão Suicida":"Suicide Squad"
 };

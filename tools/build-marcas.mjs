@@ -1,7 +1,8 @@
-// Marvel e National Geographic completos: junta a data/disney-marvel*.json e data/disney-natgeo*.json tudo o que existe, esteja ou não no Disney+ de Portugal ou do Brasil
+// Marvel, National Geographic e DC completos: junta a data/disney-marvel*.json e data/disney-natgeo*.json tudo o que existe, esteja ou não no Disney+ de Portugal ou do Brasil
 // (os Homem-Aranha da Sony, Venom, Blade, Hulk…; os documentários e séries do National Geographic que o Disney+ não tem).
 // De onde vêm os títulos: as listas da Wikipédia e a Wikidata (filmes e séries com personagens da Marvel; canal ou estúdio National Geographic). O nome, a sinopse e a capa em português vêm do
 // JustWatch, pelo código IMDb; o que lá não existe fica de fora. Cache em data/cache/marcas.json (numa pasta à parte: os outros programas leem todos os data/*.json): por dia só se pedem os novos e uma parte dos antigos.
+// A DC (dentro da HBO Max) faz-se só daqui, em data/hbo-dc*.json; as filas da página estão em GRUPOS_DC e saem em data/hbo-dc-grupos.json (só códigos).
 // Corre depois de build-catalogs.mjs e antes de build-search-index.mjs. Se algo falhar, ficam os ficheiros de build-catalogs.mjs.   Uso: node tools/build-marcas.mjs [--ensaio]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -25,8 +26,45 @@ export const MARCAS = {
         categorias: ['National Geographic Society films', 'National Geographic Documentary Films films', 'National Geographic Films films', 'National Geographic Partners', 'National Geographic (American TV channel) original programming', 'National Geographic (TV channel) original programming', 'Nat Geo Wild original programming'],
         sparql: ['National Geographic', 'National Geographic Channel', 'National Geographic Partners', 'National Geographic Society', 'National Geographic Global Networks', 'Nat Geo Wild', 'National Geographic Wild',
             'National Geographic Documentary Films', 'National Geographic Films', 'National Geographic Studios', 'National Geographic Television', 'National Geographic Documentary Films', 'NatGeo'].map(l => `SELECT DISTINCT ?imdb WHERE { VALUES ?n { "${l}"@en "${l}"@mul } ?o rdfs:label|skos:altLabel ?n . ?item (wdt:P272|wdt:P449|wdt:P750|wdt:P8345|wdt:P179) ?o ; wdt:P345 ?imdb }`)
+    },
+    dc: {
+        svc: 'hbo', sozinha: 80,   // não há lista de partida; com menos títulos do que isto algo falhou e fica o ficheiro de antes
+        categorias: ['Films based on DC Comics', 'Live-action films based on DC Comics', 'Animated films based on DC Comics', 'Television shows based on DC Comics', 'Animated television shows based on DC Comics', 'Animated television series based on DC Comics', 'DC Universe Animated Original Movies', 'DC Animated Movie Universe', 'DC Universe (franchise) films', 'DC Extended Universe films', 'Tomorrowverse', 'Arrowverse television series', 'Films based on Vertigo Comics', 'Television shows based on Vertigo Comics'],
+        paginas: ['List of films based on DC Comics publications', 'List of television series based on DC Comics publications', 'DC Universe Animated Original Movies'],
+        sparql: [`SELECT DISTINCT ?imdb WHERE { VALUES ?n { "DC Comics"@en "DC Universe"@en "DC Extended Universe"@en "DC Studios"@en "DC Entertainment"@en "Arrowverse"@en "DC Animated Universe"@en "DC Universe Animated Original Movies"@en "DC Animated Movie Universe"@en } ?u rdfs:label ?n . ?item (wdt:P1434|wdt:P8345|wdt:P144|wdt:P272|wdt:P179) ?u ; wdt:P345 ?imdb }`,
+            `SELECT DISTINCT ?imdb WHERE { VALUES ?n { "DC Universe"@en } ?u rdfs:label ?n . ?p wdt:P1080 ?u . ?item wdt:P144 ?p ; wdt:P345 ?imdb }`,
+            `SELECT DISTINCT ?imdb WHERE { VALUES ?n { "DC Comics"@en "Vertigo"@en "Vertigo Comics"@en } ?u rdfs:label ?n . ?p wdt:P123 ?u . ?item wdt:P144 ?p ; wdt:P345 ?imdb }`]
     }
 };
+
+// ---------- as filas da página da DC, pela ordem em que se veem ----------
+// com lista: «Nome original|ano», por essa ordem; com expressão: pelo nome original (os títulos novos entram sozinhos). destaques: os que rodam no topo
+export const GRUPOS_DC = {
+    destaques: ['Superman|2025', 'The Dark Knight|2008', 'Supergirl|2026', 'The Penguin|2024', 'Joker|2019', 'Aquaman|2018', 'Lanterns|2026'],
+    filas: [
+        ['dcu', 'Novo Universo DC', ['Creature Commandos|2024', 'Superman|2025', 'Peacemaker|2022', 'Supergirl|2026', 'Lanterns|2026', 'Clayface|2026']],
+        ['batman', 'Batman', /batman|dark knight|gotham|batwheels|bat-fam|batwoman|batgirl/i],
+        ['dceu', 'Universo Estendido', ['Man of Steel|2013', 'Batman v Superman: Dawn of Justice|2016', 'Suicide Squad|2016', 'Wonder Woman|2017', 'Justice League|2017', "Zack Snyder's Justice League|2021", 'Aquaman|2018', 'Shazam!|2019', 'Birds of Prey|2020', 'Wonder Woman 1984|2020', 'The Suicide Squad|2021', 'Black Adam|2022', 'Shazam! Fury of the Gods|2023', 'The Flash|2023', 'Blue Beetle|2023', 'Aquaman and the Lost Kingdom|2023']],
+        ['superman', 'Superman', /superman|man of steel|smallville|krypton\b/i],
+        ['elseworlds', 'Outros mundos', ['Joker|2019', 'The Batman|2022', 'Joker: Folie à Deux|2024', 'The Penguin|2024']],
+        ['arrowverse', 'Arrowverse', ['Arrow|2012', 'The Flash|2014', 'Constantine|2014', 'Supergirl|2015', "Legends of Tomorrow|2016", "DC's Legends of Tomorrow|2016", 'Black Lightning|2018', 'Batwoman|2019', 'Superman & Lois|2021']],
+        ['esquadrao', 'Esquadrão Suicida', /suicide squad|peacemaker|creature commandos/i],
+        ['liga', 'Liga da Justiça', /justice league|super friends/i],
+        ['titas', 'Titãs', /teen titans|^titans$|young justice/i],
+        ['classicos', 'Clássicos', ['Batman|1966', 'Superman|1978', 'Superman II|1980', 'Swamp Thing|1982', 'Superman III|1983', 'Supergirl|1984', 'Superman IV: The Quest for Peace|1987', 'Batman|1989', 'Batman Returns|1992', 'Batman Forever|1995', 'Batman & Robin|1997', 'Catwoman|2004', 'Superman Returns|2006']],
+        ['vertigo', 'Vertigo e outras histórias', ['Constantine|2005', 'V for Vendetta|2006', 'V for Vendetta|2005', 'Watchmen|2009', 'Watchmen|2019', 'The Sandman|2022', 'Lucifer|2016', 'Preacher|2016', 'Sweet Tooth|2021', 'iZombie|2015', 'Road to Perdition|2002', 'A History of Violence|2005', 'The Losers|2010', 'Dead Boy Detectives|2024', 'Y: The Last Man|2021']]
+    ]
+};
+const chave = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9à-ÿ]+/g, '');
+export function gruposDC(lista) {
+    const nomes = m => [m._en, m.en, m._orig, m.name].filter(Boolean), ano = m => Number(String(m._year || m.releaseInfo || '').slice(0, 4));
+    const acha = x => { const [n, y] = x.split('|'), k = chave(n); return lista.filter(m => Math.abs(ano(m) - y) <= 1 && nomes(m).some(a => chave(a) === k || (k.length > 9 && chave(a).startsWith(k)))).sort((a, b) => Math.abs(ano(a) - y) - Math.abs(ano(b) - y) || (b._vt || 0) - (a._vt || 0))[0]; };
+    const ids = l => [...new Set(l.filter(Boolean).map(m => m.id))];
+    return {
+        destaques: ids(GRUPOS_DC.destaques.map(acha)),
+        filas: GRUPOS_DC.filas.map(([id, title, l]) => ({ id, title, ids: ids(Array.isArray(l) ? l.map(acha) : lista.filter(m => nomes(m).slice(0, 2).some(a => l.test(a)))) })).filter(x => x.ids.length)
+    };
+}
 
 // ---------- as listas ----------
 async function wiki(params) {
@@ -131,23 +169,21 @@ async function main() {
         for (const q of M.sparql) { for (const b of await sparql(q)) if (!ids.has(b.imdb.value)) sq.add(b.imdb.value); await sleep(400); }
         for (const [k, v] of await fichas([...sq], 'imdb')) ids.set(k, v);
         console.log(`${marca}: ${nw} da Wikipédia + ${ids.size - nw} da Wikidata`);
-        const daqui = new Set((extra.ids && extra.ids[marca]) || []), base0 = (await json(`data/disney-${marca}.json`, { metas: [] })).metas, ja0 = new Set(base0.map(m => m.id));
+        const svc = M.svc || 'disney', daqui = new Set((extra.ids && extra.ids[marca]) || []), base0 = M.sozinha ? [] : (await json(`data/${svc}-${marca}.json`, { metas: [] })).metas, ja0 = new Set(base0.map(m => m.id));
         const base = base0.concat([...casa.values()].filter(m => daqui.has(m.id) && !ja0.has(m.id))), tem = new Set(base.map(m => m.id)), novos = [], sem = [];
-        for (const [id, f] of ids) {
-            if (tem.has(id) || (fora[marca] || []).some(x => x.toLowerCase() === f.nome.toLowerCase())) continue;
-            const nosso = casa.get(id);
-            let c = cache.t[id];
-            // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa)
-            const dias = c ? (Date.parse(hoje) - Date.parse(c.d)) / 864e5 : 1e9;
-            if (!c || dias >= (c.m ? 45 : 14) + Number(id.slice(-1))) {
-                try { c = cache.t[id] = { d: hoje, m: await noJustWatch(id, f) || await noCinemeta(id, f) }; } catch (e) { console.warn('  JustWatch', id, e.message.slice(0, 80)); if (!c) continue; }
-            }
+        const pede = [...ids].filter(([id, f]) => !tem.has(id) && !(fora[marca] || []).some(x => x.toLowerCase() === f.nome.toLowerCase()));
+        // os que não se encontraram tentam-se de novo ao fim de 14 dias; os encontrados renovam-se ao fim de 45 (votos, capa). Um de cada vez: gql() espaça os pedidos para o JustWatch não os recusar
+        const velhos = pede.filter(([id]) => { const c = cache.t[id], dias = c ? (Date.parse(hoje) - Date.parse(c.d)) / 864e5 : 1e9; return !c || dias >= (c.m ? 45 : 14) + Number(id.slice(-1)); });
+        for (const p of velhos) try { cache.t[p[0]] = { d: hoje, m: await noJustWatch(...p) || await noCinemeta(...p) }; } catch (e) { console.warn('  JustWatch', p[0], e.message.slice(0, 80)); }
+        for (const [id, f] of pede) {
+            const nosso = casa.get(id), c = cache.t[id];
+            if (!c) continue;
             const nomes = [f.nome, c.m && c.m._en, c.m && c.m.name].map(x => String(x || '').toLowerCase());
-            if ((fora[marca] || []).some(x => nomes.includes(x.toLowerCase())) || nomes.some(x => /^untitled /.test(x)) || (c.m && c.m._cm && c.m._year >= Number(hoje.slice(0, 4)) - (c.m.type === 'movie' ? 1 : 0))) continue;   // projetos anunciados ou cancelados
-            if (c.m && c.m._cm && nosso) novos.push({ ...nosso, _vt: 0 });
+            if ((fora[marca] || []).some(x => nomes.includes(x.toLowerCase())) || nomes.some(x => /^untitled |xxx|parody|\bporn/.test(x)) || (c.m && c.m._cm && c.m._year >= Number(hoje.slice(0, 4)) - (c.m.type === 'movie' ? 1 : 0))) continue;   // projetos anunciados ou cancelados
+            if (nosso && (!c.m || c.m._cm)) novos.push({ ...nosso, _vt: 0 });
             else if (c.m && (c.m._cm || !/metahub/.test(c.m.poster))) { novos.push(c.m); if (ensaio) c.m._w = f.w; } else sem.push(`${f.nome} (${f.ano})`);
         }
-        const tudo = juntar(base, novos.filter(m => !m._year || m._year <= Number(hoje.slice(0, 4)) + 1));
+        const tudo = juntar(base, novos.filter(m => (!m._year && !M.sozinha) || m._year <= Number(hoje.slice(0, 4)) + 1));
         for (const m of novos) { if (m._desc) desc[m.id] = m._desc.trim(); if (m._br) br[m.id] = m._br.trim(); }
         console.log(`${marca}: ${base0.length} (+${base.length - base0.length} da casa) -> ${tudo.length}; sem capa ou fora do JustWatch: ${sem.length}`);
         if (ensaio) {
@@ -158,8 +194,10 @@ async function main() {
         }
         const limpar = l => clean(l.map(m => ({ ...m })), true).map(({ _w, _cm, ...m }) => m);
         const grava = (n, l) => writeFile(`data/${n}.json`, JSON.stringify({ metas: limpar(l) }));
-        await grava(`disney-${marca}`, tudo.slice(0, 700));
-        for (const t of ['movie', 'series']) await grava(`disney-${marca}-${t}`, tudo.filter(m => m.type === t).slice(0, 500));
+        if (M.sozinha && tudo.length < M.sozinha) { console.warn(`::warning::${marca}: só ${tudo.length} títulos, fica o ficheiro de antes`); continue; }
+        if (marca === 'dc') await writeFile('data/hbo-dc-grupos.json', JSON.stringify(gruposDC(tudo)));
+        await grava(`${svc}-${marca}`, tudo.slice(0, 700));
+        for (const t of ['movie', 'series']) await grava(`${svc}-${marca}-${t}`, tudo.filter(m => m.type === t).slice(0, 500));
     }
     if (ensaio) return;
     await mkdir('data/cache', { recursive: true });
