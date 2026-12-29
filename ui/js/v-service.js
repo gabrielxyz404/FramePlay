@@ -329,7 +329,7 @@
             var m = list[n], im = feitas[m.id], tmp, els; if (!im) return null;
             if (!nomes[m.id]) { tmp = el('div'); fillHero(tmp, m, ctx, '', im); nomes[m.id] = tmp.querySelector('.fp-hero-inner'); }
             im.style.transition = 'none'; im.classList.remove('is-velha'); im.classList.add('is-ready');
-            els = [im, nomes[m.id]]; hero.classList.add('is-troca'); els.forEach(function (e) { e._lado = 1; e.style.transform = 'translate3d(200%,0,0)'; hero.appendChild(e); });
+            formaNome(nomes[m.id]); els = [im, nomes[m.id]]; hero.classList.add('is-troca'); els.forEach(function (e) { e._lado = 1; e.style.transform = 'translate3d(200%,0,0)'; hero.appendChild(e); });
             return { n: n, els: els };
         }
         function tira(els) { els.forEach(function (e) { e._lado = 0; e.remove(); e.style.transform = ''; }); }
@@ -375,6 +375,8 @@
         var primeira = hero.querySelector('.fp-hero-bg');   // só depois de a primeira foto estar no ecrã, para não lhe tirar rede
         if (primeira && !primeira.complete) { primeira.addEventListener('load', prepara, { once: true }); primeira.addEventListener('error', prepara, { once: true }); } else prepara();
     }
+    // telemóvel deitado (ou janela que muda de largura): o nome já montado passa ao desenho dessa largura; sem isto ficava num cartão escuro por cima do logótipo
+    function formaNome(n) { var f = flatUi(); n.classList.toggle('is-flat', f); n.classList.toggle('is-flatm', !f); }
     function fillHero(hero, m, ctx, label, pronta) {
         hero.replaceChildren(); hero.classList.toggle('is-troca', !!pronta);
         var flat = flatUi();
@@ -392,7 +394,7 @@
         }
         // painel de vidro por cima da imagem: selos, título, metadados e botões
         inner = el('div', 'fp-hero-inner');
-        if (flat) inner.classList.add('is-flat'); else inner.classList.add('is-flatm');   // telemóvel: is-flat; Mac e navegador largo: is-flatm (texto direto sobre a imagem, sem painel de vidro; css/mac.css)
+        formaNome(inner);   // telemóvel: is-flat; Mac e navegador largo: is-flatm (texto direto sobre a imagem, sem painel de vidro; css/mac.css)
         var badges = el('div', 'fp-hero-badges');
         badges.appendChild(el('span', 'fp-hero-tag', label || FP.t('Em destaque')));
         inner.appendChild(badges);
@@ -878,6 +880,8 @@
             if (comHero) { hero = el('div', 'fp-hero'); fillHero(hero, null, ctx); body.appendChild(hero); if (s.id === 'disney') body.appendChild(brandTiles(bar)); }   // o «Continuar a ver» fica só no Início da app, não nas páginas de serviço
             var heroDone = false;
             var isBrand = !!marcaDe(s, tab), subDone = false;
+            function giraHero() { if (hero) [].forEach.call(hero.querySelectorAll('.fp-hero-inner'), formaNome); }
+            w.addEventListener('resize', giraHero); ctx.cleanups.push(function () { w.removeEventListener('resize', giraHero); });
             function showHero(m, label, list) { if (heroDone) return; if (m) heroDone = true; fillHero(hero, m, ctx, label || ''); if (m && list && list.length > 1) rodaHero(hero, list, ctx); }
             // o destaque é sempre da primeira fila; as outras só servem se essa falhar (antes ficava a que respondesse primeiro, e mudava de abertura para abertura)
             var reserva = null, falhou = false;
