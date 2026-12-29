@@ -154,8 +154,8 @@
             var shownState = FP.t(F.stateLabel(it).replace(/^⚡\s*/, '')), shownKind = kind === 'Sem detalhes' ? it.type || FP.t('Fonte') : /^\d\.\d/.test(kind) ? FP.t('Som') + ' ' + tl(kind) : tl(kind), z = size.split(' ');
             // um só innerHTML (textos escapados): bem mais barato do que criar vários nós por cartão quando chegam dezenas de fontes
             b.innerHTML = '<span class="fp-fs-size">' + (z.length > 1 ? esc(z[0]) + '<small> ' + esc(z[1]) + '</small>' : '<small>–</small>') + '</span><span class="fp-fs-info"><span class="fp-fs-kind">' + esc(shownKind) + '</span>' +
-                '<span class="fp-fs-meta">' + (lg ? '<span class="fp-fs-lang">' + esc(lg) + '</span>' : '') + '<span class="fp-fs-svc">' + esc([svc || it.addon, kind === 'Sem detalhes' ? '' : it.type].filter(Boolean).join(' · ')) + '</span></span></span><span class="fp-fs-state"></span>';
-            b.setAttribute('data-label', [svc, it.addon, tl(F.groupOf(it.gRank)), shownState, shownKind, lg ? FP.t('Áudio') + ' ' + lg : '', it.type, size].filter(Boolean).join(', '));
+                '<span class="fp-fs-meta">' + (lg ? '<span class="fp-fs-lang">' + esc(lg) + '</span>' : '') + '<span class="fp-fs-svc">' + esc([svc || it.addon, it.server, kind === 'Sem detalhes' ? '' : it.type].filter(Boolean).join(' · ')) + '</span></span></span><span class="fp-fs-state"></span>';
+            b.setAttribute('data-label', [svc, it.addon, it.server, tl(F.groupOf(it.gRank)), shownState, shownKind, lg ? FP.t('Áudio') + ' ' + lg : '', it.type, size].filter(Boolean).join(', '));
             paintUse(b, it);
             b.addEventListener('click', function () { choose(it); });   // sempre ESTA fonte (não a posição, que muda quando chegam outras)
             if (!reduce) b.addEventListener('animationend', function () { b.classList.remove('is-new'); });

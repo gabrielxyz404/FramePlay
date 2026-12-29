@@ -294,17 +294,25 @@ public final class EpisodeFlow {
         return bs >= 60 ? best : null;
     }
 
-    /** a identidade de uma fonte (para não repetir a que já falhou): addon + nome do arquivo + tamanho */
+    /** o servidor de um link direto («Magix»), em minúsculas; "" = não há */
+    static String server(Src s) { return SourceServer.of(s.title, s.size > 0).toLowerCase(Locale.ROOT); }
+
+    /** a identidade de uma fonte (para não repetir a que já falhou): addon + nome do arquivo + tamanho (e o servidor, nos links diretos) */
     static String identity(Src s) {
-        return s.addon + "|" + (s.filename.isEmpty() ? s.title : s.filename).toLowerCase(Locale.ROOT).trim() + "|" + s.size;
+        String sv = server(s);
+        return s.addon + "|" + (s.filename.isEmpty() ? s.title : s.filename).toLowerCase(Locale.ROOT).trim() + "|" + s.size + (sv.isEmpty() ? "" : "|" + sv);
     }
 
-    /** o mesmo arquivo com o link renovado (os links do debrid expiram a meio do filme): mesmo addon e mesmo nome de arquivo, link diferente */
+    /**
+     * O mesmo arquivo com o link renovado (os links do debrid expiram a meio do filme): mesmo addon e mesmo nome de arquivo, link diferente. Nos links diretos, só
+     * do mesmo servidor: outro servidor do mesmo addon tem outro ficheiro (outra imagem, outros áudios).
+     */
     static Src refresh(Src cur, List<Src> cands) {
         String id = identity(cur);
         Src best = null;
         for (Src c : cands) {
             if (c.url.isEmpty() || !cur.addon.equals(c.addon)) continue;
+            if (!server(c).equals(server(cur))) continue;
             if (!identity(c).equals(id) && !(cur.filename.length() > 8 && cur.filename.equalsIgnoreCase(c.filename))) continue;
             if (best == null || c.url.equals(cur.url)) best = c;   // prefere o de link novo (se só há o igual, devolve-o: a quem chama cabe ver se mudou)
             if (!c.url.equals(cur.url)) return c;

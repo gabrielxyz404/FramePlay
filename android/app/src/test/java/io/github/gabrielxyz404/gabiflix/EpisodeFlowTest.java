@@ -2,6 +2,7 @@ package io.github.gabrielxyz404.gabiflix;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -200,6 +201,19 @@ public class EpisodeFlowTest {
         assertEquals("http://rd/e3?token=NEW", EpisodeFlow.refresh(CUR, Arrays.asList(other, fresh)).url);
         assertNull("sem o mesmo arquivo: nada", EpisodeFlow.refresh(CUR, Arrays.asList(other)));
         assertEquals("o mesmo link: devolve-o (quem chama vê que não mudou)", CUR.url, EpisodeFlow.refresh(CUR, Arrays.asList(CUR)).url);
+    }
+
+    /** FenixFlix: o mesmo episódio em dois servidores, com o mesmo nome e ficheiros diferentes (relatórios 861 e 867 a 874, 2026-12-29) */
+    @Test public void refreshStaysOnTheSameServer() {
+        String t = "\uD83D\uDC26\u200D\uD83D\uDD25 Os Vingadores Unidos\n\u23F8\uFE0F T01 EP01\n\uD83C\uDDE7\uD83C\uDDF7 Dublado\n";
+        EpisodeFlow.Src magix = src("FenixFlix", "FenixFlix 1080p", t + "\u2728 Magix", "http://a/1"), atlas = src("FenixFlix", "FenixFlix 1080p", t + "\uD83D\uDD0B Atlas", "http://b/1");
+        EpisodeFlow.Src fresh = src("FenixFlix", "FenixFlix 1080p", t + "\u2728 Magix", "http://a/2");
+        assertEquals("Magix", SourceServer.of(magix.title, false));
+        assertEquals("http://a/2", EpisodeFlow.refresh(magix, Arrays.asList(atlas, fresh)).url);
+        assertNull("só há outro servidor: não troca às escondidas", EpisodeFlow.refresh(magix, Arrays.asList(atlas)));
+        assertNotEquals("como reserva, o outro servidor é outra fonte", EpisodeFlow.identity(magix), EpisodeFlow.identity(atlas));
+        for (String last : new String[]{"\uD83C\uDDE7\uD83C\uDDF7 Dublado", "1080p WEB-DL", "\uD83C\uDDF5\uD83C\uDDF9 / \uD83C\uDDEC\uD83C\uDDE7", "Áudio Original", "T01 EP01"}) assertEquals(last, "", SourceServer.of("A\nB\n" + last, false));
+        assertEquals("com tamanho é um ficheiro de debrid", "", SourceServer.of("A\nB\nMagix", true));
     }
 
     // ---------- áudio ----------
