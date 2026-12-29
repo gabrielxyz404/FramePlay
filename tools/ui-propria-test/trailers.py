@@ -161,6 +161,23 @@ def main():
         ctx, st, pg, errs, metas = run(b, "phone", query="?gfoff=1", hash_="#/trailers")
         check("offline: não há página nem entrada", pg.locator("[data-fp=trailers]").count() == 0 and pg.locator("[data-fp=ini-trailers]").count() == 0); ctx.close()
 
+        # ---------- tablet (Galaxy Tab A9+): passa-se com o dedo, deitado e ao alto ----------
+        common.PROFILES["tablet"] = dict(common.PROFILES["phone"], viewport={"width": 1280, "height": 800}, device_scale_factor=1.5)
+        for size in ({"width": 1280, "height": 800}, {"width": 800, "height": 1280}):
+            tag = f"tablet {size['width']}x{size['height']}"; ctx, st, pg, errs, metas = run(b, "tablet", size=size, hash_="#/trailers")
+            pg.evaluate("document.documentElement.style.setProperty('--gf-inset-top','30px');dispatchEvent(new Event('resize'))"); pg.wait_for_selector("[data-fp=trailers-row]", timeout=20000); pg.wait_for_timeout(1500); a = cur(pg)
+            pg.screenshot(path=f"{OUT}/{ENGINE}-trailers-tablet-{size['width']}.png")
+            if ENGINE == "chromium":   # um dedo a sério, por cima do vídeo e dos textos
+                c = ctx.new_cdp_session(pg); H = size["height"]; toca = lambda t, *yy: c.send("Input.dispatchTouchEvent", dict(type="touch" + t, touchPoints=[dict(x=size["width"] / 2, y=v) for v in yy]))
+                toca("Start", H * .85)
+                for k in range(1, 27): toca("Move", H * (.85 - .025 * k)); pg.wait_for_timeout(12)
+                toca("End")
+            else: roll(pg)
+            pg.wait_for_timeout(1500); y = yt(pg); check(tag + ": o dedo passa ao trailer seguinte, e é esse que toca", cur(pg) not in (None, a) and frames(pg) == 1 and y["id"].endswith(cur(pg)), [a, cur(pg), y.get("id")])
+            r = pg.evaluate("(()=>{var q=s=>document.querySelector(s).getBoundingClientRect(),v=q('.is-cur .fp-trl-video'),p=q('.fp-trl-player'),t=q('.fp-top-back'),l=q('.is-cur .fp-trl-below');return {topo:v.top>=t.bottom-1,sitio:Math.abs(p.top-v.top)<2&&Math.abs(p.width-v.width)<2,cabe:v.left>=0&&v.right<=innerWidth&&l.top>=v.bottom-1&&[...document.querySelectorAll('.is-cur button')].every(e=>e.getBoundingClientRect().bottom<=innerHeight),barra:t.top>=30,w:Math.round(v.width)}})()")
+            check(tag + ": vídeo por baixo do topo, tudo cabe e nada se tapa", r["topo"] and r["sitio"] and r["cabe"] and r["barra"], r)
+            check(tag + ": sem erros", not errs, errs[:3]); ctx.close()
+
         # ---------- Mac ----------
         ctx, st, pg, errs, metas = run(b, "mac")
         pg.wait_for_selector("[data-fp=ini-trailers]"); pg.screenshot(path=f"{OUT}/{ENGINE}-mac-botao.png")

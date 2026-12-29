@@ -60,6 +60,16 @@
     .fp-trl-acts .fp-trl-btn svg { width: 20px; height: 20px; padding: 10px; }
     .is-tt .fp-trl-t { font-size: 19px; }
 }
+/* tablet: o mesmo gesto do telemóvel; o vídeo maior, o texto alinhado com ele e os botões em linha (não há barra em baixo) */
+@media (min-width: 701px) {
+    .is-tt { --trl-w: min(100% - 48px, (100vh - var(--fp-mac-top, 52px) - var(--safe-area-inset-bottom, 0px) - 150px) * 16 / 9); }
+    .is-tt .fp-trl-row { padding: var(--fp-mac-top, 52px) 0 calc(var(--safe-area-inset-bottom, 0px) + 16px); }
+    .is-tt .fp-trl-video { width: var(--trl-w); border-radius: 14px; }
+    .is-tt .fp-trl-player { border-radius: 14px; overflow: hidden; }
+    .is-tt .fp-trl-below { align-self: center; box-sizing: border-box; width: var(--trl-w); align-items: flex-start; gap: 24px; padding: 14px 0 0; }
+    .is-tt .fp-trl-t { font-size: 26px; }
+    .is-tt .fp-trl-acts { flex-direction: row; width: auto; }
+}
 /* a barra de baixo, só nesta página: sem pílula, ícones e nomes brancos com sombra */
 html[data-fp-route="trailers"] .fp-bnav { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-fp-route="trailers"] .fp-bnav .fp-tab { color: #fff; background: none; text-shadow: 0 1px 4px #000; }
