@@ -779,7 +779,7 @@ final class SourcePicker {
             setClickable(true);
             if (android.os.Build.VERSION.SDK_INT >= 26) setDefaultFocusHighlightEnabled(false);   // sem o realce claro do sistema por cima
             GradientDrawable on = Ui.round(0xFF2C2C35, u(22));
-            on.setStroke(Math.max(2, u(4)), 0xFFFFFFFF);
+            on.setStroke(Math.max(2, u(4)), Ui.FOCO);
             StateListDrawable sd = new StateListDrawable();
             sd.addState(new int[]{android.R.attr.state_focused}, on);
             sd.addState(new int[]{}, Ui.round(0xFF131318, u(22)));
