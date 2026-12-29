@@ -435,11 +435,7 @@ public class TvDetailActivity extends TvBase {
         epBlock.addView(hs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         markBtn = tx("", 20, 0xFFF4F4F6, 600);
         markBtn.setPadding(u(26), u(9), u(26), u(9));
-        StateListDrawable mk = new StateListDrawable();
-        mk.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFF4F4F6, u(28)));
-        mk.addState(new int[]{}, Ui.round(0x1FFFFFFF, u(28)));
-        markBtn.setBackground(mk);
-        markBtn.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF0B0B0F, 0xFFF4F4F6}));
+        markBtn.setBackground(Ui.botao(0x1FFFFFFF, u(28)));
         markBtn.setFocusable(true);
         markBtn.setClickable(true);
         markBtn.setVisibility(View.GONE);
@@ -559,7 +555,7 @@ public class TvDetailActivity extends TvBase {
             return m;
         }, (m, err) -> {
             if (isFinishing()) return;
-            if (m == null) { say(Tr.t("Não foi possível carregar os detalhes.")); return; }
+            if (m == null) { oops("meta", err); say(Tr.t("Não foi possível carregar os detalhes.")); return; }
             try {
                 if (!m.has("type")) try { m.put("type", type); } catch (Exception ignored) {}
                 meta = m;
@@ -1107,11 +1103,7 @@ public class TvDetailActivity extends TvBase {
         for (int s : seasons.keySet()) {
             TextView t = tx(seasonLabel(s), 22, 0xFFF4F4F6, 600);
             t.setPadding(u(26), u(11), u(26), u(11));
-            StateListDrawable sd = new StateListDrawable();
-            sd.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFF4F4F6, u(28)));
-            sd.addState(new int[]{}, Ui.round(0x00000000, u(28)));
-            t.setBackground(sd);
-            t.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF0B0B0F, 0xFFF4F4F6}));
+            t.setBackground(Ui.botao(0x00000000, u(28)));
             t.setFocusable(true);
             t.setClickable(true);
             t.setTag(s);
@@ -1147,7 +1139,10 @@ public class TvDetailActivity extends TvBase {
         for (int i = 0; i < chipsRow.getChildCount(); i++) {
             View v = chipsRow.getChildAt(i);
             if (v.getTag() == null) continue;
-            v.setAlpha(Integer.valueOf(s).equals(v.getTag()) ? 1f : 0.6f);
+            boolean aberta = Integer.valueOf(s).equals(v.getTag());
+            v.setAlpha(aberta ? 1f : 0.6f);
+            v.setBackground(Ui.botao(aberta ? 0xFFF4F4F6 : 0x00000000, u(28)));   // a temporada aberta fica branca quando o foco desce para os episódios
+            if (v instanceof TextView) ((TextView) v).setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFFFFFFFF, aberta ? 0xFF0B0B0F : 0xFFF4F4F6}));
         }
         List<JSONObject> l = seasons.get(s);
         lastEp = 0;
@@ -1310,7 +1305,8 @@ public class TvDetailActivity extends TvBase {
         lower.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         pageA.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         pageA.setVisibility(View.VISIBLE);
-        (lastBar != null ? lastBar : playBtn).requestFocus();
+        // o botão de onde se desceu pode ter sido escondido entretanto (as «Fontes» saem ao marcar como visto): aí o foco vai para «Ver»
+        if (lastBar == null || !lastBar.requestFocus()) playBtn.requestFocus();
         pageA.animate().cancel();
         pageA.animate().translationY(0).alpha(1f).setDuration(240).setInterpolator(DECEL).start();
         lower.animate().cancel();
@@ -1511,24 +1507,22 @@ public class TvDetailActivity extends TvBase {
             ip.setStrokeWidth(Math.max(1.5f, 2.2f * iconPx / 24f));
             ip.setStrokeCap(Paint.Cap.ROUND);
             ip.setStrokeJoin(Paint.Join.ROUND);
-            bp.setColor(accent);
+            this.accent = accent;
             setIcon(pathData);
             setPadding(icon != null ? padL + iconPx + Math.round(12 * s) : padL, 0, padL, 0);
             setGravity(Gravity.CENTER_VERTICAL);
             setSingleLine(true);
             setIncludeFontPadding(false);
-            StateListDrawable sd = new StateListDrawable();
-            sd.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFF4F4F6, radius));
-            sd.addState(new int[]{}, Ui.round(0x00000000, radius));
-            setBackground(sd);
-            setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF0B0B0F, 0xFFF4F4F6}));
+            setBackground(Ui.botao(0x00000000, radius));
+            setTextColor(0xFFF4F4F6);
             setFocusable(true);
             setClickable(true);
         }
 
+        private final int accent;
         private boolean green, filled;
-        private int iconOff = 0xFFF4F4F6, iconOn = 0xFF0B0B0F;
-        /** as cores do ícone sem foco e com foco (por omissão: claro sobre o fundo transparente, escuro sobre o fundo claro do foco) */
+        private int iconOff = 0xFFF4F4F6, iconOn = 0xFFFFFFFF;
+        /** as cores do ícone sem foco e com foco (por omissão: claro sobre o fundo transparente, branco sobre o vermelho do foco) */
         void setIconColors(int off, int on) { iconOff = off; iconOn = on; invalidate(); }
         void setIconFilled(boolean f) { if (f != filled) { filled = f; ip.setStyle(f ? Paint.Style.FILL_AND_STROKE : Paint.Style.STROKE); invalidate(); } }
         void setIconGreen(boolean g) { if (g != green) { green = g; invalidate(); } }
@@ -1553,7 +1547,7 @@ public class TvDetailActivity extends TvBase {
         protected void onDraw(Canvas c) {
             super.onDraw(c);
             if (icon != null) {
-                ip.setColor(green ? (isFocused() ? 0xFF15803D : 0xFF4ADE80) : isFocused() ? iconOn : iconOff);
+                ip.setColor(green ? (isFocused() ? 0xFFFFFFFF : 0xFF4ADE80) : isFocused() ? iconOn : iconOff);
                 c.save();
                 c.translate(padL, (getHeight() - iconPx) / 2f);
                 c.drawPath(icon, ip);
@@ -1565,6 +1559,7 @@ public class TvDetailActivity extends TvBase {
                 clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
                 c.save();
                 c.clipPath(clip);
+                bp.setColor(isFocused() ? 0xFFFFFFFF : accent);
                 c.drawRect(0, getHeight() - barH, getWidth() * prog, getHeight(), bp);
                 c.restore();
             }

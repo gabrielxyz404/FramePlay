@@ -292,8 +292,8 @@ public class TvHomeActivity extends TvBase {
         LinearLayout btns = new LinearLayout(this);
         btns.setOrientation(LinearLayout.HORIZONTAL);
         btns.setClipChildren(false);
-        heroPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"), true);
-        heroLater = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"), false);
+        heroPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"));
+        heroLater = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"));
         btns.addView(heroPlay);
         btns.addView(Ui.space(this, 8, 1));
         btns.addView(heroLater);
@@ -333,7 +333,7 @@ public class TvHomeActivity extends TvBase {
         PosterAdapter.armExtra(contList, clm, Ui.dp(this, 320));
         contList.setLayoutManager(clm);
         contList.setItemViewCacheSize(4);
-        contAdapter = new PosterAdapter(Ui.duDp(this, 344), Ui.duDp(this, 194)); // largo (16:9): a imagem de fundo do título; o texto fica numa base lisa por baixo
+        contAdapter = new PosterAdapter(Ui.duDp(this, 280), Ui.duDp(this, 158)); // largo (16:9): a imagem de fundo do título; o texto fica numa base lisa por baixo
         contAdapter.progress = true;
         contAdapter.textBase = true;
         contAdapter.opener = this::openContinue;
@@ -904,7 +904,7 @@ public class TvHomeActivity extends TvBase {
     }
 
     /**
-     * Uma só família de letra no app da TV: Inter (500 normal, 600 semi, 800 extra negrito). O nome ficou («outfit») para não mexer em cada chamada, mas já não
+     * Uma só família de letra no app da TV: Nunito (600 normal, 700 semi, 800 extra negrito). O nome ficou («outfit») para não mexer em cada chamada, mas já não
      * se lê o ficheiro da Outfit: menos uma fonte a ler no arranque.
      */
     static void outfit(TextView t, int weight) {

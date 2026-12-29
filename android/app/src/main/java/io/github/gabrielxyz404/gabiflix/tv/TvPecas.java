@@ -5,9 +5,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -24,19 +21,10 @@ import android.widget.TextView;
 final class TvPecas {
     private TvPecas() {}
 
-    static final int CREME = 0xFFF6F4EE, ESCURO = 0xFF0B0B0F, SEC = 0xFFB9B9C2, NOITE = 0xFF07070A, ERRO = 0xFFFF8A80;
+    static final int SEC = 0xFFB9B9C2, SEC_FOCO = 0xFFFFE1E3, NOITE = 0xFF07070A, ERRO = 0xFFFF8A80;
 
-    /** fundo de uma peça selecionável: com o foco, aro branco (por fora), um fio escuro e o fundo creme */
-    static Drawable foco(Context c, int off, float raio) {
-        int r = Ui.du(c, raio), branco = Math.max(3, Ui.du(c, 5)), fio = Math.max(2, Ui.du(c, 4));
-        LayerDrawable on = new LayerDrawable(new Drawable[]{Ui.round(0xFFFFFFFF, r), Ui.round(NOITE, r - branco / 2f), Ui.round(CREME, r - branco)});
-        on.setLayerInset(1, branco, branco, branco, branco);
-        on.setLayerInset(2, branco + fio, branco + fio, branco + fio, branco + fio);
-        StateListDrawable s = new StateListDrawable();
-        s.addState(new int[]{android.R.attr.state_focused}, on);
-        s.addState(new int[]{}, Ui.round(off, r));
-        return s;
-    }
+    /** fundo de uma peça selecionável: vermelha com o foco */
+    static Drawable foco(Context c, int off, float raio) { return Ui.botao(off, Ui.du(c, raio)); }
 
     /** cor que segue o foco (o texto de dentro usa duplicateParentState) */
     static ColorStateList cor(int off, int on) {
@@ -66,7 +54,6 @@ final class TvPecas {
     /** botão com o texto ao centro */
     static TextView botao(Context c, String label) {
         TextView t = Ui.textPx(c, label, 32, true, 0xFFFFFFFF);
-        t.setTextColor(cor(0xFFFFFFFF, ESCURO));
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
         t.setBackground(foco(c, 0xFF1F1F27, 18));

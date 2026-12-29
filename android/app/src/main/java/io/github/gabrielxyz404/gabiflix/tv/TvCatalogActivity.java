@@ -116,7 +116,7 @@ public class TvCatalogActivity extends TvBase {
         tabs.setGravity(Gravity.CENTER_VERTICAL);
         tabs.setClipChildren(false);
         final boolean disney = service.id.equals("disney");
-        if (disney) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setClipChildren(false); }
+        if (disney) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setBaselineAligned(false); brands.setClipChildren(false); }
         for (int i = 0; i < service.tabs.length; i++) {
             final int idx = i;
             final boolean brand = disney && i >= HEADER_TABS;
@@ -210,30 +210,29 @@ public class TvCatalogActivity extends TvBase {
     }
 
     /**
-     * separadores em pílulas cheias: o ativo na cor do serviço, os outros escuros; o que tem o foco fica branco com um anel (e cresce um pouco, visível ao longe).
+     * separadores em pílulas cheias: o ativo na cor do serviço, os outros escuros; o que tem o foco fica vermelho e cresce um pouco (se for o ativo, mantém a cor e ganha um aro vermelho).
      * Disney+: as marcas são cartões com o logótipo (se existir) no lugar do texto
      */
     private void paintTabs() {
         final int claro = 0xFFF4F4F6, escuro = 0xFF14141C;
-        final int anel = service.id.equals("appletv") ? 0xFF8E8E96 : color;
         for (int i = 0; i < tabViews.size(); i++) {
             TextView t = tabViews.get(i);
             final boolean on = i == tab, brand = brands != null && i >= HEADER_TABS;
             android.graphics.drawable.Drawable focused, idle;
             if (brand) {
                 float r = Ui.du(this, 14);
-                android.graphics.drawable.GradientDrawable f = Ui.round(claro, r); f.setStroke(Math.max(3, Ui.du(this, 4)), anel);
+                android.graphics.drawable.GradientDrawable f = Ui.round(on ? claro : Ui.FOCO, r); if (on) f.setStroke(Math.max(3, Ui.du(this, 5)), Ui.FOCO);
                 focused = f;
                 idle = Ui.round(on ? claro : 0xE6141C30, r);
             } else {
-                focused = TvPalco.pilula(this, tema, claro, claro, anel);
+                focused = on ? TvPalco.pilula(this, tema, tema.aba, tema.aba2, Ui.FOCO) : TvPalco.pilula(this, tema, Ui.FOCO, Ui.FOCO, 0);
                 idle = on ? TvPalco.pilula(this, tema, tema.aba, tema.aba2, 0) : TvPalco.pilula(this, tema, 0x73000000, 0x73000000, 0);
             }
             android.graphics.drawable.StateListDrawable sd = new android.graphics.drawable.StateListDrawable();
             sd.addState(new int[]{android.R.attr.state_focused}, focused);
             sd.addState(new int[]{}, idle);
             final int texto = !on ? 0xFFFFFFFF : brand ? escuro : tema.abaTexto;
-            t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{escuro, texto}));
+            t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{texto, texto}));
             t.setBackground(sd);
             t.setPadding(brand ? 0 : Ui.du(this, 30), 0, brand ? 0 : Ui.du(this, 30), 0);
             String bid = brand ? brandId(service.tabs[i]) : "";
@@ -245,12 +244,11 @@ public class TvCatalogActivity extends TvBase {
             float asp = ServiceLogos.aspect(bm);
             int hFit = Math.min(logoH, Math.min(Math.round(logoH * 1.8f / (float) Math.sqrt(asp)), Math.round(maxW / asp)));
             if (hFit < logoH) { android.graphics.Bitmap sm = ServiceLogos.brand(this, bid, Math.max(1, hFit)); if (sm != null) bm = sm; }
-            // o desenho é claro para o fundo escuro; sobre o branco (ativo ou foco) vira silhueta escura
+            // o desenho é claro para o fundo escuro; sobre o branco (o ativo) vira silhueta escura
             android.graphics.drawable.BitmapDrawable light = new android.graphics.drawable.BitmapDrawable(getResources(), bm);
             android.graphics.drawable.BitmapDrawable dark = new android.graphics.drawable.BitmapDrawable(getResources(), bm);
             dark.setColorFilter(escuro, android.graphics.PorterDuff.Mode.SRC_IN);
             android.graphics.drawable.StateListDrawable ls = new android.graphics.drawable.StateListDrawable();
-            ls.addState(new int[]{android.R.attr.state_focused}, dark);
             ls.addState(new int[]{}, on ? dark : light);
             ls.setBounds(0, 0, bm.getWidth(), bm.getHeight());
             t.setText("");
@@ -618,8 +616,8 @@ public class TvCatalogActivity extends TvBase {
         spotBtns = new LinearLayout(this);
         spotBtns.setOrientation(LinearLayout.HORIZONTAL);
         spotBtns.setClipChildren(false);
-        spotPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"), true);
-        spotMore = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"), false);   // põe (ou tira) o título da lista, como na ficha
+        spotPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"));
+        spotMore = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"));   // põe (ou tira) o título da lista, como na ficha
         spotBtns.addView(spotPlay);
         spotBtns.addView(Ui.space(this, 8, 1));
         spotBtns.addView(spotMore);
@@ -916,17 +914,7 @@ public class TvCatalogActivity extends TvBase {
     }
 
     private void paintBrand() {
-        int r = Ui.du(this, 18), ring = Math.max(3, Ui.du(this, 4));
-        for (int i = 0; i < brandSeg.size(); i++) {
-            TextView t = brandSeg.get(i);
-            boolean on = i == brandSel;
-            android.graphics.drawable.GradientDrawable focused = Ui.round(0xFFFFFFFF, r); focused.setStroke(ring, color);
-            android.graphics.drawable.StateListDrawable sd = new android.graphics.drawable.StateListDrawable();
-            sd.addState(new int[]{android.R.attr.state_focused}, focused);
-            sd.addState(new int[]{}, on ? Ui.round(0xFFFFFFFF, r) : Ui.round(0, r));
-            t.setBackground(sd);
-            t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF14141C, on ? 0xFF14141C : 0xFFFFFFFF}));
-        }
+        for (int i = 0; i < brandSeg.size(); i++) Ui.separador(brandSeg.get(i), i == brandSel, Ui.du(this, 18), 0xFFFFFFFF);
     }
 
     // ---------- Marvel: linha do tempo, abas Tudo | Filmes | Séries e grade ----------
@@ -997,10 +985,13 @@ public class TvCatalogActivity extends TvBase {
         grid.getRecycledViewPool().setMaxRecycledViews(0, 40);
         grid.setAdapter(a);
         marvelGrid = a; marvelAll = null;
-        col.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        FrameLayout corte = new FrameLayout(this);   // a coluna não recorta (os cartões da linha do tempo crescem): sem esta caixa os cartazes que sobem passavam por cima de «Tudo | Filmes | Séries»
+        corte.addView(grid, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        col.addView(corte, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         // a linha do tempo é a parte de cima da página: com o foco na grade a coluna sobe (o título e a linha saem do ecrã) e a grade ganha essa altura; ao subir ao seletor volta
         title.measure(View.MeasureSpec.makeMeasureSpec(getResources().getDisplayMetrics().widthPixels, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-        marvelH = title.getMeasuredHeight() + Ui.dp(this, listDp() + 50);
+        marvelH = title.getMeasuredHeight() + Ui.dp(this, listDp() + 50) - Math.max(0, Ui.safeY(this) - Ui.dp(this, 6));   // com a grade aberta, os separadores ficam dentro da zona segura e não colados ao cimo
+        marvelTopo = new View[]{title, tlv};
         marvelCol = col; marvelCollapsed = false;
         content.setClipChildren(false);
         content.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, getResources().getDisplayMetrics().heightPixels + marvelH));
@@ -1017,6 +1008,7 @@ public class TvCatalogActivity extends TvBase {
     private PosterAdapter marvelGrid;
     private LinearLayout marvelCol;
     private int marvelH;
+    private View[] marvelTopo;   // o que sai do ecrã com o foco na grade
     private boolean marvelCollapsed;
 
     private void marvelMode(View f) {
@@ -1025,6 +1017,7 @@ public class TvCatalogActivity extends TvBase {
         if (c == marvelCollapsed) return;
         marvelCollapsed = c;
         marvelCol.animate().cancel();
+        for (View v : marvelTopo) { v.animate().cancel(); v.animate().alpha(c ? 0f : 1f).setDuration(220).start(); }
         marvelCol.animate().translationY(c ? -marvelH : 0f).setDuration(220).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
     private List<JSONObject> marvelAll;
@@ -1053,20 +1046,9 @@ public class TvCatalogActivity extends TvBase {
         if (gridView != null) gridView.scrollToPosition(0);
     }
 
-    /** abas Tudo | Filmes | Séries: a ativa a branco com texto escuro; o foco leva ainda um anel vermelho (visível ao longe) */
+    /** abas Tudo | Filmes | Séries: a ativa a branco com texto escuro; o foco é vermelho */
     private void paintSeg() {
-        int r = Ui.du(this, 8), ring = Math.max(3, Ui.du(this, 4));
-        for (int i = 0; i < segViews.size(); i++) {
-            TextView t = segViews.get(i);
-            boolean on = i == segSel;
-            android.graphics.drawable.GradientDrawable focused = Ui.round(0xFFFFFFFF, r); focused.setStroke(ring, 0xFFFFFFFF);
-            android.graphics.drawable.StateListDrawable sd = new android.graphics.drawable.StateListDrawable();
-            sd.addState(new int[]{android.R.attr.state_focused}, focused);
-            sd.addState(new int[]{}, on ? Ui.round(0xFFFFFFFF, r) : Ui.round(0, r));
-            t.setBackground(sd);
-            t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF13060A, on ? 0xFF13060A : 0xFFE6CFD1}));
-            t.setSelected(on);
-        }
+        for (int i = 0; i < segViews.size(); i++) Ui.separador(segViews.get(i), i == segSel, Ui.du(this, 8), 0xFFE6CFD1);
     }
 
     // ---------- fileiras ----------
@@ -1220,7 +1202,7 @@ public class TvCatalogActivity extends TvBase {
         t.setGravity(Gravity.CENTER);
         box.addView(t);
         if (retryable) {
-            TextView b = Ui.button(this, Tr.t("Tentar de novo"), 0xFFFFFFFF, 0xFF000000);
+            TextView b = Ui.pill(this, Tr.t("Tentar de novo"));
             b.setOnClickListener(v -> retryNow());
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = Ui.dp(this, 18);

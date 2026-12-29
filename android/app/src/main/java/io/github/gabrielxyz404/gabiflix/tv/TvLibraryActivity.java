@@ -137,7 +137,7 @@ public class TvLibraryActivity extends TvBase {
         skel = Skeleton.grid(this, span, 3, Ui.POSTER_W, Ui.POSTER_H, 10, Ui.dp(this, 4), Ui.dp(this, 8));
         body.addView(skel);
         // sem conta: um botão «Entrar» em vez de uma frase cinzenta sem saída
-        loginBtn = Ui.button(this, Tr.t("Entrar"), 0xFFFFFFFF, 0xFF000000);
+        loginBtn = Ui.pill(this, Tr.t("Entrar"));
         loginBtn.setOnClickListener(v -> startActivity(new android.content.Intent(this, TvLoginActivity.class)));
         loginBtn.setVisibility(View.GONE);
         FrameLayout.LayoutParams ll = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
@@ -352,8 +352,8 @@ public class TvLibraryActivity extends TvBase {
         t.setClickable(true);
         int r = Ui.dp(this, 22);
         StateListDrawable s = new StateListDrawable();
-        GradientDrawable fa = Ui.round(0xFFFFFFFF, r); fa.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);        // com o foco e escolhido
-        GradientDrawable ff = Ui.round(0xFF33333B, r); ff.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);        // com o foco
+        GradientDrawable fa = Ui.round(0xFFFFFFFF, r); fa.setStroke(Ui.dp(this, 3), Ui.FOCO);        // com o foco e escolhido
+        GradientDrawable ff = Ui.round(Ui.FOCO, r);        // com o foco
         s.addState(new int[]{android.R.attr.state_focused, android.R.attr.state_selected}, fa);
         s.addState(new int[]{android.R.attr.state_focused}, ff);
         s.addState(new int[]{android.R.attr.state_selected}, Ui.round(0xFFF4F4F6, r));
@@ -442,7 +442,7 @@ public class TvLibraryActivity extends TvBase {
         d.setLineSpacing(0, 1.15f);
         box.addView(d);
         // lista vazia: «Explorar» leva de volta ao Início (os serviços e as recomendações)
-        exploreBtn = Ui.button(this, Tr.t("Explorar"), 0xFFFFFFFF, 0xFF000000);
+        exploreBtn = Ui.pill(this, Tr.t("Explorar"));
         exploreBtn.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams el = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         el.topMargin = Ui.dp(this, 22);

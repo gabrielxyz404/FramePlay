@@ -180,21 +180,21 @@ final class Ui {
 
     private static android.graphics.Typeface interMedium, interSemi, interXBold;
 
-    /** Inter (o resto do texto da página): 500 normal, 600 para botões e nomes */
+    /** a letra da app da TV: Nunito (escolha do dono), 600 normal e 700 para botões e nomes; o nome dos métodos ficou da Inter para não mexer em cada chamada */
     static android.graphics.Typeface inter(Context c, boolean semi) {
         if (semi ? interSemi == null : interMedium == null) {
             android.graphics.Typeface t = null;
-            try { t = androidx.core.content.res.ResourcesCompat.getFont(c, semi ? io.github.gabrielxyz404.gabiflix.R.font.inter_semibold : io.github.gabrielxyz404.gabiflix.R.font.inter_medium); } catch (Exception ignored) {}
+            try { t = androidx.core.content.res.ResourcesCompat.getFont(c, semi ? io.github.gabrielxyz404.gabiflix.R.font.nunito_bold : io.github.gabrielxyz404.gabiflix.R.font.nunito_semibold); } catch (Exception ignored) {}
             if (t == null) t = semi ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT;
             if (semi) interSemi = t; else interMedium = t;
         }
         return semi ? interSemi : interMedium;
     }
 
-    /** Inter ExtraBold (800): o título do destaque */
+    /** Nunito ExtraBold (800): títulos e botões */
     static android.graphics.Typeface interXBold(Context c) {
         if (interXBold == null) {
-            try { interXBold = androidx.core.content.res.ResourcesCompat.getFont(c, io.github.gabrielxyz404.gabiflix.R.font.inter_extrabold); } catch (Exception ignored) {}
+            try { interXBold = androidx.core.content.res.ResourcesCompat.getFont(c, io.github.gabrielxyz404.gabiflix.R.font.nunito_extrabold); } catch (Exception ignored) {}
             if (interXBold == null) interXBold = Typeface.DEFAULT_BOLD;
         }
         return interXBold;
@@ -257,22 +257,6 @@ final class Ui {
             v.animate().scaleX(sc).scaleY(sc).setDuration(110).start();
         });
         return t;
-    }
-
-    /** botão de texto com fundo sólido (fica mais claro e com borda branca quando selecionado) */
-    static TextView button(Context c, String label, int bg, int fg) {
-        TextView b = text(c, label, 17, true, fg);
-        b.setGravity(Gravity.CENTER);
-        b.setPadding(dp(c, 22), dp(c, 12), dp(c, 22), dp(c, 12));
-        StateListDrawable s = new StateListDrawable();
-        GradientDrawable on = round(bg, dp(c, 10));
-        on.setStroke(dp(c, 3), Color.WHITE);
-        s.addState(new int[]{android.R.attr.state_focused}, on);
-        s.addState(new int[]{}, round(bg, dp(c, 10)));
-        b.setBackground(s);
-        b.setFocusable(true);
-        b.setClickable(true);
-        return b;
     }
 
     static final int POSTER_W = 106, POSTER_H = 159;
@@ -427,16 +411,37 @@ final class Ui {
         rb.into(v);
     }
 
-    /** botão principal (pílula): branco quando selecionado, cinza transparente quando não */
+    /** o vermelho de um separador ou botão com o foco: branco é só a página que está aberta */
+    static final int FOCO = 0xFFE5303C;
+
+    /** fundo de um botão: todo vermelho com o foco, {@code off} sem ele (a letra é branca nos dois) */
+    static Drawable botao(int off, float raio) {
+        StateListDrawable s = new StateListDrawable();
+        s.addState(new int[]{android.R.attr.state_focused}, round(FOCO, raio));
+        s.addState(new int[]{}, round(off, raio));
+        return s;
+    }
+
+    /**
+     * separador de «Tudo | Filmes | Séries»: o que está aberto a branco; o que tem o foco todo vermelho com letra branca (se for o que está aberto, branco com aro vermelho)
+     */
+    static void separador(TextView t, boolean aberto, float raio, int letra) {
+        GradientDrawable f = round(aberto ? 0xFFFFFFFF : FOCO, raio);
+        if (aberto) f.setStroke(Math.max(3, du(t.getContext(), 5)), FOCO);
+        StateListDrawable s = new StateListDrawable();
+        s.addState(new int[]{android.R.attr.state_focused}, f);
+        s.addState(new int[]{}, round(aberto ? 0xFFFFFFFF : 0, raio));
+        t.setBackground(s);
+        t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{aberto ? 0xFF13060A : 0xFFFFFFFF, aberto ? 0xFF13060A : letra}));
+        t.setSelected(aberto);
+    }
+
+    /** botão principal (pílula): vermelho quando selecionado, cinza transparente quando não */
     static TextView pill(Context c, String label) {
         TextView t = text(c, label, 17, true, Color.WHITE);
         t.setGravity(Gravity.CENTER_VERTICAL);
         t.setPadding(dp(c, 24), dp(c, 11), dp(c, 24), dp(c, 11));
-        StateListDrawable s = new StateListDrawable();
-        s.addState(new int[]{android.R.attr.state_focused}, round(0xFFFFFFFF, dp(c, 26)));
-        s.addState(new int[]{}, round(0x40FFFFFF, dp(c, 26)));
-        t.setBackground(s);
-        t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF000000, 0xFFFFFFFF}));
+        t.setBackground(botao(0x40FFFFFF, dp(c, 26)));
         t.setFocusable(true);
         t.setClickable(true);
         return t;
@@ -503,32 +508,6 @@ final class Ui {
         }
     }
 
-    /** linha com o texto à esquerda e um interruptor à direita; o texto diz o estado («Ligado»/«Desligado») para não depender só da cor */
-    static LinearLayout switchRow(Context c, String label, boolean on) {
-        LinearLayout row = new LinearLayout(c);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(c, 24), dp(c, 11), dp(c, 20), dp(c, 11));
-        StateListDrawable s = new StateListDrawable();
-        s.addState(new int[]{android.R.attr.state_focused}, round(0xFFFFFFFF, dp(c, 26)));
-        s.addState(new int[]{}, round(0x40FFFFFF, dp(c, 26)));
-        row.setBackground(s);
-        row.setFocusable(true);
-        row.setClickable(true);
-        TextView t = text(c, label, 17, true, Color.WHITE);
-        t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF000000, 0xFFFFFFFF}));
-        t.setDuplicateParentStateEnabled(true);   // a cor segue o foco da linha (o texto em si nunca tem foco)
-        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView st = text(c, on ? Tr.t("Ligado") : Tr.t("Desligado"), 15, true, 0xFFB8B8C2);
-        st.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF3F3F4A, 0xFFB8B8C2}));
-        st.setDuplicateParentStateEnabled(true);
-        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sl.rightMargin = dp(c, 12);
-        row.addView(st, sl);
-        row.addView(new Toggle(c, on), new LinearLayout.LayoutParams(dp(c, 48), dp(c, 26)));
-        return row;
-    }
-
     /** o estado novo do interruptor de uma linha de {@link #switchRow} */
     static void setSwitchRow(LinearLayout row, boolean on) {
         ((Toggle) row.getChildAt(2)).set(on);
@@ -544,7 +523,7 @@ final class Ui {
     /** tamanho em dp equivalente a {@code designPx} (para as listas que recebem dp) */
     static int duDp(Context c, float designPx) { return Math.round(designPx * scale(c) / c.getResources().getDisplayMetrics().density); }
 
-    /** texto em px do desenho de 1080p (com o piso de 24 px) em Inter 500 ({@code semi}: 600) */
+    /** texto em px do desenho de 1080p (com o piso de 24 px) em Nunito 600 ({@code semi}: 700) */
     static TextView textPx(Context c, String s, float designPx, boolean semi, int color) {
         TextView t = new TextView(c);
         t.setText(s);
@@ -577,9 +556,8 @@ final class Ui {
         private final ServiceIcon icon;
         private final TextView label;
         private String iconId;
-        private static final int DARK = 0xFF0B0B0F, LIGHT = 0xFFFFFFFF;
 
-        IconBtn(Context c, String iconId, String text, boolean primary) {
+        IconBtn(Context c, String iconId, String text) {
             super(c);
             this.iconId = iconId;
             setOrientation(HORIZONTAL);
@@ -587,43 +565,29 @@ final class Ui {
             int pad = du(c, 32);
             setPadding(pad, 0, pad + du(c, 4), 0);
             icon = new ServiceIcon(c);
-            icon.set(iconId, primary ? DARK : LIGHT);
+            icon.set(iconId, 0xFFFFFFFF);
             addView(icon, new LayoutParams(du(c, 30), du(c, 30)));
-            label = textPx(c, text, 34, true, primary ? DARK : LIGHT);
-            label.setTypeface(interXBold(c));   // a letra escura sobre o botão claro lê-se fraca na TV com peso menor
+            label = textPx(c, text, 34, true, 0xFFFFFFFF);
+            label.setTypeface(interXBold(c));
             LayoutParams ll = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             ll.leftMargin = du(c, 14);
             addView(label, ll);
-            final int r = du(c, 38), ring = Math.max(2, du(c, 4)), gap = Math.max(2, du(c, 5));
-            GradientDrawable off = round(primary ? 0xFFF4F1EA : 0x73000000, r);
-            if (!primary) off.setStroke(Math.max(2, du(c, 2)), 0xB3FFFFFF);
-            GradientDrawable outer = new GradientDrawable(); outer.setColor(Color.TRANSPARENT); outer.setCornerRadius(r); outer.setStroke(ring, 0xFFFFFFFF);
-            android.graphics.drawable.LayerDrawable on = new android.graphics.drawable.LayerDrawable(new Drawable[]{outer, round(0xFFF4F1EA, r - gap)});
-            on.setLayerInset(1, gap + ring / 2, gap + ring / 2, gap + ring / 2, gap + ring / 2);
-            StateListDrawable s = new StateListDrawable();
-            s.addState(new int[]{android.R.attr.state_focused}, on);
-            s.addState(new int[]{}, off);
-            setBackground(s);
+            setBackground(botao(0xDD26262D, du(c, 38)));
             setFocusable(true);
             setClickable(true);
-            this.primary = primary;
             setMinimumHeight(du(c, 76));
         }
-        private final boolean primary;
 
         @Override protected void onMeasure(int w, int h) {
             super.onMeasure(w, MeasureSpec.makeMeasureSpec(du(getContext(), 76), MeasureSpec.EXACTLY));
         }
 
         void setLabel(String t) { if (!t.contentEquals(label.getText())) label.setText(t); }
-        void setIcon(String id) { if (!id.equals(iconId)) { iconId = id; icon.set(id, isFocused() || primary ? DARK : LIGHT); } }
+        void setIcon(String id) { if (!id.equals(iconId)) { iconId = id; icon.set(id, 0xFFFFFFFF); } }
         CharSequence text() { return label.getText(); }
 
         @Override protected void onFocusChanged(boolean gain, int dir, android.graphics.Rect prev) {
             super.onFocusChanged(gain, dir, prev);
-            int fg = gain || primary ? DARK : LIGHT;
-            icon.set(iconId, fg);
-            label.setTextColor(fg);
             float sc = gain ? 1.06f : 1f;
             animate().scaleX(sc).scaleY(sc).setDuration(110).start();
         }

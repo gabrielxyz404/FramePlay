@@ -65,7 +65,7 @@ public class TvSearchActivity extends TvBase {
         input.setPadding(Ui.dp(this, 18), Ui.dp(this, 12), Ui.dp(this, 18), Ui.dp(this, 12));
         android.graphics.drawable.StateListDrawable bg = new android.graphics.drawable.StateListDrawable();
         android.graphics.drawable.GradientDrawable on = Ui.round(0xFF232327, Ui.dp(this, 10));
-        on.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);
+        on.setStroke(Ui.dp(this, 3), Ui.FOCO);
         bg.addState(new int[]{android.R.attr.state_focused}, on);
         bg.addState(new int[]{}, Ui.round(0xFF232327, Ui.dp(this, 10)));
         input.setBackground(bg);
@@ -312,20 +312,9 @@ public class TvSearchActivity extends TvBase {
         else if (phase == 3) status.setText(Tr.f("%d resultados · sem ligação para procurar mais", n));
     }
 
-    /** o botão do filtro ativo a branco com texto escuro; o foco leva um anel (visível ao longe) */
+    /** o botão do filtro ativo a branco com texto escuro; o foco é vermelho */
     private void paintSeg() {
-        int r = Ui.du(this, 8), ring = Math.max(3, Ui.du(this, 4));
-        for (int i = 0; i < segViews.size(); i++) {
-            TextView t = segViews.get(i);
-            boolean on = i == segSel;
-            android.graphics.drawable.GradientDrawable focused = Ui.round(0xFFFFFFFF, r); focused.setStroke(ring, 0xFFFFFFFF);
-            android.graphics.drawable.StateListDrawable sd = new android.graphics.drawable.StateListDrawable();
-            sd.addState(new int[]{android.R.attr.state_focused}, focused);
-            sd.addState(new int[]{}, on ? Ui.round(0xFFFFFFFF, r) : Ui.round(0, r));
-            t.setBackground(sd);
-            t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF13060A, on ? 0xFF13060A : 0xFFE6E6EA}));
-            t.setSelected(on);
-        }
+        for (int i = 0; i < segViews.size(); i++) Ui.separador(segViews.get(i), i == segSel, Ui.du(this, 8), 0xFFE6E6EA);
     }
 
     @Override

@@ -179,7 +179,7 @@ public class TvProfilesActivity extends TvBase {
         e.setPadding(du(28), du(18), du(28), du(18));
         android.graphics.drawable.StateListDrawable bg = new android.graphics.drawable.StateListDrawable();
         GradientDrawable on = Ui.round(0xFF26262B, du(20));
-        on.setStroke(Math.max(3, du(4)), 0xFFFFFFFF);
+        on.setStroke(Math.max(3, du(4)), Ui.FOCO);
         bg.addState(new int[]{android.R.attr.state_focused}, on);
         bg.addState(new int[]{}, Ui.round(0xFF26262B, du(20)));
         e.setBackground(bg);
@@ -356,7 +356,7 @@ public class TvProfilesActivity extends TvBase {
         t.setPadding(du(36), du(20), du(36), du(20));
         android.graphics.drawable.StateListDrawable s = new android.graphics.drawable.StateListDrawable();
         GradientDrawable on = Ui.round(0xFF3A3A44, du(26));
-        on.setStroke(Math.max(3, du(4)), 0xFFFFFFFF);
+        on.setStroke(Math.max(3, du(4)), Ui.FOCO);
         s.addState(new int[]{android.R.attr.state_focused}, on);
         s.addState(new int[]{}, Ui.round(0xFF1C1C22, du(26)));
         t.setBackground(s);
@@ -403,7 +403,7 @@ public class TvProfilesActivity extends TvBase {
         row.setContentDescription(name);
         android.graphics.drawable.StateListDrawable s = new android.graphics.drawable.StateListDrawable();
         GradientDrawable on = Ui.round(0xFF2A2A33, du(26));
-        on.setStroke(Math.max(3, du(4)), 0xFFFFFFFF);
+        on.setStroke(Math.max(3, du(4)), Ui.FOCO);
         s.addState(new int[]{android.R.attr.state_focused}, on);
         s.addState(new int[]{}, Ui.round(0xFF1C1C22, du(26)));
         row.setBackground(s);
@@ -467,7 +467,7 @@ public class TvProfilesActivity extends TvBase {
         acts.addView(cancel, gap);
         if (!isNew) {
             TextView del = bigButton(Tr.t("Apagar perfil"));
-            del.setTextColor(TvPecas.cor(TvPecas.ERRO, 0xFF9B1C1C));
+            del.setTextColor(TvPecas.cor(TvPecas.ERRO, 0xFFFFFFFF));
             del.setOnClickListener(v -> confirmDelete(p));
             LinearLayout.LayoutParams g2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             g2.leftMargin = du(24);

@@ -98,11 +98,11 @@ public class TvSurpresaActivity extends TvBase {
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         buttons.setClipChildren(false);
         buttons.setClipToPadding(false);
-        see = button("play", Tr.t("Ver"), true);
-        trailer = button("film", Tr.t("Trailer"), false);
-        later = button("plus", Tr.t("Mais Tarde"), false);
-        again = button("shuffle", Tr.t("Outra"), false);
-        retry = button("refresh", Tr.t("Tentar de novo"), true);
+        see = button("play", Tr.t("Ver"));
+        trailer = button("film", Tr.t("Trailer"));
+        later = button("plus", Tr.t("Mais Tarde"));
+        again = button("shuffle", Tr.t("Outra"));
+        retry = button("refresh", Tr.t("Tentar de novo"));
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-2, -2);
         bl.topMargin = Ui.du(this, 40);
         info.addView(buttons, bl);
@@ -134,8 +134,8 @@ public class TvSurpresaActivity extends TvBase {
         return t;
     }
 
-    private Ui.IconBtn button(String icon, String text, boolean primary) {
-        Ui.IconBtn b = new Ui.IconBtn(this, icon, text, primary);
+    private Ui.IconBtn button(String icon, String text) {
+        Ui.IconBtn b = new Ui.IconBtn(this, icon, text);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.rightMargin = Ui.du(this, 16);
         buttons.addView(b, lp);
