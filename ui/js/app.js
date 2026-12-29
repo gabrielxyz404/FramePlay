@@ -59,6 +59,17 @@
         // com o ecrã já a mostrar, aquece o "em que serviços está" (8 listas pequenas, pedidas uma vez por hora): a primeira ficha abre sem esperar por elas
         var slow = navigator.connection && /(^|-)2g|3g/.test(navigator.connection.effectiveType || '');
         if (!saveData && !slow) setTimeout(function () { var f = function () { if (document.hidden) return; try { FP.data.where('tt0'); } catch (er) {} }; if (w.requestIdleCallback) w.requestIdleCallback(f, { timeout: 8000 }); else f(); }, 5000);   // em tempo livre, depois de a Início assentar (8 pedidos e ~32 000 chaves); fica de fora com a app em segundo plano; a ficha pede-o na mesma se for antes
+        // e os nomes para a Pesquisa, com a app parada há 2 s (o dedo, a roda e as teclas adiam): a 1.ª pesquisa já os encontra prontos. Os ficheiros ficam guardados e só voltam a vir quando mudam (uma vez por dia)
+        if (!saveData && !slow) (function () {
+            var ult = 0, evs = ['pointerdown', 'touchmove', 'wheel', 'keydown', 'scroll'], ouve = function () { ult = performance.now(); };
+            evs.forEach(function (n) { w.addEventListener(n, ouve, { passive: true, capture: true }); });
+            setTimeout(function ve() {
+                if (document.hidden || performance.now() - ult < 2000) { setTimeout(ve, 2500); return; }
+                evs.forEach(function (n) { w.removeEventListener(n, ouve, { capture: true }); });
+                var f = function () { if (FP.searchWarm) FP.searchWarm(); };
+                if (w.requestIdleCallback) w.requestIdleCallback(f, { timeout: 4000 }); else f();
+            }, 8000);
+        })();
     })();
     // Mac, M5: clique direito numa capa abre o menu Ver / Mais tarde / Visto
     if (/GabiFlixApp\/mac/.test(navigator.userAgent) || document.documentElement.getAttribute('data-fp-app') === 'mac') (function () {

@@ -419,3 +419,7 @@ html[data-fp-wk] .fp-svcpage .fp-row-track .fp-poster.is-filled:not(:hover):not(
 html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible) img { border-radius: 0; }
 /* a linha fina à volta desenha-se por cima: como borda da própria capa punha a imagem noutra medida e custava o dobro */
 html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .1); pointer-events: none; }
+/* com a imagem já lá, o recorte sai do cartão e o canto passa para a própria imagem: o mesmo desenho, e a rolar as piores paragens são mais curtas. A Cinemateca tem moldura de cartão e fica como estava */
+html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible) { clip-path: none; background: none; }
+html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible) img { border-radius: var(--rp, .8rem); }
+html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible)::after { border-radius: var(--rp, .8rem); }

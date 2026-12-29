@@ -8,8 +8,8 @@ IMG = C + ',' + C + ' *{overflow:visible!important;clip-path:none!important}' + 
 TOTAL = C + '{border-radius:0!important;border:0!important;overflow:visible!important;clip-path:inset(0 round 8px)!important}' + C + ' img{border-radius:0!important}'
 VAR = {'agora': '', 'sem borda': C + '{border:0!important}', 'sem borda nem fundo': C + '{border:0!important;background:none!important}', 'tudo do ensaio': TOTAL, 'sem recorte': C + '{clip-path:none!important}', 'sem recorte nem borda': C + '{clip-path:none!important;border:0!important}',
  'recorte so na imagem': C + '{clip-path:none!important;border:0!important}' + C + ' img{clip-path:inset(0 round 8px)}', 'borda por cima': C + '{border:0!important;position:relative}' + C + '::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.1)}'}
-SEM = C + '{clip-path:none!important}'
-if os.environ.get('SO_CANTOS'): VAR = {'agora': '', 'sem cantos': SEM, 'canto na imagem': SEM + C + ' img{border-radius:8px!important}', 'canto no cartao': SEM + C + '{border-radius:8px!important;overflow:hidden!important}', 'canto nos dois': SEM + C + '{border-radius:8px!important;overflow:visible!important}' + C + ' img{border-radius:8px!important}'}
+F_ = C + ':not(:hover):not(:focus-visible)'
+if os.environ.get('SO_CANTOS'): VAR = {'agora': '', 'como antes (recorte no cartao)': F_ + '{clip-path:inset(0 round .8rem)!important;background:#1b1b20!important}' + F_ + ' img,' + F_ + '::after{border-radius:0!important}', 'sem linha': F_ + '::after{display:none!important}', 'sem cantos': F_ + ' img,' + F_ + '::after{border-radius:0!important}'}
 for ronda in range(3):
     subprocess.run(['pkill', '-x', 'FramePlay']); time.sleep(2)
     p = subprocess.Popen([APP + '/Contents/MacOS/FramePlay', '--gf-test-web', '--gf-test-no-open', '--gf-test-url', URL + '/ui/index.html#/', '--gf-test-inject', '/tmp/mock.js'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(12); W('resize 1440 860')
