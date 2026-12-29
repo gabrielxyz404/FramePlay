@@ -23,7 +23,7 @@ with sync_playwright() as p:
             pg.evaluate("FP.router.back()"); return "router"
         for modo in ("seta", "sistema"):
             volta = seta if modo == "seta" else (lambda: pg.evaluate("(()=>{const r=window.gfBack();if(r==='none')history.back();return r})()"))
-            for s, t in (("disney", "Marvel"), ("disney", "Pixar"), ("disney", "Disney"), ("disney", "Star Wars"), ("disney", "National Geographic"), ("netflix", "Filmes")):
+            for s, t in (("disney", "Marvel"), ("disney", "Pixar"), ("disney", "Disney"), ("disney", "Star Wars"), ("disney", "National Geographic"), ("hbo", "DC"), ("netflix", "Filmes")):
                 a = abre(s, t); r = volta(); pg.wait_for_timeout(500); d = pg.evaluate(TAB)
                 check(f"{prof}, {modo}: {t} volta ao Início do serviço", a[1] == t and d[0] == "#/servico/" + s and d[1] == "Início" and not d[2] and d[3] == 0, [a, r, d])
                 volta(); pg.wait_for_timeout(700); h = pg.evaluate("location.hash"); check(f"{prof}, {modo}: do Início do serviço ({t}) volta à página inicial", h in ("#/", ""), h)

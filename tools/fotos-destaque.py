@@ -112,6 +112,10 @@ def alvos(f, d):
     """os títulos deste ficheiro que podem aparecer num destaque"""
     if f.endswith('destaques.json'): return list(d.values())
     if f.endswith('-filas.json'): return [d.get('destaque')] + ((d.get('filas') or [{}])[0].get('metas') or [])[:8]
+    if f.endswith('hbo-dc.json'):   # a página da DC roda por títulos escolhidos (tools/build-marcas.mjs)
+        try: quais = json.load(open(f.replace('.json', '-grupos.json')))['destaques']
+        except Exception: quais = []
+        return [m for m in d.get('metas') or [] if m.get('id') in quais]
     return (d.get('metas') or [])[:6 if '/cine-' in f else 3]
 
 def main():
@@ -119,7 +123,7 @@ def main():
     try: cache = {k: c for k, c in json.load(open(CACHE)).items() if c.get('v') == V and c.get('dia', '') > lim}
     except Exception: cache = {}
     ficheiros = {}; alvo = {}
-    outros = [f'{DIR}/{x}.json' for x in ['cine-cinemas', 'cine-classicos', 'cine-movie', 'cine-series', 'netflix-top10-br-movie', 'netflix-top10-br-series'] + [f'disney-{b}{t}' for b in ('disney', 'pixar', 'marvel', 'starwars', 'natgeo') for t in ('', '-movie', '-series')]
+    outros = [f'{DIR}/{x}.json' for x in ['cine-cinemas', 'cine-classicos', 'cine-movie', 'cine-series', 'netflix-top10-br-movie', 'netflix-top10-br-series', 'hbo-dc'] + [f'disney-{b}{t}' for b in ('disney', 'pixar', 'marvel', 'starwars', 'natgeo') for t in ('', '-movie', '-series')]
               + [f'{v}-{t}' for v in ('netflix', 'disney', 'prime', 'hbo', 'appletv', 'paramount', 'globoplay', 'clarovideo') for t in ('movie', 'series')]]
     for f in [f'{DIR}/destaques.json'] + sorted(glob.glob(f'{DIR}/*-filas.json')) + outros:
         try: d = json.load(open(f))

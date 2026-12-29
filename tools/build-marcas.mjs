@@ -2,7 +2,7 @@
 // (os Homem-Aranha da Sony, Venom, Blade, Hulk…; os documentários e séries do National Geographic que o Disney+ não tem).
 // De onde vêm os títulos: as listas da Wikipédia e a Wikidata (filmes e séries com personagens da Marvel; canal ou estúdio National Geographic). O nome, a sinopse e a capa em português vêm do
 // JustWatch, pelo código IMDb; o que lá não existe fica de fora. Cache em data/cache/marcas.json (numa pasta à parte: os outros programas leem todos os data/*.json): por dia só se pedem os novos e uma parte dos antigos.
-// A DC (dentro da HBO Max) faz-se só daqui, em data/hbo-dc*.json; os universos e as personagens da página estão em GRUPOS_DC e saem em data/hbo-dc-grupos.json (só códigos).
+// A DC (dentro da HBO Max) faz-se só daqui, em data/hbo-dc*.json; as filas da página estão em GRUPOS_DC e saem em data/hbo-dc-grupos.json (só códigos).
 // Corre depois de build-catalogs.mjs e antes de build-search-index.mjs. Se algo falhar, ficam os ficheiros de build-catalogs.mjs.   Uso: node tools/build-marcas.mjs [--ensaio]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -37,41 +37,32 @@ export const MARCAS = {
     }
 };
 
-// ---------- a DC por universos e por personagens ----------
-// universos: «Nome original|ano», pela ordem em que se veem; personagens: pelo nome original (os títulos novos entram sozinhos)
-// capas: a foto de cada universo ou personagem, «Nome original|ano|posição horizontal em %»; filas: a ordem na página; destaques: os que rodam no topo; porta: as fotos da entrada no Início da HBO Max
+// ---------- as filas da página da DC, pela ordem em que se veem ----------
+// com lista: «Nome original|ano», por essa ordem; com expressão: pelo nome original (os títulos novos entram sozinhos). destaques: os que rodam no topo
 export const GRUPOS_DC = {
-    filas: ['dcu', 'batman', 'dceu', 'superman', 'elseworlds', 'arrowverse', 'esquadrao', 'liga', 'titas', 'classicos', 'vertigo'],
-    destaques: ['Superman|2025', 'The Batman|2022', 'Supergirl|2026', 'The Penguin|2024', 'Joker|2019', 'Lanterns|2026', 'The Dark Knight|2008'],
-    porta: ['The Dark Knight|2008|20', 'Superman|2025|50', 'Joker|2019|50', 'Supergirl|2026|50'],
-    capas: {
-        dcu: 'Superman|2025|50', dceu: 'Justice League|2017|50', trevas: 'The Dark Knight|2008|50', elseworlds: 'Joker|2019|50', arrowverse: 'Arrow|2012|50', classicos: 'Superman|1978|50', vertigo: 'Watchmen|2009|50',
-        batman: 'The Dark Knight|2008|17', superman: 'Man of Steel|2013|64', 'mulher-maravilha': 'Wonder Woman|2017|67', joker: 'Joker|2019|42', flash: 'The Flash|2023|50', supergirl: 'Supergirl|2026|68', aquaman: 'Aquaman|2018|50', lanterna: 'Green Lantern: Emerald Knights|2011|50', liga: 'Justice League|2017|48', titas: 'Teen Titans Go!|2013|42', esquadrao: 'The Suicide Squad|2021|50', shazam: 'Shazam! Fury of the Gods|2023|36'
-    },
-    universos: [
+    destaques: ['Superman|2025', 'The Dark Knight|2008', 'Supergirl|2026', 'The Penguin|2024', 'Joker|2019', 'Aquaman|2018', 'Lanterns|2026'],
+    filas: [
         ['dcu', 'Novo Universo DC', ['Creature Commandos|2024', 'Superman|2025', 'Peacemaker|2022', 'Supergirl|2026', 'Lanterns|2026', 'Clayface|2026']],
+        ['batman', 'Batman', /batman|dark knight|gotham|batwheels|bat-fam|batwoman|batgirl/i],
         ['dceu', 'Universo Estendido', ['Man of Steel|2013', 'Batman v Superman: Dawn of Justice|2016', 'Suicide Squad|2016', 'Wonder Woman|2017', 'Justice League|2017', "Zack Snyder's Justice League|2021", 'Aquaman|2018', 'Shazam!|2019', 'Birds of Prey|2020', 'Wonder Woman 1984|2020', 'The Suicide Squad|2021', 'Black Adam|2022', 'Shazam! Fury of the Gods|2023', 'The Flash|2023', 'Blue Beetle|2023', 'Aquaman and the Lost Kingdom|2023']],
-        ['trevas', 'Trilogia O Cavaleiro das Trevas', ['Batman Begins|2005', 'The Dark Knight|2008', 'The Dark Knight Rises|2012']],
+        ['superman', 'Superman', /superman|man of steel|smallville|krypton\b/i],
         ['elseworlds', 'Outros mundos', ['Joker|2019', 'The Batman|2022', 'Joker: Folie à Deux|2024', 'The Penguin|2024']],
         ['arrowverse', 'Arrowverse', ['Arrow|2012', 'The Flash|2014', 'Constantine|2014', 'Supergirl|2015', "Legends of Tomorrow|2016", "DC's Legends of Tomorrow|2016", 'Black Lightning|2018', 'Batwoman|2019', 'Superman & Lois|2021']],
+        ['esquadrao', 'Esquadrão Suicida', /suicide squad|peacemaker|creature commandos/i],
+        ['liga', 'Liga da Justiça', /justice league|super friends/i],
+        ['titas', 'Titãs', /teen titans|^titans$|young justice/i],
         ['classicos', 'Clássicos', ['Batman|1966', 'Superman|1978', 'Superman II|1980', 'Swamp Thing|1982', 'Superman III|1983', 'Supergirl|1984', 'Superman IV: The Quest for Peace|1987', 'Batman|1989', 'Batman Returns|1992', 'Batman Forever|1995', 'Batman & Robin|1997', 'Catwoman|2004', 'Superman Returns|2006']],
         ['vertigo', 'Vertigo e outras histórias', ['Constantine|2005', 'V for Vendetta|2006', 'V for Vendetta|2005', 'Watchmen|2009', 'Watchmen|2019', 'The Sandman|2022', 'Lucifer|2016', 'Preacher|2016', 'Sweet Tooth|2021', 'iZombie|2015', 'Road to Perdition|2002', 'A History of Violence|2005', 'The Losers|2010', 'Dead Boy Detectives|2024', 'Y: The Last Man|2021']]
-    ],
-    personagens: [
-        ['batman', 'Batman', /batman|dark knight|gotham|batwheels|bat-fam|batwoman|batgirl/i], ['superman', 'Superman', /superman|man of steel|smallville|krypton\b/i], ['mulher-maravilha', 'Mulher-Maravilha', /wonder woman/i],
-        ['joker', 'Joker e Harley Quinn', /joker|harley quinn|killing joke/i], ['flash', 'Flash', /\bflash(point)?\b/i], ['supergirl', 'Supergirl', /supergirl/i], ['aquaman', 'Aquaman', /aquaman|atlantis/i],
-        ['lanterna', 'Lanterna Verde', /green lantern|^lanterns$/i], ['liga', 'Liga da Justiça', /justice league|super friends/i], ['titas', 'Titãs', /teen titans|^titans$|young justice/i], ['esquadrao', 'Esquadrão Suicida', /suicide squad|peacemaker|creature commandos/i], ['shazam', 'Shazam', /shazam|black adam/i]
     ]
 };
 const chave = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9à-ÿ]+/g, '');
 export function gruposDC(lista) {
     const nomes = m => [m._en, m.en, m._orig, m.name].filter(Boolean), ano = m => Number(String(m._year || m.releaseInfo || '').slice(0, 4));
     const acha = x => { const [n, y] = x.split('|'), k = chave(n); return lista.filter(m => Math.abs(ano(m) - y) <= 1 && nomes(m).some(a => chave(a) === k || (k.length > 9 && chave(a).startsWith(k)))).sort((a, b) => Math.abs(ano(a) - y) - Math.abs(ano(b) - y) || (b._vt || 0) - (a._vt || 0))[0]; };
-    const g = (id, title, l) => { const c = GRUPOS_DC.capas[id], m = c && acha(c); return { id, title, ids: [...new Set(l.filter(Boolean).map(x => x.id))], ...(m ? { capa: m.id, x: Number(c.split('|')[2]) } : {}) }; };
+    const ids = l => [...new Set(l.filter(Boolean).map(m => m.id))];
     return {
-        filas: GRUPOS_DC.filas, destaques: GRUPOS_DC.destaques.map(acha).filter(Boolean).map(m => m.id), porta: GRUPOS_DC.porta.map(x => [acha(x), Number(x.split('|')[2])]).filter(x => x[0]).map(x => [x[0].id, x[1]]),
-        universos: GRUPOS_DC.universos.map(([id, t, l]) => g(id, t, l.map(acha))).filter(x => x.ids.length),
-        personagens: GRUPOS_DC.personagens.map(([id, t, re]) => g(id, t, lista.filter(m => nomes(m).slice(0, 2).some(a => re.test(a))))).filter(x => x.ids.length)
+        destaques: ids(GRUPOS_DC.destaques.map(acha)),
+        filas: GRUPOS_DC.filas.map(([id, title, l]) => ({ id, title, ids: ids(Array.isArray(l) ? l.map(acha) : lista.filter(m => nomes(m).slice(0, 2).some(a => l.test(a)))) })).filter(x => x.ids.length)
     };
 }
 
