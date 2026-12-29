@@ -1305,7 +1305,8 @@ public class TvDetailActivity extends TvBase {
         lower.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         pageA.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         pageA.setVisibility(View.VISIBLE);
-        (lastBar != null ? lastBar : playBtn).requestFocus();
+        // o botão de onde se desceu pode ter sido escondido entretanto (as «Fontes» saem ao marcar como visto): aí o foco vai para «Ver»
+        if (lastBar == null || !lastBar.requestFocus()) playBtn.requestFocus();
         pageA.animate().cancel();
         pageA.animate().translationY(0).alpha(1f).setDuration(240).setInterpolator(DECEL).start();
         lower.animate().cancel();
