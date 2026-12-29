@@ -555,7 +555,7 @@ public class TvDetailActivity extends TvBase {
             return m;
         }, (m, err) -> {
             if (isFinishing()) return;
-            if (m == null) { say(Tr.t("Não foi possível carregar os detalhes.")); return; }
+            if (m == null) { oops("meta", err); say(Tr.t("Não foi possível carregar os detalhes.")); return; }
             try {
                 if (!m.has("type")) try { m.put("type", type); } catch (Exception ignored) {}
                 meta = m;

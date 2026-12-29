@@ -116,7 +116,7 @@ public class TvCatalogActivity extends TvBase {
         tabs.setGravity(Gravity.CENTER_VERTICAL);
         tabs.setClipChildren(false);
         final boolean disney = service.id.equals("disney");
-        if (disney) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setClipChildren(false); }
+        if (disney) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setBaselineAligned(false); brands.setClipChildren(false); }
         for (int i = 0; i < service.tabs.length; i++) {
             final int idx = i;
             final boolean brand = disney && i >= HEADER_TABS;
