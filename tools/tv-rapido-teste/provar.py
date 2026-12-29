@@ -19,6 +19,7 @@ P = [
     ('marca-grade', 'disney:7', f'{D}*2@900 {D}*2@900 {D}*10@50h', 'grade', 'g+'), ('seta-e-ok', 'netflix:0', f'{D}*3@900 {R}*6@40h {OK}*1@60', 'ficha-certa', ''), ('ok-duplo', 'netflix:0', f'{D}*3@900 {OK}*2@90', 'uma-ficha', ''),
 ]
 adb('root'); time.sleep(3); adb('wait-for-device'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
+if 'uid=0' not in adb('shell', 'id'): sys.exit('FALHA: o emulador recusou o adb root; a prova não pode começar')
 dono = adb('shell', 'stat', '-c', '%u', f'/data/data/{PKG}').strip(); col = {}; mau = 0; linhas = []
 for nome, onde, teclas, quer, ordem in P:
     open('/tmp/gf-teclas', 'w').write(f'{nome} {teclas}\n'); F = f'/data/data/{PKG}/files'

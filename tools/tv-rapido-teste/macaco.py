@@ -13,6 +13,7 @@ INICIOS = [('inicio', ''), ('netflix', '--es gfTestScreen catalog:netflix:0'), (
            ('serie', "--es gfTestMeta '{\"id\":\"tt0903747\",\"type\":\"series\",\"name\":\"Breaking Bad\"}'"), ('filme', "--es gfTestMeta '{\"id\":\"tt0133093\",\"type\":\"movie\",\"name\":\"The Matrix\"}'"),
            ('maistarde', '--es gfTestScreen library'), ('pesquisa', '--es gfTestQuery matrix'), ('definicoes', '--es gfTestScreen perfis-conta'), ('perfis', '--es gfTestScreen perfis'), ('fontes', '--ez gfTestPicker true')]
 adb('root'); time.sleep(3); adb('wait-for-device'); [adb('shell', 'pm', 'disable-user', '--user', '0', x) for x in ('com.android.tv', 'com.google.android.tv', 'com.google.android.tvrecommendations')]; adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
+if 'uid=0' not in adb('shell', 'id'): sys.exit('FALHA: o emulador recusou o adb root; a prova não pode começar')
 dono = adb('shell', 'stat', '-c', '%u', f'/data/data/{PKG}').strip(); F = f'/data/data/{PKG}/files'; maus = collections.OrderedDict(); oks = collections.defaultdict(set); mortes = []; rajadas = 0; donos = set()
 import os
 print('emulador:', adb('shell', 'id').strip()[:90], '| dono', dono, '|', adb('shell', 'pm', 'path', PKG).strip()[:120], flush=True)
