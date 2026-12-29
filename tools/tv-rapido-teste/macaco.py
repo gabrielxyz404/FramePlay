@@ -21,7 +21,12 @@ soe = os.environ.get('SO', '').split()
 for k, (nome, extra) in enumerate([x for x in INICIOS if not soe or x[0] in soe] * int(os.environ.get('VEZES', '1'))):
     open('/tmp/gm', 'w').write(f'{sem * 100 + k} {seg}\n'); open('/tmp/gs.sh', 'w').write(f'am start -n {PKG}/.tv.TvHomeActivity {CONTA} {extra}\n')
     adb('shell', 'am', 'force-stop', PKG); adb('shell', f'mkdir -p {F}'); adb('push', '/tmp/gm', f'{F}/gf-macaco'); adb('push', '/tmp/gs.sh', '/data/local/tmp/gs.sh'); adb('shell', f'chown {dono}:{dono} {F} {F}/gf-macaco; chmod 666 {F}/gf-macaco; restorecon -R {F}')
-    adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); adb('logcat', '-c'); adb('shell', 'sh', '/data/local/tmp/gs.sh'); t0 = time.time(); log = ''
+    adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); adb('logcat', '-c')
+    for _ in range(8):   # o «logcat -c» às vezes não limpa: sem isto lia-se o «acabou» do ecrã anterior e este passava sem ser testado
+        if 'GFMACACO' not in adb('logcat', '-d', '-s', 'GFMACACO:I'): break
+        time.sleep(1); adb('logcat', '-b', 'all', '-c'); adb('logcat', '-c')
+    else: maus.setdefault(('prova', nome), [1, nome, 'o registo não se limpou: ecrã por testar']); print(f'{nome}: registo por limpar', flush=True); continue
+    adb('shell', 'sh', '/data/local/tmp/gs.sh'); t0 = time.time(); log = ''
     while time.time() - t0 < seg + 60:
         time.sleep(4); log0 = log; log = adb('logcat', '-d', '-s', 'GFMACACO:I', 'AndroidRuntime:E', 'ActivityManager:E')
         if log.count('nenhuma janela') > log0.count('nenhuma janela'): donos.add(' '.join(x.strip() for x in adb('shell', 'dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp|mInputMethodTarget"').splitlines())[:300])
