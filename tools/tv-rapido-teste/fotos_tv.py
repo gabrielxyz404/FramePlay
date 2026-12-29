@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Fotos do Início, dos separadores e das grelhas da Marvel e da Pixar na TV, com o foco em cada sítio. Uso: fotos_tv.py APK (no emulador, com adb root). Grava em shots/."""
+import os, subprocess, sys, time
+PKG = 'io.github.gabrielxyz404.gabiflix'; apk = sys.argv[1]; os.makedirs('shots', exist_ok=True); L = []
+def adb(*a, t=180):
+    try: return subprocess.run(['adb', *a], capture_output=True, timeout=t).stdout
+    except Exception: return b''
+def tecla(k, n=1, e=.7):
+    for _ in range(n): adb('shell', 'input', 'keyevent', 'DPAD_' + k); time.sleep(e)
+def foto(n, e=4): time.sleep(e); b = adb('exec-out', 'screencap', '-p'); open(f'shots/{n}.png', 'wb').write(b); L.append(f"{'OK' if len(b) > 30000 else 'FALHA'} foto {n} {len(b)}")
+adb('root'); time.sleep(3); adb('wait-for-device')
+adb('shell', 'setprop persist.sys.locale pt-PT; stop; start'); time.sleep(15)
+for _ in range(60):
+    if adb('shell', 'getprop', 'sys.boot_completed').strip() == b'1' and b'package:' in adb('shell', 'pm', 'path', 'android'): break
+    time.sleep(2)
+time.sleep(10); adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('install', '-r', '-g', apk, t=300)
+T = lambda i, tipo, n, off, vid: f'"{i}":{{"type":"{tipo}","name":"{n}","removed":false,"temp":false,"state":{{"lastWatched":"2026-12-28T1{off}:00:00.000Z","timeOffset":900000,"duration":2800000,"timesWatched":0,"flaggedWatched":0,"video_id":{vid}}}}}'
+LIB = '{' + ','.join([T('tt3322314', 'series', 'Luke Cage', 5, '"tt3322314:1:6"'), T('tt2455546', 'series', 'Avengers Assemble', 4, '"tt2455546:1:2"'), T('tt0133093', 'movie', 'Matrix', 3, 'null'), T('tt0111161', 'movie', 'Os Condenados de Shawshank', 2, 'null'), T('tt0068646', 'movie', 'O Padrinho', 1, 'null')]) + '}'
+def abre(*x): adb('shell', 'am', 'force-stop', PKG); adb('shell', f"am start -n {PKG}/.tv.TvHomeActivity --es gfTestApi http://10.0.2.2:9/ --ez gfTestLogin true --es gfTestLib '{LIB}' " + ' '.join(x))
+def aba(s): abre('--es', 'gfTestScreen', 'catalog:' + s)
+abre(); foto('0-inicio', 22)
+tecla('RIGHT'); foto('1-inicio-mais-tarde', 1); tecla('DOWN'); foto('2-inicio-continuar', 1)
+tecla('UP', 2); foto('3-inicio-topo', 1)
+aba('netflix:0'); time.sleep(20); tecla('UP'); foto('4-netflix-aberta', 1); tecla('RIGHT', 2); foto('5-netflix-outra', 1)
+aba('disney:3'); foto('6-marvel', 22); tecla('DOWN', 2, 1.2); foto('7-marvel-separador', 1); tecla('RIGHT'); foto('8-marvel-filmes', 1); tecla('LEFT'); tecla('DOWN', 1, 1.2); foto('9-marvel-grelha', 2)
+tecla('DOWN', 3); foto('10-marvel-grelha-3', 3); tecla('DOWN', 6); foto('11-marvel-grelha-9', 3); tecla('UP', 9); foto('12-marvel-volta', 2)
+aba('disney:4'); time.sleep(20); tecla('DOWN', 2, 1.2); foto('13-pixar-separador', 1); tecla('DOWN', 4); foto('14-pixar-grelha', 3)
+open('rapido-fotos.txt', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

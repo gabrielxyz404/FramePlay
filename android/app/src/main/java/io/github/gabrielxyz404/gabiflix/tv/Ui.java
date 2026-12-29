@@ -427,6 +427,23 @@ final class Ui {
         rb.into(v);
     }
 
+    /** o vermelho de um separador ou botão com o foco: branco é só a página que está aberta */
+    static final int FOCO = 0xFFE5303C;
+
+    /**
+     * separador de «Tudo | Filmes | Séries»: o que está aberto a branco; o que tem o foco todo vermelho com letra branca (se for o que está aberto, branco com aro vermelho)
+     */
+    static void separador(TextView t, boolean aberto, float raio, int letra) {
+        GradientDrawable f = round(aberto ? 0xFFFFFFFF : FOCO, raio);
+        if (aberto) f.setStroke(Math.max(3, du(t.getContext(), 5)), FOCO);
+        StateListDrawable s = new StateListDrawable();
+        s.addState(new int[]{android.R.attr.state_focused}, f);
+        s.addState(new int[]{}, round(aberto ? 0xFFFFFFFF : 0, raio));
+        t.setBackground(s);
+        t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{aberto ? 0xFF13060A : 0xFFFFFFFF, aberto ? 0xFF13060A : letra}));
+        t.setSelected(aberto);
+    }
+
     /** botão principal (pílula): branco quando selecionado, cinza transparente quando não */
     static TextView pill(Context c, String label) {
         TextView t = text(c, label, 17, true, Color.WHITE);

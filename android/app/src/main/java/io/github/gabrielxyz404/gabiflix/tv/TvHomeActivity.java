@@ -333,7 +333,7 @@ public class TvHomeActivity extends TvBase {
         PosterAdapter.armExtra(contList, clm, Ui.dp(this, 320));
         contList.setLayoutManager(clm);
         contList.setItemViewCacheSize(4);
-        contAdapter = new PosterAdapter(Ui.duDp(this, 344), Ui.duDp(this, 194)); // largo (16:9): a imagem de fundo do título; o texto fica numa base lisa por baixo
+        contAdapter = new PosterAdapter(Ui.duDp(this, 280), Ui.duDp(this, 158)); // largo (16:9): a imagem de fundo do título; o texto fica numa base lisa por baixo
         contAdapter.progress = true;
         contAdapter.textBase = true;
         contAdapter.opener = this::openContinue;

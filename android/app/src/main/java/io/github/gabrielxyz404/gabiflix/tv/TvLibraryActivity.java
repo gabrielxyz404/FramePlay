@@ -352,8 +352,8 @@ public class TvLibraryActivity extends TvBase {
         t.setClickable(true);
         int r = Ui.dp(this, 22);
         StateListDrawable s = new StateListDrawable();
-        GradientDrawable fa = Ui.round(0xFFFFFFFF, r); fa.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);        // com o foco e escolhido
-        GradientDrawable ff = Ui.round(0xFF33333B, r); ff.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);        // com o foco
+        GradientDrawable fa = Ui.round(0xFFFFFFFF, r); fa.setStroke(Ui.dp(this, 3), Ui.FOCO);        // com o foco e escolhido
+        GradientDrawable ff = Ui.round(Ui.FOCO, r);        // com o foco
         s.addState(new int[]{android.R.attr.state_focused, android.R.attr.state_selected}, fa);
         s.addState(new int[]{android.R.attr.state_focused}, ff);
         s.addState(new int[]{android.R.attr.state_selected}, Ui.round(0xFFF4F4F6, r));

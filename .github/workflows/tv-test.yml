@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       ecras:
-        description: Com «apressado», só estes ecrãs, ao acaso, em três emuladores (ex. «inicio netflix»); «dc» = fotos da DC, filas e ao acaso; «destaque» = imagem do Início lenta ou a falhar; «inicio» = isso e ao acaso no Início; vazio = tudo
+        description: Com «apressado», só estes ecrãs, ao acaso, em três emuladores (ex. «inicio netflix»); «dc» = fotos da DC, filas e ao acaso; «fotos» = fotos do Início, separadores e grelhas; «destaque» = imagem do Início lenta ou a falhar; «inicio» = isso e ao acaso no Início; vazio = tudo
         default: ''
 
 permissions:
@@ -77,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prova: ${{ inputs.ecras == 'dc' && fromJSON('["fotos","filas","acaso-1"]') || inputs.ecras == 'destaque' && fromJSON('["destaque"]') || inputs.ecras == 'inicio' && fromJSON('["destaque","acaso-1","acaso-2"]') || inputs.ecras && fromJSON('["acaso-1","acaso-2","acaso-3"]') || fromJSON('["filas","acaso-1","acaso-2","acaso-3"]') }}
+        prova: ${{ inputs.ecras == 'dc' && fromJSON('["fotos","filas","acaso-1"]') || inputs.ecras == 'fotos' && fromJSON('["ecras"]') || inputs.ecras == 'destaque' && fromJSON('["destaque"]') || inputs.ecras == 'inicio' && fromJSON('["destaque","acaso-1","acaso-2"]') || inputs.ecras && fromJSON('["acaso-1","acaso-2","acaso-3"]') || fromJSON('["filas","acaso-1","acaso-2","acaso-3"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -108,13 +108,13 @@ jobs:
           profile: tv_1080p
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: P=${{ matrix.prova }}; A=android/app/build/outputs/apk/release/app-release.apk; if [ "$P" = fotos ]; then python3 tools/tv-rapido-teste/fotos_dc.py $A; elif [ "$P" = destaque ]; then python3 tools/tv-rapido-teste/destaque.py $A; elif [ "$P" = filas ]; then python3 tools/tv-rapido-teste/provar.py $A filas; else python3 tools/tv-rapido-teste/macaco.py $A $P ${P#acaso-} 60; fi
+          script: P=${{ matrix.prova }}; A=android/app/build/outputs/apk/release/app-release.apk; if [ "$P" = fotos ]; then python3 tools/tv-rapido-teste/fotos_dc.py $A; elif [ "$P" = ecras ]; then python3 tools/tv-rapido-teste/fotos_tv.py $A; elif [ "$P" = destaque ]; then python3 tools/tv-rapido-teste/destaque.py $A; elif [ "$P" = filas ]; then python3 tools/tv-rapido-teste/provar.py $A filas; else python3 tools/tv-rapido-teste/macaco.py $A $P ${P#acaso-} 60; fi
       - name: Publicar as fotos
-        if: always() && (matrix.prova == 'fotos' || matrix.prova == 'destaque')
+        if: always() && (matrix.prova == 'fotos' || matrix.prova == 'destaque' || matrix.prova == 'ecras')
         run: |
           cd shots && git init -q -b x && git add -A
           git -c user.name=ci -c user.email=ci@x commit -qm fotos
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:tv-teste-${{ matrix.prova == 'fotos' && 'dc' || 'destaque' }}
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:tv-teste-${{ matrix.prova == 'fotos' && 'dc' || matrix.prova }}
       - name: Resultado
         if: always()
         run: |
