@@ -113,15 +113,14 @@ public class TvLoginActivity extends TvBase {
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         texts.setDuplicateParentStateEnabled(true);
-        texts.addView(TvPecas.dentro(this, title, 40, true, 0xFFFFFFFF, TvPecas.ESCURO));
-        TextView s = TvPecas.dentro(this, sub, 26, false, TvPecas.SEC, 0xFF44444C);
+        texts.addView(TvPecas.dentro(this, title, 40, true, 0xFFFFFFFF, 0xFFFFFFFF));
+        TextView s = TvPecas.dentro(this, sub, 26, false, TvPecas.SEC, TvPecas.SEC_FOCO);
         s.setPadding(0, Ui.du(this, 10), 0, 0);
         texts.addView(s);
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         tl.leftMargin = Ui.du(this, 30);
         row.addView(texts, tl);
-        row.addView(TvPecas.dentro(this, "›", 48, false, TvPecas.SEC, 0xFF44444C));
-        row.setOnFocusChangeListener((v, has) -> icon.set(iconId, has ? TvPecas.ESCURO : 0xFFFFFFFF));
+        row.addView(TvPecas.dentro(this, "›", 48, false, TvPecas.SEC, TvPecas.SEC_FOCO));
         row.setOnClickListener(v -> click.run());
         return TvPecas.em(p, row, 96, y, 760, 136);
     }
@@ -179,7 +178,7 @@ public class TvLoginActivity extends TvBase {
         e.setPadding(Ui.du(this, 26), 0, Ui.du(this, 26), 0);
         StateListDrawable bg = new StateListDrawable();
         GradientDrawable on = Ui.round(0xFF26262F, Ui.du(this, 16));
-        on.setStroke(Math.max(3, Ui.du(this, 5)), 0xFFFFFFFF);
+        on.setStroke(Math.max(3, Ui.du(this, 5)), Ui.FOCO);
         bg.addState(new int[]{android.R.attr.state_focused}, on);
         bg.addState(new int[]{}, Ui.round(0xFF1F1F27, Ui.du(this, 16)));
         e.setBackground(bg);
@@ -291,7 +290,7 @@ public class TvLoginActivity extends TvBase {
         int left = CodigoConvite.TAMANHO - code.length();
         String rule = Tr.t("Os hífenes entram sozinhos e não há 0, O, 1 nem I.");
         hint.setText(left == 0 ? Tr.t("Carrega em «Entrar».") : (left == 1 ? Tr.t("Falta 1.") : Tr.f("Faltam %d.", left)) + " " + rule);
-        codeGo.setTextColor(TvPecas.cor(left == 0 ? 0xFFFFFFFF : 0xFF77777F, TvPecas.ESCURO));
+        codeGo.setTextColor(TvPecas.cor(left == 0 ? 0xFFFFFFFF : 0xFF77777F, 0xFFFFFFFF));
     }
 
     private void type(String now) {

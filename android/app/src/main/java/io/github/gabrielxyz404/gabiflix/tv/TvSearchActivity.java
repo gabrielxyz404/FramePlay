@@ -65,7 +65,7 @@ public class TvSearchActivity extends TvBase {
         input.setPadding(Ui.dp(this, 18), Ui.dp(this, 12), Ui.dp(this, 18), Ui.dp(this, 12));
         android.graphics.drawable.StateListDrawable bg = new android.graphics.drawable.StateListDrawable();
         android.graphics.drawable.GradientDrawable on = Ui.round(0xFF232327, Ui.dp(this, 10));
-        on.setStroke(Ui.dp(this, 3), 0xFFFFFFFF);
+        on.setStroke(Ui.dp(this, 3), Ui.FOCO);
         bg.addState(new int[]{android.R.attr.state_focused}, on);
         bg.addState(new int[]{}, Ui.round(0xFF232327, Ui.dp(this, 10)));
         input.setBackground(bg);

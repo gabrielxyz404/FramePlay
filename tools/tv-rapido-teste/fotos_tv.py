@@ -25,4 +25,7 @@ aba('netflix:0'); time.sleep(20); tecla('UP'); foto('4-netflix-aberta', 1); tecl
 aba('disney:3'); foto('6-marvel', 22); tecla('DOWN', 2, 1.2); foto('7-marvel-separador', 1); tecla('RIGHT'); foto('8-marvel-filmes', 1); tecla('LEFT'); tecla('DOWN', 1, 1.2); foto('9-marvel-grelha', 2)
 tecla('DOWN', 3); foto('10-marvel-grelha-3', 3); tecla('DOWN', 6); foto('11-marvel-grelha-9', 3); tecla('UP', 9); foto('12-marvel-volta', 2)
 aba('disney:4'); time.sleep(20); tecla('DOWN', 2, 1.2); foto('13-pixar-separador', 1); tecla('DOWN', 4); foto('14-pixar-grelha', 3)
+abre('--es', 'gfTestScreen', 'account'); foto('15-definicoes', 15); tecla('DOWN'); foto('16-definicoes-linha', 1)
+abre('--es', 'gfTestMeta', '\'{"id":"tt0903747","type":"series","name":"Breaking Bad"}\''); foto('17-ficha', 22); tecla('RIGHT'); foto('18-ficha-botao', 1); tecla('DOWN'); foto('19-ficha-temporadas', 3); tecla('DOWN'); foto('20-ficha-episodios', 2)
+abre('--es', 'gfTestScreen', 'search:batman'); foto('21-pesquisa', 12)
 open('rapido-fotos.txt', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

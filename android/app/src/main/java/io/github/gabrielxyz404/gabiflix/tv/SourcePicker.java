@@ -127,14 +127,9 @@ final class SourcePicker {
         paintBest();
         bestBtn.setTextSize(TypedValue.COMPLEX_UNIT_PX, 28 * S);
         TvHomeActivity.outfit(bestBtn, 700);
-        // vermelho com letras brancas; com o foco fica branco com aro vermelho e cresce um pouco
-        bestBtn.setIconColors(0xFFFFFFFF, 0xFF0B0B0F);
-        bestBtn.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF0B0B0F, 0xFFFFFFFF}));
-        GradientDrawable bon = Ui.round(0xFFFFFFFF, u(30)); bon.setStroke(Math.max(2, u(4)), 0xFFE2323A);
-        StateListDrawable bs = new StateListDrawable();
-        bs.addState(new int[]{android.R.attr.state_focused}, bon);
-        bs.addState(new int[]{}, Ui.round(0xFFD92D35, u(30)));
-        bestBtn.setBackground(bs);
+        bestBtn.setIconColors(0xFFFFFFFF, 0xFFFFFFFF);
+        bestBtn.setTextColor(0xFFFFFFFF);
+        bestBtn.setBackground(Ui.botao(0xDD26262D, u(30)));   // vermelho com o foco, como todos os botões
         bestBtn.setOnFocusChangeListener((v, has) -> { if (has) warmSoon(bestItem); v.setScaleX(has ? 1.05f : 1f); v.setScaleY(has ? 1.05f : 1f); });
         bestBtn.setOnClickListener(v -> { if (bestItem != null) choose(bestItem, true); });
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, u(104));
@@ -189,7 +184,7 @@ final class SourcePicker {
         TextView emptyTv = px(a, Tr.t("Nenhuma fonte disponível. Verifica o Real-Debrid/TorBox nos addons."), 32, 0xFFB8B8C2, 500);
         emptyTv.setGravity(Gravity.CENTER);
         emptyBox.addView(emptyTv, new LinearLayout.LayoutParams(u(1200), ViewGroup.LayoutParams.WRAP_CONTENT));
-        emptyBtn = Ui.button(a, Tr.t("Tentar de novo"), 0xFFFFFFFF, 0xFF000000);
+        emptyBtn = Ui.pill(a, Tr.t("Tentar de novo"));
         emptyBtn.setTextSize(TypedValue.COMPLEX_UNIT_PX, 28 * S);
         emptyBtn.setPadding(u(40), u(18), u(40), u(18));
         emptyBtn.setOnClickListener(v -> { if (onRetry != null) onRetry.run(); });
@@ -332,11 +327,7 @@ final class SourcePicker {
         t.setGravity(Gravity.CENTER);
         t.setFocusable(true);
         t.setClickable(true);
-        StateListDrawable s = new StateListDrawable();
-        s.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFF4F4F6, u(40)));
-        s.addState(new int[]{}, Ui.round(0x24FFFFFF, u(40)));
-        t.setBackground(s);
-        t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF0B0B0F, 0xFFF4F4F6}));
+        t.setBackground(Ui.botao(0x24FFFFFF, u(40)));
         return t;
     }
 
@@ -489,8 +480,8 @@ final class SourcePicker {
                 t.setText(txt);
                 t.setSelected(on);
                 t.setTextColor(on ? 0xFF000000 : 0xFFF4F4F6);
-                GradientDrawable foc = Ui.round(on ? 0xFFFFFFFF : 0xFF34343E, u(34));
-                foc.setStroke(Math.max(2, u(4)), on ? 0xFFE2323A : 0xFFFFFFFF);
+                GradientDrawable foc = Ui.round(on ? 0xFFFFFFFF : Ui.FOCO, u(34));   // branco só o áudio escolhido
+                foc.setStroke(Math.max(2, u(4)), Ui.FOCO);
                 StateListDrawable sd = new StateListDrawable();
                 sd.addState(new int[]{android.R.attr.state_focused}, foc);
                 sd.addState(new int[]{}, Ui.round(on ? 0xFFF4F4F6 : 0xFF1C1C22, u(34)));

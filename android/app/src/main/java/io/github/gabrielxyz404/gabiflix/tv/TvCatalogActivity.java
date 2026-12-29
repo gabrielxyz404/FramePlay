@@ -616,8 +616,8 @@ public class TvCatalogActivity extends TvBase {
         spotBtns = new LinearLayout(this);
         spotBtns.setOrientation(LinearLayout.HORIZONTAL);
         spotBtns.setClipChildren(false);
-        spotPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"), true);
-        spotMore = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"), false);   // põe (ou tira) o título da lista, como na ficha
+        spotPlay = new Ui.IconBtn(this, "play", Tr.t("Ver"));
+        spotMore = new Ui.IconBtn(this, "plus", Tr.t("Mais Tarde"));   // põe (ou tira) o título da lista, como na ficha
         spotBtns.addView(spotPlay);
         spotBtns.addView(Ui.space(this, 8, 1));
         spotBtns.addView(spotMore);
@@ -1202,7 +1202,7 @@ public class TvCatalogActivity extends TvBase {
         t.setGravity(Gravity.CENTER);
         box.addView(t);
         if (retryable) {
-            TextView b = Ui.button(this, Tr.t("Tentar de novo"), 0xFFFFFFFF, 0xFF000000);
+            TextView b = Ui.pill(this, Tr.t("Tentar de novo"));
             b.setOnClickListener(v -> retryNow());
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = Ui.dp(this, 18);

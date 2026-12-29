@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       ecras:
-        description: Com «apressado», só estes ecrãs, ao acaso, em três emuladores (ex. «inicio netflix»); «dc» = fotos da DC, filas e ao acaso; «fotos» = fotos do Início, separadores e grelhas; «destaque» = imagem do Início lenta ou a falhar; «inicio» = isso e ao acaso no Início; vazio = tudo
+        description: Com «apressado», só estes ecrãs, ao acaso, em três emuladores (ex. «inicio netflix»); «dc» = fotos da DC, filas e ao acaso; «fotos» = fotos do Início, separadores e grelhas; «aspeto» = isso, as filas e ao acaso; «destaque» = imagem do Início lenta ou a falhar; «inicio» = isso e ao acaso no Início; vazio = tudo
         default: ''
 
 permissions:
@@ -77,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        prova: ${{ inputs.ecras == 'dc' && fromJSON('["fotos","filas","acaso-1"]') || inputs.ecras == 'fotos' && fromJSON('["ecras"]') || inputs.ecras == 'destaque' && fromJSON('["destaque"]') || inputs.ecras == 'inicio' && fromJSON('["destaque","acaso-1","acaso-2"]') || inputs.ecras && fromJSON('["acaso-1","acaso-2","acaso-3"]') || fromJSON('["filas","acaso-1","acaso-2","acaso-3"]') }}
+        prova: ${{ inputs.ecras == 'dc' && fromJSON('["fotos","filas","acaso-1"]') || inputs.ecras == 'fotos' && fromJSON('["ecras"]') || inputs.ecras == 'aspeto' && fromJSON('["ecras","filas","acaso-1","acaso-2"]') || inputs.ecras == 'destaque' && fromJSON('["destaque"]') || inputs.ecras == 'inicio' && fromJSON('["destaque","acaso-1","acaso-2"]') || inputs.ecras && fromJSON('["acaso-1","acaso-2","acaso-3"]') || fromJSON('["filas","acaso-1","acaso-2","acaso-3"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -91,7 +91,7 @@ jobs:
         env:
           FRAMEPLAY_ABIS: x86,x86_64
           FRAMEPLAY_BENCH: "1"
-        run: gradle -p android ${{ matrix.prova == 'fotos' && 'testReleaseUnitTest' || '' }} assembleRelease --no-daemon -q
+        run: gradle -p android ${{ (matrix.prova == 'fotos' || matrix.prova == 'filas') && 'testReleaseUnitTest' || '' }} assembleRelease --no-daemon -q
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

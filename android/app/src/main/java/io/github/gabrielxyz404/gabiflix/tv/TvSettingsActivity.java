@@ -116,9 +116,9 @@ public class TvSettingsActivity extends TvBase {
         r.setBackground(TvPecas.foco(this, 0xFF141419, 18));
         r.setFocusable(true);
         r.setClickable(true);
-        TextView n = TvPecas.dentro(this, name, 30, true, 0xFFFFFFFF, TvPecas.ESCURO);
+        TextView n = TvPecas.dentro(this, name, 30, true, 0xFFFFFFFF, 0xFFFFFFFF);
         r.addView(n, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView v = TvPecas.dentro(this, on != null ? (on ? Tr.t("Ligado") : Tr.t("Desligado")) : value, 28, false, TvPecas.SEC, 0xFF44444C);
+        TextView v = TvPecas.dentro(this, on != null ? (on ? Tr.t("Ligado") : Tr.t("Desligado")) : value, 28, false, TvPecas.SEC, TvPecas.SEC_FOCO);
         v.setMaxWidth(du(420));
         v.setTag("valor");
         r.addView(v);
@@ -129,7 +129,7 @@ public class TvSettingsActivity extends TvBase {
             t.setTag("interruptor");
             r.addView(t, lp);
         } else if (click != null) {
-            TextView arrow = TvPecas.dentro(this, "›", 36, false, TvPecas.SEC, 0xFF44444C);
+            TextView arrow = TvPecas.dentro(this, "›", 36, false, TvPecas.SEC, TvPecas.SEC_FOCO);
             arrow.setPadding(du(18), 0, 0, 0);
             r.addView(arrow);
         }
@@ -137,19 +137,10 @@ public class TvSettingsActivity extends TvBase {
         return r;
     }
 
-    /** o ícone pequeno à esquerda (só na lista principal); muda de cor com o foco, como o texto */
+    /** o ícone pequeno à esquerda (só na lista principal) */
     private LinearLayout icon(LinearLayout row, final String simbolo) {
-        ServiceIcon i = new ServiceIcon(this) {
-            @Override
-            protected void drawableStateChanged() {
-                super.drawableStateChanged();
-                boolean on = false;
-                for (int st : getDrawableState()) on |= st == android.R.attr.state_focused;
-                set(simbolo, on ? TvPecas.ESCURO : 0xFFFFFFFF);
-            }
-        };
+        ServiceIcon i = new ServiceIcon(this);
         i.set(simbolo, 0xFFFFFFFF);
-        i.setDuplicateParentStateEnabled(true);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(du(36), du(36));
         lp.rightMargin = du(26);
         row.addView(i, 0, lp);
@@ -384,7 +375,7 @@ public class TvSettingsActivity extends TvBase {
                     services(f, index + dir, col);
                 });
                 // na ponta a seta fica apagada (continua a receber o foco, para o caminho do comando não mudar)
-                if (i + dir < 0 || i + dir >= h.order.size()) arrow.setTextColor(TvPecas.cor(0x45FFFFFF, 0x450B0B0F));
+                if (i + dir < 0 || i + dir >= h.order.size()) arrow.setTextColor(TvPecas.cor(0x45FFFFFF, 0x66FFFFFF));
                 TvPecas.em(f, arrow, k == 1 ? 1612 : 1720, 120 + i * 92, 100, 84);
                 grid[i][k] = arrow;
             }

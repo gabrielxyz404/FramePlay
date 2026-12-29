@@ -99,7 +99,7 @@ final class TvGenres {
             boolean f = false;
             for (int a : s) if (a == android.R.attr.state_focused) f = true;
             if (f == focused) return false;
-            focused = f; p.setColor(f ? 0xFF000000 : idle); invalidateSelf(); return true;
+            focused = f; p.setColor(f ? 0xFFFFFFFF : idle); invalidateSelf(); return true;
         }
         @Override public void draw(Canvas c) {
             Rect b = getBounds(); float w = b.width(), h = b.height(); Path path = new Path();
@@ -186,7 +186,7 @@ final class TvGenres {
 
         private void paintPill() {
             StateListDrawable s = new StateListDrawable();
-            s.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFFFFFFF, Ui.dp(a, 26)));
+            s.addState(new int[]{android.R.attr.state_focused}, Ui.round(Ui.FOCO, Ui.dp(a, 26)));
             GradientDrawable idle = Ui.round(0x40FFFFFF, Ui.dp(a, 26));
             if (sel >= 0) idle.setStroke(Ui.dp(a, 2), accent);
             s.addState(new int[]{}, idle);
@@ -263,7 +263,7 @@ final class TvGenres {
             TvHomeActivity.outfit(b, g == sel ? 700 : 500);
             b.setSingleLine(true);
             b.setEllipsize(TextUtils.TruncateAt.END);
-            b.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFF000000, g == sel ? 0xFFFFFFFF : 0xE6FFFFFF}));
+            b.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{0xFFFFFFFF, g == sel ? 0xFFFFFFFF : 0xE6FFFFFF}));
             if (g == sel) {
                 Glyph ck = new Glyph(true, accent, Ui.dp(a, 2.4f));
                 ck.setBounds(0, 0, Ui.dp(a, 18), Ui.dp(a, 18));

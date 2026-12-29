@@ -1,7 +1,6 @@
 package io.github.gabrielxyz404.gabiflix.tv;
 
 import android.app.Activity;
-import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,7 +15,7 @@ final class TvTopBar {
 
     static final int RED = 0xFFF2434D;   // o vermelho da marca: o único da TV
 
-    /** botão do topo: ícone e nome sempre à vista, sem caixa; com o foco fica creme, com a letra escura */
+    /** botão do topo: ícone e nome sempre à vista, sem caixa; com o foco fica vermelho */
     static View button(Activity a, String icon, String label) {
         final int h = Ui.du(a, 68);
         LinearLayout box = new LinearLayout(a);
@@ -26,10 +25,7 @@ final class TvTopBar {
         box.setFocusable(true);
         box.setClickable(true);
         box.setContentDescription(label);
-        StateListDrawable bg = new StateListDrawable();
-        bg.addState(new int[]{android.R.attr.state_focused}, Ui.round(0xFFF4F1EA, h / 2f));
-        bg.addState(new int[]{}, Ui.round(0x00000000, h / 2f));
-        box.setBackground(bg);
+        box.setBackground(Ui.botao(0x00000000, h / 2f));
         final ServiceIcon ic = new ServiceIcon(a);
         ic.set(icon, 0xFFFFFFFF);
         box.addView(ic, new LinearLayout.LayoutParams(Ui.du(a, 30), Ui.du(a, 30)));
@@ -41,8 +37,6 @@ final class TvTopBar {
         t.setShadowLayer(8f, 0f, 2f, 0x99000000);
         box.addView(t);
         box.setOnFocusChangeListener((v, has) -> {
-            ic.set(icon, has ? 0xFF0B0B0F : 0xFFFFFFFF);
-            t.setTextColor(has ? 0xFF0B0B0F : 0xFFFFFFFF);
             if (has) t.setShadowLayer(0f, 0f, 0f, 0); else t.setShadowLayer(8f, 0f, 2f, 0x99000000);
             v.animate().scaleX(has ? 1.05f : 1f).scaleY(has ? 1.05f : 1f).setDuration(110).start();
         });
