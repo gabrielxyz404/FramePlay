@@ -1,6 +1,6 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: HBO Max: página nova da DC, com uma fila para cada universo e personagem.
-en: HBO Max: new DC page, with a row for each universe and character.
-es: HBO Max: nueva página de DC, con una fila para cada universo y personaje.
-fr: HBO Max : nouvelle page DC, avec une rangée par univers et par personnage.
-de: HBO Max: neue DC-Seite mit einer Reihe für jedes Universum und jede Figur.
+pt: Início: o filme em destaque já não fica sem imagem nem nome.
+en: Home: the featured title no longer shows up without its picture and name.
+es: Inicio: el título destacado ya no se queda sin imagen ni nombre.
+fr: Accueil : le titre à la une ne reste plus sans image ni nom.
+de: Start: Der hervorgehobene Titel erscheint nicht mehr ohne Bild und Namen.

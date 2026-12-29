@@ -77,13 +77,13 @@ final class TvTestHooks {
         if (in.getIntExtra("gfTestAvisoCada", 0) > 0) AvisoTv.cada = in.getIntExtra("gfTestAvisoCada", 0);
         if (in.getStringExtra("gfTestApi") != null) {   // só nos testes (gfTestLib: biblioteca de mentira, {"codigo": {item}})
             Conta.useTestApi(in.getStringExtra("gfTestApi"));
+            // com a API de teste já há um perfil em uso (os ecrãs de teste não passam por «Quem está a ver?»), salvo gfTestPerfis (provas dos perfis). Antes da biblioteca de mentira: escolher um perfil esquece a que havia
+            if (!in.getBooleanExtra("gfTestPerfis", false) && !Perfis.has()) Perfis.select(a.getApplicationContext(), Perfis.make("perfil-teste", "Teste", "a1", "auto", "", "pt"));
             if (in.getBooleanExtra("gfTestApiLive", false)) Conta.testLogin(a.getApplicationContext());   // conta de mentira, mas a biblioteca vem da API de teste (caminho de verdade)
             else Conta.fakeLibrary(a.getApplicationContext(), testLibrary(in.getStringExtra("gfTestLib")));
             if (in.getBooleanExtra("gfTestGuest", false)) Conta.testGuest(a.getApplicationContext());   // já aqui: se a Início se refizer, a biblioteca de mentira não devolve o e-mail ao convidado
             if (in.getBooleanExtra("gfTestLogin", false)) Conta.testLoginLocal(a.getApplicationContext());   // conta de mentira com a biblioteca de mentira (nada é gravado na conta)
             Conta.testShiftHours(in.getIntExtra("gfTestHourShift", 0));
-            // com a API de teste já há um perfil em uso (os ecrãs de teste não passam por «Quem está a ver?»), salvo gfTestPerfis (provas dos perfis)
-            if (!in.getBooleanExtra("gfTestPerfis", false) && !Perfis.has()) Perfis.select(a.getApplicationContext(), Perfis.make("perfil-teste", "Teste", "a1", "auto", "", "pt"));
         }
     }
 
