@@ -1,0 +1,16 @@
+agora (1.a): n 101 p50 34 p95 79 maus 92
+agora (2.a): n 108 p50 34 p95 73 maus 94
+sem borda (1.a): n 98 p50 34 p95 80 maus 93
+sem borda (2.a): n 108 p50 34 p95 77 maus 94
+sem borda nem fundo (1.a): n 105 p50 34 p95 69 maus 92
+sem borda nem fundo (2.a): n 115 p50 33 p95 71 maus 91
+tudo do ensaio (1.a): n 102 p50 34 p95 73 maus 93
+tudo do ensaio (2.a): n 108 p50 34 p95 79 maus 92
+sem recorte (1.a): n 120 p50 33 p95 49 maus 94
+sem recorte (2.a): n 123 p50 33 p95 50 maus 92
+sem recorte nem borda (1.a): n 118 p50 34 p95 54 maus 94
+sem recorte nem borda (2.a): n 123 p50 33 p95 50 maus 92
+recorte so na imagem (1.a): n 103 p50 34 p95 80 maus 92
+recorte so na imagem (2.a): n 114 p50 33 p95 64 maus 92
+borda por cima (1.a): n 91 p50 34 p95 102 maus 91
+borda por cima (2.a): n 100 p50 33 p95 92 maus 92

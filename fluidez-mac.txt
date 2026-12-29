@@ -1,0 +1,53 @@
+agora: 1440 1 | ritmo true ecra 31
+agora início: camadas do brilho 0 recorte 0 peças 3
+agora início rolar: nil
+agora netflix: camadas do brilho 0 recorte inset(0px round 8px)0pxnonetrue peças 833
+agora disney: camadas do brilho 0 recorte inset(0px round 14px)0pxnonetrue peças 844
+agora tt0903747: camadas do brilho 0 recorte 0 peças 309
+agora search: camadas do brilho 0 recorte none8.4pxnonetrue peças 167
+início: parada, CPU servidor %: agora 2.3
+início: parada, CPU pagina %: agora 0.1
+início: parada, CPU app %: agora 0.0
+netflix: parada, CPU pagina %: agora 0.1
+netflix: parada, CPU app %: agora 0.0
+netflix: parada, CPU servidor %: agora 0.0
+netflix: a rolar, n: agora 83.0
+netflix: a rolar, p50: agora 34.5
+netflix: a rolar, p95: agora 142.5
+netflix: a rolar, max: agora 192.0
+netflix: a rolar, maus: agora 89.0
+netflix: trocar de separador, aba ms: agora 102.5
+netflix: trocar de separador, pior ms: agora 119.5
+disney: parada, CPU pagina %: agora 0.2
+disney: parada, CPU app %: agora 0.0
+disney: parada, CPU servidor %: agora 0.0
+disney: a rolar, n: agora 97.5
+disney: a rolar, p50: agora 34.0
+disney: a rolar, p95: agora 87.0
+disney: a rolar, max: agora 139.5
+disney: a rolar, maus: agora 86.0
+disney: trocar de separador, aba ms: agora 103.0
+disney: trocar de separador, pior ms: agora 305.5
+tt0903747: parada, CPU pagina %: agora 0.2
+tt0903747: parada, CPU app %: agora 0.0
+tt0903747: parada, CPU servidor %: agora 0.0
+tt0903747: a rolar, n: agora 123.0
+tt0903747: a rolar, p50: agora 33.0
+tt0903747: a rolar, p95: agora 35.5
+tt0903747: a rolar, max: agora 88.0
+tt0903747: a rolar, maus: agora 98.5
+search: parada, CPU pagina %: agora 8.6
+search: parada, CPU servidor %: agora 2.1
+search: parada, CPU app %: agora 1.4
+search: a rolar, n: agora 124.5
+search: a rolar, p50: agora 33.0
+search: a rolar, p95: agora 35.5
+search: a rolar, max: agora 36.5
+search: a rolar, maus: agora 99.0
+abrir um serviço, abre ms: agora 70.5
+abrir um serviço, pior ms: agora 96.5
+início: a rolar, n: agora 123.0
+início: a rolar, p50: agora 33.0
+início: a rolar, p95: agora 39.0
+início: a rolar, max: agora 116.0
+início: a rolar, maus: agora 96.0
