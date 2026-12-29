@@ -101,8 +101,8 @@ jobs:
         env:
           SO: ${{ inputs.ecras }}
         with:
-          # a imagem «android-tv» recusa o adb root e a prova precisa dele para pôr o pedido na pasta da app; esta tem o mesmo ecrã (perfil de TV) e aceita
-          api-level: 34
+          # a imagem «android-tv» recusa o adb root e a prova precisa dele para pôr o pedido na pasta da app; esta tem o mesmo ecrã (perfil de TV) e aceita. Não subir o Android: desde o 13 uma app não pode simular teclas, nem nas suas janelas
+          api-level: 30
           target: default
           arch: x86_64
           profile: tv_1080p

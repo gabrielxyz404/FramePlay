@@ -43,6 +43,8 @@ for k, (nome, extra) in enumerate([x for x in INICIOS if not soe or x[0] in soe]
         elif q[0] == 'acabou': n0 = int(q[1]); rajadas += n0
         elif q[0] in ('erro', 'saiu'): print(nome, q[0], q[1][-120:], flush=True)
     print(f'{nome}: {n0} rajadas, {len(maus)} coisas más até agora', flush=True)
+for a, b in oks.items(): print('  carregou em', a, sorted(b)[:12], flush=True)
+if max([len(b) for b in oks.values()] or [0]) < 3: maus.setdefault(('prova', 'parada'), [1, '-', 'carregou sempre na mesma peça: as setas não chegaram à app'])
 L = [f'{rot} semente {sem}: {rajadas} rajadas, {len(mortes)} fechos, {len(maus)} problemas de foco; peças carregadas: ' + ', '.join(f'{a.replace("Activity", "")} {len(b)}' for a, b in oks.items())] + ['FALHA ' + m for m in mortes] + [f'FALHA {a}: {m} (x{v[0]}, desde {v[1]}) {v[2]}' for (a, m), v in maus.items()]
 L += ['foco do sistema: ' + d for d in donos]
 open(f'macaco-{rot}.txt', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
