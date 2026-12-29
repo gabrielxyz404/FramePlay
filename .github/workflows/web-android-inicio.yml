@@ -3,6 +3,7 @@ name: Web - fluidez da Início no Chromium do Android (emulador, sem publicar)
 # Início (rota #/) da app no Chromium do Android (emulador, toques reais): 882ea7a3a (antiga) contra 021df7044 (nova). Dados simulados (mocks.py), nada de chaves. NÃO publica nada.
 # Só corre em push para web-android-inicio-<nome>; resultados no branch web-android-inicio-out-<nome>.
 on:
+  workflow_dispatch:   # à mão: só esta versão, no telemóvel e no tablet, com as animações ligadas
   push:
     branches: ['web-android-inicio-**']
 
@@ -11,6 +12,12 @@ permissions:
 
 jobs:
   medir:
+    strategy:
+      fail-fast: false
+      matrix:
+        perfil: ${{ github.event_name == 'push' && fromJSON('["pixel_6"]') || fromJSON('["pixel_6","pixel_tablet"]') }}
+    env:
+      BASES: ${{ github.event_name != 'push' && 'nova=8098' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -36,8 +43,8 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_6
-          disable-animations: true
+          profile: ${{ matrix.perfil }}
+          disable-animations: ${{ github.event_name == 'push' }}
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash tools/ui-propria-test/android_inicio.sh
       - name: Guardar
@@ -45,4 +52,4 @@ jobs:
         run: |
           mkdir -p /tmp/out; cd /tmp/out && git init -q -b x && git add -A
           git -c user.name=ci -c user.email=ci@x commit -qm resultados --allow-empty
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:web-android-inicio-out-${GITHUB_REF_NAME#web-android-inicio-}
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:web-android-inicio-out-${{ github.event_name == 'push' && '${GITHUB_REF_NAME#web-android-inicio-}' || format('agora-{0}', matrix.perfil) }}

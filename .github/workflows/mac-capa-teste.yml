@@ -3,6 +3,7 @@ name: Mac capa - prova da ficha (sem publicar)
 # Compila o FramePlay.app e abre a ficha do filme/série no Mac a sério (com dados reais do Cinemeta: logótipo, imagem, elenco, Semelhantes), em 1280x800, 1440x900 e 1024x700,
 # a tirar fotos da janela e a medir o layout (logótipo e texto sem sobreposição nem corte). NÃO publica nada; dispara só ao enviar um branch chamado mac-capa-run-<n>.
 on:
+  workflow_dispatch:   # à mão: mede a fluidez da app (tools/mac-fluidez-teste)
   push:
     branches: ['mac-capa-run-**']
 
@@ -14,6 +15,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  windows:
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env: { PYTHONUTF8: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Interface no Edge (o motor da app do Windows)
+        shell: bash
+        run: |
+          pip install -q playwright pillow psutil
+          python -m http.server 8099 >/dev/null 2>&1 &
+          sleep 3; cd tools/ui-propria-test; mkdir -p ../../out
+          CANAL=msedge PERFIS=windows RONDAS=3 OUT=../../out python aparelhos.py
+      - name: Guardar
+        shell: bash
+        run: |
+          cd out; git init -q -b x; git add -A; git -c user.name=ci -c user.email=ci@x commit -qm medicoes
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:windows-fluidez-out-agora
   app:
     runs-on: macos-15-intel
     timeout-minutes: 45
@@ -33,7 +55,16 @@ jobs:
           grep -n -E "error:|fatal|No such|cannot find|VLCKit |framework:" build.log | sort -u -k2 | head -60 | while IFS= read -r line; do
             echo "::error::$(echo "$line" | cut -c1-900)"
           done
+      - name: Fluidez da app
+        if: github.event_name != 'push'
+        run: |
+          xattr -cr mac/build/FramePlay.app; mkdir -p /tmp/capa/telas; python3 tools/mac-capa-teste/gerar_mock.py /tmp/mock.js tt0068646
+          (nohup python3 -m http.server 8766 --bind 127.0.0.1 > /dev/null 2>&1 &); sleep 2
+          RONDAS=2 python3 tools/mac-fluidez-teste/medir.py agora=$PWD/mac/build/FramePlay.app=http://127.0.0.1:8766
+          cp fluidez-mac.txt /tmp/capa/telas/
+          python3 tools/mac-fluidez-teste/isola.py mac/build/FramePlay.app http://127.0.0.1:8766 | tee /tmp/capa/telas/isola.txt || true
       - name: Ficha no Mac (capturas e medidas)
+        if: github.event_name == 'push'
         run: |
           set -u
           xattr -cr mac/build/FramePlay.app
@@ -74,7 +105,7 @@ jobs:
           mkdir -p /tmp/capa/telas && cp build.log /tmp/capa/telas/ 2>/dev/null || true
           cp /tmp/capa/app.log /tmp/capa/sem-logotipo.txt /tmp/capa/ecra.txt /tmp/capa/displayplacer.txt /tmp/capa/achar.log /tmp/capa/telas/ 2>/dev/null || true
           cd /tmp/capa/telas
-          BR="mac-capa-out-${GITHUB_REF_NAME#mac-capa-run-}"
+          BR="mac-capa-out-${{ github.event_name == 'push' && '${GITHUB_REF_NAME#mac-capa-run-}' || 'agora' }}"
           git init -q && git checkout -q -b "$BR"
           git config user.name "FramePlay CI"; git config user.email "ci@frameplay.local"
           git add -A && git commit -qm "capturas da ficha do Mac" || true
