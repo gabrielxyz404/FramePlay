@@ -6,12 +6,20 @@ on:
       out_branch:
         description: branch onde as fotos são publicadas (padrão tv-teste)
         default: tv-teste
+      apressado:
+        description: Só o comando impaciente (tools/tv-rapido-teste), sem fotos; os resultados ficam no registo da corrida
+        type: boolean
+        default: false
+      ecras:
+        description: Com «apressado», só estes ecrãs, ao acaso, em três emuladores (ex. «inicio netflix»); vazio = tudo
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
   tv:
+    if: ${{ !inputs.apressado }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -58,3 +66,50 @@ jobs:
           git init -q -b x && git add -A
           git -c user.name=ci -c user.email=ci@x commit -qm fotos
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:${{ github.event.inputs.out_branch || 'tv-teste' }}
+
+  # o comando impaciente: setas seguradas e toques seguidos sem esperar, em todos os ecrãs, em quatro emuladores ao mesmo tempo
+  apressado:
+    if: ${{ inputs.apressado }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        prova: ${{ inputs.ecras && fromJSON('["acaso-1","acaso-2","acaso-3"]') || fromJSON('["filas","acaso-1","acaso-2","acaso-3"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: APK de teste (x86_64)
+        env:
+          FRAMEPLAY_ABIS: x86,x86_64
+          FRAMEPLAY_BENCH: "1"
+        run: gradle -p android assembleRelease --no-daemon -q
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulador de TV
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SO: ${{ inputs.ecras }}
+        with:
+          # a imagem «android-tv» recusa o adb root e a prova precisa dele para pôr o pedido na pasta da app; esta tem o mesmo ecrã (perfil de TV) e aceita. Não subir o Android: desde o 13 uma app não pode simular teclas, nem nas suas janelas
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: P=${{ matrix.prova }}; A=android/app/build/outputs/apk/release/app-release.apk; if [ "$P" = filas ]; then python3 tools/tv-rapido-teste/provar.py $A filas; else python3 tools/tv-rapido-teste/macaco.py $A $P ${P#acaso-} 60; fi
+      - name: Resultado
+        if: always()
+        run: |
+          cat rapido-*.txt macaco-*.txt 2>/dev/null | tee tudo.txt; test -s tudo.txt; ! grep -q '^FALHA' tudo.txt

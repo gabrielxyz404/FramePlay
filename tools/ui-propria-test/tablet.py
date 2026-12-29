@@ -82,6 +82,13 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{OUT}/maistarde-segurar-{w}x{h}.png")
         check(f"{w}x{h}: sem botões que só existam ao passar o rato (toque: .fp-mt-quick nunca aparece)", pg.evaluate("[].every.call(document.querySelectorAll('.fp-mt-quick'),function(e){return getComputedStyle(e).display==='none'})"))
         check(f"{w}x{h}: 0 erros na consola", not errs, errs[:2]); ctx.close()
+    # ---------- barra de estado do Android (horas, bateria): nada da app fica por baixo dela, em nenhuma página ----------
+    ESTADO = r"""()=>{const o=[];document.querySelectorAll('button,a,input,.fp-lg,.fp-logo-title,.fp-ini-logo').forEach(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<2||r.height<2||r.bottom<=0||r.top>=30||s.visibility=='hidden'||s.clipPath!='none'||e.closest('[hidden]'))return;o.push((e.getAttribute('class')||e.tagName).slice(0,24)+' '+Math.round(r.top))});return o.slice(0,6)}"""
+    for (w, h) in ((1280, 800), (800, 1280)):   # o Galaxy Tab A9+ deitado e ao alto
+        ctx, st = ctx_for(b, w, h); ctx.add_init_script("document.addEventListener('DOMContentLoaded',function(){document.documentElement.style.setProperty('--gf-inset-top','30px')})")
+        for nome, hs in ROUTES + [("addons", "#/addons"), ("trailers", "#/trailers"), ("hbo", "#/servico/hbo")]:
+            pg = ctx.new_page(); pg.goto(f"{BASE}/ui/index.html{hs}"); pg.wait_for_timeout(2500); r = pg.evaluate(ESTADO); check(f"{w}x{h} {nome}: nada por baixo da barra de estado", not r, r); pg.close()
+        ctx.close()
     import re
     mf = open(os.path.join(os.path.dirname(__file__), "..", "..", "android", "app", "src", "main", "AndroidManifest.xml"), encoding="utf-8").read()
     main = re.search(r'<activity\s+android:name="\.MainActivity"(.*?)>', mf, re.S).group(1)

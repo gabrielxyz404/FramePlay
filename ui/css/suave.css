@@ -8,6 +8,7 @@
 .fp-tab > * { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease; }
 /* folhas que o dedo leva */
 .fp-ini-stage { overflow: hidden; }
+.fp-ini-slide { overflow: hidden; isolation: isolate; }   /* cada folha corta a sua foto (no tablet e no computador é mais larga do que o ecrã): sem isto tapava o título da do lado e viam-se três ao mesmo tempo */
 .fp-ini-slide.is-next.is-lado { visibility: visible; will-change: transform; }
 .fp-genre-handle, .fp-genre-head, .fp-mv-handle, .fp-mv-a-head { touch-action: none; }
 /* o menu também sai com movimento */

@@ -124,7 +124,7 @@ html[data-fp-ini="mac"] .fp-ini-track { gap: 14px; padding-top: 12px; }
     html[data-fp-route="servico"] #view, html:is([data-fp-app="mac"], [data-fp-form="tablet"])[data-fp-route="servico"] #view { margin-left: 0; margin-right: 0; }
     html[data-fp-route="servico"] .fp-svcpage { position: relative; padding-left: var(--svc-gut); padding-right: var(--svc-gut); }
     /* topo por cima da imagem: nome do serviço, separadores e pesquisa; deixa o espaço dos botões da janela */
-    html[data-fp-route="servico"] .fp-vd-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; height: 56px; margin: 0; padding: 0 var(--svc-gut) 0 var(--svc-gut); gap: 20px; }
+    html[data-fp-route="servico"] .fp-vd-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; height: calc(56px + var(--safe-area-inset-top, 0px)); margin: 0; padding: var(--safe-area-inset-top, 0px) var(--svc-gut) 0 var(--svc-gut); gap: 20px; }
     html[data-fp-app="mac"]:not([data-fp-fs])[data-fp-route="servico"] .fp-vd-top { padding-left: 73.5px; }
     html[data-fp-route="servico"] .fp-vd-head { display: flex; align-items: center; gap: 6px; padding: 0; }
     html[data-fp-route="servico"] .fp-vd-search, html[data-fp-route="servico"] .fp-vd-bar-name { display: none; }
@@ -170,7 +170,7 @@ html[data-fp-ini="mac"] .fp-ini-track { gap: 14px; padding-top: 12px; }
     .fp-svcpage .fp-hero-inner.is-flatm .fp-hero-btn.is-info { display: none; }
     /* as filas ficam por cima do fim da imagem; sem destaque (outros separadores) o conteúdo começa por baixo do topo */
     .fp-svcpage .fp-ctab-body > .fp-hero + * { position: relative; z-index: 1; }
-    .fp-svcpage .fp-ctab-body:not(:has(> .fp-hero)) { padding-top: 84px; }
+    .fp-svcpage .fp-ctab-body:not(:has(> .fp-hero)) { padding-top: calc(84px + var(--safe-area-inset-top, 0px)); }
 }
 
 /* =====================================================================================================================
@@ -216,8 +216,8 @@ html[data-fp-mtnm] .fp-mt-cta { height: 48px; border-radius: 12px; font-weight: 
    e à direita ícones simples sem fundo (ecrã inteiro, menu) com hover. Por trás só um degradê escuro suave que desvanece (sem aresta) para o texto se ler sobre o conteúdo.
    Deixa livre o espaço dos botões da janela (padding-left 73.5 px, fora do ecrã inteiro) e a faixa continua a arrastar a janela (shell.js).
    ===================================================================================================================== */
-html:is([data-fp-app="mac"], [data-fp-form="tablet"]) { --fp-mac-top: 52px; }
-html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top { height: var(--fp-mac-top); padding: 0 20px 0 20px; justify-content: flex-start; }
+html:is([data-fp-app="mac"], [data-fp-form="tablet"]) { --fp-mac-top: calc(52px + var(--safe-area-inset-top, 0px)); }   /* no tablet Android o topo começa por baixo da barra de estado (horas, bateria); no Mac o valor é 0 */
+html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-top { height: var(--fp-mac-top); padding: var(--safe-area-inset-top, 0px) 20px 0 20px; justify-content: flex-start; }
 html[data-fp-app="mac"]:not([data-fp-fs]) .fp-top { padding-left: 73.5px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"])[data-fp-route] .fp-top::before { top: 0; left: 0; right: 0; bottom: -20px; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(var(--fp-bg-rgb), 0.94) 0%, rgba(var(--fp-bg-rgb), 0.78) 58%, rgba(var(--fp-bg-rgb), 0) 100%); }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"])[data-fp-route="detail"] .fp-top::before { background: linear-gradient(180deg, rgba(var(--fp-bg-rgb), 0.6) 0%, rgba(var(--fp-bg-rgb), 0) 100%); }
@@ -349,7 +349,7 @@ html[data-fp-app="mac"]:not([data-fp-marca="marvel"]) .fp-svcpage .fp-top10-item
    O telemóvel (<= 700 px) não lê este ficheiro; o Mac não tem data-fp-form="tablet".
    ===================================================================================================================== */
 html[data-fp-form="tablet"] { --fp-tap: 44px; }
-html[data-fp-form="tablet"] .fp-top { padding: 0 12px 0 16px; }
+html[data-fp-form="tablet"] .fp-top { padding: var(--safe-area-inset-top, 0px) 12px 0 16px; }
 html[data-fp-form="tablet"] .fp-top-btn { width: 44px; min-width: 44px; height: 44px; margin: 0 0 0 4px; opacity: 0.85; }
 html[data-fp-form="tablet"] .fp-top-btn:active, html[data-fp-form="tablet"] .fp-top-home:active { background: rgba(255, 255, 255, 0.14); opacity: 1; }
 html[data-fp-form="tablet"] .fp-top-back { margin: 0 2px 0 -6px; }
@@ -361,7 +361,7 @@ html[data-fp-form="tablet"] .fp-ini-find { height: 44px; }
 html[data-fp-form="tablet"] .fp-ini-find:active, html[data-fp-form="tablet"] .fp-ini-top > .fp-ini-round:active { background: rgba(255, 255, 255, 0.16); }
 /* serviço: voltar, separadores e campo de pesquisa */
 @media (min-width: 701px) {
-    html[data-fp-form="tablet"][data-fp-route="servico"] .fp-vd-top { height: 64px; }
+    html[data-fp-form="tablet"][data-fp-route="servico"] .fp-vd-top { height: calc(64px + var(--safe-area-inset-top, 0px)); }
     html[data-fp-form="tablet"][data-fp-route="servico"] .fp-vd-back { width: 44px; height: 44px; }
     html[data-fp-form="tablet"][data-fp-route="servico"] .fp-vd-title { height: 44px; }
     html[data-fp-form="tablet"][data-fp-route="servico"] .fp-svcpage .fp-ctabs { height: 44px; gap: 8px; }

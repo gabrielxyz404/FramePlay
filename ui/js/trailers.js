@@ -1,4 +1,4 @@
-// «Trailers» (#/trailers): as novidades dos serviços com o leitor do YouTube incorporado. Telemóvel: um trailer por ecrã (deslizar encaixa no seguinte), o cartaz desfocado a encher,
+// «Trailers» (#/trailers): as novidades dos serviços com o leitor do YouTube incorporado. Telemóvel e tablet: um trailer por ecrã (deslizar encaixa no seguinte), o cartaz desfocado a encher,
 // toque no vídeo = tocar/pausa (o iframe não recebe toques, senão não se deslizava por cima dele), repete ao acabar; com a poupança de dados ligada só com toque.
 // Mac e janelas largas: um de cada vez (↑ ↓, roda, botões; M som; G guardar). Há UM só iframe: não muda de pai (recarregava), só de sítio, e troca de vídeo com loadVideoById.
 // Começa sem som; o som escolhido fica para o seguinte. Um trailer que o YouTube recusa sai da lista sem aviso.
@@ -191,7 +191,7 @@
     }
     function metered() { var c = navigator.connection; return !!c && !!c.saveData; }   // só com a poupança de dados do telemóvel ligada (nos dados móveis toca sozinho, a pedido)
 
-    // ---------- telemóvel: um trailer por ecrã ----------
+    // ---------- telemóvel e tablet: um trailer por ecrã ----------
     // o fundo: o cartaz pequeno desenhado UMA vez, já desfocado, numa tela minúscula (sem filtro CSS a recalcular enquanto se desliza)
     function blurBg(cv, src) {
         if (!src) return;
@@ -374,9 +374,12 @@
         show(feed.at);
     }
 
+    // telemóvel e tablet: passa-se com o dedo
+    function comDedo() { return FP.phone() || (FP.form() === 'tablet' && !w.matchMedia('(hover: hover)').matches); }
     FP.router.add('trailers', function () {
-        var page = el('main', 'fp-trl' + (FP.phone() ? ' is-tt' + (metered() ? ' is-metered' : '') : ' is-wide')); page.setAttribute('data-fp', 'trailers');
-        var cleanups = [], alive = true, wide = !FP.phone();
+        var dedo = comDedo();
+        var page = el('main', 'fp-trl' + (dedo ? ' is-tt' + (metered() ? ' is-metered' : '') : ' is-wide')); page.setAttribute('data-fp', 'trailers');
+        var cleanups = [], alive = true, wide = !dedo;
         if (FP.offline) { setTimeout(function () { location.replace('#/'); }, 0); return { el: page }; }
         function ready(feed) { if (alive) (wide ? oneView : feedView)(page, feed, cleanups); }
         function load() {

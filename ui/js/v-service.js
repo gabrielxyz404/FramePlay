@@ -294,6 +294,8 @@
         if ('ResizeObserver' in w) { var last = 0, ro = new ResizeObserver(function () { var t = inner.offsetWidth * 1000 + inner.offsetHeight; if (t !== last) { last = t; draw(); } }); ro.observe(inner); ro.observe(hero); ctx.cleanups.push(function () { ro.disconnect(); }); }
     }
     // telemóvel «sem ar de IA»: texto direto sobre a imagem (degradê cozido em CSS), sem painel de vidro nem canvas
+    // a foto e o nome seguem o dedo: no telemóvel e no tablet
+    function comDedo() { return flatUi() || (document.documentElement.getAttribute('data-fp-form') === 'tablet' && !w.matchMedia('(hover: hover)').matches); }
     function flatUi() { return w.innerWidth <= 700 && document.documentElement.getAttribute('data-fp-app') !== 'mac'; }
     // os títulos que rodam no destaque: os cinco primeiros da lista que têm imagem larga (sem repetir)
     function destaques(list) {
@@ -320,19 +322,19 @@
         }
         // as vizinhas (a seguinte e a anterior) ficam prontas antes de alguém deslizar
         function prepara() { if (!ctx.alive() || list.length < 2) return; var nada = function () {}; foto(list[(i + 1) % list.length]).then(function () { if (ctx.alive()) foto(list[(i - 1 + list.length) % list.length]).catch(nada); }, nada); }
-        // telemóvel: a foto e o nome de cada título andam sempre juntos, como uma folha que segue o dedo (js/deslize.js); a troca sozinha faz o mesmo movimento
+        // telemóvel e tablet: a foto e o nome de cada título andam sempre juntos, como uma folha que segue o dedo (js/deslize.js); a troca sozinha faz o mesmo movimento
         var nomes = {};
         function folha() { return [].slice.call(hero.querySelectorAll('.fp-hero-bg, .fp-hero-inner')).filter(function (e) { return !e._lado; }); }
         function monta(n) {
             var m = list[n], im = feitas[m.id], tmp, els; if (!im) return null;
             if (!nomes[m.id]) { tmp = el('div'); fillHero(tmp, m, ctx, '', im); nomes[m.id] = tmp.querySelector('.fp-hero-inner'); }
             im.style.transition = 'none'; im.classList.remove('is-velha'); im.classList.add('is-ready');
-            els = [im, nomes[m.id]]; hero.classList.add('is-troca'); els.forEach(function (e) { e._lado = 1; e.style.transform = 'translate3d(200%,0,0)'; hero.appendChild(e); });
+            formaNome(nomes[m.id]); els = [im, nomes[m.id]]; hero.classList.add('is-troca'); els.forEach(function (e) { e._lado = 1; e.style.transform = 'translate3d(200%,0,0)'; hero.appendChild(e); });
             return { n: n, els: els };
         }
         function tira(els) { els.forEach(function (e) { e._lado = 0; e.remove(); e.style.transform = ''; }); }
         var dedo = FP.desliza(hero, {
-            liga: function () { return flatUi() && list.length > 1; }, duas: function () { return list.length > 2; }, atual: folha,
+            liga: function () { return comDedo() && list.length > 1; }, duas: function () { return list.length > 2; }, atual: folha,
             vizinha: function (dir) { return monta((i + dir + list.length) % list.length); },
             desmonta: function (v) { tira(v.els); },
             comeca: function () { pedido++; clearTimeout(timer); },
@@ -348,7 +350,7 @@
             limite = setTimeout(function () { if (eu === pedido) { pedido++; arma(); } }, 6000);
             foto(m).then(function (im) {
                 clearTimeout(limite); if (eu !== pedido || !ctx.alive() || !hero.isConnected) return;
-                if (flatUi()) { if (n === i || !dedo.passa(sentido || 1, monta(n))) arma(); return; }
+                if (comDedo()) { if (n === i || !dedo.passa(sentido || 1, monta(n))) arma(); return; }
                 var velha = hero.querySelector('.fp-hero-bg:not(.is-velha)'); i = n; if (velha === im) { arma(); return; }
                 fillHero(hero, m, ctx, '', im);
                 if (velha) { velha.classList.add('is-ready', 'is-velha'); hero.insertBefore(velha, hero.firstChild); setTimeout(function () { if (velha.classList.contains('is-velha')) velha.remove(); }, 700); }
@@ -358,9 +360,9 @@
                 if (eu === pedido && list.length > 1) arma();
             });
         }
-        // tablet: o gesto troca de título (as fotos cruzam-se no lugar)
+        // computador com ecrã tátil: o gesto troca de título (as fotos cruzam-se no lugar)
         var larg0 = null;
-        hero.addEventListener('touchstart', function (e) { var c = e.touches[0]; larg0 = !flatUi() && e.touches.length === 1 ? { x: c.clientX, y: c.clientY, h: Date.now() } : null; }, { passive: true });
+        hero.addEventListener('touchstart', function (e) { var c = e.touches[0]; larg0 = !comDedo() && e.touches.length === 1 ? { x: c.clientX, y: c.clientY, h: Date.now() } : null; }, { passive: true });
         hero.addEventListener('touchend', function (e) {
             var t = larg0, c = e.changedTouches[0]; larg0 = null; if (!t || !c || list.length < 2) return;
             var dx = c.clientX - t.x, dir = dx < 0 ? 1 : -1;
@@ -373,6 +375,8 @@
         var primeira = hero.querySelector('.fp-hero-bg');   // só depois de a primeira foto estar no ecrã, para não lhe tirar rede
         if (primeira && !primeira.complete) { primeira.addEventListener('load', prepara, { once: true }); primeira.addEventListener('error', prepara, { once: true }); } else prepara();
     }
+    // telemóvel deitado (ou janela que muda de largura): o nome já montado passa ao desenho dessa largura; sem isto ficava num cartão escuro por cima do logótipo
+    function formaNome(n) { var f = flatUi(); n.classList.toggle('is-flat', f); n.classList.toggle('is-flatm', !f); }
     function fillHero(hero, m, ctx, label, pronta) {
         hero.replaceChildren(); hero.classList.toggle('is-troca', !!pronta);
         var flat = flatUi();
@@ -390,7 +394,7 @@
         }
         // painel de vidro por cima da imagem: selos, título, metadados e botões
         inner = el('div', 'fp-hero-inner');
-        if (flat) inner.classList.add('is-flat'); else inner.classList.add('is-flatm');   // telemóvel: is-flat; Mac e navegador largo: is-flatm (texto direto sobre a imagem, sem painel de vidro; css/mac.css)
+        formaNome(inner);   // telemóvel: is-flat; Mac e navegador largo: is-flatm (texto direto sobre a imagem, sem painel de vidro; css/mac.css)
         var badges = el('div', 'fp-hero-badges');
         badges.appendChild(el('span', 'fp-hero-tag', label || FP.t('Em destaque')));
         inner.appendChild(badges);
@@ -876,6 +880,8 @@
             if (comHero) { hero = el('div', 'fp-hero'); fillHero(hero, null, ctx); body.appendChild(hero); if (s.id === 'disney') body.appendChild(brandTiles(bar)); }   // o «Continuar a ver» fica só no Início da app, não nas páginas de serviço
             var heroDone = false;
             var isBrand = !!marcaDe(s, tab), subDone = false;
+            function giraHero() { if (hero) [].forEach.call(hero.querySelectorAll('.fp-hero-inner'), formaNome); }
+            w.addEventListener('resize', giraHero); ctx.cleanups.push(function () { w.removeEventListener('resize', giraHero); });
             function showHero(m, label, list) { if (heroDone) return; if (m) heroDone = true; fillHero(hero, m, ctx, label || ''); if (m && list && list.length > 1) rodaHero(hero, list, ctx); }
             // o destaque é sempre da primeira fila; as outras só servem se essa falhar (antes ficava a que respondesse primeiro, e mudava de abertura para abertura)
             var reserva = null, falhou = false;

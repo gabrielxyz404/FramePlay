@@ -1,5 +1,7 @@
 """O destaque do Início segue o dedo (telemóvel e tablet), o menu e as folhas de baixo entram, saem e puxam-se com movimento. No Mac o destaque troca aparecendo por cima.
 Uso: BASE=http://localhost:8099 python3 inicio_dedo.py   (os toques vão pelo Chrome DevTools: só Chromium)"""
+import io
+from PIL import Image
 from playwright.sync_api import sync_playwright
 from common import new_ctx, collect_errors, BASE, PROFILES
 res = []
@@ -24,6 +26,15 @@ with sync_playwright() as p:
             pg.evaluate(REG, ".fp-ini-slide"); g(); pg.wait_for_timeout(700); L = pg.evaluate("fim()"); ps = []
             for a, z in zip(L, L[1:]): a = {x[0]: x[1] for x in a}; ps += [x[1] - a[x[0]] for x in z if x[0] in a and abs(x[1] - a[x[0]]) > .01]
             return L, ps
+        # a meio do gesto: cada folha só pinta o seu espaço, e o título fica por cima de tudo o que a folha tem (a luz do texto não muda ao começar a andar)
+        def titulo_claro(): return pg.evaluate("(()=>{const r=[...document.querySelectorAll('.fp-ini-slide:not(.is-next)')].at(-1).querySelector('.fp-ini-title').getBoundingClientRect();return {x:Math.max(0,r.left),y:r.top,width:Math.min(r.width,220),height:r.height}})()")
+        def luz():
+            im = Image.open(io.BytesIO(pg.screenshot(clip=titulo_claro()))).convert("L"); return im.getextrema()[1]
+        parado = luz(); arrasta([300 + 10 * k for k in range(13)]); pg.wait_for_timeout(120); andar = luz()
+        fora = pg.evaluate("[...document.querySelectorAll('.fp-ini-slide')].filter(e=>getComputedStyle(e).visibility!='hidden'&&getComputedStyle(e).overflowX=='visible'&&[...e.querySelectorAll('img')].some(i=>{const a=i.getBoundingClientRect(),b=e.getBoundingClientRect();return a.left<b.left-1||a.right>b.right+1})).length")
+        for k in range(12, -1, -2): t("Move", 300 + 10 * k); pg.wait_for_timeout(16)
+        pg.wait_for_timeout(120); t("End"); pg.wait_for_timeout(700)   # volta ao sítio: não troca
+        check(f"{prof}: a foto de uma folha não tapa a do lado", fora == 0, fora); check(f"{prof}: o título não escurece ao andar", parado > 200 and abs(parado - andar) < 12, [parado, andar])
         t0, p0 = pg.evaluate(T), pg.evaluate(PONTO)
         L, ps = mede(lambda: (arrasta([300 - 10 * k for k in range(int(W * .32 / 10))]), t("End")))
         t1 = pg.evaluate(T); check(f"{prof}: o destaque segue o dedo e passa ao seguinte", t1.split("|")[1] != t0.split("|")[1] and t1.startswith("1|") and t1.endswith("none") and pg.evaluate(PONTO) == p0 + 1, [t0, t1])

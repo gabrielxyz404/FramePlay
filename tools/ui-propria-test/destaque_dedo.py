@@ -1,5 +1,5 @@
 """O destaque dos serviços segue o dedo sem solavancos (telemóvel): arranca de onde está, larga à velocidade do dedo, e apanhado a meio do movimento continua desse ponto.
-No tablet, no Mac, no Windows e no navegador a troca não mexe a foto nem o texto do sítio.
+No tablet também segue o dedo. No Mac, no Windows e no navegador a troca não mexe a foto nem o texto do sítio.
 Uso: ENGINE=chromium BASE=http://localhost:8099 python3 destaque_dedo.py   (os toques vão pelo Chrome DevTools: só Chromium)"""
 import json, os, re, time
 from playwright.sync_api import sync_playwright
@@ -48,8 +48,16 @@ with sync_playwright() as p:
     check("seis deslizes seguidos: fica uma só folha, no lugar", n[0] == 1 and n[1] == 1 and n[2] in ("none", "matrix(1, 0, 0, 1, 0, 0)"), n)
     y0 = pg.evaluate("scrollY"); a = pg.evaluate(ATUAL); t("Start", 200, 500); [(t("Move", 200, 500 - 20 * k), pg.wait_for_timeout(16)) for k in range(1, 12)]; t("End"); pg.wait_for_timeout(500)
     check("para cima a página rola e o destaque não muda", pg.evaluate("scrollY") > y0 + 50 and pg.evaluate(ATUAL) == a, [y0, pg.evaluate("scrollY")]); check("sem erros", not errs, errs); ctx.close()
+    # tablet: igual ao telemóvel (a foto e o nome seguem o dedo, encostados à folha do lado) e a troca sozinha também desliza
+    ctx, pg, errs = abre(b, "tablet"); c = ctx.new_cdp_session(pg); W = pg.viewport_size["width"]
+    L, ps, junto = mede(lambda: (arrasta([900 - 14 * k for k in range(30)]), t("End")))
+    check("tablet: a foto e o nome seguem o dedo, juntos e sem saltos", len(ps) > 15 and junto and abs(ps[0][1]) <= 30 and all(d < 0.4 for _, d in ps), [len(ps), junto, ps[:2]])
+    check("tablet: as duas folhas andam encostadas", all(abs(abs(x[0] - x[1]) - W) < 1 for x in ([y[2] for y in z if y[1] == "I" and abs(y[2]) < W] for _, z in L) if len(x) == 2))
+    check("tablet: passa ao título seguinte", pg.evaluate(ATUAL) == "Filme 1", pg.evaluate(ATUAL))
+    L, ps, junto = mede(lambda: pg.wait_for_timeout(8600)); n = pg.evaluate("[document.querySelectorAll('.fp-hero .fp-hero-bg').length, document.querySelectorAll('.fp-hero .fp-hero-inner').length]")
+    check("tablet: a troca sozinha também desliza e fica uma só folha", pg.evaluate(ATUAL) == "Filme 2" and len(ps) > 8 and junto and n == [1, 1] and not errs, [pg.evaluate(ATUAL), len(ps), n, errs]); ctx.close()
     # 4. ecrãs largos: a troca (8 s) não desloca nada
-    for prof in ("tablet", "mac", "windows", "browser"):
+    for prof in ("mac", "windows", "browser"):
         ctx, pg, errs = abre(b, prof); pg.evaluate(REG); antes = pg.evaluate("document.querySelector('.fp-hero-title').textContent"); pg.wait_for_timeout(9000); L = pg.evaluate("fim()")
         pos = {(x[1], round(x[2], 1), round(x[3], 1) if x[1] == "I" else 0) for _, z in L for x in z}; dep = pg.evaluate("document.querySelector('.fp-hero-title').textContent"); dt = [z[0] - a[0] for a, z in zip(L, L[1:])]
         check(f"{prof}: a troca não mexe a foto nem o texto do sítio", antes != dep and len(pos) == 2 and not errs, [antes, dep, sorted(pos), round(max(dt)), errs]); ctx.close()

@@ -17,9 +17,13 @@ on:
         type: boolean
         default: false
       so:
-        description: 'Só estas provas, no Chromium (nomes separados por espaços)'
+        description: 'Só estas provas (nomes separados por espaços)'
         type: string
         default: ''
+      motor:
+        description: 'Motor das provas de «so»: chromium ou webkit (o do Mac)'
+        type: string
+        default: 'chromium'
 
 permissions:
   contents: write
@@ -59,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: ${{ inputs.so && fromJSON('["chromium"]') || fromJSON('["chromium","webkit"]') }}
+        motor: ${{ inputs.so && fromJSON(format('["{0}"]', inputs.motor)) || fromJSON('["chromium","webkit"]') }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -69,7 +73,7 @@ jobs:
         run: |
           pip install playwright pillow numpy >/dev/null
           # só umas provas: o Chromium sem as bibliotecas do sistema, que já vêm com o Chrome da máquina (instalá-las pode demorar mais do que as provas)
-          if [ -n "${{ inputs.so && 'sim' || '' }}" ]; then python3 -m playwright install chromium >/dev/null; exit 0; fi
+          if [ -n "${{ inputs.so && inputs.motor != 'webkit' && 'sim' || '' }}" ]; then python3 -m playwright install chromium >/dev/null; exit 0; fi
           python3 -m playwright install --with-deps ${{ matrix.motor }} >/dev/null
       - name: Servir o ramo (8099) e a main (8098)
         run: |
@@ -133,6 +137,11 @@ jobs:
           prova servico-destaque servico_destaque.py   # o destaque dos serviços roda; a foto com as cores dela
           [ "$ENGINE" = chromium ] && prova destaque-dedo destaque_dedo.py   # o destaque dos serviços segue o dedo sem saltos (toques pelo Chrome DevTools)
           [ "$ENGINE" = chromium ] && prova inicio-dedo inicio_dedo.py   # o destaque do Início, o menu e as folhas de baixo seguem o dedo
+          # app forçada com deslizes e rolagens muito rápidos: folhas presas, saltos, capas em branco, erros (o resto dos aparelhos corre-se à mão com PROF e PARTE)
+          [ "$ENGINE" = chromium ] && prova esforco-tel stress.py PROF=phone PARTE=destaques
+          [ "$ENGINE" = chromium ] && prova esforco-tablet stress.py PROF=tablet PARTE=resto
+          prova esforco-mac stress.py PROF=mac PARTE=resto
+          prova esforco-mac-paginas stress.py PROF=mac PARTE=paginas0
           prova filas-pontas filas_pontas.py   # as pontas das filas desvanecem-se só onde há mais para ver
           prova imagens-leves imagens_leves.py   # capas e fotos em WebP/AVIF, com o JPEG de sempre se falharem
           prova foto-destaque foto_destaque.py   # a foto mais nítida e a cara enquadrada no telemóvel
