@@ -43,10 +43,10 @@ export const MARCAS = {
 export const GRUPOS_DC = {
     filas: ['dcu', 'batman', 'dceu', 'superman', 'elseworlds', 'arrowverse', 'esquadrao', 'liga', 'titas', 'classicos', 'vertigo'],
     destaques: ['Superman|2025', 'The Batman|2022', 'Supergirl|2026', 'The Penguin|2024', 'Joker|2019', 'Lanterns|2026', 'The Dark Knight|2008'],
-    porta: ['The Batman|2022|50', 'Superman|2025|50', 'Joker|2019|50', 'Supergirl|2026|50'],
+    porta: ['The Dark Knight|2008|20', 'Superman|2025|50', 'Joker|2019|50', 'Supergirl|2026|50'],
     capas: {
         dcu: 'Superman|2025|50', dceu: 'Justice League|2017|50', trevas: 'The Dark Knight|2008|50', elseworlds: 'Joker|2019|50', arrowverse: 'Arrow|2012|50', classicos: 'Superman|1978|50', vertigo: 'Watchmen|2009|50',
-        batman: 'The Batman|2022|50', superman: 'Man of Steel|2013|50', 'mulher-maravilha': 'Wonder Woman|2017|50', joker: 'Joker|2019|50', flash: 'The Flash|2023|50', supergirl: 'Supergirl|2026|50', aquaman: 'Aquaman|2018|50', lanterna: 'Green Lantern|2011|50', liga: "Zack Snyder's Justice League|2021|50", titas: 'Titans|2018|50', esquadrao: 'The Suicide Squad|2021|50', shazam: 'Black Adam|2022|50'
+        batman: 'The Dark Knight|2008|17', superman: 'Man of Steel|2013|64', 'mulher-maravilha': 'Wonder Woman|2017|67', joker: 'Joker|2019|42', flash: 'The Flash|2023|50', supergirl: 'Supergirl|2026|68', aquaman: 'Aquaman|2018|50', lanterna: 'Green Lantern: Emerald Knights|2011|50', liga: 'Justice League|2017|48', titas: 'Teen Titans Go!|2013|42', esquadrao: 'The Suicide Squad|2021|50', shazam: 'Shazam! Fury of the Gods|2023|36'
     },
     universos: [
         ['dcu', 'Novo Universo DC', ['Creature Commandos|2024', 'Superman|2025', 'Peacemaker|2022', 'Supergirl|2026', 'Lanterns|2026', 'Clayface|2026']],

@@ -663,7 +663,7 @@
                 g.universos.forEach(function (x, i) {
                     var l = doGrupo(x, todos), m = por[x.capa] || l[0]; if (l.length < 3) return;
                     var cap = el('section', 'fp-dc-cap'), top = el('div', 'fp-dc-cap-top'), anos = l.map(function (t) { return Number(String(t.releaseInfo).slice(0, 4)); }).sort();
-                    var im = dcFoto(m, 'fp-dc-cap-f'); if (x.x != null) im.style.objectPosition = x.x + '% 30%'; top.appendChild(im);
+                    var im = dcFoto(m, 'fp-dc-cap-f'); if (x.x != null) im.style.objectPosition = x.x + '% 14%'; top.appendChild(im);
                     top.appendChild(el('h2', 'fp-dc-cap-t', FP.t(x.title))); top.appendChild(el('div', 'fp-dc-cap-m', FP.t('{n} títulos', { n: l.length }) + ' · ' + anos[0] + (anos[anos.length - 1] > anos[0] ? '\u2013' + anos[anos.length - 1] : ''))); cap.appendChild(top);
                     cap.appendChild(renderSection({ title: x.title, noTitle: true, id: 'dc-' + x.id, numbered: true, timeline: true, list: l.map(function (t) { return Object.assign({}, t, { _anoH: String(t.releaseInfo).slice(0, 4) }); }) }, ctx, null, i > 1));
                     box.appendChild(cap);

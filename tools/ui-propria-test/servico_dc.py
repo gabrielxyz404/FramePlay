@@ -23,17 +23,4 @@ def uma(a):
         if v == "b":
             pg.evaluate("window.scrollTo(0,0)"); pg.locator("[data-p=batman]").click(); pg.wait_for_timeout(2500); pg.screenshot(path=f"{OUT}/{v}-{prof}-batman.jpg", type="jpeg", quality=82)
         print(v, prof, "erros:", errs, "transborda:", pg.evaluate("document.documentElement.scrollWidth - innerWidth"), "capas:", pg.locator(".fp-poster-grid .fp-poster").count()); b.close()
-def candidatas():   # escolha das fotos: as largas de cada personagem e universo (sai depois de escolhidas)
-    import json
-    D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/"); g = json.load(open(D + "hbo-dc-grupos.json")); por = {m["id"]: m for m in json.load(open(D + "hbo-dc.json"))["metas"]}
-    h = "<body style='margin:0;background:#111;color:#fff;font:13px sans-serif'>"
-    for x in g["personagens"] + g["universos"]:
-        h += f"<b>{x['title']}</b><div style='display:flex;gap:4px;margin:2px 0 8px'>"
-        for i in x["ids"][:7]:
-            m = por.get(i)
-            if m and m.get("background"): h += f"<div style='width:230px'><img src='{m['background']}' style='width:230px;height:129px;object-fit:cover;display:block'>{(m.get('en') or m['name'])[:26]} {m.get('releaseInfo')}</div>"
-        h += "</div>"
-    with sync_playwright() as p:
-        b = p.chromium.launch(**({"executable_path": os.environ["CHROME_EXE"]} if os.environ.get("CHROME_EXE") else {})); pg = b.new_page(viewport={"width": 1640, "height": 900}); pg.set_content(h); pg.wait_for_timeout(9000); pg.screenshot(path=f"{OUT}/candidatas.jpg", type="jpeg", quality=75, full_page=True); b.close()
-if not os.environ.get("IMG_MOCK"): candidatas()
 with ThreadPoolExecutor(3) as ex: list(ex.map(uma, [(v, p) for v in "abc" for p in ("phone", "mac")]))
