@@ -52,6 +52,7 @@ STUB = "package io.github.gabrielxyz404.gabiflix.tv;\nfinal class Conta { static
 tmp = tempfile.mkdtemp(); pk = os.path.join(tmp, "src/io/github/gabrielxyz404/gabiflix/tv"); os.makedirs(pk)
 open(os.path.join(pk, "Harness.java"), "w").write(HARNESS); open(os.path.join(pk, "Conta.java"), "w").write(STUB)
 srcs = [os.path.join(pk, "Harness.java"), os.path.join(pk, "Conta.java")] + [os.path.join(tv, f) for f in ("SourceItem.java", "SourceHdr.java", "SourceLangs.java")]
+srcs.append(os.path.join(tv, "..", "SourceServer.java"))
 srcs.append(os.path.join(tv, "..", "SourceRes.java"))   # a regra do "4K ampliado" (sem Android)
 subprocess.run(["javac", "-encoding", "UTF-8", "-d", os.path.join(tmp, "out")] + srcs, check=True)
 lines = []

@@ -45,3 +45,13 @@ test('"description" vence "title" e as quebras de linha do nome contam como espa
   const b = F.parse({ name: 'x', title: 'F.720p.WEB-DL\n💾 1 GB' });
   assert.equal(b.qRank, 2);
 });
+
+test('o servidor de um link direto distingue fontes com o mesmo nome (SourceServer.java)', () => {
+  const p = (last, extra) => F.parse(Object.assign({ name: 'FenixFlix 1080p', description: '🐦‍🔥 Série\n⏸️ T01 EP01\n🇧🇷 Dublado' + (last ? '\n' + last : ''), url: 'https://x.test/' + last, addon: { name: 'FenixFlix' } }, extra));
+  const m = p('✨ Magix'), a = p('🔋 Atlas');
+  assert.equal(m.server, 'Magix'); assert.equal(a.server, 'Atlas');
+  ['', '1080p WEB-DL', '🇵🇹 / 🇬🇧', 'Áudio Original'].forEach((l) => assert.equal(p(l).server, '', l));
+  assert.equal(p('✨ Magix', { behaviorHints: { videoSize: 1e9 } }).server, '');
+  const many = [m, p('✨ Magix'), p('✨ Magix'), p('✨ Magix'), p('✨ Magix'), a];
+  assert.ok(F.sections(many, true)[0].items.includes(a), 'a Atlas não fica escondida como repetida');
+});
