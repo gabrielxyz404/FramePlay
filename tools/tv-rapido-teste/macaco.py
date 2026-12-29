@@ -15,6 +15,7 @@ INICIOS = [('inicio', ''), ('netflix', '--es gfTestScreen catalog:netflix:0'), (
 adb('root'); time.sleep(3); adb('wait-for-device'); [adb('shell', 'pm', 'disable-user', '--user', '0', x) for x in ('com.android.tv', 'com.google.android.tv', 'com.google.android.tvrecommendations')]; adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
 dono = adb('shell', 'stat', '-c', '%u', f'/data/data/{PKG}').strip(); F = f'/data/data/{PKG}/files'; maus = collections.OrderedDict(); oks = collections.defaultdict(set); mortes = []; rajadas = 0; donos = set()
 import os
+print('emulador:', adb('shell', 'id').strip()[:90], '| dono', dono, '|', adb('shell', 'pm', 'path', PKG).strip()[:120], flush=True)
 soe = os.environ.get('SO', '').split()
 for k, (nome, extra) in enumerate([x for x in INICIOS if not soe or x[0] in soe] * int(os.environ.get('VEZES', '1'))):
     open('/tmp/gm', 'w').write(f'{sem * 100 + k} {seg}\n'); open('/tmp/gs.sh', 'w').write(f'am start -n {PKG}/.tv.TvHomeActivity {CONTA} {extra}\n')
@@ -28,6 +29,10 @@ for k, (nome, extra) in enumerate([x for x in INICIOS if not soe or x[0] in soe]
     if morreu(log):
         c = [l.split(': ', 1)[-1].strip() for l in log.splitlines() if 'AndroidRuntime' in l and ('Exception' in l or 'Error' in l or 'gabiflix' in l)][:6]; u = [l for l in log.splitlines() if 'GFMACACO' in l][-1:]
         mortes.append(f'{nome}: {"a app ficou presa (ANR)" if "ANR in" in log else "a app FECHOU"} {" < ".join(c)[:600]} | {u}')
+    if 'GFMACACO' not in log:   # não chegou a começar: a prova não conta, e diz porquê
+        maus.setdefault(('prova', nome), [0, nome, 'o macaco não começou'])[0] += 1
+        print('  sem macaco:', adb('shell', f'ls -laZ {F}/gf-macaco; dumpsys window windows | grep -E "mCurrentFocus"; pidof {PKG}').strip()[:600], flush=True)
+        print('\n'.join('  ' + x[:260] for x in adb('logcat', '-d').splitlines() if 'gabiflix' in x or 'avc:' in x)[-3500:], flush=True)
     n0 = 0
     for l in log.splitlines():
         if 'GFMACACO' not in l: continue
