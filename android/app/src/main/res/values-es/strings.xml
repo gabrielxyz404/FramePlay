@@ -63,6 +63,7 @@
     <string name="t7542efa6" formatted="false">Borrar</string>
     <string name="t5c58d348" formatted="false">¿Borrar el perfil %s?</string>
     <string name="t73101b86" formatted="false">Borrar perfil</string>
+    <string name="t10f7feec" formatted="false">Arrowverse</string>
     <string name="ta6bf96d6" formatted="false">Las fuentes con este idioma aparecen primero.</string>
     <string name="ta05694fc" formatted="false">Las contraseñas no coinciden.</string>
     <string name="te7998e67" formatted="false">Actualizar ahora</string>
@@ -72,6 +73,7 @@
     <string name="t6b399c17" formatted="false">Acción y aventura</string>
     <string name="t74178450" formatted="false">Acciones de los elegidos</string>
     <string name="t4d6a8" formatted="false">A–Z</string>
+    <string name="t762d2145" formatted="false">Batman</string>
     <string name="t7b0afa50" formatted="false">Biografía</string>
     <string name="tfc82e84b" formatted="false">Cancelar</string>
     <string name="t1523de3d" formatted="false">Pulsa «Entrar».</string>
@@ -102,6 +104,7 @@
     <string name="ta0eccb39" formatted="false">Crímenes reales</string>
     <string name="t89a183a4" formatted="false">Cortometraje</string>
     <string name="t17a570a" formatted="false">Código de invitación</string>
+    <string name="t87f" formatted="false">DC</string>
     <string name="t3a91647b" formatted="false">Ajustes</string>
     <string name="tf3c9f16d" formatted="false">Demasiados intentos. Prueba de nuevo dentro de 15 minutos.</string>
     <string name="t79ce971e" formatted="false">Bajar</string>
@@ -134,6 +137,7 @@
     <string name="t7c4763e7" formatted="false">Espacio</string>
     <string name="t7750c1c2" formatted="false">Especiales</string>
     <string name="t87fa58d4" formatted="false">Especial</string>
+    <string name="t7c9bb593" formatted="false">Escuadrón Suicida</string>
     <string name="tbe6b0d01" formatted="false">Ese código no sirve. Compruébalo o pide uno nuevo.</string>
     <string name="t1346c31f" formatted="false">Esta cuenta no está autorizada en FramePlay.</string>
     <string name="t604dc2f2" formatted="false">Esta fuente es un torrent: solo se reproduce con Real-Debrid en el addon.</string>
@@ -182,6 +186,7 @@
     <string name="te5b16257" formatted="false">Ya existe una cuenta con este correo. Usa «Entrar».</string>
     <string name="t8006498f" formatted="false">Ya tienes 5 perfiles.</string>
     <string name="t6b34a51f" formatted="false">Subtítulos</string>
+    <string name="t7e3bc9dd" formatted="false">Liga de la Justicia</string>
     <string name="t87a83e02" formatted="false">Activado</string>
     <string name="t9e9909b8" formatted="false">Idioma de la app</string>
     <string name="t3f51083" formatted="false">Idioma de los subtítulos</string>
@@ -215,6 +220,7 @@
     <string name="t945e9b0e" formatted="false">En cines y estrenos</string>
     <string name="t699bdeb2" formatted="false">Noticias</string>
     <string name="t8b6d5dc5" formatted="false">Telenovela</string>
+    <string name="tef13a10a" formatted="false">Nuevo Universo DC</string>
     <string name="t65f77c1d" formatted="false">Nuevo ep.</string>
     <string name="tf2450452" formatted="false">Nuevo episodio</string>
     <string name="td5ef452" formatted="false">Nuevo perfil</string>
@@ -247,6 +253,7 @@
     <string name="t49031dd" formatted="false">Otra</string>
     <string name="t511529f3" formatted="false">Otra fuente</string>
     <string name="t8d760a36" formatted="false">Otras</string>
+    <string name="tb03426fa" formatted="false">Otros mundos</string>
     <string name="tcbc0c346" formatted="false">Contraseña</string>
     <string name="tcc295e92" formatted="false">Contraseña (8 caracteres o más)</string>
     <string name="tf6451562" formatted="false">Para empezar</string>
@@ -305,6 +312,7 @@
     <string name="t14571" formatted="false">Sonido</string>
     <string name="t4c84b49" formatted="false">Subir</string>
     <string name="t303cb4da" formatted="false">Superhéroes</string>
+    <string name="ta01e241f" formatted="false">Superman</string>
     <string name="ta422bc01" formatted="false">Sorpresa</string>
     <string name="ta5d1cd9a" formatted="false">Suspense</string>
     <string name="t5e5169ad" formatted="false">Suspense y misterio</string>
@@ -330,6 +338,7 @@
     <string name="tf5d5bedc" formatted="false">Cerrar sesión</string>
     <string name="t951be634" formatted="false">Terror</string>
     <string name="tbf0bc00f" formatted="false">Thriller y misterio</string>
+    <string name="t4d140af" formatted="false">Titans</string>
     <string name="tf60e7f7d" formatted="false">Reproducir la mejor</string>
     <string name="t32b4a9e4" formatted="false">Todas las series</string>
     <string name="t4d3b0cd" formatted="false">Todos</string>
@@ -341,6 +350,7 @@
     <string name="t1bd5b2e3" formatted="false">Tráiler no disponible</string>
     <string name="t3cfa570e" formatted="false">Cambiar de perfil</string>
     <string name="t27f2ec" formatted="false">Todo</string>
+    <string name="t8e55c6e" formatted="false">Universo Extendido</string>
     <string name="t54f875e" formatted="false">Usa el correo y la contraseña con que entras en el móvil.</string>
     <string name="t791ff282" formatted="false">Hará falta el correo y la contraseña para volver a entrar.</string>
     <string name="ted74b5fc" formatted="false">Necesitarás tu código de invitación para volver a entrar.</string>
@@ -348,6 +358,7 @@
     <string name="t14f83" formatted="false">Ver</string>
     <string name="taf02b7f3" formatted="false">Ver catálogo</string>
     <string name="t2a497a52" formatted="false">Versión %s</string>
+    <string name="td597ef0b" formatted="false">Vertigo y otras historias</string>
     <string name="t4ed5e6d" formatted="false">Vista</string>
     <string name="t4ed5e7b" formatted="false">Visto</string>
     <string name="t990fce12" formatted="false">Atrás</string>

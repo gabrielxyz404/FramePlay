@@ -1143,6 +1143,8 @@ public class TvCatalogActivity extends TvBase {
                 JSONArray fs = ((JSONObject) res).optJSONArray("filas");
                 if (fs != null && !r.filasAdded) {   // (duas respostas seguidas, por exemplo uma nova tentativa e a rede a voltar: as filas entram uma só vez)
                     r.filasAdded = true;
+                    List<JSONObject> ds = Conta.metas(((JSONObject) res).optJSONArray("destaque"));   // DC: o destaque vem escolhido
+                    if (featured == null && !ds.isEmpty()) { featured = ds.get(0); spotlight(featured, true); }
                     int at = rows.slots.indexOf(r) + 1;
                     for (int i = 0; i < fs.length(); i++) {
                         JSONObject g = fs.optJSONObject(i);
@@ -1150,7 +1152,7 @@ public class TvCatalogActivity extends TvBase {
                         Row gr = new Row();
                         gr.title = g.has("a") ? Tr.f("Estreias de %d", g.optInt("a")) : Tr.t(g.optString("title"));
                         gr.numbered = g.optString("id").startsWith("top10");
-                        gr.metas = cap(Conta.metas(g.optJSONArray("metas")), gr.numbered ? 10 : Services.FILA_MAX);
+                        gr.metas = cap(Conta.metas(g.optJSONArray("metas")), gr.numbered ? 10 : g.optInt("max", Services.FILA_MAX));
                         gr.loaded = true;
                         rows.slots.add(at++, gr);
                     }
