@@ -1,16 +1,6 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: «Ver» no destaque abre a ficha do título antes das fontes.
-pt: Atualização: «Abrir» no fim volta a abrir a app.
-pt: O Início sugere 5 filmes e séries novos todos os dias, para cada perfil.
-en: Watch on the featured title now opens its page before the sources.
-en: Update: Open at the end now opens the app.
-en: Home suggests 5 new movies and series every day, for each profile.
-es: «Ver» en el destacado abre la ficha antes de las fuentes.
-es: Actualización: «Abrir» al final vuelve a abrir la app.
-es: Inicio sugiere 5 películas y series nuevas cada día, para cada perfil.
-fr: « Regarder » à la une ouvre la fiche avant les sources.
-fr: Mise à jour : « Ouvrir » à la fin rouvre l'appli.
-fr: L'accueil propose 5 nouveaux films et séries chaque jour, pour chaque profil.
-de: „Ansehen“ im Highlight öffnet zuerst die Titelseite.
-de: Update: „Öffnen“ am Ende startet die App wieder.
-de: Die Startseite schlägt jeden Tag 5 neue Filme und Serien vor, für jedes Profil.
+pt: HBO Max: página nova da DC, com uma fila para cada universo e personagem.
+en: HBO Max: new DC page, with a row for each universe and character.
+es: HBO Max: nueva página de DC, con una fila para cada universo y personaje.
+fr: HBO Max : nouvelle page DC, avec une rangée par univers et par personnage.
+de: HBO Max: neue DC-Seite mit einer Reihe für jedes Universum und jede Figur.

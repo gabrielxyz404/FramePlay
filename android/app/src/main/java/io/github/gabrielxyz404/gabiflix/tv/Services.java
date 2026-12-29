@@ -46,7 +46,7 @@ final class Services {
             new Service("netflix", "Netflix", "#e50914", "Início", "Filmes", "Séries"),
             new Service("disney", "Disney+", "#3aa3ff", "Início", "Filmes", "Séries", "Disney", "Pixar", "Marvel", "Star Wars", "National Geographic"),
             new Service("prime", "Prime Video", "#1ba8e0", "Início", "Filmes", "Séries"),
-            new Service("hbo", "HBO Max", "#a36bff", "Início", "Filmes", "Séries"),
+            new Service("hbo", "HBO Max", "#a36bff", "Início", "Filmes", "Séries", "DC"),
             new Service("appletv", "Apple TV+", "#f5f5f7", "Início", "Filmes", "Séries"),
             new Service("paramount", "Paramount+", "#2f7dff", "Início", "Filmes", "Séries"),
             new Service("globoplay", "Globoplay", "#f5c518", "Início", "Filmes", "Séries"),
@@ -92,6 +92,13 @@ final class Services {
                 return out;
             }
         }
+        if (s.id.equals("hbo") && tab.equals("DC")) {   // o destaque e uma fila por universo ou personagem, como na app do telemóvel (Services.dc)
+            Section d = new Section("");
+            d.filas = true;
+            d.home = "hbo-dc";
+            out.add(d);
+            return out;
+        }
         switch (tab) {
             case "Início":   // uma só entrada: as filas vêm todas de data/<serviço>-filas.json (TvCatalogActivity.loadSection)
                 Section f = new Section("");
@@ -110,6 +117,11 @@ final class Services {
 
     /** data/<serviço>-filas.json (tools/build-filas.mjs), já por ordem e sem repetidos; se faltar, monta-se com o que houver, também sem repetidos */
     static JSONObject filas(String svc) throws Exception {
+        if (svc.equals("hbo-dc")) {
+            JSONObject g = null;
+            try { g = Conta.data("hbo-dc-grupos"); } catch (Exception ignored) {}   // sem os grupos ficam as duas filas com o catálogo completo
+            return dc(g, Conta.data("hbo-dc").optJSONArray("metas"), (int) (System.currentTimeMillis() / 86400000L));
+        }
         try {
             JSONObject d = Conta.data(svc + "-filas");
             JSONArray a = d.optJSONArray("filas");
@@ -122,6 +134,35 @@ final class Services {
         if (svc.equals("disney")) for (String[] b : DISNEY_BRANDS) files.add("disney-" + b[1]);
         for (String file : files) try { lists.put(file, Conta.data(file).optJSONArray("metas")); } catch (Exception ignored) {}
         return fallback(svc, home, lists);
+    }
+
+    /** A DC dentro da HBO Max: data/hbo-dc-grupos.json traz só os códigos de cada universo ou personagem; os títulos são os de data/hbo-dc.json. No fim, o catálogo completo. O destaque muda de dia para dia. */
+    static JSONObject dc(JSONObject grupos, JSONArray metas, int dia) throws JSONException {
+        Map<String, JSONObject> por = new HashMap<>();
+        JSONArray filmes = new JSONArray(), series = new JSONArray(), out = new JSONArray();
+        for (int i = 0; metas != null && i < metas.length(); i++) {
+            JSONObject m = metas.optJSONObject(i);
+            if (m == null || por.put(m.optString("id"), m) != null) continue;
+            ("series".equals(m.optString("type")) ? series : filmes).put(m);
+        }
+        JSONArray gs = grupos == null ? null : grupos.optJSONArray("filas");
+        for (int i = 0; gs != null && i < gs.length(); i++) {
+            JSONObject g = gs.optJSONObject(i);
+            JSONArray l = g == null ? new JSONArray() : escolhe(g.optJSONArray("ids"), por);
+            if (l.length() > 2) out.put(new JSONObject().put("id", "dc-" + g.optString("id")).put("title", g.optString("title")).put("max", l.length()).put("metas", l));
+        }
+        if (filmes.length() > 0) out.put(new JSONObject().put("id", "dc-filmes").put("title", "Todos os filmes").put("max", filmes.length()).put("metas", filmes));
+        if (series.length() > 0) out.put(new JSONObject().put("id", "dc-series").put("title", "Todas as séries").put("max", series.length()).put("metas", series));
+        JSONObject r = new JSONObject().put("filas", out);
+        JSONArray d = grupos == null ? new JSONArray() : escolhe(grupos.optJSONArray("destaques"), por);
+        if (d.length() > 0) r.put("destaque", new JSONArray().put(d.getJSONObject(Math.abs(dia % d.length()))));
+        return r;
+    }
+
+    private static JSONArray escolhe(JSONArray ids, Map<String, JSONObject> por) {
+        JSONArray l = new JSONArray();
+        for (int i = 0; ids != null && i < ids.length(); i++) { JSONObject m = por.get(ids.optString(i)); if (m != null) l.put(m); }
+        return l;
     }
 
     static JSONObject fallback(String svc, JSONObject home, Map<String, JSONArray> lists) throws JSONException {

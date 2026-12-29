@@ -52,4 +52,27 @@ public class ServiceRowsTest {
         }
         assertTrue(Services.sections(Services.find("netflix"), "Bombando").isEmpty());
     }
+
+    @Test
+    public void dcUsesTheRealGroupsAndEndsWithTheWholeCatalogue() throws Exception {
+        java.io.File dir = new java.io.File("").getAbsoluteFile();
+        while (dir != null && !new java.io.File(dir, "data/hbo-dc.json").exists()) dir = dir.getParentFile();
+        JSONObject grupos = new JSONObject(new String(java.nio.file.Files.readAllBytes(new java.io.File(dir, "data/hbo-dc-grupos.json").toPath()), "UTF-8"));
+        JSONArray metas = new JSONObject(new String(java.nio.file.Files.readAllBytes(new java.io.File(dir, "data/hbo-dc.json").toPath()), "UTF-8")).getJSONArray("metas");
+        JSONObject r = Services.dc(grupos, metas, 20000);
+        JSONArray rows = r.getJSONArray("filas");
+        int n = rows.length(), total = 0;
+        assertTrue("filas " + n, n >= 8);
+        for (int i = 0; i < n; i++) {
+            int k = rows.getJSONObject(i).getJSONArray("metas").length();
+            assertTrue(k > 2);
+            assertEquals(k, rows.getJSONObject(i).getInt("max"));   // nenhuma fila da DC é cortada nos 30
+            if (i >= n - 2) total += k;
+        }
+        assertEquals(metas.length(), total);
+        assertEquals(1, r.getJSONArray("destaque").length());
+        assertTrue(!r.getJSONArray("destaque").getJSONObject(0).getString("id").equals(Services.dc(grupos, metas, 20001).getJSONArray("destaque").getJSONObject(0).getString("id")));
+        assertEquals(2, Services.dc(null, metas, 1).getJSONArray("filas").length());   // sem o ficheiro dos grupos
+        assertEquals("hbo-dc", Services.sections(Services.find("hbo"), "DC").get(0).home);
+    }
 }
