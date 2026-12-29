@@ -1,6 +1,6 @@
 """Forçar a app: deslizes e rolagens muito rápidos, para cima, para baixo e para os lados, a meio de trocas de página, de rotação e de menus. Procura o que fica mal DEPOIS do gesto:
 folhas presas a meio, duas folhas, página a saltar sozinha, capas em branco, transbordo, erros, um trailer a tocar que não é o que se vê, elementos que se acumulam.
-Uso: BASE=http://localhost:8099 PROF=phone|tablet|tablet-alto|mac|windows ENGINE=chromium|webkit python3 stress.py   (o dedo é pelo Chrome DevTools; em WebKit só a roda)"""
+Uso: BASE=http://localhost:8099 PROF=phone|tablet|tablet-alto|mac|windows ENGINE=chromium|webkit [LENTO=4] python3 stress.py   (o dedo é pelo Chrome DevTools; em WebKit só a roda)"""
 import os, random, sys
 from playwright.sync_api import sync_playwright
 import common, mocks
@@ -35,6 +35,7 @@ def pagina(b, hs, st=None):
     ctx.route(mocks.CINEMETA + "/**", ficha)
     pg = ctx.new_page(); errs = []; collect_errors(pg, errs); pg.goto(BASE + "/ui/index.html" + hs); pg.wait_for_selector("#view > *", timeout=20000); pg.wait_for_timeout(2200)
     c = ctx.new_cdp_session(pg) if ENGINE == "chromium" else None; W, H = pg.viewport_size["width"], pg.viewport_size["height"]
+    if c and os.environ.get("LENTO"): c.send("Emulation.setCPUThrottlingRate", {"rate": float(os.environ["LENTO"])})   # LENTO=4: processador de tablet
     def dedo(x0, y0, x1, y1, passos=5, espera=4, larga=True):
         t = lambda k, *p: c.send("Input.dispatchTouchEvent", dict(type="touch" + k, touchPoints=[dict(x=x, y=y) for x, y in p]))
         t("Start", (x0, y0))
