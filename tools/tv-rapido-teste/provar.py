@@ -16,7 +16,7 @@ P = [
     ('direita-e-logo-baixo', 'netflix:0', f'{D}*3@900 {R}*14@40h {D}*1@40', 'f3', ''), ('escada', 'netflix:0', f'{D}*1@900 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60', 'f4', 'f+'),
     ('fim-da-fila-segura', 'netflix:0', f'{D}*1@900 {R}*20@50h', 'f0c9', 'c+'),
     ('grade-baixo-segura', 'netflix:1', f'{D}*2@900 {D}*15@50h', 'linha15', 'g+'), ('grade-direita', 'netflix:1', f'{D}*2@900 {D}*3@60 {R}*4@50h', 'g+', ''), ('grade-baixo-cima', 'netflix:1', f'{D}*2@900 {D}*12@50h {U}*7@50h', 'linha5', ''),
-    ('dc-fila-comprida', 'hbo:3', f'{D}*2@900 {R}*40@45h', 'f1c40', 'c+'), ('dc-baixo-seguro', 'hbo:3', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'),   # DC na HBO Max: 11 filas e, no fim, todos os filmes e todas as séries
+    ('dc-fila-comprida', 'hbo:3', f'{D}*2@900 {R}*40@45h', 'f1c40', 'c+'), ('baixo-seguro-longo', 'netflix:0', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'), ('dc-baixo-seguro', 'hbo:3', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'),   # DC na HBO Max: 11 filas e, no fim, todos os filmes e todas as séries
     ('marca-grade', 'disney:7', f'{D}*2@900 {D}*2@900 {D}*10@50h', 'grade', 'g+'), ('seta-e-ok', 'netflix:0', f'{D}*3@900 {R}*6@40h {OK}*1@60', 'ficha-certa', ''), ('ok-duplo', 'netflix:0', f'{D}*3@900 {OK}*2@90', 'uma-ficha', ''),
 ]
 adb('root'); time.sleep(3); adb('wait-for-device'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
