@@ -17,9 +17,10 @@ def check(n, ok, info=""):
 def day(d): return "2026-12-%02dT10:00:00.000Z" % d
 def rows():
     base = {"created": day(1), "expires": day(31), "used": None, "cancelled": None, "blocked": None}
-    return [dict(base, id="a1", hint="DA", note="Para a Rita", state="active"), dict(base, id="a2", hint="DB", note="Vizinho do 3.º andar, o do cão grande", state="inuse", used=day(5)),
+    return [dict(base, id="a1", hint="DA", note="Para a Rita", state="active"), dict(base, id="a2", hint="DB", note="Vizinho do 3.º andar, o do cão grande", state="inuse", used=day(5), until=day(31)),
             dict(base, id="a5", hint="DE", note="Primo", state="blocked", used=day(2), blocked=day(9)), dict(base, id="a3", hint="DC", note="", state="expired", expires=day(2)),
-            dict(base, id="a4", hint="DD", note="Engano", state="cancelled", cancelled=day(3))]
+            dict(base, id="a4", hint="DD", note="Engano", state="cancelled", cancelled=day(3)),
+            dict(base, id="a6", hint="DF", note="Tia", state="ended", used=day(1), until=day(3)), dict(base, id="a7", hint="DG", note="Zé", state="renewed", used=day(1))]
 def server(ctx, st):
     """por cima do servidor de contas do mocks.py: contas por código, convites e a marca de dono"""
     st.owner = True; st.guest = None; st.invites = rows(); st.invite_calls = []; st.code_bodies = []; st.limit = False
@@ -120,9 +121,9 @@ with sync_playwright() as p:
         layout(pg, tag, "definições", "[data-fp=set-convites]"); shot(pg, tag, "definicoes")
         pg.click("[data-fp=set-convites]"); pg.wait_for_selector("[data-fp=convite-a1]", timeout=8000)
         states = pg.evaluate("[].map.call(document.querySelectorAll('.fp-inv-row'),function(r){return r.querySelector('.fp-pfs-r span+span').textContent.split(' ')[0]+':'+[].map.call(r.querySelectorAll('button'),function(b){return b.textContent}).join(',')})")
-        check(f"{tag} lista: os estados e as ações de cada um", states == ["Por:Mudar nome,Cancelar", "Em:Mudar nome,Novo código,Bloquear", "Bloqueado:Mudar nome,Novo código", "Expirou:", "Cancelado:"], states)
+        check(f"{tag} lista: os estados e as ações de cada um", states == ["Por:Mudar nome,Cancelar", "Em:Mudar nome,Novo código,Bloquear", "Bloqueado:Mudar nome,Novo código", "Expirou:", "Cancelado:", "Acabou:Mudar nome,Renovar", "Renovado,:Mudar nome,Novo código,Bloquear"], states)
         layout(pg, tag, "lista", "[data-fp=convites] button, [data-fp=convites] input"); pg.screenshot(path=f"{OUT}/{tag}-lista.png", full_page=True)
-        pg.fill("[data-fp=convite-nota]", "João"); pg.click("[data-fp=convite-criar]"); pg.wait_for_selector("[data-fp=convite-codigo]", timeout=8000); pg.wait_for_timeout(400)
+        pg.fill("[data-fp=convite-nota]", "João"); pg.wait_for_timeout(450); pg.click("[data-fp=convite-criar]"); pg.wait_for_selector("[data-fp=convite-codigo]", timeout=8000); pg.wait_for_timeout(400)
         check(f"{tag} criar: mostra o código e envia o nome", pg.inner_text("[data-fp=convite-codigo]") == CODE and calls(st, "inviteCreate")[-1].get("note") == "João")
         check(f"{tag} criar: o código cabe numa linha", pg.evaluate("(function(e){return e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().height<60})(document.querySelector('.fp-inv-code'))"))
         check(f"{tag} partilhar só com navigator.share", pg.locator("[data-fp=convite-partilhar]").count() == (1 if mac else 0))
@@ -144,7 +145,7 @@ with sync_playwright() as p:
         check(f"{tag} novo código mantendo as sessões", calls(st, "inviteRenew")[-1]["endSessions"] is False)
         pg.click("[data-fp=convite-novo-a2]"); pg.click("[data-fp=confirm-ok]"); pg.wait_for_timeout(600)
         check(f"{tag} novo código terminando as sessões", calls(st, "inviteRenew")[-1]["endSessions"] is True)
-        st.limit = True; pg.click("[data-fp=convite-criar]"); pg.wait_for_selector(".fp-pfs-ed .fp-pf-err:not([hidden])", timeout=8000)
+        st.limit = True; pg.wait_for_timeout(450); pg.click("[data-fp=convite-criar]"); pg.wait_for_selector(".fp-pfs-ed .fp-pf-err:not([hidden])", timeout=8000)
         check(f"{tag} limite de 20: mensagem clara", "20 códigos" in pg.inner_text(".fp-pfs-ed .fp-pf-err"))
         pg.click("[data-fp=convites-voltar]" if pg.locator("[data-fp=convites-voltar]").count() else ".fp-top-back"); pg.wait_for_selector("[data-fp=set-logout]"); pg.click("[data-fp=set-convites]"); pg.wait_for_selector(".fp-inv-row")
         check(f"{tag} voltar a abrir: o código já não aparece", pg.locator("[data-fp=convite-codigo]").count() == 0 and CODE not in pg.inner_text("body"))

@@ -159,6 +159,8 @@
             P.select(id).then(function () { if (alive) FP.router.go(after()); }, function () { btn.disabled = false; });
         }
         function grid() {
+            // convidado: tem um só perfil, o dele; entra direto
+            if (FP.api.isGuest()) { box.replaceChildren(el('div', 'fp-pf-spin')); choose(list[0].id, {}); return; }
             box.replaceChildren(); box.appendChild(el('h1', 'fp-pf-h', FP.t('Quem está a ver?')));
             var g = el('div', 'fp-pf-grid'); g.setAttribute('role', 'list'); g.setAttribute('data-n', String(list.length));
             list.forEach(function (p) {
@@ -199,7 +201,7 @@
             P.load(true).then(function () { if (!alive) return; if (list.length) grid(); else first(); }, function () { if (alive) fail(); });
         }
         if ((loaded || FP.offline) && list.length) grid(); else start();
-        if (loaded) P.load(true).then(function () { if (alive && box.querySelector('.fp-pf-grid') && list.length !== box.querySelectorAll('.fp-pf-card').length) grid(); }, function () {});
+        if (loaded && !FP.api.isGuest()) P.load(true).then(function () { if (alive && box.querySelector('.fp-pf-grid') && list.length !== box.querySelectorAll('.fp-pf-card').length) grid(); }, function () {});
         return { el: page, route: 'perfis', destroy: function () { alive = false; } };
     });
 })(window);

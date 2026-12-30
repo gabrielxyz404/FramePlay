@@ -10,6 +10,7 @@ const MAX_BODY = 8 * 1024 * 1024, MAX_CHANGES = 5000, MAX_ADDONS = 300, CHUNK = 
 const COLLECTIONS = new Set(['libraryItem']);
 // convites: 12 letras/números sem os ambíguos (0 O 1 I) = 60 bits. O primeiro uso (até 30 dias) cria a conta; depois o mesmo código entra nela.
 const INVITE_ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', INVITE_LEN = 12, INVITE_HINT = 2, INVITE_TTL = 30 * 24 * 3600 * 1000, MAX_INVITES = 20, INVITE_NOTE = 40;
+const GUEST_MS = 30 * 24 * 3600 * 1000;   // o convidado tem acesso um mês desde que entra; depois só com um código novo do dono, e outro mês
 const FAIL_CODE_ALL = 300;   // códigos errados de todos os IPs juntos, na mesma janela: trava tentativas em massa
 
 const enc = new TextEncoder();
@@ -58,9 +59,9 @@ async function isAdmin(env, userId) {
 // o campo admin só aparece para o dono (as outras contas recebem o mesmo de sempre).
 // Contas por código: a coluna email guarda um valor interno sem «@» (nunca é um e-mail nem serve para login); para fora vai vazio, com o nome que o dono lhe deu.
 async function userFull(env, u) {
-  if (!u.email.includes('@')) {
-    const i = await env.DB.prepare('SELECT note, ver FROM invites WHERE user_id = ?').bind(u.id).first();
-    return { ...userOut({ ...u, email: '' }), name: i ? i.note : '', guest: true, codeVer: i ? i.ver : 0 };
+  if (isGuest(u)) {
+    const i = await env.DB.prepare('SELECT note, ver, until FROM invites WHERE user_id = ?').bind(u.id).first();
+    return { ...userOut({ ...u, email: '' }), name: i ? i.note : '', guest: true, codeVer: i ? i.ver : 0, until: isoMs(i && i.until) };
   }
   return (await isAdmin(env, u.id)) ? { ...userOut(u), admin: true } : userOut(u);
 }
@@ -70,12 +71,19 @@ async function newSession(env, userId) {
   await env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used) VALUES (?, ?, ?, ?)').bind(await sha256hex(key), userId, t, t).run();
   return key;
 }
-async function authed(env, body) {
+const isGuest = (u) => !u.email.includes('@');
+const accessEnded = () => new ApiError('Access ended', 18);
+async function authed(env, body, ended = false) {
   const k = body.authKey;
   if (typeof k !== 'string' || !/^[0-9a-f]{64}$/.test(k)) throw new ApiError('Session does not exist', 1);
   const h = await sha256hex(k);
   const u = await env.DB.prepare('SELECT u.id, u.email, u.created FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ?').bind(h).first();
   if (!u) throw new ApiError('Session does not exist', 1);
+  // convidados: só dentro do mês. A sessão fica (logout ainda funciona), mas não dá acesso a nada
+  if (isGuest(u)) {
+    u.invite = await env.DB.prepare('SELECT note, created_by, until FROM invites WHERE user_id = ?').bind(u.id).first();
+    if (!ended && !(u.invite && u.invite.until > Date.now())) throw accessEnded();
+  }
   return u;
 }
 
@@ -125,7 +133,7 @@ const INVITE_NEW = 'user_id IS NULL AND cancelled IS NULL AND blocked IS NULL AN
 const newCode = () => [...rand(INVITE_LEN)].map((x) => INVITE_ABC[x & 31]).join('');
 const showCode = (code) => code.match(/.{4}/g).join('-');
 
-// a 1.ª vez cria a conta; depois entra nela, noutros aparelhos e sem prazo. A mesma resposta para errado, cancelado, expirado e bloqueado.
+// a 1.ª vez cria a conta e começa o mês; depois entra nela, noutros aparelhos, até o mês acabar (erro 18). Um código novo do dono começa outro mês quando for usado. A mesma resposta para errado, cancelado, expirado e bloqueado.
 async function codeLogin(env, body, ip) {
   const keys = [['i:' + ip, FAIL_IP], ['g:code', FAIL_CODE_ALL]];
   await tooMany(env, keys);
@@ -133,14 +141,17 @@ async function codeLogin(env, body, ip) {
   const code = cleanCode(body.code);
   if (code.length !== INVITE_LEN) throw await bad();
   const hash = await sha256hex(code), now = Date.now();
-  if (!(await env.DB.prepare(`SELECT 1 AS x FROM invites WHERE hash = ? AND cancelled IS NULL AND blocked IS NULL AND (user_id IS NOT NULL OR (${INVITE_NEW}))`).bind(hash, now).first())) throw await bad();
+  const inv = await env.DB.prepare(`SELECT until FROM invites WHERE hash = ? AND cancelled IS NULL AND blocked IS NULL AND (user_id IS NOT NULL OR (${INVITE_NEW}))`).bind(hash, now).first();
+  if (!inv) throw await bad();
+  if (inv.until && inv.until <= now) throw accessEnded();
   const id = hex(rand(12)), t = new Date(now).toISOString(), key = hex(rand(32)), keyHash = await sha256hex(key);
   // uma só transação. Dois primeiros usos ao mesmo tempo: o segundo já encontra a conta ligada, não cria outra e entra na mesma.
   // A sessão só nasce se o código continuar a servir nesse instante (um bloqueio a meio não deixa entrar).
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO users (id, email, pass, created) SELECT ?, ?, '!', ? WHERE EXISTS (SELECT 1 FROM invites WHERE hash = ? AND ${INVITE_NEW})`).bind(id, 'convite:' + id, t, hash, now),
     env.DB.prepare('UPDATE invites SET user_id = ?, used = ? WHERE hash = ? AND user_id IS NULL AND EXISTS (SELECT 1 FROM users WHERE id = ?)').bind(id, now, hash, id),
-    env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used) SELECT ?, user_id, ?, ? FROM invites WHERE hash = ? AND user_id IS NOT NULL AND cancelled IS NULL AND blocked IS NULL').bind(keyHash, t, t, hash),
+    env.DB.prepare('UPDATE invites SET until = ? WHERE hash = ? AND user_id IS NOT NULL AND until IS NULL AND blocked IS NULL').bind(now + GUEST_MS, hash),
+    env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used) SELECT ?, user_id, ?, ? FROM invites WHERE hash = ? AND user_id IS NOT NULL AND cancelled IS NULL AND blocked IS NULL AND until > ?').bind(keyHash, t, t, hash, now),
   ]);
   const u = await env.DB.prepare('SELECT u.id, u.email, u.created FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ?').bind(keyHash).first();
   if (!u) throw await bad();
@@ -154,8 +165,8 @@ async function owner(env, body) {
 }
 const isoMs = (ms) => (ms ? new Date(ms).toISOString() : null);
 function inviteOut(r, now) {
-  const state = r.blocked ? 'blocked' : r.user_id ? 'inuse' : r.cancelled ? 'cancelled' : r.expires <= now ? 'expired' : 'active';
-  return { id: r.id, hint: r.hint, note: r.note, state, created: isoMs(r.created), expires: isoMs(r.expires), used: isoMs(r.used), cancelled: isoMs(r.cancelled), blocked: isoMs(r.blocked) };
+  const state = r.blocked ? 'blocked' : r.user_id ? (!r.until ? 'renewed' : r.until <= now ? 'ended' : 'inuse') : r.cancelled ? 'cancelled' : r.expires <= now ? 'expired' : 'active';
+  return { id: r.id, hint: r.hint, note: r.note, state, created: isoMs(r.created), expires: isoMs(r.expires), used: isoMs(r.used), cancelled: isoMs(r.cancelled), blocked: isoMs(r.blocked), until: isoMs(r.until) };
 }
 async function inviteCreate(env, u, body) {
   const now = Date.now(), id = hex(rand(6)), note = short(body.note, INVITE_NOTE), code = newCode();
@@ -170,7 +181,7 @@ async function inviteCreate(env, u, body) {
 async function inviteList(env) {
   const now = Date.now();
   // as contas primeiro: nunca podem ficar de fora da lista (é por ela que se bloqueia)
-  const rows = (await env.DB.prepare('SELECT id, hint, note, created, expires, used, cancelled, blocked, user_id FROM invites ORDER BY user_id IS NULL, created DESC, rowid DESC LIMIT 500').all()).results;
+  const rows = (await env.DB.prepare('SELECT id, hint, note, created, expires, used, cancelled, blocked, until, user_id FROM invites ORDER BY user_id IS NULL, created DESC, rowid DESC LIMIT 500').all()).results;
   return { invites: rows.map((r) => inviteOut(r, now)), max: MAX_INVITES };
 }
 const notFound = () => new ApiError('Invite not found', 16);
@@ -188,10 +199,11 @@ async function inviteRename(env, body) {
 }
 // tira o acesso à conta de um convite: sessões e o que estava a tocar (os dados ficam)
 const dropSessions = (env, id) => ['sessions', 'playing'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id IN (SELECT user_id FROM invites WHERE id = ?)`).bind(id));
-// outro código para a MESMA conta (perdeu o código, ou voltar a dar acesso a uma bloqueada): o antigo deixa de servir
+// outro código para a MESMA conta (perdeu o código, voltar a dar acesso a uma bloqueada, ou renovar): o antigo deixa de servir.
+// A meio do mês o prazo não muda; com o mês acabado, começa outro quando a pessoa entrar com este código (until = NULL até lá).
 async function inviteRenew(env, body) {
   const id = inviteId(body), code = newCode();
-  const up = env.DB.prepare('UPDATE invites SET hash = ?, hint = ?, blocked = NULL, ver = ver + 1 WHERE id = ? AND user_id IS NOT NULL').bind(await sha256hex(code), code.slice(0, INVITE_HINT), id);
+  const up = env.DB.prepare('UPDATE invites SET hash = ?, hint = ?, blocked = NULL, ver = ver + 1, until = CASE WHEN until > ? THEN until END WHERE id = ? AND user_id IS NOT NULL').bind(await sha256hex(code), code.slice(0, INVITE_HINT), Date.now(), id);
   const res = await env.DB.batch(body.endSessions === true ? [up, ...dropSessions(env, id)] : [up]);
   if (!res[0].meta.changes) throw notFound();
   return { id, code: showCode(code) };
@@ -204,13 +216,15 @@ async function inviteBlock(env, body) {
 }
 
 async function logout(env, body) {
-  await authed(env, body);
+  await authed(env, body, true);
   await env.DB.prepare('DELETE FROM sessions WHERE hash = ?').bind(await sha256hex(body.authKey)).run();
   return { success: true };
 }
 
 async function addonCollectionGet(env, u) {
-  const r = await env.DB.prepare('SELECT json, modified FROM addons WHERE user_id = ?').bind(u.id).first();
+  const of = (id) => env.DB.prepare('SELECT json, modified FROM addons WHERE user_id = ?').bind(id).first();
+  // o convidado usa os addons de quem o convidou, sempre os atuais; se mudar a lista, fica com a sua (a do dono nunca muda)
+  const r = (await of(u.id)) || (u.invite ? await of(u.invite.created_by) : null);
   return r ? { addons: JSON.parse(r.json), lastModified: r.modified } : { addons: [], lastModified: u.created };
 }
 async function addonCollectionSet(env, u, body) {
@@ -236,8 +250,19 @@ function cleanName(v) {
 }
 function cleanAvatar(v) { if (typeof v !== 'string' || !/^a([1-9]|1[0-2])$/.test(v)) throw new ApiError('Invalid avatar', 9); return v; }
 function cleanLang(v, set) { if (typeof v !== 'string' || !set.has(v)) throw new ApiError('Invalid language', 9); return v; }
-async function profilesGet(env, u) { return { profiles: (await profileList(env, u)).map(profOut), max: MAX_PROFILES }; }
+// o convidado tem um só perfil, feito aqui com o nome do convite: não cria, não apaga nem escolhe
+async function profilesGet(env, u) {
+  let l = await profileList(env, u);
+  if (!l.length && isGuest(u)) {
+    const name = [...u.invite.note].slice(0, 20).join('').trim() || 'Convidado';
+    await env.DB.prepare("INSERT INTO profiles (user_id, id, name, avatar, created) SELECT ?, ?, ?, 'a1', ? WHERE NOT EXISTS (SELECT 1 FROM profiles WHERE user_id = ?)").bind(u.id, hex(rand(6)), name, iso(), u.id).run();
+    l = await profileList(env, u);
+  }
+  return { profiles: l.map(profOut), max: isGuest(u) ? 1 : MAX_PROFILES };
+}
+const noGuest = (u) => { if (isGuest(u)) throw new ApiError('Not allowed', 403); };
 async function profileCreate(env, u, body) {
+  noGuest(u);
   const name = cleanName(body.name), avatar = cleanAvatar(body.avatar);
   const app = body.appLang === undefined ? 'auto' : cleanLang(body.appLang, APP_LANGS);
   const aud = body.audioLang === undefined ? '' : cleanLang(body.audioLang, MEDIA_LANGS);
@@ -266,6 +291,7 @@ async function profileUpdate(env, u, body) {
   return profOut({ ...cur, ...n });
 }
 async function profileDelete(env, u, body) {
+  noGuest(u);
   const id = String(body.id || '');
   if (!(await env.DB.prepare('SELECT 1 AS x FROM profiles WHERE user_id = ? AND id = ?').bind(u.id, id).first())) throw new ApiError('Profile not found', 11);
   await env.DB.batch([env.DB.prepare('DELETE FROM plibrary WHERE user_id = ? AND profile_id = ?').bind(u.id, id), env.DB.prepare('DELETE FROM profiles WHERE user_id = ? AND id = ?').bind(u.id, id)]);
@@ -324,14 +350,22 @@ const PLAY_TTL = 180 * 1000, MAX_PLAYS = 20;
 const PROVIDERS = new Set(['rd', 'tb']), DEVICES = new Set(['tv', 'phone', 'mac', 'web']);
 const short = (v, n) => [...String(typeof v === 'string' ? v : '').replace(/\s+/g, ' ').trim()].slice(0, n).join('');
 function cleanDevice(v) { if (typeof v !== 'string' || !/^[A-Za-z0-9_-]{8,40}$/.test(v)) throw new ApiError('Invalid device', 12); return v; }
-async function playingStart(env, u, body) {
+// a internet de onde vem o pedido (IPv4 inteiro; IPv6 só a parte da casa, /64), guardada só como hash
+async function netOf(ip) {
+  const v6 = String(ip).includes(':');
+  if (!v6) return (await sha256hex('net:' + ip)).slice(0, 16);
+  const [a, b] = String(ip).toLowerCase().split('::'), l = a ? a.split(':') : [], r = b ? b.split(':') : [];
+  const full = b === undefined ? l : [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill('0'), ...r];
+  return (await sha256hex('net:' + full.slice(0, 4).map((x) => parseInt(x || '0', 16)).join(':'))).slice(0, 16);
+}
+async function playingStart(env, u, body, ip) {
   if (!PROVIDERS.has(body.provider) || !DEVICES.has(body.device)) throw new ApiError('Invalid playback', 12);
   const dev = cleanDevice(body.deviceId), id = hex(rand(12)), now = Date.now();
   await env.DB.batch([
     // um aparelho toca uma coisa de cada vez: a reprodução anterior dele sai, e as que expiraram também
     env.DB.prepare('DELETE FROM playing WHERE user_id = ? AND (device_id = ? OR beat < ?)').bind(u.id, dev, now - PLAY_TTL),
-    env.DB.prepare('INSERT INTO playing (user_id, play_id, provider, profile_id, profile_name, device, device_id, title, beat) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM playing WHERE user_id = ?) < ' + MAX_PLAYS)
-      .bind(u.id, id, body.provider, short(body.profileId, 24), short(body.profileName, 20), body.device, dev, short(body.title, 200), now, u.id),
+    env.DB.prepare('INSERT INTO playing (user_id, play_id, provider, profile_id, profile_name, device, device_id, title, beat, net) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM playing WHERE user_id = ?) < ' + MAX_PLAYS)
+      .bind(u.id, id, body.provider, short(body.profileId, 24), short(body.profileName, 20), body.device, dev, short(body.title, 200), now, await netOf(ip), u.id),
   ]);
   return { playId: id, ttl: PLAY_TTL / 1000 };
 }
@@ -346,11 +380,15 @@ async function playingStop(env, u, body) {
   await env.DB.prepare('DELETE FROM playing WHERE user_id = ? AND play_id = ?').bind(u.id, String(body.playId || '')).run();
   return { success: true };
 }
-// o que está a tocar na conta, menos no aparelho que pergunta
-async function playingList(env, u, body) {
+// o que está a tocar na conta, menos no aparelho que pergunta. O dono e os seus convidados usam os mesmos Real-Debrid e TorBox, por isso contam juntos; de uma conta para a outra
+// só se diz que o serviço está em uso (nunca quem nem o quê). O limite do Real-Debrid é por ligação à internet: o que toca na mesma internet de quem pergunta não conta.
+async function playingList(env, u, body, ip) {
   const dev = typeof body.deviceId === 'string' ? body.deviceId : '';
-  const rows = (await env.DB.prepare('SELECT provider, profile_id, profile_name, device, title FROM playing WHERE user_id = ? AND device_id <> ? AND beat >= ? ORDER BY beat DESC').bind(u.id, dev, Date.now() - PLAY_TTL).all()).results;
-  return { playing: rows.map((r) => ({ provider: r.provider, profileId: r.profile_id, profileName: r.profile_name, device: r.device, title: r.title })) };
+  const root = u.invite ? u.invite.created_by : u.id, ids = new Set([u.id, root]), net = await netOf(ip);
+  try { (await env.DB.prepare('SELECT user_id FROM invites WHERE created_by = ? AND user_id IS NOT NULL').bind(root).all()).results.forEach((x) => ids.add(x.user_id)); } catch (e) { /* sem a tabela de convites não há convidados */ }
+  const rows = (await env.DB.prepare('SELECT user_id, provider, profile_id, profile_name, device, title, net FROM playing WHERE user_id IN (SELECT value FROM json_each(?)) AND device_id <> ? AND beat >= ? ORDER BY beat DESC').bind(JSON.stringify([...ids]), dev, Date.now() - PLAY_TTL).all()).results
+    .filter((r) => r.provider !== 'rd' || r.net !== net);
+  return { playing: rows.map((r) => (r.user_id !== u.id ? { provider: r.provider, profileId: '', profileName: '', device: r.device, title: '' } : { provider: r.provider, profileId: r.profile_id, profileName: r.profile_name, device: r.device, title: r.title })) };
 }
 
 // ---------- legendas traduzidas (o telemóvel, o Mac ou o PC traduz; os outros aparelhos da conta, como a TV, vão buscá-la) ----------
@@ -400,10 +438,10 @@ const METHODS = {
   profileCreate: async (env, b) => profileCreate(env, await authed(env, b), b),
   profileUpdate: async (env, b) => profileUpdate(env, await authed(env, b), b),
   profileDelete: async (env, b) => profileDelete(env, await authed(env, b), b),
-  playingStart: async (env, b) => playingStart(env, await authed(env, b), b),
+  playingStart: async (env, b, ip) => playingStart(env, await authed(env, b), b, ip),
   playingBeat: async (env, b) => playingBeat(env, await authed(env, b), b),
   playingStop: async (env, b) => playingStop(env, await authed(env, b), b),
-  playingList: async (env, b) => playingList(env, await authed(env, b), b),
+  playingList: async (env, b, ip) => playingList(env, await authed(env, b), b, ip),
 };
 
 export default {

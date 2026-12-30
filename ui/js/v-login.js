@@ -170,9 +170,16 @@
 
         // ---------- Código de convite ----------
         // um só campo (colar, teclado e leitor de ecrã funcionam como em qualquer campo), desenhado em 3 grupos de 4
-        var pk = pane('convite', 'Código de convite', 'Entrar com o código', 'A entrar…');
+        var pk = pane('convite', 'Código de convite', FP.api.ended() ? 'Renovar' : 'Entrar com o código', 'A entrar…');
         var co = field(pk, 'code', { id: 'code', name: 'invite-code', fp: 'login-code', type: 'text', label: 'O teu código', auto: 'off', help: 'O código é a tua conta: não precisas de e-mail nem de palavra-passe.' });
         var input = co.i;
+        // o mês do convidado acabou: este separador abre à frente e diz como renovar
+        var ended = FP.api.ended();
+        if (ended) {
+            var rn = el('div', 'lg-renovar'); rn.setAttribute('data-fp', 'renovar'); rn.setAttribute('role', 'status');
+            rn.appendChild(el('h2', 'lg-renovar-t', FP.t('Renovar o acesso'))); rn.appendChild(el('p', 'lg-renovar-s', FP.t('O teu mês acabou. Pede um código novo a quem te convidou e escreve-o aqui. O que tinhas guardado continua lá.')));
+            pk.form.insertBefore(rn, co.wrap);
+        }
         input.autocapitalize = 'characters'; input.spellcheck = false; input.setAttribute('autocorrect', 'off'); input.setAttribute('enterkeyhint', 'go');
         co.row.className = 'lg-code';
         var cells = [], groups = [];
@@ -240,7 +247,7 @@
             pk.reset();
             var n = input.value.length;
             if (n !== CODE_LEN) { pk.bad('code', FP.t(n ? 'O código tem 12 letras e números.' : 'Escreve o teu código.')); try { input.focus(); } catch (x) {} return; }
-            pk.send(function () { return FP.api.codeLogin(input.value); }, { 13: 'code' });
+            pk.send(function () { return FP.api.codeLogin(input.value); }, { 13: 'code', 18: 'code' });
         });
 
         order.forEach(function (k) { box.appendChild(panes[k].form); });
@@ -249,7 +256,7 @@
             if (n < 0) return;
             e.preventDefault(); select(order[n], true);
         });
-        select('entrar');
+        select(ended ? 'convite' : 'entrar');
         paintCode();
 
         // forma do ecrã: ao lado um do outro quando é largo; com o teclado aberto a imagem encolhe e o campo e o botão ficam à vista.

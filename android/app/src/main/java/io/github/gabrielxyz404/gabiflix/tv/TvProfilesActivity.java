@@ -51,6 +51,7 @@ public class TvProfilesActivity extends TvBase {
         final android.content.Context c = getApplicationContext();
         Net.async(() -> Perfis.load(c), (l, e) -> {
             if (!alive()) return;
+            if (!Conta.loggedIn(c)) { finish(); return; }   // a sessão foi recusada neste pedido
             if (e != null && !Perfis.loaded()) { showError(); return; }
             if (e == null) route();
         });
@@ -71,6 +72,7 @@ public class TvProfilesActivity extends TvBase {
 
     private void route() {
         if (manage && Perfis.has()) { showManage(); return; }
+        if (Conta.guest(this) && !Perfis.list().isEmpty()) { choose(Perfis.list().get(0)); return; }   // convidado: só tem o perfil dele, entra direto
         if (Perfis.list().isEmpty()) showFirst(); else showPick();
     }
 

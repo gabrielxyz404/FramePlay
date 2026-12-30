@@ -243,6 +243,7 @@
     <string name="tfd80a8c5" formatted="false">The code has 12 letters and numbers.</string>
     <string name="t8fbf0561" formatted="false">The file didn\'t match the published one. Try again.</string>
     <string name="t820c685f" formatted="false">Your Watch later list is empty</string>
+    <string name="ta12a7c97" formatted="false">Your month of access has ended. Ask whoever invited you for a new code.</string>
     <string name="t9dc" formatted="false">OK</string>
     <string name="t8b830dab" formatted="false">OK shows or hides. The arrows next to each one change the order. Applies to this profile on this TV.</string>
     <string name="t4d6a9abf" formatted="false">Sort:</string>
@@ -288,6 +289,7 @@
     <string name="t4ed9067" formatted="false">Remove from Watch later</string>
     <string name="t8422248b" formatted="false">Remove or mark as watched</string>
     <string name="tab784903" formatted="false">Removed from Continue watching.</string>
+    <string name="tc6c555aa" formatted="false">Renew access</string>
     <string name="t858dcfc0" formatted="false">Repeat the password</string>
     <string name="t97e5a30f" formatted="false">Report a problem</string>
     <string name="tb556aaff" formatted="false">Romance</string>

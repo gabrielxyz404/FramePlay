@@ -71,6 +71,7 @@ public class TvLoginActivity extends TvBase {
         if (getIntent().getBooleanExtra("gfTestCodeMode", false)) show(CODIGO);
         else if (getIntent().getBooleanExtra("gfTestCreate", false)) show(CRIAR);
         else if (getIntent().getBooleanExtra("gfTestEmail", false)) show(ENTRAR);
+        else if (Conta.ended(this)) { show(CODIGO); codeStatus.setText(Tr.t(ContaErro.of(18, null).getMessage())); }
         else show(CAMINHOS);
     }
 
@@ -214,7 +215,7 @@ public class TvLoginActivity extends TvBase {
     private FrameLayout codeScreen() {
         FrameLayout p = new FrameLayout(this);
         TvPecas.em(p, TvPecas.marca(this, 48), 96, 64, 0, 0);
-        TvPecas.em(p, TvPecas.titulo(this, Tr.t("Código de convite"), 72), 96, 188, 860, 0);
+        TvPecas.em(p, TvPecas.titulo(this, Conta.ended(this) ? Tr.t("Renovar o acesso") : Tr.t("Código de convite"), 72), 96, 188, 860, 0);
         LinearLayout box = new LinearLayout(this);
         int x = 0;
         for (int i = 0; i < slots.length; i++) {
@@ -347,6 +348,7 @@ public class TvLoginActivity extends TvBase {
     @Override
     public void onBackPressed() {
         if (mode != CAMINHOS) { show(CAMINHOS); return; }
+        if (Conta.ended(this)) { finishAffinity(); return; }   // a Início voltava logo a este ecrã
         super.onBackPressed();
     }
 

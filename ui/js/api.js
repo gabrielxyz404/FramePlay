@@ -1,7 +1,7 @@
 // Conta FramePlay (servidor próprio, Cloudflare): mesmas chamadas de tv/Conta.java. A sessão antiga (fp.auth, do Stremio) é ignorada e apagada.
 (function (w) {
     'use strict';
-    var FP = w.FP, KEY = 'fp.auth2';
+    var FP = w.FP, KEY = 'fp.auth2', ENDED = 'fp.renovar';   // ENDED: o mês de um convidado acabou neste aparelho; o ecrã de entrada pede o código novo
     FP.ls.del('fp.auth'); FP.ls.del('fp.noLegacy');
     var auth = readAuth();
 
@@ -16,6 +16,7 @@
         if (c === 4) return FP.t('A palavra-passe tem de ter entre 8 e 200 caracteres.');
         if (c === 5) return FP.t('Já existe uma conta com este e-mail. Usa «Entrar».');
         if (c === 13) return FP.t('Esse código não serve. Confirma-o ou pede um novo.');
+        if (c === 18) return FP.t('O teu mês de acesso acabou. Pede um código novo a quem te convidou.');
         if (c === 429 || (e && e.status === 429)) return FP.t('Demasiadas tentativas. Tenta daqui a 15 minutos.');
         return FP.t('Sem ligação. Tenta outra vez.');
     }
@@ -33,7 +34,7 @@
         if (!auth) return Promise.reject(new Error('sem sessão'));
         var b = Object.assign({ authKey: auth.key }, body);
         return post(method, b).catch(function (e) {
-            if (e && e.api && e.api.code === 1) { api.logout(); FP.emit('signedout'); }
+            if (e && e.api && (e.api.code === 1 || e.api.code === 18)) { if (e.api.code === 18) FP.ls.set(ENDED, '1'); api.logout(); FP.emit('signedout'); }
             throw e;
         });
     }
@@ -43,7 +44,7 @@
             var u = r.user || {};
             auth = { key: r.authKey, email: email };
             if (extra) { auth.id = u._id || ''; auth.name = u.name || ''; auth.guest = true; auth.code = extra.code; auth.ver = u.codeVer || 0; }   // o código fica só neste aparelho, junto da sessão
-            FP.ls.setJSON(KEY, auth);
+            FP.ls.setJSON(KEY, auth); FP.ls.del(ENDED);
             return auth;
         }, function (e) { var x = new Error(errText(e)); x.api = e && e.api; throw x; });
     }
@@ -53,7 +54,7 @@
     function learn(u) {
         var next = Object.assign({}, auth);
         if (u.admin || next.admin) next.admin = !!u.admin;
-        if (u.guest) { next.guest = true; next.id = u._id; next.name = u.name || ''; if (next.ver !== u.codeVer) delete next.code; }
+        if (u.guest) { next.guest = true; next.id = u._id; next.name = u.name || ''; next.until = u.until || ''; if (next.ver !== u.codeVer) delete next.code; }
         if (JSON.stringify(next) !== JSON.stringify(auth)) { auth = next; FP.ls.setJSON(KEY, auth); }
     }
     function pid() { return FP.profiles ? FP.profiles.id() : ''; }
@@ -72,6 +73,9 @@
         codeLogin: function (code) { var c = cleanCode(code); return enter('codeLogin', { type: 'CodeLogin', code: c }, '', { code: (c.match(/.{1,4}/g) || []).join('-') }); },
         cleanCode: cleanCode,
         isGuest: function () { return !!(auth && auth.guest); },
+        /** convidado: até quando tem acesso (ISO) */
+        until: function () { return (auth && auth.until) || ''; },
+        ended: function () { return !auth && !!FP.ls.get(ENDED); },
         myCode: function () { return (auth && auth.code) || ''; },
         /** o que se mostra como conta: o e-mail, ou o nome das contas por código */
         label: function () { return auth ? auth.email || auth.name || FP.t('Convidado') : ''; },

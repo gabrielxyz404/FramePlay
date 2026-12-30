@@ -35,6 +35,8 @@ html .lg input:focus, html .lg input:focus-visible { outline: none; }   /* o ane
 .lg-err { font-size: 13px; line-height: 1.35; color: #FF8A8A; }
 .lg-err-form { padding: 10px 12px; border-radius: 10px; background: rgba(255,107,107,.12); }
 .lg-help { margin: 0; font-size: 13px; line-height: 1.45; color: #a9a9b4; text-wrap: pretty; }
+.lg-renovar-t { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: #fff; }
+.lg-renovar-s { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #c4c4cc; text-wrap: pretty; }
 .lg-hint { color: #F4F4F6; }
 .lg-go { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin-top: 6px; padding: 0 16px; border: 0; border-radius: 12px; background: #F4F4F6; color: #0B0B0F; font: 600 16px Outfit, Inter, system-ui, sans-serif; cursor: pointer; transition: transform .12s ease-out; }
 .lg-go:active { transform: scale(.98); }

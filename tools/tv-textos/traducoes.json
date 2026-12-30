@@ -1805,6 +1805,18 @@
 "Le code comporte 12 lettres et chiffres.",
 "Der Code hat 12 Buchstaben und Ziffern."
 ],
+"O teu mês de acesso acabou. Pede um código novo a quem te convidou.": [
+"Your month of access has ended. Ask whoever invited you for a new code.",
+"Tu mes de acceso ha terminado. Pide un código nuevo a quien te invitó.",
+"Ton mois d’accès est terminé. Demande un nouveau code à la personne qui t’a invité.",
+"Dein Zugangsmonat ist vorbei. Bitte die Person, die dich eingeladen hat, um einen neuen Code."
+],
+"Renovar o acesso": [
+"Renew access",
+"Renovar el acceso",
+"Renouveler l’accès",
+"Zugang verlängern"
+],
 "Esse código não serve. Confirma-o ou pede um novo.": [
 "That code doesn't work. Check it or ask for a new one.",
 "Ese código no sirve. Compruébalo o pide uno nuevo.",
