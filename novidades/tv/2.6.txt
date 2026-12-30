@@ -1,3 +1,4 @@
+# Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
 pt: Descer da página de uma série para os episódios está mais fluido.
 en: Going down from a series page to its episodes is smoother.
 es: Bajar de la página de una serie a los episodios es más fluido.
