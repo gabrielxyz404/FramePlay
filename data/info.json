@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2026-12-30T07:54:34.741Z",
+  "updatedAt": "2026-12-30T21:23:41.599Z",
   "countries": [
     "BR",
     "PT"
@@ -8,26 +8,26 @@
   "counts": {
     "netflix-movie": 1500,
     "netflix-movie-extra": 500,
-    "netflix-series": 1455,
-    "netflix-series-extra": 545,
+    "netflix-series": 1457,
+    "netflix-series-extra": 543,
     "netflix-br": "30/30",
     "netflix-home-genres": 12,
-    "disney-movie": 1429,
-    "disney-movie-extra": 571,
-    "disney-series": 1199,
+    "disney-movie": 1434,
+    "disney-movie-extra": 566,
+    "disney-series": 1200,
     "disney-series-extra": 34,
     "disney-br": "30/30",
     "disney-home-genres": 12,
     "prime-movie": 1500,
     "prime-movie-extra": 500,
-    "prime-series": 1242,
-    "prime-series-extra": 87,
+    "prime-series": 1243,
+    "prime-series-extra": 86,
     "prime-br": "30/30",
     "prime-home-genres": 12,
     "hbo-movie": 1355,
     "hbo-movie-extra": 474,
-    "hbo-series": 1290,
-    "hbo-series-extra": 308,
+    "hbo-series": 1291,
+    "hbo-series-extra": 306,
     "hbo-br": "30/30",
     "hbo-home-genres": 12,
     "appletv-movie": 124,
@@ -36,15 +36,15 @@
     "appletv-series-extra": 0,
     "appletv-br": "0/0",
     "appletv-home-genres": 12,
-    "paramount-movie": 289,
+    "paramount-movie": 290,
     "paramount-movie-extra": 0,
     "paramount-series": 286,
     "paramount-series-extra": 0,
     "paramount-br": "4/9",
     "paramount-home-genres": 12,
-    "globoplay-movie": 516,
+    "globoplay-movie": 515,
     "globoplay-movie-extra": 0,
-    "globoplay-series": 730,
+    "globoplay-series": 732,
     "globoplay-series-extra": 0,
     "globoplay-br": "30/30",
     "globoplay-home-genres": 12,
@@ -71,15 +71,15 @@
     "disney-starwars": 34,
     "disney-starwars-movie": 12,
     "disney-starwars-series": 22,
-    "disney-natgeo": 20,
+    "disney-natgeo": 21,
     "disney-natgeo-movie": 2,
-    "disney-natgeo-series": 18,
-    "disney-disney": 388,
-    "disney-disney-movie": 235,
-    "disney-disney-series": 153,
+    "disney-natgeo-series": 19,
+    "disney-disney": 385,
+    "disney-disney-movie": 233,
+    "disney-disney-series": 152,
     "disney-marvel-cronologia": 52,
     "descriptions": 17118,
-    "nomesBR": 7060
+    "nomesBR": 7061
   },
   "packages": {
     "BR": {
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2500
+    "eur": 2501
   }
 }
