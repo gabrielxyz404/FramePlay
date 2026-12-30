@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS playing (
   device_id    TEXT NOT NULL,              -- aleatório, por aparelho (para não se avisar a si mesmo)
   title        TEXT NOT NULL DEFAULT '',
   beat         INTEGER NOT NULL,           -- ms da última batida
+  net          TEXT,                       -- hash da internet de onde se vê (o limite do Real-Debrid é por ligação). Base antiga: ALTER TABLE playing ADD COLUMN net TEXT;
   PRIMARY KEY (user_id, play_id)
 );
 
@@ -90,6 +91,7 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 -- CONVITES (aditivo): cada código é a chave de uma conta sem e-mail nem palavra-passe. Só o hash SHA-256 do código.
+-- Numa base criada antes da coluna until: ALTER TABLE invites ADD COLUMN until INTEGER;
 CREATE TABLE IF NOT EXISTS invites (
   id         TEXT PRIMARY KEY,            -- 12 hex
   hash       TEXT NOT NULL UNIQUE,        -- SHA-256 do código em uso (12 caracteres, sem hífenes)
@@ -102,7 +104,8 @@ CREATE TABLE IF NOT EXISTS invites (
   used       INTEGER,                     -- ms do primeiro uso
   cancelled  INTEGER,                     -- ms (só antes do primeiro uso)
   blocked    INTEGER,                     -- ms; NULL = o código entra
-  ver        INTEGER NOT NULL DEFAULT 1   -- sobe em cada «Novo código»
+  ver        INTEGER NOT NULL DEFAULT 1,  -- sobe em cada «Novo código»
+  until      INTEGER                      -- ms: fim do mês de acesso; NULL = começa quando a pessoa entrar com o código
 );
 CREATE UNIQUE INDEX IF NOT EXISTS invites_user ON invites(user_id);
 

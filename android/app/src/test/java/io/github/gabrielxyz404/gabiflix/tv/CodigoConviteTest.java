@@ -32,4 +32,8 @@ public class CodigoConviteTest {
         assertEquals("Esse código não serve. Confirma-o ou pede um novo.", e.getMessage());
         assertTrue(TvMsg.login(e).startsWith("Esse código"));
     }
+
+    @Test public void mensagemDoMesAcabado() {
+        assertEquals("O teu mês de acesso acabou. Pede um código novo a quem te convidou.", TvMsg.login(ContaErro.of(18, "Access ended")));
+    }
 }

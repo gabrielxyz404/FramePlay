@@ -189,7 +189,7 @@ public class TvSettingsActivity extends TvBase {
         final List<String> ids = new ArrayList<>();
         final List<View> l = new ArrayList<>();
         HomeServices hs = HomeServices.load(this);
-        ids.add("conta"); l.add(icon(line(Tr.t("Conta e perfis"), Perfis.list().isEmpty() ? "" : Tr.f("%d de %d perfis", Perfis.list().size(), Perfis.MAX), null, () -> open("conta")), "account"));
+        if (!Conta.guest(this)) { ids.add("conta"); l.add(icon(line(Tr.t("Conta e perfis"), Perfis.list().isEmpty() ? "" : Tr.f("%d de %d perfis", Perfis.list().size(), Perfis.MAX), null, () -> open("conta")), "account")); }   // o convidado só tem o perfil dele
         ids.add("ver"); l.add(icon(line(Tr.t("Ver"), Tr.t("Áudio") + ": " + AudioPref.label(AudioPref.current(this)), null, () -> open("ver")), "ecra"));
         if (pr != null) { ids.add("lingua"); l.add(icon(line(Tr.t("Língua da app"), Perfis.appLangLabel(pr.optString("appLang", "auto")), null, this::chooseAppLang), "globoplay")); }
         ids.add("servicos"); l.add(icon(line(Tr.t("Serviços do Início"), Tr.f("%d de %d", hs.visible().size(), hs.order.size()), null, () -> open("servicos")), "grelha"));

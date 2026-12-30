@@ -30,7 +30,9 @@
     }
     function inviteState(i) {
         var day = function (d) { return FP.fmtDate(d); };
-        if (i.state === 'inuse') return FP.t('Em uso desde {d}', { d: day(i.used) });
+        if (i.state === 'inuse') return FP.t('Em uso até {d}', { d: day(i.until) });
+        if (i.state === 'ended') return FP.t('Acabou em {d}', { d: day(i.until) });
+        if (i.state === 'renewed') return FP.t('Renovado, à espera de que entre');
         if (i.state === 'blocked') return FP.t('Bloqueado em {d}', { d: day(i.blocked) });
         if (i.state === 'cancelled') return FP.t('Cancelado em {d}', { d: day(i.cancelled) });
         if (i.state === 'expired') return FP.t('Expirou em {d}', { d: day(i.expires) });
@@ -55,6 +57,7 @@
     function myCodeCard() {
         var g = el('div', 'fp-sa-grid'), c = el('div', 'fp-sa-card fp-sa-wide'), mine = FP.api.myCode(); g.style.marginTop = '14px'; g.setAttribute('data-fp', 'meu-codigo'); g.appendChild(c);
         c.appendChild(el('div', 'fp-sa-t', FP.t('O meu código')));
+        if (FP.api.until()) { var ut = el('div', 'fp-sa-d', FP.t('Tens acesso até {d}.', { d: FP.fmtDate(FP.api.until()) })); ut.setAttribute('data-fp', 'acesso-ate'); c.appendChild(ut); }
         if (!mine) { c.appendChild(el('div', 'fp-sa-d', FP.t('Este aparelho não tem o teu código. Pede um novo a quem to deu.'))); return g; }
         c.appendChild(el('div', 'fp-sa-d', FP.t('É a chave da tua conta: serve para entrar na TV ou noutro aparelho. Guarda-o e não o partilhes.')));
         var box = el('div', 'fp-inv-new'); box.hidden = true; box.style.marginTop = '12px';
@@ -66,7 +69,7 @@
         var wrap = el('div', 'fp-sa-grid'), card = el('div', 'fp-sa-card fp-sa-wide'), f = el('div', 'fp-pfs-ed'); wrap.setAttribute('data-fp', 'convites'); wrap.appendChild(card); card.appendChild(f);
         // no telemóvel o título e o «voltar» são os do cabeçalho
         if (goBack) { var back = el('button', 'fp-pfs-back', '‹ ' + FP.t('Conta')); back.type = 'button'; back.setAttribute('data-fp', 'convites-voltar'); back.addEventListener('click', goBack); f.appendChild(back); f.appendChild(el('div', 'fp-sa-t', FP.t('Convites'))); }
-        f.appendChild(el('div', 'fp-sa-d', FP.t('Cada código é a conta de uma pessoa: cria-a no primeiro uso (até 30 dias) e serve para entrar em todos os aparelhos dela.')));
+        f.appendChild(el('div', 'fp-sa-d', FP.t('Cada código dá um mês de acesso a uma pessoa, a contar do dia em que ela entra. Tem 30 dias para o usar pela primeira vez e serve em todos os aparelhos dela.')));
         var nl = el('div'), lab = el('label', 'fp-pfs-lab', FP.t('Nome da pessoa (opcional)')), inp = el('input', 'fp-pf-input'); lab.htmlFor = inp.id = 'fp-inv-note'; lab.style.display = 'block';
         inp.type = 'text'; inp.maxLength = 40; inp.autocomplete = 'off'; inp.placeholder = FP.t('A pessoa vê este nome'); inp.setAttribute('data-fp', 'convite-nota'); nl.appendChild(lab); nl.appendChild(inp); f.appendChild(nl);
         var go = el('button', 'fp-pf-btn is-main', FP.t('Criar código')); go.type = 'button'; go.setAttribute('data-fp', 'convite-criar'); f.appendChild(go);
@@ -101,13 +104,14 @@
                 if (i.state === 'active') acts.appendChild(btn(FP.t('Cancelar'), 'convite-cancelar-' + i.id, 'fp-pfs-del', function () {
                     FP.confirmBox(FP.t('Cancelar o convite «{n}»? O código deixa de funcionar.', { n: name }), FP.t('Cancelar convite'), function () { hideIf(i.id); act(FP.api.inviteCancel(i.id)); }, 'convite-confirmar');
                 }));
-                if (i.state === 'inuse' || i.state === 'blocked') acts.appendChild(btn(FP.t('Novo código'), 'convite-novo-' + i.id, '', function () {
+                if (i.state === 'inuse' || i.state === 'blocked' || i.state === 'ended' || i.state === 'renewed') acts.appendChild(btn(FP.t(i.state === 'ended' ? 'Renovar' : 'Novo código'), 'convite-novo-' + i.id, '', function () {
                     function renew(end) { err.hidden = true; FP.api.inviteRenew(i.id, end).then(function (r) { show(r.id, r.code); load(); }, function (e) { fail(e); load(); }); }
                     if (i.state === 'blocked') FP.confirmBox(FP.t('Gerar um código novo para «{n}»? A conta volta a ter acesso.', { n: name }), FP.t('Novo código'), function () { renew(false); }, 'convite-confirmar');
+                    else if (i.state === 'ended') FP.confirmBox(FP.t('Renovar o acesso de «{n}»? O novo mês começa quando a pessoa entrar com o código novo.', { n: name }), FP.t('Renovar'), function () { renew(false); }, 'convite-confirmar');
                     else FP.confirmBox(FP.t('Gerar um código novo para «{n}»? O antigo deixa de funcionar. Terminar também as sessões abertas?', { n: name }), FP.t('Terminar sessões'), function () { renew(true); }, 'convite-confirmar',
                         { label: FP.t('Manter sessões'), fn: function () { renew(false); } });
                 }));
-                if (i.state === 'inuse') acts.appendChild(btn(FP.t('Bloquear'), 'convite-bloquear-' + i.id, 'fp-pfs-del', function () {
+                if (i.state === 'inuse' || i.state === 'renewed') acts.appendChild(btn(FP.t('Bloquear'), 'convite-bloquear-' + i.id, 'fp-pfs-del', function () {
                     FP.confirmBox(FP.t('Bloquear «{n}»? As sessões terminam e o código deixa de entrar. Os dados não se apagam.', { n: name }), FP.t('Bloquear'), function () { hideIf(i.id); act(FP.api.inviteBlock(i.id)); }, 'convite-confirmar');
                 }));
                 if (acts.children.length) row.appendChild(acts);
@@ -254,7 +258,7 @@
         if (p) { av.classList.add('is-prof'); av.appendChild(FP.avatar(p.avatar)); d.appendChild(el('b', null, p.name)); }
         d.appendChild(el('div', 'fp-menu-mail', FP.api.label() || FP.t('Conta')));
         c.appendChild(av); c.appendChild(d);
-        if (FP.profiles) { var b = el('button', 'fp-df-link', FP.t('Trocar de perfil')); b.type = 'button'; b.setAttribute('data-fp', 'set-troca'); b.addEventListener('click', function () { FP.router.go('#/perfis'); }); c.appendChild(b); }
+        if (FP.profiles && !FP.api.isGuest()) { var b = el('button', 'fp-df-link', FP.t('Trocar de perfil')); b.type = 'button'; b.setAttribute('data-fp', 'set-troca'); b.addEventListener('click', function () { FP.router.go('#/perfis'); }); c.appendChild(b); }
         return c;
     }
     function logout(cls) {
@@ -264,18 +268,18 @@
     }
     // «Perfis» e, só para o dono, «Convites»; nas contas por código, o cartão «O meu código» vem por baixo
     function accountGroup(box, title) {
-        var P = FP.profiles, profiles = P && row(FP.t('Perfis'), { fp: 'tab-perfis', fn: function () { go('perfis'); } });
+        var P = FP.profiles, profiles = P && !FP.api.isGuest() && row(FP.t('Perfis'), { fp: 'tab-perfis', fn: function () { go('perfis'); } });
         function count() { if (profiles && P.list().length) profiles.value_.textContent = FP.t('{n} de {m}', { n: P.list().length, m: P.MAX }); }
-        var g = group(title, [profiles]); if (!g) return;
+        var g = group(title, [profiles]) || (FP.api.isGuest() && el('div')); if (!g) return;   // o convidado não tem a linha «Perfis»: fica só o cartão do código
         count(); if (P) P.load().then(count, function () {});
         box.appendChild(g);
         var card = g.querySelector('.fp-df-card'), extra = el('div'), shown = null; box.appendChild(extra);
         function fill() {
-            var key = FP.api.isAdmin() ? 'admin' : FP.api.isGuest() ? 'guest:' + FP.api.myCode() + ':' + FP.api.label() : '';
+            var key = FP.api.isAdmin() ? 'admin' : FP.api.isGuest() ? 'guest:' + FP.api.myCode() + ':' + FP.api.until() + ':' + FP.api.label() : '';
             if (key === shown) return;
             shown = key; extra.replaceChildren();
-            var old = card.querySelector('[data-fp=set-convites]'); if (old) old.remove();
-            if (key === 'admin') {
+            var old = card && card.querySelector('[data-fp=set-convites]'); if (old) old.remove();
+            if (key === 'admin' && card) {
                 var r = row(FP.t('Convites'), { fp: 'set-convites', fn: function () { go('convites'); } }); card.appendChild(r);
             } else if (key) { extra.appendChild(myCodeCard()); var m = box.querySelector('.fp-set-account .fp-menu-mail') || document.querySelector('.fp-set-account .fp-menu-mail'); if (m) m.textContent = FP.api.label(); }
         }
@@ -377,7 +381,7 @@
     // ---------- as páginas das escolhas ----------
     var TITLES = { perfis: 'Perfis', convites: 'Convites', audio: 'Língua do áudio', legendas: 'Legendas', lingua: 'Língua da app', tamanho: 'Tamanho da interface', servicos: 'Serviços no Início', novidades: 'Novidades desta versão' };
     function detail(box, sec) {
-        if (sec === 'perfis' && FP.profiles) profilesCard(box, function () {});
+        if (sec === 'perfis' && FP.profiles && !FP.api.isGuest()) profilesCard(box, function () {});
         else if (sec === 'convites') { if (FP.api.isAdmin()) invitesView(box, FP.form() === 'phone' ? null : function () { go('conta'); }); }
         else if (sec === 'audio') box.appendChild(choices('set-audioLang', FP.t('Língua do áudio'), AUDIO_LANGS.map(function (o) { return [o[0], FP.t(o[1]), 'audio-' + (o[0] || 'none')]; }), audioNow, function (v) {
             if (!FP.profiles) { FP.settings.set('audioLang', v); return; }

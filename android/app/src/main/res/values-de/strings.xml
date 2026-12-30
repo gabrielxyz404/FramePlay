@@ -243,6 +243,7 @@
     <string name="tfd80a8c5" formatted="false">Der Code hat 12 Buchstaben und Ziffern.</string>
     <string name="t8fbf0561" formatted="false">Die Datei passt nicht zur veröffentlichten. Versuch es erneut.</string>
     <string name="t820c685f" formatted="false">Deine Liste „Später ansehen“ ist leer</string>
+    <string name="ta12a7c97" formatted="false">Dein Zugangsmonat ist vorbei. Bitte die Person, die dich eingeladen hat, um einen neuen Code.</string>
     <string name="t9dc" formatted="false">OK</string>
     <string name="t8b830dab" formatted="false">OK blendet ein oder aus. Die Pfeile ändern die Reihenfolge. Gilt für dieses Profil auf diesem TV.</string>
     <string name="t4d6a9abf" formatted="false">Sortieren:</string>
@@ -288,6 +289,7 @@
     <string name="t4ed9067" formatted="false">Aus „Später ansehen“ entfernen</string>
     <string name="t8422248b" formatted="false">Entfernen oder als gesehen markieren</string>
     <string name="tab784903" formatted="false">Aus „Weiterschauen“ entfernt.</string>
+    <string name="tc6c555aa" formatted="false">Zugang verlängern</string>
     <string name="t858dcfc0" formatted="false">Passwort wiederholen</string>
     <string name="t97e5a30f" formatted="false">Problem melden</string>
     <string name="tb556aaff" formatted="false">Romanze</string>

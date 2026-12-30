@@ -243,6 +243,7 @@
     <string name="tfd80a8c5" formatted="false">El código tiene 12 letras y números.</string>
     <string name="t8fbf0561" formatted="false">El archivo no coincide con el publicado. Inténtalo de nuevo.</string>
     <string name="t820c685f" formatted="false">Tu lista de Ver más tarde está vacía</string>
+    <string name="ta12a7c97" formatted="false">Tu mes de acceso ha terminado. Pide un código nuevo a quien te invitó.</string>
     <string name="t9dc" formatted="false">OK</string>
     <string name="t8b830dab" formatted="false">OK muestra u oculta. Las flechas cambian el orden. Vale para este perfil en esta tele.</string>
     <string name="t4d6a9abf" formatted="false">Ordenar:</string>
@@ -288,6 +289,7 @@
     <string name="t4ed9067" formatted="false">Quitar de Ver más tarde</string>
     <string name="t8422248b" formatted="false">Quitar o marcar como visto</string>
     <string name="tab784903" formatted="false">Quitado de Seguir viendo.</string>
+    <string name="tc6c555aa" formatted="false">Renovar el acceso</string>
     <string name="t858dcfc0" formatted="false">Repite la contraseña</string>
     <string name="t97e5a30f" formatted="false">Informar de un problema</string>
     <string name="tb556aaff" formatted="false">Romance</string>

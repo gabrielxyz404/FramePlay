@@ -163,6 +163,7 @@ jobs:
           prova contas-login contas_login.py
           prova logos-conta logos_conta.py   # logótipos dos serviços: só com sessão, guardados no aparelho, nomes quando não os há
           prova convites convites.py   # contas por código (telemóvel 360 e 412, tablet, Mac): «Código de convite», «O meu código» do convidado e a lista «Convites» do dono (criar, nome, cancelar, novo código, bloquear); servidor de mentira
+          prova convidado convidado.py   # o convidado do princípio ao fim com o servidor verdadeiro (telemóvel, tablet, Mac): entra só com o código, addons do dono, acaba o mês, «Renovar o acesso» e o código novo
           prova raiz raiz_leve.py
           prova subtest subtest_botao.py
           prova mac-destaque mac_destaque.py   # Mac/Windows: o destaque roda com o rato em cima, um só «Continuar a ver», trailer que não arranca

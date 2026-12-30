@@ -270,11 +270,12 @@ test('perfis: o esquema é aditivo (aplicar duas vezes não falha nem apaga)', a
 });
 
 // ---------- em uso ----------
+const FORA = { 'CF-Connecting-IP': '5.5.5.5' };   // outra internet
 const play = (authKey, extra = {}) => ({ authKey, provider: 'rd', profileId: 'p1', profileName: 'Namorada', device: 'mac', deviceId: 'aparelho-mac-1', title: 'Filme', ...extra });
 
 test('em uso: start, lista sem o próprio aparelho, beat e stop', async () => {
   const env = mk(); const key = await reg(env, A);
-  const s = (await call(env, 'playingStart', play(key))).result;
+  const s = (await call(env, 'playingStart', play(key), FORA)).result;
   assert.match(s.playId, /^[0-9a-f]{24}$/); assert.equal(s.ttl, 180);
   const other = (await call(env, 'playingList', { authKey: key, deviceId: 'aparelho-tv-01' })).result.playing;
   assert.deepEqual(other, [{ provider: 'rd', profileId: 'p1', profileName: 'Namorada', device: 'mac', title: 'Filme' }]);
@@ -294,6 +295,15 @@ test('em uso: um aparelho tem uma só reprodução; TorBox conta várias', async
   assert.equal(l.length, 5); assert.ok(l.every((x) => x.provider === 'tb'));
 });
 
+test('em uso: na mesma internet o Real-Debrid não conta (o TorBox conta sempre)', async () => {
+  const env = mk(), key = await reg(env, A), ver = async (ip) => (await call(env, 'playingList', { authKey: key, deviceId: 'aparelho-tv-01' }, { 'CF-Connecting-IP': ip })).result.playing.map((x) => x.provider).sort();
+  await call(env, 'playingStart', play(key)); await call(env, 'playingStart', play(key, { provider: 'tb', deviceId: 'aparelho-tel-1' }));
+  assert.deepEqual(await ver('1.1.1.1'), ['tb']); assert.deepEqual(await ver('1.1.1.2'), ['rd', 'tb']);
+  await call(env, 'playingStart', play(key), { 'CF-Connecting-IP': '2001:db8:1:2:a::1' });
+  assert.deepEqual(await ver('2001:db8:1:2:ffff:1:2:3'), ['tb']); assert.deepEqual(await ver('2001:db8:1:3::1'), ['rd', 'tb']); assert.deepEqual(await ver('2001:db8::1'), ['rd', 'tb']);
+  assert.ok(!JSON.stringify(env.DB.raw.prepare('SELECT * FROM playing').all()).includes('2001:'));
+});
+
 test('perfis: mudar só a língua do áudio não apaga o resto', async () => {
   const env = mk(); const key = await reg(env, A);
   const p = (await call(env, 'profileCreate', { authKey: key, name: 'Ela', avatar: 'a3', appLang: 'de', subLang: 'pt' })).result;
@@ -303,7 +313,7 @@ test('perfis: mudar só a língua do áudio não apaga o resto', async () => {
 
 test('em uso: expira sem batida em 3 min', async () => {
   const env = mk(); const key = await reg(env, A);
-  const s = (await call(env, 'playingStart', play(key))).result;
+  const s = (await call(env, 'playingStart', play(key), FORA)).result;
   env.DB.raw.prepare('UPDATE playing SET beat = beat - 179000').run();
   assert.equal((await call(env, 'playingList', { authKey: key, deviceId: 'aparelho-tv-01' })).result.playing.length, 1);
   env.DB.raw.prepare('UPDATE playing SET beat = beat - 2000').run();
@@ -313,7 +323,7 @@ test('em uso: expira sem batida em 3 min', async () => {
 
 test('em uso: isolado por conta, exige sessão e dados válidos', async () => {
   const env = mk(); const a = await reg(env, A), b = await reg(env, B);
-  const s = (await call(env, 'playingStart', play(a))).result;
+  const s = (await call(env, 'playingStart', play(a), FORA)).result;
   assert.deepEqual((await call(env, 'playingList', { authKey: b, deviceId: 'aparelho-tv-01' })).result.playing, []);
   assert.equal((await call(env, 'playingBeat', { authKey: b, playId: s.playId })).result.ok, false);
   await call(env, 'playingStop', { authKey: b, playId: s.playId });
@@ -372,7 +382,7 @@ test('convites: código legível; só o hash e 2 caracteres na base', async () =
   assert.ok(!JSON.stringify(l).includes('@') && !JSON.stringify(l).includes('convite:') && l.every((x) => !('code' in x) && !('hash' in x) && !('user_id' in x)));
 });
 
-test('convites: o código cria a conta na 1.ª vez e depois entra na mesma, sem prazo, sem e-mail', async () => {
+test('convites: o código cria a conta na 1.ª vez e depois entra na mesma, sem e-mail', async () => {
   const { env, owner } = await mkOwner(), c = await create(env, owner, 'Rita');
   const r = await enter(env, '  ' + c.code.toLowerCase().replaceAll('-', ' – ') + ' ');
   assert.ok(r.result, JSON.stringify(r));
@@ -385,10 +395,87 @@ test('convites: o código cria a conta na 1.ª vez e depois entra na mesma, sem 
   const g = (await who(env, again.result.authKey)).result;
   assert.equal(g.email, ''); assert.equal(g.name, 'Rita'); assert.ok(!JSON.stringify([r, again, g]).includes('convite:'));
   // a conta é uma conta a sério: perfis, biblioteca e addons
-  const k = r.result.authKey, p = (await call(env, 'profileCreate', { authKey: k, name: 'Eu', avatar: 'a1' })).result;
+  const k = r.result.authKey, p = (await call(env, 'profilesGet', { authKey: k })).result.profiles[0];
   await call(env, 'datastorePut', { authKey: k, collection: 'libraryItem', profileId: p.id, changes: [item('tt1')] });
   assert.equal((await call(env, 'datastoreGet', { authKey: again.result.authKey, collection: 'libraryItem', profileId: p.id, all: true })).result.length, 1);
   assert.deepEqual((await call(env, 'addonCollectionGet', { authKey: k })).result.addons, []);
+});
+
+const fimDoMes = (env) => env.DB.raw.prepare('UPDATE invites SET until = ? WHERE user_id IS NOT NULL').run(Date.now() - 1);
+
+test('convites: um mês desde a entrada; acabado, nada abre, nem com o mesmo código', async () => {
+  const { env, owner } = await mkOwner(), c = await create(env, owner, 'Rita');
+  await call(env, 'addonCollectionSet', { authKey: owner, addons: [{ transportUrl: 'https://exemplo.test/m' }] });
+  const r = (await enter(env, c.code)).result, k = r.authKey, dias = (Date.parse(r.user.until) - Date.now()) / 86400000;
+  assert.ok(dias > 29.99 && dias <= 30, dias);
+  await enter(env, c.code); assert.equal((await who(env, k)).result.until, r.user.until);   // entrar noutro aparelho não estica o mês
+  assert.equal((await list(env, owner))[0].until, r.user.until);
+  const p = (await call(env, 'profilesGet', { authKey: k })).result.profiles[0];
+  await call(env, 'datastorePut', { authKey: k, collection: 'libraryItem', profileId: p.id, changes: [item('tt1')] });
+  fimDoMes(env);
+  for (const [m, x] of [['getUser'], ['addonCollectionGet'], ['addonCollectionSet', { addons: [] }], ['profilesGet'], ['datastoreGet', { collection: 'libraryItem', all: true }], ['datastoreMeta', { collection: 'libraryItem' }], ['datastorePut', { collection: 'libraryItem', changes: [] }], ['playingList', { deviceId: 'aparelho-1' }], ['subtitleGet', { title: 'tt1', lang: 'pt' }]]) assert.equal((await call(env, m, { authKey: k, ...x })).error.code, 18, m);
+  assert.equal((await enter(env, c.code)).error.code, 18);
+  assert.equal((await list(env, owner))[0].state, 'ended');
+  assert.equal((await who(env, owner)).result.admin, true);
+  // renovar: código novo, o mês só começa quando a pessoa entra com ele, e o que tinha continua lá
+  const n = (await owned(env, owner, 'inviteRenew', { id: c.id })).result;
+  assert.equal((await list(env, owner))[0].state, 'renewed');
+  assert.equal((await who(env, k)).error.code, 18);
+  assert.equal((await enter(env, c.code)).error.code, 13);
+  const r2 = (await enter(env, n.code)).result, d2 = (Date.parse(r2.user.until) - Date.now()) / 86400000;
+  assert.equal(r2.user._id, r.user._id); assert.ok(d2 > 29.99 && d2 <= 30);
+  assert.equal((await call(env, 'datastoreGet', { authKey: r2.authKey, collection: 'libraryItem', profileId: p.id, all: true })).result.length, 1);
+  assert.equal((await list(env, owner))[0].state, 'inuse');
+  fimDoMes(env); assert.equal((await call(env, 'logout', { authKey: r2.authKey })).result.success, true);
+});
+
+test('convites: «Novo código» a meio do mês não muda o prazo', async () => {
+  const { env, owner } = await mkOwner(), c = await create(env, owner), r = (await enter(env, c.code)).result;
+  env.DB.raw.prepare('UPDATE invites SET until = until - 864000000').run();
+  const antes = (await who(env, r.authKey)).result.until, n = (await owned(env, owner, 'inviteRenew', { id: c.id })).result;
+  assert.equal((await enter(env, n.code)).result.user.until, antes);
+});
+
+test('convites: um só perfil, já feito com o nome do convite; não cria nem apaga perfis', async () => {
+  const { env, owner } = await mkOwner(), k = (await enter(env, (await create(env, owner, 'Rita da Silva Sousa Pereira')).code)).result.authKey;
+  const [a, b] = await Promise.all([1, 2].map(() => call(env, 'profilesGet', { authKey: k })));
+  assert.deepEqual(a.result, b.result); assert.equal(a.result.max, 1); assert.equal(a.result.profiles.length, 1);
+  assert.equal(a.result.profiles[0].name, 'Rita da Silva Sousa'); assert.equal(a.result.profiles[0].subLang, 'pt');
+  assert.equal((await call(env, 'profileCreate', { authKey: k, name: 'Outro', avatar: 'a2' })).error.code, 403);
+  assert.equal((await call(env, 'profileDelete', { authKey: k, id: a.result.profiles[0].id })).error.code, 403);
+  assert.equal((await call(env, 'profileUpdate', { authKey: k, id: a.result.profiles[0].id, audioLang: 'en' })).result.audioLang, 'en');
+  const sem = (await enter(env, (await create(env, owner)).code)).result.authKey;
+  assert.equal((await call(env, 'profilesGet', { authKey: sem })).result.profiles[0].name, 'Convidado');
+});
+
+test('convites: não vê nem mexe nos perfis e na biblioteca de outra conta', async () => {
+  const { env, owner } = await mkOwner(), k = (await enter(env, (await create(env, owner)).code)).result.authKey;
+  const p = (await call(env, 'profileCreate', { authKey: owner, name: 'Dono', avatar: 'a1' })).result;
+  await call(env, 'datastorePut', { authKey: owner, collection: 'libraryItem', profileId: p.id, changes: [item('tt9')] });
+  assert.ok(!(await call(env, 'profilesGet', { authKey: k })).result.profiles.some((x) => x.id === p.id));
+  const b = { authKey: k, collection: 'libraryItem', profileId: p.id };
+  assert.equal((await call(env, 'datastoreGet', { ...b, all: true })).error.code, 11);
+  assert.equal((await call(env, 'datastorePut', { ...b, changes: [item('tt9')] })).error.code, 11);
+  assert.equal((await call(env, 'profileUpdate', { authKey: k, id: p.id, name: 'X' })).error.code, 11);
+  assert.equal((await call(env, 'datastoreGet', { ...b, authKey: owner, all: true })).result.length, 1);
+});
+
+test('convites: usa os addons atuais de quem convidou; mudar a lista só muda a sua', async () => {
+  const { env, owner } = await mkOwner(), k = (await enter(env, (await create(env, owner)).code)).result.authKey;
+  const url = (n) => [{ transportUrl: 'https://exemplo.test/' + n, manifest: { name: n } }], get = async (a) => (await call(env, 'addonCollectionGet', { authKey: a })).result.addons;
+  assert.deepEqual(await get(k), []);
+  await call(env, 'addonCollectionSet', { authKey: owner, addons: url('a') }); assert.deepEqual(await get(k), url('a'));
+  await call(env, 'addonCollectionSet', { authKey: owner, addons: url('b') }); assert.deepEqual(await get(k), url('b'));
+  await call(env, 'addonCollectionSet', { authKey: k, addons: url('c') });
+  assert.deepEqual(await get(k), url('c')); assert.deepEqual(await get(owner), url('b'));
+});
+
+test('convites: «em uso» conta o dono e os convidados juntos, sem dizer quem nem o quê; as outras contas ficam de fora', async () => {
+  const { env, owner } = await mkOwner(), other = await reg(env, B), g1 = (await enter(env, (await create(env, owner)).code)).result.authKey, g2 = (await enter(env, (await create(env, owner)).code)).result.authKey;
+  const ver = async (k) => (await call(env, 'playingList', { authKey: k, deviceId: 'aparelho-tv-01' })).result.playing, so = [{ provider: 'rd', profileId: '', profileName: '', device: 'mac', title: '' }];
+  await call(env, 'playingStart', play(owner), FORA); assert.deepEqual(await ver(g1), so); assert.deepEqual(await ver(g2), so); assert.deepEqual(await ver(other), []); assert.equal((await ver(owner))[0].title, 'Filme');
+  env.DB.raw.exec('DELETE FROM playing');
+  await call(env, 'playingStart', play(g1), FORA); assert.deepEqual(await ver(owner), so); assert.deepEqual(await ver(g2), so); assert.deepEqual(await ver(other), []);
 });
 
 test('convites: o valor interno da conta não serve para login nem register', async () => {

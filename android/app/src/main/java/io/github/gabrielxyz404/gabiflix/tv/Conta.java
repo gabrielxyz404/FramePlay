@@ -77,6 +77,10 @@ final class Conta {
     static String guestName(Context c) {
         return "".equals(email(c)) ? prefs(c).getString("name2", "").replaceAll("\\s+", " ").trim() : "";
     }
+    /** entrou por código de convite: tem um só perfil, o dele, e não gere perfis */
+    static boolean guest(Context c) { return "".equals(email(c)); }
+    /** o mês do convidado acabou: só volta a entrar com um código novo (entrar em qualquer conta apaga isto) */
+    static boolean ended(Context c) { return !loggedIn(c) && prefs(c).getBoolean("acabou", false); }
     static boolean loggedIn(Context c) { return authKey(c) != null; }
     /** só nos testes: a conta de mentira de testLogin (não passa por «Quem está a ver?») */
     static boolean isTestLogin(Context c) { return "teste".equals(authKey(c)); }
@@ -151,7 +155,11 @@ final class Conta {
     private static JSONObject api(Context c, String method, JSONObject body) throws Exception {
         body.put("authKey", authKey(c));
         try { return postTo(method, body); }
-        catch (ContaErro e) { if (e.code == 1) logout(c); throw e; }   // sessão recusada: sai (voltam os ecrãs de entrar)
+        catch (ContaErro e) {   // sessão recusada, ou acabou o mês de um convidado: sai (voltam os ecrãs de entrar; no 2.º caso, já no código)
+            if (e.code == 1 || e.code == 18) logout(c);
+            if (e.code == 18) prefs(c).edit().putBoolean("acabou", true).apply();
+            throw e;
+        }
     }
 
     // ---------- addons da conta ----------

@@ -77,6 +77,7 @@ final class TvTestHooks {
         if (in.getIntExtra("gfTestAvisoCada", 0) > 0) AvisoTv.cada = in.getIntExtra("gfTestAvisoCada", 0);
         if (in.getStringExtra("gfTestApi") != null) {   // só nos testes (gfTestLib: biblioteca de mentira, {"codigo": {item}})
             Conta.useTestApi(in.getStringExtra("gfTestApi"));
+            if (in.getBooleanExtra("gfTestContaReal", false)) return;   // o servidor de contas verdadeiro a correr no computador: a sessão, os perfis e a biblioteca são os dele (tools/tv-rapido-teste/convidado.py)
             // com a API de teste já há um perfil em uso (os ecrãs de teste não passam por «Quem está a ver?»), salvo gfTestPerfis (provas dos perfis). Antes da biblioteca de mentira: escolher um perfil esquece a que havia
             if (!in.getBooleanExtra("gfTestPerfis", false) && !Perfis.has()) Perfis.select(a.getApplicationContext(), Perfis.make("perfil-teste", "Teste", "a1", "auto", "", "pt"));
             if (in.getBooleanExtra("gfTestApiLive", false)) Conta.testLogin(a.getApplicationContext());   // conta de mentira, mas a biblioteca vem da API de teste (caminho de verdade)

@@ -243,6 +243,7 @@
     <string name="tfd80a8c5" formatted="false">Le code comporte 12 lettres et chiffres.</string>
     <string name="t8fbf0561" formatted="false">Le fichier ne correspond pas à celui publié. Réessaie.</string>
     <string name="t820c685f" formatted="false">Ta liste Plus tard est vide</string>
+    <string name="ta12a7c97" formatted="false">Ton mois d’accès est terminé. Demande un nouveau code à la personne qui t’a invité.</string>
     <string name="t9dc" formatted="false">OK</string>
     <string name="t8b830dab" formatted="false">OK affiche ou masque. Les flèches changent l\'ordre. Pour ce profil sur cette TV.</string>
     <string name="t4d6a9abf" formatted="false">Trier :</string>
@@ -288,6 +289,7 @@
     <string name="t4ed9067" formatted="false">Retirer de Plus tard</string>
     <string name="t8422248b" formatted="false">Retirer ou marquer comme vu</string>
     <string name="tab784903" formatted="false">Retiré de Reprendre la lecture.</string>
+    <string name="tc6c555aa" formatted="false">Renouveler l’accès</string>
     <string name="t858dcfc0" formatted="false">Répète le mot de passe</string>
     <string name="t97e5a30f" formatted="false">Signaler un problème</string>
     <string name="tb556aaff" formatted="false">Romance</string>

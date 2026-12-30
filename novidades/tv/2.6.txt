@@ -1,6 +1,11 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: Descer da página de uma série para os episódios está mais fluido.
-en: Going down from a series page to its episodes is smoother.
-es: Bajar de la página de una serie a los episodios es más fluido.
-fr: Descendre de la page d'une série aux épisodes est plus fluide.
-de: Der Wechsel von der Serienseite zu den Folgen läuft flüssiger.
+pt: Os convidados entram só com o código, têm um mês de acesso e podem renovar com um código novo.
+pt: O aviso de Real-Debrid em uso já não aparece dentro da mesma internet.
+en: Guests sign in with just their code, get a month of access and can renew with a new code.
+en: The Real-Debrid in use notice no longer appears on the same internet connection.
+es: Los invitados entran solo con el código, tienen un mes de acceso y pueden renovar con un código nuevo.
+es: El aviso de Real-Debrid en uso ya no aparece dentro de la misma conexión a internet.
+fr: Les invités entrent avec leur code, ont un mois d'accès et peuvent renouveler avec un nouveau code.
+fr: L'avis Real-Debrid en cours d'utilisation n'apparaît plus sur la même connexion internet.
+de: Gäste melden sich nur mit dem Code an, haben einen Monat Zugang und verlängern mit einem neuen Code.
+de: Der Hinweis „Real-Debrid in Benutzung“ erscheint nicht mehr in derselben Internetverbindung.
