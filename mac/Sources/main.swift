@@ -542,9 +542,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
 
     /** abre a janela do player (e liga o progresso e o "passar para outro vídeo" ao site) */
-    func openPlayer(url: URL, subs: [URL], type: String, id: String, start: Int64, title: String, extra: FlowExtras) {
+    func openPlayer(url: URL, subs: [URL], type: String, id: String, start: Int64, title: String, extra: FlowExtras, reuse: NSWindow? = nil) {
         let link = url.absoluteString
-        let p = PlayerWindowController(url: url, subtitles: subs, type: type, id: id, startMs: start, title: title, flow: extra)
+        let p = PlayerWindowController(url: url, subtitles: subs, type: type, id: id, startMs: start, title: title, flow: extra, reuse: reuse)
         p.onNot4k = { [weak self] key, h in self?.sendNot4kToSite(key: key, height: h) }
         p.onProgress = { [weak p] time, length in AppDelegate.saveLast(time: time, length: length, ended: false, url: link, videoId: id, credits: p?.knownCredits ?? 0) }
         p.onFinish = { [weak self, weak p] time, length, ended in self?.deliverProgress(time: time, length: length, ended: ended, url: link, videoId: id, credits: p?.knownCredits ?? 0) }
@@ -600,7 +600,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             x.src = src
             x.title = AppDelegate.retitle(p.flowTitle, season: season, episode: episode)
             guard let u = URL(string: src.url) else { return }
-            openPlayer(url: u, subs: subs, type: type, id: nid, start: 0, title: x.title, extra: x)
+            openPlayer(url: u, subs: subs, type: type, id: nid, start: 0, title: x.title, extra: x, reuse: p.handedWindow)
         case .picker(let nid):
             // `ended` vem do leitor: true só no fim do episódio (próximo episódio sem fonte igual); «Escolher outra fonte» a meio não marca como visto
             if time > 0 { sendToSite(time: time, length: length, ended: ended, url: oldUrl, videoId: oldId) }
@@ -617,7 +617,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             x.triedUrls = tUrls
             x.notice = type == "series" ? "O ficheiro era de outro vídeo: fonte trocada" : "Outra versão do filme: fonte trocada"
             guard let u = URL(string: src.url) else { return }
-            openPlayer(url: u, subs: subs, type: type, id: oldId, start: pos, title: x.title, extra: x)
+            openPlayer(url: u, subs: subs, type: type, id: oldId, start: pos, title: x.title, extra: x, reuse: p.handedWindow)
         case .swap(let src, let pos, let switches, let tIds, let tUrls):
             x.src = src
             x.title = p.flowTitle
@@ -626,7 +626,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             x.triedUrls = tUrls
             x.notice = "Fonte trocada ✓"
             guard let u = URL(string: src.url) else { return }
-            openPlayer(url: u, subs: subs, type: type, id: oldId, start: pos, title: x.title, extra: x)
+            openPlayer(url: u, subs: subs, type: type, id: oldId, start: pos, title: x.title, extra: x, reuse: p.handedWindow)
         }
     }
 

@@ -402,7 +402,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     private var diagId = "A procurar legendas…"
     private var diagRef = ""
 
-    init(url: URL, subtitles: [URL], type: String, id: String, startMs: Int64, title: String = "", flow extras: FlowExtras? = nil) {
+    init(url: URL, subtitles: [URL], type: String, id: String, startMs: Int64, title: String = "", flow extras: FlowExtras? = nil, reuse: NSWindow? = nil) {
         self.url = url
         self.flow = PlayerFlow(extras: extras ?? FlowExtras(), type: type, videoId: id, url: url.absoluteString)
         self.pendingNotice = extras?.notice ?? ""
@@ -412,8 +412,9 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         self.startMs = startMs
         self.titleText = title.trimmingCharacters(in: .whitespacesAndNewlines)
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        let w = NSWindow(contentRect: screen, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
-                         backing: .buffered, defer: false)
+        // o episódio seguinte e a troca de fonte continuam na janela do vídeo anterior (ecrã cheio, tamanho e sítio); uma nova deixava ver a página do site por baixo
+        let w = reuse ?? NSWindow(contentRect: screen, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+                                  backing: .buffered, defer: false)
         w.title = title.isEmpty ? "FramePlay" : title
         w.titlebarAppearsTransparent = true
         w.titleVisibility = .hidden
@@ -4763,7 +4764,10 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         }
     }
 
-    /** entrega o pedido ao app (abrir o vídeo seguinte) e fecha esta janela sem o fecho normal (o app entrega o progresso deste vídeo ao site) */
+    /** a janela que este leitor deixa ao vídeo seguinte; quem a usar passa a ser o dono dela (delegate) */
+    private(set) var handedWindow: NSWindow?
+
+    /** entrega o pedido ao app (abrir o vídeo seguinte, na mesma janela) sem o fecho normal (o app entrega o progresso deste vídeo ao site); a janela de fontes fica no site, por isso aí o leitor fecha */
     private func flowAdvance(_ req: FlowRequest) {
         guard !advancing else { return }
         advancing = true
@@ -4778,8 +4782,18 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         // pára o vídeo antes de abrir o seguinte (um player de cada vez)
         finish()
         let t = lastTime, l = lastLength, e = ended
-        window?.close()
+        if case .picker = req {
+            window?.close()
+            cb?(req, t, l, e)
+            return
+        }
+        let w = window
+        w?.delegate = nil
+        window = nil
+        handedWindow = w
         cb?(req, t, l, e)
+        handedWindow = nil
+        if let w = w, w.delegate == nil { w.close() }   // ninguém ficou com ela (link inválido)
     }
 
     // ---------- fechar ----------
