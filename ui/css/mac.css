@@ -422,4 +422,7 @@ html[data-fp-wk] .fp-svcpage .fp-poster:not(:hover):not(:focus-visible)::after {
 /* com a imagem já lá, o recorte sai do cartão e o canto passa para a própria imagem: o mesmo desenho, e a rolar as piores paragens são mais curtas. A Cinemateca tem moldura de cartão e fica como estava */
 html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible) { clip-path: none; background: none; }
 html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible) img { border-radius: var(--rp, .8rem); }
-html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible)::after { border-radius: var(--rp, .8rem); }
+html[data-fp-wk]:not([data-fp-svc="cinemateca"]) .fp-svcpage .fp-poster.img-ready:not(.no-img):not(:hover):not(:focus-visible)::after {   /* a linha fina em quatro tiras direitas, que param antes dos cantos: uma borda redonda por cima voltava a pesar */
+    --l: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)); --r: var(--rp, .8rem); border: 0;
+    background: var(--l) var(--r) 0 / calc(100% - 2 * var(--r)) 1px no-repeat, var(--l) var(--r) 100% / calc(100% - 2 * var(--r)) 1px no-repeat, var(--l) 0 var(--r) / 1px calc(100% - 2 * var(--r)) no-repeat, var(--l) 100% var(--r) / 1px calc(100% - 2 * var(--r)) no-repeat;
+}
