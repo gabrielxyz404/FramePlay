@@ -1,0 +1,19 @@
+addonCollectionSet  {"result":{"success":true}}
+profileCreate  {"result":{"id":"fa497c31b6ca","name":"D
+inviteCreate  {"result":{"id":"c8062d7b6c27","code":"E
+codeLogin  {"result":{"authKey":"b609653ca3aff0694a
+profilesGet  {"result":{"profiles":[{"id":"af1c8cb512
+datastoreGet  {"result":[]}
+logos  {"error":{"message":"Not found","code":4
+inviteList  {"result":{"invites":[{"id":"c8062d7b6c2
+inviteList  {"result":{"invites":[{"id":"c8062d7b6c2
+addonCollectionGet  {"result":{"addons":[{"transportUrl":"ht
+profilesGet  {"error":{"message":"Access ended","code
+codeLogin  {"error":{"message":"Access ended","code
+inviteRenew  {"result":{"id":"c8062d7b6c27","code":"V
+codeLogin  {"result":{"authKey":"aa75ba58fe4c992a57
+profilesGet  {"result":{"profiles":[{"id":"af1c8cb512
+datastoreGet  {"result":[]}
+logos  {"error":{"message":"Not found","code":4
+inviteList  {"result":{"invites":[{"id":"c8062d7b6c2
+inviteList  {"result":{"invites":[{"id":"c8062d7b6c2
