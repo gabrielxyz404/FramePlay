@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }   # node:sqlite, para o servidor das contas local (convidado.py)
       - name: Playwright (Python)
         run: |
           pip install playwright pillow numpy >/dev/null
