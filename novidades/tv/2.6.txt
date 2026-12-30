@@ -1,16 +1,5 @@
-# Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: Letra nova e botões novos: o que está selecionado fica vermelho.
-pt: «Continuar a ver» mais pequeno no Início.
-pt: Marvel: os cartazes já não tapam «Tudo», «Filmes» e «Séries».
-en: New font and new buttons: the selected one turns red.
-en: Smaller “Continue watching” on Home.
-en: Marvel: posters no longer cover the filter buttons.
-es: Nueva letra y nuevos botones: el seleccionado se pone rojo.
-es: «Seguir viendo» más pequeño en el Inicio.
-es: Marvel: los carteles ya no tapan los botones de filtro.
-fr: Nouvelle police et nouveaux boutons : l’élément sélectionné devient rouge.
-fr: « Reprendre la lecture » plus petit sur l’accueil.
-fr: Marvel : les affiches ne cachent plus les filtres.
-de: Neue Schrift und neue Tasten: Die Auswahl wird rot.
-de: „Weiterschauen“ auf der Startseite ist kleiner.
-de: Marvel: Die Poster verdecken die Filter nicht mehr.
+pt: Descer da página de uma série para os episódios está mais fluido.
+en: Going down from a series page to its episodes is smoother.
+es: Bajar de la página de una serie a los episodios es más fluido.
+fr: Descendre de la page d'une série aux épisodes est plus fluide.
+de: Der Wechsel von der Serienseite zu den Folgen läuft flüssiger.
