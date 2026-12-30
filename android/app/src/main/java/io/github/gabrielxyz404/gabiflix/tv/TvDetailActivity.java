@@ -220,7 +220,7 @@ public class TvDetailActivity extends TvBase {
     }
 
     private FrameLayout buildPageA() {
-        FrameLayout a = new FrameLayout(this);
+        FrameLayout a = new Pagina(this);
 
         LinearLayout section = new LinearLayout(this);
         section.setOrientation(LinearLayout.VERTICAL);
@@ -412,7 +412,7 @@ public class TvDetailActivity extends TvBase {
     // ---------- construção da segunda página ----------
 
     private View buildLower() {
-        lower = new FrameLayout(this);
+        lower = new Pagina(this);
         lower.setVisibility(View.GONE);
         lower.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         LinearLayout col = new LinearLayout(this);
@@ -1270,9 +1270,15 @@ public class TvDetailActivity extends TvBase {
     }
 
     /**
-     * Sem withLayer() nas trocas de página: nas medições do emulador (3 variantes, 2 rondas) as camadas das duas páginas, só a da que entra, ou nenhuma deram os mesmos
-     * quadros lentos e o mesmo p95, e cada camada de ecrã inteiro é uma textura de ~8 MB. Uma vista com alpha e filhos sobrepostos já ganha camada própria no motor gráfico.
+     * Uma das duas páginas da ficha. As duas trocam com movimento e transparência ao mesmo tempo, e uma vista transparente com filhos sobrepostos era desenhada à parte numa
+     * imagem do tamanho do ecrã, a cada quadro, duas vezes. Os blocos de cada página não se sobrepõem: a transparência aplica-se a cada um, sem essa imagem (e sem withLayer(),
+     * que nas medições também não ajudou e guarda ~8 MB por página).
      */
+    private static final class Pagina extends FrameLayout {
+        Pagina(android.content.Context c) { super(c); }
+        @Override public boolean hasOverlappingRendering() { return false; }
+    }
+
     private void openLower() {
         if (lowerOpen || !hasLower()) return;
         lowerOpen = true;
