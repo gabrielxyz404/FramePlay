@@ -147,7 +147,7 @@
 .fp-d-ep-num { font-weight: 800; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .fp-d-ep-name { font-size: 0.9rem; color: rgba(255,255,255,0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fp-d-ep-date { font-size: max(12px, 0.78rem); color: rgba(255,255,255,0.62); font-variant-numeric: tabular-nums; }
-.fp-d-ep-seen { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6); }
+.fp-d-ep-seen { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6); }
 .fp-d-ep.is-next .fp-d-ep-num::after { content: "  •  " attr(data-next); font-weight: 600; font-size: 0.78rem; color: rgba(255,255,255,0.55); }
 
 /* esqueleto enquanto carrega */
@@ -438,7 +438,7 @@ html[data-fp-dp][data-fp-app="mac"][data-fp-route="detail"]:not([data-fp-fs]) .f
 html[data-fp-dp][data-fp-route="detail"] .fp-top-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 22px; margin: 0; opacity: 1; background: rgba(var(--fp-bg-rgb),.6); color: #F4F4F6; }
 html[data-fp-dp][data-fp-route="detail"] .fp-top-btn:hover, html[data-fp-dp][data-fp-route="detail"] .fp-top-menu.is-open { background: rgba(var(--fp-bg-rgb),.8); }
 html[data-fp-dp][data-fp-route="detail"] .fp-top-fs { display: none; }
-html[data-fp-dp][data-fp-route="detail"] .fp-top-back svg:not(.fp-nf-back) { width: 20px; height: 20px; }
+html[data-fp-dp][data-fp-route="detail"] .fp-top-back svg { width: 20px; height: 20px; }
 html[data-fp-dp][data-fp-route="detail"] .fp-burger { width: 18px; height: 13px; }
 html[data-fp-dp][data-fp-route="detail"] .fp-menu { pointer-events: auto; top: calc(var(--safe-area-inset-top, 0px) + 64px); }
 
@@ -573,6 +573,8 @@ html[data-fp-trailer] body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fp-tr-spin { animation: none; } }
 /* «Marcar temporada como vista»: por baixo do seletor de temporada, à direita no telemóvel e ao centro na ficha larga */
 .fp-d-season-mark { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.fp-d-season-mark .fp-d-season { display: inline-flex; align-items: center; gap: 4px; }
+.fp-d-season-mark svg, .fp-d-ep-seen svg { flex: none; }
 .fp-dm .fp-d-season-mark { justify-content: center; margin: 10px 0 0; }
 /* os atores do Elenco são botões: tocar abre a pesquisa pelo nome */
 .fp-dp-person, .fp-dm-person { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }

@@ -152,7 +152,7 @@ html[data-fp-route="servico"] .fp-top-svc:not([hidden]) { --svc-lh: 44px; }
 /* navegador: a sombra da cápsula de cima é mais forte (duas camadas) */
 @media (min-width: 701px) { html[data-fp-app="web"][data-fp-route="detail"] .fp-top::before { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.28), 0 6px 18px rgba(0,0,0,.28); } }
 /* Página não encontrada */
-.fp-nf-title { letter-spacing: .14px; flex: 1 1 0; margin: 0; padding: 0 14px; font-size: 16.8px; font-weight: 500; color: rgba(255,255,255,.88); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fp-nf-title { letter-spacing: .14px; flex: 1 1 0; margin: 0; padding: 0 8px; font-size: 16.8px; font-weight: 600; color: rgba(255,255,255,.88); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .fp-nf-title[hidden] { display: none; }
 .fp-top.is-nf .fp-top-space { display: none; }
 .fp-nf { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100 * var(--dvh) - 84px); margin-top: 84px; }
@@ -162,11 +162,9 @@ html[data-fp-route="notfound"] body { background: linear-gradient(41deg, #000 0%
 .fp-nf-home { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 0 24px; border-radius: 14px; background: #F4F4F6; color: #0B0B0F; font-size: 16px; font-weight: 600; text-decoration: none; }
 .fp-nf-home:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 html[data-fp-route="notfound"] #view { margin: 0 !important; }
-.fp-top.is-nf .fp-top-back { margin: 0 0 0 14px; }
-@media (max-width: 640px) { .fp-top.is-nf .fp-top-back { margin-right: 14px; } }
-.fp-nf-back { display: none; width: 28px; height: 28px; }
-.fp-top.is-nf .fp-top-back svg { display: none; }
-.fp-top.is-nf .fp-top-back svg.fp-nf-back { display: block; }
+/* seta, nome da app, título e menu, pela ordem das outras páginas */
+.fp-top.is-nf .fp-nf-title { order: 1; }
+.fp-top.is-nf .fp-top-fs, .fp-top.is-nf .fp-top-menu { order: 2; }
 
 
 /* selo de progresso das séries nas capas (Mais tarde e Continuar a ver): branco é episódios (o vermelho continua a ser o minuto) */
