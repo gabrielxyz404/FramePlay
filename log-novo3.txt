@@ -1,0 +1,9 @@
+[     9s] sistema: {'sdk': '30', 'abi': 'x86', 'ram_kb': '1512528', 'heap': '192m', 'tamanho': 'Physical size: 1920x1080', 'densidade': 'Physical density: 320', 'cpus': '2'}
+[    10s] candidatos de teclas: [(0, '/dev/input/event1', 'AT Translated Set 2 keyboard'), (1, '/dev/input/event13', 'virtual-search')]
+[    10s] dispositivo de teclas: /dev/input/event1
+[    23s] teclas forçadas: input keyevent (sem repetição)
+[    23s] == animações: trocar de título na página do serviço
+[    84s] {'quadros': 162, 'lentos': 129, 'lentos_pct': 79.63, 'p50': 25.0, 'p90': 42.0, 'p95': 48.0, 'p99': 73.0, 'vsync_perdidos': 7.0, 'entrada_lenta': 59.0, 'thread_ui_lenta': 19.0, 'bitmaps_lentos': 1.0, 'desenho_lento': 75.0, 'prazo_perdido': 75.0, 'trocas': 20}
+[    84s] == animações: descer e subir na ficha
+[   232s] {'quadros': 337, 'lentos': 297, 'lentos_pct': 88.13, 'p50': 77.0, 'p90': 117.0, 'p95': 150.0, 'p99': 150.0, 'vsync_perdidos': 162.0, 'entrada_lenta': 0.0, 'thread_ui_lenta': 106.0, 'bitmaps_lentos': 3.0, 'desenho_lento': 297.0, 'prazo_perdido': 297.0, 'descidas': 20}
+[   232s] fim; erros: [] ; fatais: 0

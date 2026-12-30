@@ -1,0 +1,59 @@
+{
+ "rotulo": "base3",
+ "inicio": {},
+ "quadros": {
+  "troca_titulo": {
+   "quadros": 157,
+   "lentos": 125,
+   "lentos_pct": 79.62,
+   "p50": 25.0,
+   "p90": 46.0,
+   "p95": 53.0,
+   "p99": 77.0,
+   "vsync_perdidos": 12.0,
+   "entrada_lenta": 60.0,
+   "thread_ui_lenta": 14.0,
+   "bitmaps_lentos": 2.0,
+   "desenho_lento": 72.0,
+   "prazo_perdido": 72.0,
+   "trocas": 20
+  },
+  "ficha_descer": {
+   "quadros": 280,
+   "lentos": 240,
+   "lentos_pct": 85.71,
+   "p50": 81.0,
+   "p90": 150.0,
+   "p95": 150.0,
+   "p99": 200.0,
+   "vsync_perdidos": 112.0,
+   "entrada_lenta": 0.0,
+   "thread_ui_lenta": 79.0,
+   "bitmaps_lentos": 2.0,
+   "desenho_lento": 240.0,
+   "prazo_perdido": 240.0,
+   "descidas": 20,
+   "registos_desceu": 20,
+   "registos_subiu": 20
+  }
+ },
+ "abrir": {},
+ "memoria": {},
+ "rede": {},
+ "strict": {},
+ "imagens": {},
+ "overdraw": {},
+ "dpad": {},
+ "erros": [],
+ "fatais": [],
+ "sistema": {
+  "sdk": "30",
+  "abi": "x86",
+  "ram_kb": "1512528",
+  "heap": "192m",
+  "tamanho": "Physical size: 1920x1080",
+  "densidade": "Physical density: 320",
+  "cpus": "2"
+ },
+ "teclas": "input keyevent"
+}
