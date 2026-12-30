@@ -136,7 +136,6 @@
         logoBox.appendChild(img); logoBox.appendChild(wm); logoBox.appendChild(titleEl);
         backBtn = el('button', 'fp-top-btn fp-top-back'); backBtn.type = 'button'; backBtn.setAttribute('aria-label', FP.t('Voltar')); backBtn.appendChild(FP.svg(FP.ICON.back, 24)); // sem rede, «voltar» na raiz das transferências não tem para onde ir senão a «Quem está a ver?» (tudo o resto volta para aqui)
         backBtn.addEventListener('click', function () { if (FP.offline && location.hash === '#/transferencias') FP.router.go('#/perfis'); else FP.router.back(); });
-        (function () { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), pa = document.createElementNS(ns, 'path'); sv.setAttribute('viewBox', '0 0 512 512'); sv.setAttribute('class', 'fp-nf-back'); sv.setAttribute('aria-hidden', 'true'); pa.setAttribute('d', 'M328 112 184 255.999l144 144'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', '48'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round'); sv.appendChild(pa); backBtn.appendChild(sv); })();
         nfTitle = el('h2', 'fp-nf-title', FP.t('Página não encontrada!')); nfTitle.hidden = true;
         searchBar = el('div', 'fp-search-bar');
         var sin = el('input', 'fp-search-input'); sin.type = 'text'; sin.setAttribute('autocomplete', 'off'); sin.setAttribute('autocorrect', 'off'); sin.spellcheck = false; sin.placeholder = FP.t('Pesquisa ou cola o link'); sin.setAttribute('aria-label', FP.t('Pesquisar')); sin.setAttribute('data-fp', 'search-input');
@@ -237,7 +236,7 @@
         var cfg = route === 'settings', lib = route === 'library', srch = route === 'search', adn = route === 'addons', dl = route === 'transferencias', trl = route === 'trailers';
         if (trl && !mac) top.hidden = true;   // telemóvel: os trailers ocupam o ecrã todo (sai-se pela barra de baixo ou com «Voltar»)
         var wideApp = FP.app === 'mac' || (FP.app === 'android' && mac);   // Mac e tablet Android: o mesmo topo (voltar + nome «FramePlay» que leva ao Início); a barra lateral do tablet não tem ligações
-        backBtn.hidden = home || (wideApp ? false : ((cfg && mac) || lib || srch || adn || trl));   // Mac: a seta de voltar em todas as páginas internas, como o topo compacto do telemóvel
+        backBtn.hidden = home || (wideApp ? false : ((cfg && mac) || lib || srch || (adn && mac) || trl));   // Mac: a seta de voltar em todas as páginas internas, como o topo compacto do telemóvel
         logoBox.hidden = !(home || cfg || lib || srch || adn || dl || trl) || (FP.app === 'mac' && mac && route === 'servico');
         var showHome = wideApp && route !== 'login' && route !== 'perfis';
         homeBtn.hidden = !showHome; svcSlot.hidden = !(svcNode && route === 'servico');

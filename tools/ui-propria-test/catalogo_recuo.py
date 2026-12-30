@@ -59,7 +59,7 @@ def run(prof):
     for ty0 in ("movie", "series"):   # o índice/biblioteca diz «movie» mas é série: tem de abrir como série, com temporadas
         pg.goto(f"{BASE}/ui/index.html#/detail/{ty0}/tt9500010"); pg.wait_for_timeout(3500)
         txt = pg.evaluate("document.body.innerText")
-        check(prof + f": série pedida como {ty0} abre com temporadas", ("2 temporadas" in txt or "Temporada 2" in txt) and "1min" not in txt, txt[:160].replace("\n", " "))
+        check(prof + f": série pedida como {ty0} abre com temporadas", ("2 temporadas" in txt or "Temporada 2" in txt) and "1min" not in txt.replace("\u00a0", ""), txt[:160].replace("\n", " "))
         if prof == "mac": check(prof + f": sinopse como antes ({ty0}: original quando não há PT)", "English plot" in txt)
     check(prof + ": 0 erros na consola", not errs, errs[:2]); ctx.close(); b.close()
 with sync_playwright() as p:

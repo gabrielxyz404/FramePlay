@@ -21,19 +21,20 @@
         if (FP.app === 'android' && FP.trailer && FP.trailer.open(yt, name)) return;
         window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(yt), '_blank');
     }
-    function epLabel(v) { return v && v.season != null && v.episode != null ? 'T' + v.season + ':E' + v.episode : ''; }
+    function epLabel(v) { return v && v.season != null && v.episode != null ? 'T' + v.season + '\u00a0E' + v.episode : ''; }   // «T1 E2», como no Início e na TV
     function fmtRuntime(r) {
         var m = r && String(r).match(/(\d+)\s*min/);
         if (!m) return r || '';
-        var n = +m[1];
-        return n >= 60 ? Math.floor(n / 60) + 'h' + (n % 60 ? '\u00a0' + (n % 60) + 'min' : '') : n + 'min';
+        return fmtMin(+m[1]);
     }
+    // «2 h 49 min», escrito como no Início e na Surpresa; os espaços não partem a linha
+    function fmtMin(n) { return n >= 60 ? Math.floor(n / 60) + '\u00a0h' + (n % 60 ? '\u00a0' + (n % 60) + '\u00a0min' : '') : n + '\u00a0min'; }
     function realName(v) {
         var t = (v.title || v.name || '').trim();
         if (!t || /^(episode|episódio|episodio|ep\.?|chapter|capítulo|capitulo|part|parte)\s*\d+$/i.test(t) || /^\d+$/.test(t)) return '';
         return t;
     }
-    function fmtDate(d) { var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString(FP.locale(), { day: 'numeric', month: 'short', year: 'numeric' }); }
+    function fmtDate(d) { return FP.fmtDate(d, FP.lang() === 'pt' ? { day: '2-digit', month: '2-digit', year: 'numeric' } : null); }   // em português o mês curto sai em número («1/01/2024»): com dois algarismos, «01/01/2024»
 
     FP.router.add('detail', function (p) {
         var type = p[0], id = p[1], urlVideo = p[2] || null;
@@ -607,7 +608,8 @@
             var list = FP.store.airedOfSeason(m.videos, season);
             if (!list.length) return null;
             var all = list.every(function (v) { return FP.store.episodeWatched(id, v, m.videos); });
-            var row = el('div', 'fp-d-season-mark'), b = el('button', 'fp-d-season', (all ? '' : '\u2713 ') + FP.t(all ? 'Desmarcar temporada' : 'Marcar temporada como vista'));
+            var row = el('div', 'fp-d-season-mark'), b = el('button', 'fp-d-season', FP.t(all ? 'Desmarcar temporada' : 'Marcar temporada como vista'));
+            if (!all) b.insertAdjacentHTML('afterbegin', phSvg(ICONS.check, 16));
             b.type = 'button'; b.setAttribute('data-fp', 'season-mark');
             b.addEventListener('click', function () {
                 if (!FP.api.signedIn()) { FP.router.go('#/login'); return; }
@@ -654,7 +656,7 @@
                 var tx = el('span', 'fp-d-ep-text'); var en = el('span', 'fp-d-ep-num', (cur === 0 ? FP.t('Especial {n}', { n: n }) : FP.t('Episódio {n}', { n: n }))); en.setAttribute('data-next', FP.t('próximo')); tx.appendChild(en);
                 var nm = realName(v); if (nm) tx.appendChild(el('span', 'fp-d-ep-name', nm));
                 var dt = v.released ? fmtDate(v.released) : ''; if (dt) tx.appendChild(el('span', 'fp-d-ep-date', dt));
-                if (FP.store.episodeWatched(id, v.id, m.videos)) tx.appendChild(el('span', 'fp-d-ep-seen', '✓ ' + FP.t('Visto')));
+                if (FP.store.episodeWatched(id, v.id, m.videos)) { var sn = el('span', 'fp-d-ep-seen', FP.t('Visto')); sn.insertAdjacentHTML('afterbegin', phSvg(ICONS.check, 14)); tx.appendChild(sn); }
                 row.appendChild(tx); row.addEventListener('click', function () { if (FP.dl && FP.dl.playIfDownloaded(v.id)) return; openSheet(v.id, v); });
                 if (FP.dl && FP.dl.supported() && !wm) { var wr = el('div', 'fp-dl-eprow'); wr.appendChild(row); wr.appendChild(FP.dl.button(m, v.id, v, true)); list.appendChild(wr); }
                 else list.appendChild(row);
@@ -664,7 +666,7 @@
         }
 
         // ---------- ficha larga: "A3+ Central" (imagem em ecrã inteiro, bloco ao centro, fila a espreitar em baixo) ----------
-        function fmtLeft(ms) { var n = Math.max(1, Math.round(ms / 60000)); return n >= 60 ? Math.floor(n / 60) + 'h' + (n % 60 ? '\u00a0' + (n % 60) + 'min' : '') : n + '\u00a0min'; }
+        function fmtLeft(ms) { return fmtMin(Math.max(1, Math.round(ms / 60000))); }
         function playSvg() { var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), pa = document.createElementNS(ns, 'path'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('width', '16'); sv.setAttribute('height', '16'); sv.setAttribute('aria-hidden', 'true'); pa.setAttribute('d', 'M7 4l13 8-13 8z'); pa.setAttribute('fill', 'currentColor'); sv.appendChild(pa); return sv; }
         // etiquetas de qualidade só a partir das fontes já carregadas do que vai ser visto (nada inventado)
         function qualityBadges(vid, all) {

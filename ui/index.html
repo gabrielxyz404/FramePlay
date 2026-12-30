@@ -22,15 +22,15 @@
 <script>/* abertura «Montagem»: só no arranque a frio. sessionStorage (e window.name, se aquele falhar) vive tanto quanto a janela: recarregar a página não repete; uma janela nova (processo novo) repete. As apps põem GfSemAbertura no agente quando não é um arranque a frio (Android: já havia um MainActivity neste processo) ou nos testes */
 (function(){try{var d=document.documentElement,k='fp.ab',v=0;if(/GfSemAbertura/.test(navigator.userAgent))return;try{v=sessionStorage.getItem(k)}catch(e){}if(v||String(window.name).indexOf(k)>=0)return;try{sessionStorage.setItem(k,'1')}catch(e){try{window.name=String(window.name||'')+k}catch(e2){}}d.setAttribute('data-ab','1');if(/GabiFlixApp\/mac/.test(navigator.userAgent))d.setAttribute('data-ab-mac','');var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff';l.crossOrigin='anonymous';l.href='../fonts/Poppins-Bold-abertura.woff';document.head.appendChild(l)}catch(e){}})()</script>
 <link rel="stylesheet" href="css/abertura.css?v=d4b2b347">
-<link rel="stylesheet" href="css/base.css?v=a0a8b1d3">
+<link rel="stylesheet" href="css/base.css?v=20e24e3f">
 <link rel="stylesheet" href="css/inicio.css?v=3c478b1f">
-<link rel="stylesheet" href="css/detail.css?v=3b602b14" media="print" data-lazy onload="this.media='all'">
+<link rel="stylesheet" href="css/detail.css?v=a56d9700" media="print" data-lazy onload="this.media='all'">
 <link rel="stylesheet" href="css/fontes.css?v=943c524f" media="print" data-lazy onload="this.media='all'">
 <link rel="stylesheet" href="css/service.css?v=899d95fb">
 <link rel="stylesheet" href="css/pontas.css?v=449a35e8">
 <link rel="stylesheet" href="css/settings.css?v=d5cd678e">
 <link rel="stylesheet" href="css/variants.css?v=2d9441e6">
-<link rel="stylesheet" href="css/search.css?v=f395dd94">
+<link rel="stylesheet" href="css/search.css?v=13384f17">
 <link rel="stylesheet" href="css/addons.css?v=79661693">
 <link rel="stylesheet" href="css/aspeto.css?v=178a7e8e">
 <link rel="stylesheet" href="css/maistarde.css?v=d6939811">
@@ -66,7 +66,7 @@
 <script defer src="js/deslize.js?v=2d747296"></script>
 <script defer src="js/toast.js?v=72a1a0bc"></script>
 <script defer src="js/menu-v.js?v=1b2ab218"></script>
-<script defer src="js/shell.js?v=a2d2c155"></script>
+<script defer src="js/shell.js?v=54f56e6a"></script>
 <script defer src="js/perfis.js?v=5a59f70d"></script>
 <script defer src="js/surpresa-regra.js?v=1b4e8ba3"></script>
 <script defer src="js/sugestoes-regra.js?v=f2b4b403"></script>
@@ -81,7 +81,7 @@
 <script defer src="js/similar.js?v=c55f1f83"></script>
 <script defer src="js/pessoas.js?v=0533725b"></script>
 <script defer src="js/trailer.js?v=ec9bf165"></script>
-<script defer src="js/v-detail.js?v=e087c5be"></script>
+<script defer src="js/v-detail.js?v=4ae1f092"></script>
 <script defer src="js/v-settings.js?v=3db673db"></script>
 <script defer src="js/v-search.js?v=0c5da556"></script>
 <script defer src="js/v-library.js?v=7890fb47"></script>
