@@ -209,7 +209,7 @@ def install(ctx, st, site_host="localhost:8099", abertura=False, perfil="p1"):
         body = json.loads(route.request.post_data or "{}"); st.logos_hits.append(body)
         if st.logos_down: return route.fulfill(status=500, headers=CORS, body="erro")
         res = {"v": "t1", "igual": True} if body.get("v") == "t1" else {"v": "t1", "mapa": {k: {"web": "web/%s.svg" % k, "a": a} for k, a in LOGOS.items()},
-            "f": {**{"web/%s.svg" % k: logo_svg(a) for k, a in LOGOS.items()}, **{"marcas/%s.png" % k: logo_svg(2.4) for k in ("disney", "pixar", "marvel", "starwars", "natgeo")}}}
+            "f": {**{"web/%s.svg" % k: logo_svg(a) for k, a in LOGOS.items()}, **{"marcas/%s.png" % k: logo_svg(2.4) for k in ("disney", "pixar", "marvel", "starwars", "natgeo")}, "marcas/dc.png": logo_svg(1)}}
         out = {"result": res} if body.get("authKey") else {"error": {"message": "Session does not exist", "code": 1}}
         route.fulfill(status=200, headers={**CORS, "content-type": "application/json"}, body=json.dumps(out))
     ctx.route("https://frameplay-logos.frameplay-casa.workers.dev/**", logos)
