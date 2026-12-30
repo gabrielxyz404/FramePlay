@@ -28,7 +28,8 @@
         var c = FP.ls.getJSON(CACHE, null);
         if (!(c && c.mapa && c.f)) c = null;
         if (c) usa(c);
-        if (!c || !(Date.now() - c.t < DIA)) pede(key, c);
+        // guardados antes de haver o logótipo da DC: confirma ao fim de uma hora em vez de um dia
+        if (!c || !(Date.now() - c.t < (c.f['marcas/dc.png'] ? DIA : DIA / 24))) pede(key, c);
     }
 
     // { url, a } (a = largura/altura do desenho) ou null
@@ -71,7 +72,7 @@
         if (w > o.wMax) { w = o.wMax; h = w / a; }
         return { w: w, h: h };
     }
-    // Logótipos das marcas (hoje as do Disney+: disney, pixar, marvel, starwars, natgeo): marcas/<id>.png. Sem o ficheiro, cb(null) e quem chama fica com o texto. A proporção sai do próprio ficheiro.
+    // Logótipos das marcas (as do Disney+: disney, pixar, marvel, starwars, natgeo; e a dc, na HBO Max): marcas/<id>.png. Sem o ficheiro, cb(null) e quem chama fica com o texto. A proporção sai do próprio ficheiro.
     function brand(id, cb) {
         when('', function () {
             var url = files['marcas/' + id + '.png'], c = bc[id];

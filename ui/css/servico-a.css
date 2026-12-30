@@ -80,6 +80,10 @@ html[data-fp-svc="disney"] .fp-svcpage .is-de-marca .fp-ctab-body { background-i
 .fp-marca:active { transform: scale(0.97); }
 .fp-marca:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (hover: hover) { .fp-marca:hover { box-shadow: inset 0 0 0 1px rgba(200, 215, 255, 0.6); } }
+/* uma marca só (a DC, na HBO Max): o cartão ocupa a linha toda, com o roxo e os cantos direitos da HBO */
+.fp-marcas.is-uma .fp-marca { grid-column: 1 / -1; height: 76px; border-radius: 0; background: linear-gradient(180deg, #3a2170, #1f1145); box-shadow: inset 0 0 0 1px rgba(196, 160, 255, 0.32); font-size: 22px; font-weight: 800; }
+.fp-marcas.is-uma .fp-marca .fp-lg { width: 54px; max-height: 54px; }
+@media (hover: hover) { .fp-marcas.is-uma .fp-marca:hover { box-shadow: inset 0 0 0 1px rgba(214, 188, 255, 0.75); } }
 @media (min-width: 701px) { .fp-marcas { grid-template-columns: repeat(5, 1fr); gap: 16px; } .fp-marca, .fp-marca:nth-child(n+4) { grid-column: auto; height: 84px; } }
 
 /* ---------- telemóvel ---------- */
@@ -136,6 +140,7 @@ html[data-fp-route="servico"][data-fp-svc][data-fp-marca="marvel"] .fp-svcpage .
     html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-hero::after { background: linear-gradient(90deg, rgba(8, 8, 12, 0.6) 0%, rgba(8, 8, 12, 0.56) 40%, rgba(8, 8, 12, 0.34) 52%, rgba(8, 8, 12, 0.12) 62%, rgba(8, 8, 12, 0) 70%), linear-gradient(0deg, var(--sb) 0, rgba(var(--sb-rgb), 0.45) 60px, rgba(var(--sb-rgb), 0) 220px); }
     html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-ctab { height: 40px; padding: 0 16px; text-shadow: none; }
 }
+@media (min-width: 701px) { .fp-marcas.is-uma .fp-marca { grid-column: 1 / -1; height: 92px; } .fp-marcas.is-uma .fp-marca .fp-lg { width: 64px; max-height: 64px; } }
 @media (min-width: 701px) and (max-width: 1099px) {
     html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-hero { height: clamp(500px, calc(60 * var(--vh)), 720px); }
     html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-hero-inner.is-flatm { width: min(90%, 700px); }
@@ -147,5 +152,5 @@ html[data-fp-route="servico"][data-fp-svc][data-fp-marca="marvel"] .fp-svcpage .
 html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg { border-radius: 0; background: #21123f; }
 html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b { border-radius: 0; color: #d9caf5; }
 html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b.is-active { background: var(--tb); color: var(--tf); }
-/* título por cima da grelha completa */
-html[data-fp-svc="hbo"] .fp-svcpage .fp-dc-tudo { margin: 0 0 12px; }
+/* o logótipo da DC é redondo: com a altura dos outros ficava pequeno */
+html[data-fp-route="servico"][data-fp-svc][data-fp-marca="dc"] .fp-svcpage .fp-ctab.has-logo[data-tab="DC"] .fp-lg { max-height: 26px; }

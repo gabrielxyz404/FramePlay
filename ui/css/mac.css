@@ -303,7 +303,7 @@ html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-search { padding-left:
 /* M8 (Mac): logótipos das marcas (Disney, Pixar, Marvel, Star Wars, NatGeo) com a mesma altura ótica e estados: esbatido em repouso, pleno ao pairar e no ativo */
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-svcpage .fp-ctab.has-logo { padding: 0 12px; }
 html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-svcpage .fp-ctab.has-logo .fp-lg { opacity: .62; transition: opacity .15s ease; }
-html[data-fp-app="mac"] .fp-svcpage .fp-ctab.has-logo:hover .fp-lg, html[data-fp-app="mac"] .fp-svcpage .fp-ctab.has-logo.is-active .fp-lg { opacity: 1; }
+html[data-fp-app="mac"] .fp-svcpage .fp-ctab.has-logo:hover .fp-lg, html:is([data-fp-app="mac"], [data-fp-form="tablet"]) .fp-svcpage .fp-ctab.has-logo.is-active .fp-lg { opacity: 1; }
 html[data-fp-app="mac"] .fp-svcpage .fp-ctab.has-logo:hover { background: rgba(255, 255, 255, 0.08); }
 
 /* M10 (Mac): campo de pesquisa do topo maior (Início: caixa de 44 px com contorno; Pesquisa: 3 rem de altura) e, na Pesquisa vazia, os géneros à mão em vez de um vazio */

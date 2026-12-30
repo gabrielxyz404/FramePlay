@@ -1,4 +1,4 @@
-"""Página da DC dentro da HBO Max: separador «DC», destaque que roda, filas por universo e personagem, e o catálogo completo com Tudo | Filmes | Séries; no Início da HBO não há mais nada da DC.
+"""Página da DC dentro da HBO Max, igual às das marcas do Disney+: cartão com o logótipo no Início da HBO, separador com o logótipo, e o catálogo completo com Tudo | Filmes | Séries.
 Grava capturas em OUT. Uso: ENGINE=chromium|webkit OUT=/tmp/dc BASE=http://localhost:8099 python3 servico_dc.py   (IMG_MOCK=1 sem internet)"""
 import json, os, sys
 from playwright.sync_api import sync_playwright
@@ -12,7 +12,7 @@ def check(n, ok, info=""):
     print("OK   " if ok else "FALHA", n, str(info)[:300], flush=True)
     if not ok: bad.append(n)
 check("dados: catálogo completo, com filmes e séries", len(tudo) >= 250 and len(set(tipo)) == len(tudo) and {"movie", "series"} == set(tipo.values()), len(tudo))
-check("dados: as filas e os destaques só têm títulos do catálogo", all(i in tipo for x in g["filas"] for i in x["ids"]) and all(i in tipo for i in g["destaques"]) and len(g["destaques"]) >= 5)
+check("dados (página da DC na TV): as filas e os destaques só têm títulos do catálogo", all(i in tipo for x in g["filas"] for i in x["ids"]) and all(i in tipo for i in g["destaques"]) and len(g["destaques"]) >= 5)
 GR = "[].map.call(document.querySelectorAll('.fp-poster-grid .fp-poster[data-id]'),e=>e.getAttribute('data-type'))"
 with sync_playwright() as p:
     b = getattr(p, ENGINE).launch(**(dict(executable_path=EXE, args=["--no-sandbox"]) if EXE else {}))
@@ -22,16 +22,19 @@ with sync_playwright() as p:
         if not os.environ.get("IMG_MOCK"):
             for h in ("images.metahub.space", "images.justwatch.com", "image.tmdb.org"): c.route(f"https://{h}/**", lambda r: r.continue_())
         pg = c.new_page(); collect_errors(pg, errs); pg.goto(BASE + "/ui/index.html#/servico/hbo", wait_until="domcontentloaded"); pg.wait_for_selector(".fp-row-track .fp-poster.img-ready", timeout=25000)
-        check(nome + ": Início da HBO com o separador DC à vista e sem faixa da DC", pg.evaluate("(()=>{const t=document.querySelector('[data-tab=DC]').getBoundingClientRect();return t.left>=0&&t.right<=innerWidth&&!document.querySelector('.fp-ctab-body [data-marca=dc], .fp-ctab-body .fp-dc')})()"))
-        pg.locator("[data-tab=DC]").click(); pg.wait_for_selector(".fp-hero-bg.is-ready", timeout=25000); pg.wait_for_selector(".fp-dc .fp-poster.img-ready", timeout=25000); pg.wait_for_timeout(1200); pg.screenshot(path=f"{OUT}/{nome}-topo.jpg", type="jpeg", quality=85)
-        filas = pg.evaluate("[].map.call(document.querySelectorAll('.fp-dc .fp-row'),e=>e.getAttribute('data-fila'))"); check(nome + ": uma fila por grupo, pela ordem dos dados", filas == ["dc-" + x["id"] for x in g["filas"]], filas)
-        t1 = pg.evaluate("document.querySelector('.fp-hero-title').textContent"); check(nome + ": o destaque é um dos títulos escolhidos", t1 in [m["name"] for m in tudo if m["id"] in g["destaques"]], t1)   # roda de 8 em 8 s
-        pg.evaluate("document.querySelector('.fp-sub').scrollIntoView({block:'center'})"); pg.wait_for_selector(".fp-poster-grid .fp-poster.img-ready", timeout=25000); pg.wait_for_timeout(900); pg.screenshot(path=f"{OUT}/{nome}-tudo.jpg", type="jpeg", quality=85)
+        SEP = "[].filter.call(document.querySelectorAll('.fp-ctab'),e=>e.getClientRects().length).map(e=>e.getAttribute('data-tab'))"; check(nome + ": no Início da HBO a DC não está na fila de separadores", pg.evaluate(SEP) == ["Início", "Filmes", "Séries"], pg.evaluate(SEP))
+        k = pg.evaluate("(()=>{const e=document.querySelectorAll('.fp-marcas .fp-marca'),h=document.querySelector('.fp-hero').getBoundingClientRect(),f=document.querySelector('.fp-row').getBoundingClientRect();if(e.length!==1)return null;const r=e[0].getBoundingClientRect(),i=e[0].querySelector('img');return {nome:e[0].getAttribute('aria-label'),logo:!!i&&i.naturalWidth>0,entre:r.top>=h.bottom-2&&r.bottom<=f.top,alto:r.height,larg:r.width/innerWidth,dentro:r.left>=0&&r.right<=innerWidth}})()")
+        check(nome + ": um cartão com o logótipo da DC entre o destaque e a primeira fila", k and k["nome"] == "DC" and k["logo"] and k["entre"] and k["alto"] >= 60 and k["larg"] > .8 and k["dentro"], k); pg.screenshot(path=f"{OUT}/{nome}-inicio.jpg", type="jpeg", quality=85)
+        pg.locator(".fp-marcas .fp-marca").click(); pg.wait_for_selector(".fp-poster-grid .fp-poster.img-ready", timeout=25000); pg.wait_for_timeout(900); pg.screenshot(path=f"{OUT}/{nome}-tudo.jpg", type="jpeg", quality=85)
+        check(nome + ": o cartão abre o separador da DC, com o logótipo", pg.evaluate("(()=>{const t=document.querySelector('.fp-ctab.is-active');return t.getAttribute('data-tab')==='DC'&&t.getAttribute('aria-label')==='DC'&&!!t.querySelector('img')&&getComputedStyle(t.querySelector('img')).opacity==='1'&&t.querySelector('img').getBoundingClientRect().height>=24})()"))
+        check(nome + ": na página da DC o separador dela aparece, inteiro", pg.evaluate(SEP) == ["Início", "Filmes", "Séries", "DC"] and pg.evaluate("(()=>{const t=document.querySelector('[data-tab=DC]').getBoundingClientRect();return t.left>=0&&t.right<=innerWidth})()"))
+        TOPO = "(()=>{const s=document.querySelector('.fp-sub').getBoundingClientRect(),t=document.querySelector('.fp-ctab.is-active').getBoundingClientRect();return [!!document.querySelector('.fp-hero')||!!document.querySelector('.fp-row-track'),Math.round(s.top-t.bottom),scrollY]})()"; k = pg.evaluate(TOPO)
+        check(nome + ": como nas marcas do Disney+: sem destaque nem filas, o seletor logo por baixo dos separadores", not k[0] and 0 <= k[1] <= 90, k)
         check(nome + ": «Tudo» mostra filmes e séries", set(pg.evaluate(GR)) == {"movie", "series"})
         for n, tp in (("Séries", "series"), ("Filmes", "movie")):
             y = pg.evaluate("scrollY"); pg.locator(f".fp-sub-b[data-n={n}]").click(); pg.wait_for_function("t=>{const l=[].map.call(document.querySelectorAll('.fp-poster-grid .fp-poster[data-id]'),e=>e.getAttribute('data-type'));return l.length>20&&l.every(x=>x===t)}", arg=tp, timeout=9000); pg.wait_for_timeout(300)
-            check(f"{nome}: «{n}» troca só a grelha, sem mexer na posição", abs(pg.evaluate("scrollY") - y) < 3 and pg.evaluate("document.querySelectorAll('.fp-dc .fp-row').length") == len(filas), [y, pg.evaluate("scrollY")])
-        y = pg.evaluate("scrollY"); pg.locator(".fp-poster-grid .fp-poster").nth(1).click(); pg.wait_for_function("!location.hash.startsWith('#/servico')", timeout=9000); pg.wait_for_timeout(700); pg.evaluate("history.back()"); pg.wait_for_selector(".fp-dc .fp-poster", timeout=15000); pg.wait_for_timeout(2500)
+            check(f"{nome}: «{n}» troca só a grelha, sem mexer na posição", abs(pg.evaluate("scrollY") - y) < 3, [y, pg.evaluate("scrollY")])
+        y = pg.evaluate("scrollY"); pg.locator(".fp-poster-grid .fp-poster").nth(1).click(); pg.wait_for_function("!location.hash.startsWith('#/servico')", timeout=9000); pg.wait_for_timeout(700); pg.evaluate("history.back()"); pg.wait_for_selector(".fp-poster-grid .fp-poster", timeout=15000); pg.wait_for_timeout(2500)
         r = pg.evaluate("[document.querySelector('.fp-ctab.is-active').getAttribute('data-tab'),document.querySelector('.fp-sub-b.is-active').dataset.n,Math.round(scrollY)]"); check(nome + ": ao voltar de um filme fica no mesmo sítio", r[0] == "DC" and r[1] == "Filmes" and abs(r[2] - y) < 40, [y, r])
         check(nome + ": nada transborda", pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0); check(nome + ": sem erros", not errs, errs[:2]); c.close()
     b.close()
