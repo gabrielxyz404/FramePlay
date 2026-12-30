@@ -7,15 +7,20 @@ on:
   push:
     branches: ['proximo-run-**']
   workflow_dispatch:
+    inputs:
+      so:
+        description: só uma parte (arranque ou janela; janela = só o Mac, a janela do leitor ao passar de episódio)
+        default: ''
 
 permissions:
   contents: write
 
 env:
-  SO: ${{ contains(github.ref_name, 'arranque') && 'arranque' || '' }}   # proximo-run-arranque*: só o filme que não chega a abrir
+  SO: ${{ inputs.so || contains(github.ref_name, 'arranque') && 'arranque' || '' }}   # proximo-run-arranque*: só o filme que não chega a abrir
 
 jobs:
   teste:
+    if: inputs.so != 'janela'
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:

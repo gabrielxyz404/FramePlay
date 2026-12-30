@@ -3793,6 +3793,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         case "dump":
             log("dump: controls alpha=\(controls.alphaValue) hidden=\(controls.isHidden) frame=\(controls.frame) topBar alpha=\(topBar.alphaValue) tocando=\(player.isPlaying) hideEm=\(hideAt.timeIntervalSinceNow) ordem=\(root.subviews.map { NSStringFromClass(type(of: $0)).split(separator: ".").last.map(String.init) ?? "" }) videoLayer=\(String(describing: videoView.layer))")
         case "fs": toggleFullScreen()
+        case "janela": log("janela: n=\(window?.windowNumber ?? 0) ecraCheio=\(window?.styleMask.contains(.fullScreen) == true) à vista=\(window?.isVisible == true) quadro=\(window.map { NSStringFromRect($0.frame) } ?? "-") episódio=\(metaId)")
         case "chrome":
             // só nos testes: fotografa a própria vista do player (controles por cima de preto; o vídeo não entra, o GitHub não tem placa gráfica) com a janela
             // no tamanho pedido, mesmo maior do que o ecrã do computador: "chrome 2560 1600 /tmp/x.png"

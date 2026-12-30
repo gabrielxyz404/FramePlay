@@ -67,6 +67,36 @@ if [ "${SO:-}" = arranque ]; then
   exit 0
 fi
 
+# ---------- J) a janela ao passar de episódio: a mesma, com o tamanho e o ecrã cheio que tinha (e a página do site nunca à vista) ----------
+janela() { cmd janela 1; grep "janela: n=" "$LOG" | tail -1 | sed 's/.*janela: //'; }
+passa() {  # $1 = nome da foto; passa do episódio 1 para o 2 e confere a janela
+  local antes depois
+  antes=$(janela); shot "$1-antes"
+  cmd "seek 255000" 1; waitlog "cartão à vista" 40 || true
+  cmd flownow 1; waitlog "próximo episódio: tocando ttep01:1:2" 10 || true
+  shot "$1-na-troca"; sleep 6; shot "$1-depois"; depois=$(janela)
+  note "$1: antes  $antes"; note "$1: depois $depois"
+  afirm "$1: o episódio 2 fica na mesma janela, igual à do 1" $([ -n "$antes" ] && [ "${antes% episódio=*}" = "${depois% episódio=*}" ] && [ "${depois##*episódio=}" = ttep01:1:2 ] && echo 1 || echo 0)
+  afirm "$1: o episódio 2 toca" $(tail -40 "$LOG" | grep -qE " estado=5 tempo=[1-9]" && echo 1 || echo 0)
+}
+if [ "${SO:-}" = janela ]; then
+  server 99000000; launch ep1.mp4 ttep01:1:1 1
+  cmd fs 5; afirm "J1: começa em ecrã cheio" $(janela | grep -q "ecraCheio=true" && echo 1 || echo 0); passa J1-ecra-cheio
+  cmd fs 5; afirm "J1: sai do ecrã cheio no episódio 2" $(janela | grep -q "ecraCheio=false" && echo 1 || echo 0); shot J1-saiu
+  cmd closeplayer 3; shot J1-fechou; afirm "J1: fechar o leitor não fecha a app" $(pgrep -x FramePlay >/dev/null && echo 1 || echo 0)
+  cp "$LOG" "$OUT/player-J1.log"
+  server 99000000; launch ep1.mp4 ttep01:1:1 1
+  cmd "resize 900 520" 2; passa J2-janela; cp "$LOG" "$OUT/player-J2.log"
+  # troca de fonte a meio, em ecrã cheio
+  server 6000000; launch morre.mp4 ttep01:1:1 1; cmd fs 5; antes=$(janela)
+  waitlog "fonte de reserva: trocando" 120 || true; sleep 8; depois=$(janela); shot J3-troca
+  note "J3: antes  $antes"; note "J3: depois $depois"
+  afirm "J3: a troca de fonte fica na mesma janela em ecrã cheio" $(grep -q "fonte de reserva: trocando para" "$LOG" && [ "$antes" = "$depois" ] && [[ "$depois" == *ecraCheio=true* ]] && echo 1 || echo 0)
+  cp "$LOG" "$OUT/player-J3.log"; cp $SLOG "$OUT/servidor.log"; pkill -x FramePlay
+  [ $FAIL = 0 ] && note "TUDO OK" || note "HOUVE FALHAS"
+  exit 0
+fi
+
 # ---------- 0) «Saltar abertura» (capítulo do ficheiro) ----------
 server 99000000; launch ep1.mp4 ttep01:1:1 1
 waitlog "Saltar abertura» à vista" 40 && afirm "0: botão «Saltar abertura» à vista" 1 || afirm "0: botão «Saltar abertura»" 0
