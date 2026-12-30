@@ -83,12 +83,14 @@
     function nomes(e) { return (e.ns || []).concat((e.x || '').split('|')).filter(Boolean); }
     // o título com este nome, em qualquer língua (o 1.º do índice, que é o mais popular); max > 0: aceita gralhas
     function titulo(idx, k, max) {
-        var best = null, bd = max + 1;
+        var best = null, bd = max + 1, fim = k.charCodeAt(k.length - 1), kl = k.length;
         for (var i = 0; i < idx.length; i++) {
-            var ns = nomes(idx[i]), p = (idx[i].ns || []).filter(Boolean).length;
+            var e = idx[i], nn = e.ns || [], p = nn.length, ns = e.x ? nn.concat(e.x.split('|')) : nn;
             for (var j = 0; j < ns.length; j++) {
-                if (Math.abs(ns[j].length - k.length) > max + 12) continue;
-                var c = chave(ns[j]);
+                var nj = ns[j], nl = nj.length;
+                // a chave só tira o artigo e os espaços: um nome mais curto, ou (sem gralhas) com outra última letra, nunca é igual. São quase todos, e assim não custam nada
+                if (nl < kl - max || nl > kl + max + 12 || (!max && nj.charCodeAt(nl - 1) !== fim)) continue;
+                var c = chave(nj);
                 if (c === k && (j < p || k.length >= 8 || semArtigo(ns[j]).indexOf(' ') > 0)) return idx[i];   // uma palavra curta noutra língua não chega («La casa» é «Evil Dead» em Itália)
                 if (max && c.length >= 6) { var d = dist(k, c, bd - 1); if (d < bd) { bd = d; best = idx[i]; } }
             }

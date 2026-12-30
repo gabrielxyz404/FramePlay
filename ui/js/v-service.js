@@ -232,12 +232,14 @@
         if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
         return { h: h, s: mx ? d / mx : 0 };
     }
+    var corT = 0;
     function paintBase(s, tab) {
         var r = document.documentElement, base = BASE[s.id], mv = s.id === 'disney' && tab === 'Marvel', dc = marcaDe(s, tab) === 'dc';
         if (mv) base = '#13060a'; r.toggleAttribute('data-fp-marca', mv); if (mv) r.setAttribute('data-fp-marca', 'marvel'); if (dc) r.setAttribute('data-fp-marca', 'dc');   // Marvel: tema vermelho (fundo preto avermelhado; o resto em service.css)
         if (!base) { var hs = hexHsl(s.color), sat = Math.round(Math.min(0.62, Math.max(0.3, hs.s * 0.6)) * 100); base = 'hsl(' + Math.round(hs.h) + ' ' + sat + '% 8.5%)'; }
-        // ao entrar, a cor assenta de uma vez: animar propriedades herdadas na raiz refazia o estilo da página inteira a cada quadro durante 0,6 s, quando as filas aparecem
-        if (r.getAttribute('data-amb') !== 'servico') { r.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { r.style.transition = ''; }); }); }
+        // ao entrar, a cor assenta de uma vez; só passa devagar quando muda dentro do serviço (Disney/Marvel, HBO/DC): animar propriedades herdadas na raiz refaz o estilo da página inteira a cada quadro
+        clearTimeout(corT); r.style.transition = r.getAttribute('data-amb') === 'servico' && r.style.getPropertyValue('--vd-base') && r.style.getPropertyValue('--vd-base') !== base ? '--vd-base 0.6s ease, --vd-svc 0.6s ease' : '';
+        if (r.style.transition) corT = setTimeout(function () { r.style.transition = ''; }, 700);
         r.style.setProperty('--vd-base', base); var sc = mv ? '#7f0c13' : s.color; r.style.setProperty('--vd-svc', sc); r.style.setProperty('--vd-img', sc); r.setAttribute('data-amb', 'servico');
         r.setAttribute('data-fp-svc', s.id);
     }
@@ -913,7 +915,7 @@
         return {
             el: page,
             back: voltar,
-            destroy: function () { alive = false; curSub = null; if (curY === meuY) curY = null; document.documentElement.removeAttribute('data-fp-marca'); w.removeEventListener('scroll', onScroll); if (tick) cancelAnimationFrame(tick); curTop = null; if (curSel === sel) curSel = null; if (FP.topSvc) FP.topSvc(null); ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) { w.removeEventListener(ev, stopRestore); }); if (library) library(); cleanups.splice(0).forEach(function (f) { f(); }); rs.removeProperty('--svc-bg0'); rs.removeProperty('--svc-bg1'); rs.removeProperty('--vd-img'); rs.removeProperty('--vd-svc'); rs.removeProperty('--vd-base'); document.documentElement.removeAttribute('data-amb'); document.documentElement.removeAttribute('data-fp-svc'); }
+            destroy: function () { alive = false; curSub = null; if (curY === meuY) curY = null; document.documentElement.removeAttribute('data-fp-marca'); w.removeEventListener('scroll', onScroll); if (tick) cancelAnimationFrame(tick); curTop = null; if (curSel === sel) curSel = null; if (FP.topSvc) FP.topSvc(null); ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) { w.removeEventListener(ev, stopRestore); }); if (library) library(); cleanups.splice(0).forEach(function (f) { f(); }); rs.removeProperty('--svc-bg0'); rs.removeProperty('--svc-bg1'); rs.removeProperty('--vd-img'); rs.removeProperty('--vd-svc'); rs.removeProperty('--vd-base'); clearTimeout(corT); rs.removeProperty('transition'); document.documentElement.removeAttribute('data-amb'); document.documentElement.removeAttribute('data-fp-svc'); }
         };
     });
 })(window);

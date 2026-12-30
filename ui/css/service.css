@@ -754,7 +754,7 @@ html .fp-svcpage, html[data-fp-route="servico"] .fp-svcpage, html[data-fp-app="m
    Versão final «Vidro»: topo da B fiel; fundo com a cor do SERVIÇO (contínua, sem faixa); destaque da B; Top 10 e capas como na A; barra de baixo mais opaca
    ===================================================================================================================== */
 @property --vd-base { syntax: '<color>'; inherits: true; initial-value: #121214; }
-html[data-fp-route="servico"] { --vd-base: #121214; background-color: var(--vd-base); transition: --vd-base 0.6s ease, --vd-svc 0.6s ease; }
+html[data-fp-route="servico"] { --vd-base: #121214; background-color: var(--vd-base); }   /* a passagem de cor (Disney/Marvel, HBO/DC) só é ligada enquanto dura, em paintBase: sempre ligada, refazia a página inteira ao abrir uma ficha */
 /* um só brilho muito suave da cor do serviço, fixo na janela e do mesmo tom da página (sem manchas fortes nem faixa no topo) */
 html[data-fp-route="servico"] body::before { display: none; }
 html[data-fp-route="servico"] body::after {

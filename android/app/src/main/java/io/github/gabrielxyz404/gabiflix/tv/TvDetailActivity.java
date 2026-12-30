@@ -72,8 +72,9 @@ public class TvDetailActivity extends TvBase {
 
     // fundo e primeira página
     private ImageView backdrop;
+    /** na segunda página a imagem fica a 26 % sobre o preto da janela: dá o mesmo que um véu preto de 74 % por cima, sem pintar mais uma camada do tamanho do ecrã */
+    private static final float FUNDO_EPISODIOS = 0.26f;
     private FrameLayout rootView, pageA;
-    private View scrim;
     private TextView presents, title, desc, metaText, imdbBadge, imdbVal, hintText, status;
     private LinearLayout metaRow, badgeBox, hint, bar, castRow;
     private LinearLayout castBlock;            // o elenco vive na segunda página, por cima de Semelhantes
@@ -118,7 +119,7 @@ public class TvDetailActivity extends TvBase {
 
         FrameLayout root = new FrameLayout(this);
         ViewGroup.LayoutParams match = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        root.setBackgroundColor(0xFF000000);
+        // sem fundo próprio: o da janela já é preto (FramePlay.Tv), e outro por cima era mais um ecrã inteiro pintado a cada quadro sem se ver
         backdrop = new ImageView(this);
         backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
         backdrop.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -128,10 +129,6 @@ public class TvDetailActivity extends TvBase {
         shade.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         shade.setBackground(heroScrim());
         root.addView(shade, new FrameLayout.LayoutParams(match));
-        scrim = new View(this);
-        scrim.setBackgroundColor(0xFF000000);
-        scrim.setAlpha(0f);
-        root.addView(scrim, new FrameLayout.LayoutParams(match));
         pageA = buildPageA();
         root.addView(pageA, new FrameLayout.LayoutParams(match));
         rootView = root;
@@ -223,7 +220,7 @@ public class TvDetailActivity extends TvBase {
     }
 
     private FrameLayout buildPageA() {
-        FrameLayout a = new FrameLayout(this);
+        FrameLayout a = new Pagina(this);
 
         LinearLayout section = new LinearLayout(this);
         section.setOrientation(LinearLayout.VERTICAL);
@@ -415,7 +412,7 @@ public class TvDetailActivity extends TvBase {
     // ---------- construção da segunda página ----------
 
     private View buildLower() {
-        lower = new FrameLayout(this);
+        lower = new Pagina(this);
         lower.setVisibility(View.GONE);
         lower.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         LinearLayout col = new LinearLayout(this);
@@ -1273,9 +1270,15 @@ public class TvDetailActivity extends TvBase {
     }
 
     /**
-     * Sem withLayer() nas trocas de página: nas medições do emulador (3 variantes, 2 rondas) as camadas das duas páginas, só a da que entra, ou nenhuma deram os mesmos
-     * quadros lentos e o mesmo p95, e cada camada de ecrã inteiro é uma textura de ~8 MB. Uma vista com alpha e filhos sobrepostos já ganha camada própria no motor gráfico.
+     * Uma das duas páginas da ficha. As duas trocam com movimento e transparência ao mesmo tempo, e uma vista transparente com filhos sobrepostos era desenhada à parte numa
+     * imagem do tamanho do ecrã, a cada quadro, duas vezes. Os blocos de cada página não se sobrepõem: a transparência aplica-se a cada um, sem essa imagem (e sem withLayer(),
+     * que nas medições também não ajudou e guarda ~8 MB por página).
      */
+    private static final class Pagina extends FrameLayout {
+        Pagina(android.content.Context c) { super(c); }
+        @Override public boolean hasOverlappingRendering() { return false; }
+    }
+
     private void openLower() {
         if (lowerOpen || !hasLower()) return;
         lowerOpen = true;
@@ -1293,8 +1296,8 @@ public class TvDetailActivity extends TvBase {
                 .withEndAction(() -> { if (lowerOpen) pageA.setVisibility(View.INVISIBLE); }).start();
         lower.animate().cancel();
         lower.animate().translationY(0).alpha(1f).setDuration(240).setInterpolator(DECEL).start();
-        scrim.animate().cancel();
-        scrim.animate().alpha(0.74f).setDuration(240).start();
+        backdrop.animate().cancel();
+        backdrop.animate().alpha(FUNDO_EPISODIOS).setDuration(240).start();
         if (hasEpisodes()) focusEpisodes(); else focusSimilar();
     }
 
@@ -1312,8 +1315,8 @@ public class TvDetailActivity extends TvBase {
         lower.animate().cancel();
         lower.animate().translationY(u(150)).alpha(0f).setDuration(240).setInterpolator(DECEL)
                 .withEndAction(() -> { if (!lowerOpen) lower.setVisibility(View.INVISIBLE); }).start();
-        scrim.animate().cancel();
-        scrim.animate().alpha(0f).setDuration(240).start();
+        backdrop.animate().cancel();
+        backdrop.animate().alpha(1f).setDuration(240).start();
         rootView.post(this::flushSimilar);
     }
 

@@ -8,11 +8,13 @@ IMG = C + ',' + C + ' *{overflow:visible!important;clip-path:none!important}' + 
 TOTAL = C + '{border-radius:0!important;border:0!important;overflow:visible!important;clip-path:inset(0 round 8px)!important}' + C + ' img{border-radius:0!important}'
 VAR = {'agora': '', 'sem borda': C + '{border:0!important}', 'sem borda nem fundo': C + '{border:0!important;background:none!important}', 'tudo do ensaio': TOTAL, 'sem recorte': C + '{clip-path:none!important}', 'sem recorte nem borda': C + '{clip-path:none!important;border:0!important}',
  'recorte so na imagem': C + '{clip-path:none!important;border:0!important}' + C + ' img{clip-path:inset(0 round 8px)}', 'borda por cima': C + '{border:0!important;position:relative}' + C + '::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.1)}'}
-for ronda in range(3):
+F_ = C + ':not(:hover):not(:focus-visible)'
+if os.environ.get('SO_CANTOS'): VAR = {'agora': '', 'como antes (recorte no cartao)': F_ + '{clip-path:inset(0 round .8rem)!important;background:#1b1b20!important}' + F_ + ' img,' + F_ + '::after{border-radius:0!important;background:none!important;border:1px solid rgba(255,255,255,.1)!important}', 'sem linha': F_ + '::after{display:none!important}'}
+for ronda in range(5 if os.environ.get('SO_CANTOS') else 3):
     subprocess.run(['pkill', '-x', 'FramePlay']); time.sleep(2)
     p = subprocess.Popen([APP + '/Contents/MacOS/FramePlay', '--gf-test-web', '--gf-test-no-open', '--gf-test-url', URL + '/ui/index.html#/', '--gf-test-inject', '/tmp/mock.js'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(12); W('resize 1440 860')
     J("window.__IO=window.IntersectionObserver;1")
-    for nome, css in (VAR.items() if ronda != 1 else reversed(list(VAR.items()))):
+    for nome, css in (VAR.items() if ronda % 2 == 0 else reversed(list(VAR.items()))):
         J("location.hash='#/';var q=document.getElementById('zz');if(q)q.remove();window.IntersectionObserver=window.__IO;1"); time.sleep(2)
         J("FP.leve=window.__leve||(window.__leve=FP.leve);1")
         if css[:2] in ('F:', 'P:'):

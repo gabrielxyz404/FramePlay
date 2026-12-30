@@ -6,6 +6,9 @@ name: TV fluidez - medições antes/depois no emulador (sem publicar)
 # provas do D-pad em todas as filas e capturas do aspeto (diferença de pixéis).
 # NÃO publica o app: só corre em push para tv-fluidez-run-** (com "rapido" no nome a prova é curta; com "so-novo" só mede a nova). Resultados no branch tv-fluidez-out-<rotulo>.
 on:
+  workflow_dispatch:   # à mão: mede só esta versão; com «comparar», só as animações das duas, alternadas no mesmo emulador
+    inputs:
+      comparar: { type: string, default: '', description: 'Commit para comparar (só as animações: trocar de título e descer na ficha)' }
   push:
     branches: ['tv-fluidez-run-**']
 
@@ -26,9 +29,9 @@ jobs:
         with:
           path: novo
       - uses: actions/checkout@v4
-        if: ${{ !contains(github.ref_name, 'so-novo') }}
+        if: ${{ inputs.comparar || (github.event_name == 'push' && !contains(github.ref_name, 'so-novo')) }}
         with:
-          ref: ${{ env.BASE_SHA }}
+          ref: ${{ inputs.comparar || env.BASE_SHA }}
           path: base
       - uses: actions/setup-java@v5
         with:
@@ -51,13 +54,13 @@ jobs:
           gradle -p novo/android assembleRelease --no-daemon -q 2>&1 | tee build-novo.log | tail -40
           cp novo/android/app/build/outputs/apk/release/app-release.apk apks/novo.apk
       - name: APK base com marcadores de medição
-        if: ${{ !contains(github.ref_name, 'so-novo') }}
+        if: ${{ inputs.comparar || (github.event_name == 'push' && !contains(github.ref_name, 'so-novo')) }}
         env:
           FRAMEPLAY_ABIS: x86,x86_64
           FRAMEPLAY_BENCH: "1"   # ganchos de teste (extras gf*, SubTestActivity exportada): só nos APK de emulador, nunca no público
         run: |
           set -o pipefail
-          python3 novo/tools/tv-fluidez-teste/gancho_base.py base
+          [ -n "${{ inputs.comparar }}" ] || python3 novo/tools/tv-fluidez-teste/gancho_base.py base   # as versões de agora já trazem os marcadores
           gradle -p base/android assembleRelease --no-daemon -q 2>&1 | tee build-base.log | tail -40
           cp base/android/app/build/outputs/apk/release/app-release.apk apks/base.apk
           ls -la apks
@@ -105,9 +108,9 @@ jobs:
           cores: 2
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash novo/tools/tv-fluidez-teste/rodar.sh ${{ github.ref_name }}
+          script: bash novo/tools/tv-fluidez-teste/rodar.sh ${{ github.event_name == 'push' && github.ref_name || inputs.comparar && 'alterna' || 'so-novo-rapido' }}
       - name: Emulador de TV com pouca RAM (tentativa 2, se a 1 não correu)
-        if: steps.emu1.outcome == 'failure' && !hashFiles('out/resultado-novo.json')
+        if: steps.emu1.outcome == 'failure' && !hashFiles('out/resultado-novo*.json')
         timeout-minutes: 75
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -120,7 +123,7 @@ jobs:
           cores: 2
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash novo/tools/tv-fluidez-teste/rodar.sh ${{ github.ref_name }}
+          script: bash novo/tools/tv-fluidez-teste/rodar.sh ${{ github.event_name == 'push' && github.ref_name || inputs.comparar && 'alterna' || 'so-novo-rapido' }}
       - name: Comparação
         if: always() && hashFiles('out/resultado-novo.json') != '' && hashFiles('out/resultado-base.json') != ''
         run: |
@@ -131,4 +134,4 @@ jobs:
           cd out || exit 0
           git init -q -b x && git add -A
           git -c user.name=ci -c user.email=ci@x commit -qm medicoes
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:tv-fluidez-out-${{ github.ref_name }}
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:tv-fluidez-out-${{ github.event_name == 'push' && github.ref_name || 'agora' }}

@@ -138,10 +138,10 @@ var o = out[i++], pt = norm(o.name), en = o.en ? norm(o.en) : '', br = o.br ? no
         var got = FP.json(FP.DATA + 'pesquisa-nomes.json?v=' + FP.dataVer, { timeout: 12000 }).catch(function () { return null; });
         indexLoad(function () {
             got.then(function (d) {
-                var ok = d && d.g && ix.st === 'ready', k, e;
+                var ok = d && d.g && ix.st === 'ready', k, e;   // quem espera corre noutra tarefa (setTimeout, em baixo): juntar tudo numa só prendia o ecrã
                 if (ok) { for (k in d.n) { e = ix.map[k]; if (e) e.x = '|' + d.n[k] + '|'; } nm.G = FP.pesquisaRegra.grupos(d.g); }
                 nm.st = ok ? 'ready' : '';
-                nm.w.splice(0).forEach(function (f) { try { f(nm.G || FP.pesquisaRegra.grupos([])); } catch (x) {} });
+                setTimeout(function () { nm.w.splice(0).forEach(function (f) { try { f(nm.G || FP.pesquisaRegra.grupos([])); } catch (x) {} }); }, 0);
             });
         }, true);
     }

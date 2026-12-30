@@ -902,6 +902,7 @@
             sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'fp-dm-cue-ic'); sv.setAttribute('aria-hidden', 'true');
             pa.setAttribute('d', 'M6 9l6 6 6-6'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', '2'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round');
             sv.appendChild(pa); b.appendChild(sv);
+            if (w.IntersectionObserver) new IntersectionObserver(function (l) { b.classList.toggle('is-off', !l[l.length - 1].isIntersecting); }).observe(b);   // fora do ecrã a seta não mexe: o navegador continuava a compor a página a cada quadro
             b.addEventListener('click', function () {
                 var r = holder.querySelector('.fp-dm-rail'); if (!r) return;
                 var rm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;

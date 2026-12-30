@@ -373,6 +373,7 @@ html[data-fp-app="web"][data-fp-route="detail"] body::before { content: ""; posi
     .fp-dm-cue-t { font-size: 13px; font-weight: 600; letter-spacing: .5px; }
     .fp-dm-cue-ic { width: 22px; height: 22px; display: block; animation: fp-dm-cue 2.2s ease-in-out infinite; }
     @keyframes fp-dm-cue { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
+    .fp-dm-cue.is-off .fp-dm-cue-ic { animation: none; }
     @media (prefers-reduced-motion: reduce) { .fp-dm-cue-ic { animation: none; } }
     @media (max-height: 700px) { .fp-dm-center { gap: 7px; } .fp-dm-desc { -webkit-line-clamp: 2; } .fp-dm-credits { display: none; } .fp-dm .fp-dm-play { height: 46px; } .fp-dm-cue { margin: 8px 0 10px; } .fp-dm-presents { display: none; } }
     .fp-dm-person { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
