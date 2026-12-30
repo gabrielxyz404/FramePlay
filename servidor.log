@@ -1,0 +1,44 @@
+1798590570.454 morre.mp4 pedido  range=0-131071
+1798590570.454 morre.mp4 pedido  range=0-0
+1798590570.458 morre.mp4 pedido  range=37300389-37365924
+1798590570.459 morre.mp4 pedido  range=0-65535
+1798590570.465 morre.mp4 pedido  range=0-37365924
+1798590570.545 morre.mp4 pedido  range=200898-37365924
+1798590570.626 morre.mp4 ligação terminou (BrokenPipeError) em 81920
+1798590570.660 morre.mp4 pedido  range=136-37365924
+1798590570.766 morre.mp4 ligação terminou (BrokenPipeError) em 299202
+1798590572.084 morre.mp4 pedido  range=0-262143
+1798590582.474 morre.mp4 FALHA em 6013064: o link morreu (de vez)
+1798590582.476 morre.mp4 pedido depois de morrer -> 403
+1798590584.509 morre.mp4 pedido depois de morrer -> 403
+1798590627.301 morre.mp4 pedido depois de morrer -> 403
+1798590627.307 streams a1 ep1
+1798590627.309 streams a2 ep1
+1798590627.311 streams a1 ep1
+1798590627.312 streams a2 ep1
+1798590627.315 ep1-b.mp4 pedido  range=0-4194303
+1798590627.696 streams a1 ep1
+1798590627.697 streams a2 ep1
+1798590627.709 morre.mp4 pedido depois de morrer -> 403
+1798590627.710 morre.mp4 pedido depois de morrer -> 403
+1798590627.712 morre.mp4 pedido depois de morrer -> 403
+1798590627.713 morre.mp4 pedido depois de morrer -> 403
+1798590630.940 streams a1 ep1
+1798590630.941 streams a2 ep1
+1798590630.946 morre.mp4 pedido depois de morrer -> 403
+1798590630.947 morre.mp4 pedido depois de morrer -> 403
+1798590630.948 morre.mp4 pedido depois de morrer -> 403
+1798590630.949 morre.mp4 pedido depois de morrer -> 403
+1798590631.429 ep1-b.mp4 pedido  range=0-0
+1798590631.431 ep1-b.mp4 pedido  range=0-131071
+1798590631.431 ep1-b.mp4 pedido  range=0-37365924
+1798590631.435 ep1-b.mp4 pedido  range=0-65535
+1798590631.436 ep1-b.mp4 pedido  range=37300389-37365924
+1798590631.494 ep1-b.mp4 ligação terminou (BrokenPipeError) em 2113536
+1798590631.537 ep1-b.mp4 pedido  range=200898-37365924
+1798590631.646 ep1-b.mp4 pedido  range=136-37365924
+1798590631.703 ep1-b.mp4 ligação terminou (BrokenPipeError) em 114688
+1798590631.803 ep1-b.mp4 ligação terminou (BrokenPipeError) em 299202
+1798590632.578 ep1-b.mp4 pedido  range=0-262143
+1798590632.758 ep1-b.mp4 pedido  range=5885218-37365924
+1798590632.870 ep1-b.mp4 ligação terminou (BrokenPipeError) em 589960

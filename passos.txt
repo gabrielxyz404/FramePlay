@@ -1,0 +1,27 @@
+1798590490 === ep1.mp4 ttep01:1:1
+1798590506 OK: J1: começa em ecrã cheio
+1798590507 foto J1-ecra-cheio-antes
+1798590510 foto J1-ecra-cheio-na-troca
+1798590516 foto J1-ecra-cheio-depois
+1798590517 J1-ecra-cheio: antes  n=31 ecraCheio=true à vista=true quadro={{0, 0}, {1024, 768}} episódio=ttep01:1:1
+1798590517 J1-ecra-cheio: depois n=47 ecraCheio=false à vista=true quadro={{0, 59}, {1024, 684}} episódio=ttep01:1:2
+1798590517 FALHA: J1-ecra-cheio: o episódio 2 fica na mesma janela, igual à do 1
+1798590517 FALHA: J1-ecra-cheio: o episódio 2 toca
+1798590524 FALHA: J1: sai do ecrã cheio no episódio 2
+1798590524 foto J1-saiu
+1798590527 foto J1-fechou
+1798590527 OK: J1: fechar o leitor não fecha a app
+1798590532 === ep1.mp4 ttep01:1:1
+1798590544 foto J2-janela-antes
+1798590550 foto J2-janela-na-troca
+1798590557 foto J2-janela-depois
+1798590558 J2-janela: antes  n=76 ecraCheio=false à vista=true quadro={{62, 182}, {900, 520}} episódio=ttep01:1:1
+1798590558 J2-janela: depois n=78 ecraCheio=false à vista=true quadro={{0, 59}, {1024, 684}} episódio=ttep01:1:2
+1798590558 FALHA: J2-janela: o episódio 2 fica na mesma janela, igual à do 1
+1798590558 OK: J2-janela: o episódio 2 toca
+1798590563 === morre.mp4 ttep01:1:1
+1798590640 foto J3-troca
+1798590640 J3: antes  n=86 ecraCheio=true à vista=true quadro={{0, 0}, {1024, 768}} episódio=ttep01:1:1
+1798590640 J3: depois n=101 ecraCheio=false à vista=true quadro={{0, 59}, {1024, 684}} episódio=ttep01:1:1
+1798590640 FALHA: J3: a troca de fonte fica na mesma janela em ecrã cheio
+1798590640 HOUVE FALHAS
