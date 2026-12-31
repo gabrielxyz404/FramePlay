@@ -1,0 +1,21 @@
+OK    phone: com sessão, os logótipos vêm da conta (um só pedido, para a web) [9, 0, 1]
+OK    phone: Disney+: logótipo no topo e nas cinco marcas 13
+OK    phone: a segunda abertura usa os guardados, sem pedir nada 1
+OK    phone: passado um dia e com o servidor em baixo, ficam os guardados 3
+OK    phone: confirma a versão sem voltar a descarregar 
+OK    phone: sair da conta apaga-os do aparelho 
+OK    phone: voltar a entrar, sem recarregar, traz os logótipos [1, 1]
+OK    phone: sem erros []
+OK    phone: servidor em baixo na primeira vez: ficam os nomes [1, 8, []]
+OK    phone: sem sessão não se pede nada 
+OK    mac: com sessão, os logótipos vêm da conta (um só pedido, para a web) [9, 0, 1]
+OK    mac: Disney+: logótipo no topo e nas cinco marcas 13
+OK    mac: a segunda abertura usa os guardados, sem pedir nada 1
+OK    mac: passado um dia e com o servidor em baixo, ficam os guardados 3
+OK    mac: confirma a versão sem voltar a descarregar 
+OK    mac: sair da conta apaga-os do aparelho 
+OK    mac: voltar a entrar, sem recarregar, traz os logótipos [1, 1]
+OK    mac: sem erros []
+OK    mac: servidor em baixo na primeira vez: ficam os nomes [1, 8, []]
+OK    mac: sem sessão não se pede nada 
+20 de 20
