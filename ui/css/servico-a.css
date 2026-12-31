@@ -37,6 +37,7 @@ html[data-fp-svc="cinemateca"] .fp-svcpage .fp-row-track .fp-poster { padding: 3
 html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-top10-item { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
 html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-top10-item .fp-top10-num, html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-top10-item:is(:hover, :focus-within) .fp-top10-num.fp-top10-num {
     position: static; margin: 0; padding: 0 0 0 2px; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-stroke: 0; color: var(--sn); -webkit-text-fill-color: var(--sn); font: 800 40px/1 Outfit, Inter, system-ui, sans-serif; opacity: 1; filter: none;
+    height: auto; overflow: visible; letter-spacing: 0; text-align: left;   /* a caixa do número antigo (mais baixa do que a letra, com as letras apertadas) cortava-o à direita e em baixo */
 }
 html[data-fp-svc="appletv"] .fp-svcpage .fp-top10-item .fp-top10-num.fp-top10-num { font-weight: 300; }
 
