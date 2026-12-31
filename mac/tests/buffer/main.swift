@@ -17,6 +17,6 @@ check("o resto também", BufferPlan.netCacheMs(high: false), 1500)
 check("lê 128 MB à frente no 4K", BufferPlan.prefetchKB(high: true), 131_072)
 check("lê 64 MB à frente no resto", BufferPlan.prefetchKB(high: false), 65_536)
 check("FP_NET_CACHE manda nos ensaios", BufferPlan.netCacheMs(high: true, env: "3000"), 3000)
-check("FP_NET_CACHE inválido é ignorado", BufferPlan.netCacheMs(high: false, env: "abc"), 3000)
+check("FP_NET_CACHE inválido é ignorado", BufferPlan.netCacheMs(high: false, env: "abc"), 1500)
 if fails > 0 { print("falhas: \(fails)"); exit(1) }
 print("tudo ok")
