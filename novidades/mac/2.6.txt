@@ -1,6 +1,11 @@
 # Novidades do Mac na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: O episódio seguinte abre na mesma janela e continua em ecrã inteiro.
-en: The next episode opens in the same window and stays in full screen.
-es: El siguiente episodio se abre en la misma ventana y sigue en pantalla completa.
-fr: L'épisode suivant s'ouvre dans la même fenêtre et reste en plein écran.
-de: Die nächste Folge öffnet im selben Fenster und bleibt im Vollbild.
+pt: As legendas com um atraso pequeno, a partir de 0,35 segundos, também ficam certas com o som.
+pt: As legendas que se vão desviando ao longo do episódio também são acertadas.
+en: Subtitles that are only slightly off, from 0.35 seconds, are now matched to the sound too.
+en: Subtitles that drift little by little during the episode are now corrected as well.
+es: Los subtítulos con un desfase pequeño, desde 0,35 segundos, también se ajustan al sonido.
+es: Los subtítulos que se desvían poco a poco durante el episodio también se corrigen.
+fr: Les sous-titres légèrement décalés, dès 0,35 seconde, sont aussi calés sur le son.
+fr: Les sous-titres qui dérivent peu à peu pendant l'épisode sont aussi corrigés.
+de: Auch Untertitel mit kleiner Abweichung, ab 0,35 Sekunden, werden an den Ton angepasst.
+de: Untertitel, die sich während der Folge langsam verschieben, werden ebenfalls korrigiert.

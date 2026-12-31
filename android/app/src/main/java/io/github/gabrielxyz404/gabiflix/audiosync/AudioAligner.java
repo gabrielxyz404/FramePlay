@@ -81,6 +81,17 @@ public final class AudioAligner {
         public double unitAlpha = 6e-4;
         /** correção de escala 1,0 com |offset| menor que isto => a legenda já está sincronizada: não mexe (Result.inSync) */
         public double deadbandMs = 1100;
+        /** correção PEQUENA (escala 1,0, entre smallMoveMs e deadbandMs): só com a prova dos inícios de fala (que tira a antecedência normal da legenda), >= smallMinWins janelas confiáveis a menos
+         *  de smallMaxResMs umas das outras e sem ser aceite por banda. Abaixo de smallMoveMs fica "já certa": as legendas certas medem até ~0,25 s. 0 = desligado (só a zona morta de deadbandMs) */
+        public double smallMoveMs = 350, smallMaxResMs = 200;
+        /** uma janela confiável da 2.ª metade do filme a mais disto da correção pequena desfaz a correção (é desvio gradual ou corte): fica como estava */
+        public double smallTolMs = 200;
+        public int smallMinWins = 3;
+        /** desvio GRADUAL (a legenda anda um pouco mais depressa ou devagar do que o filme, sem ser uma razão de fps): reta livre com >= slowMinWins janelas confiáveis em >= slowMinSpanFrac do filme,
+         *  resíduo <= slowMaxResMs (pode largar UMA janela), deriva medida >= slowMinDriftMs e a reta sem escala a deixar >= slowRatio vezes o resíduo */
+        public boolean slowDrift = true;
+        public int slowMinWins = 8;
+        public double slowMaxAlpha = 8e-4, slowMinSpanFrac = 0.5, slowMaxResMs = 150, slowMinDriftMs = 600, slowRatio = 3.0;
         /** a "família 1,001" (0,999 e 1,001001: 24 x 23,976 fps, 30 x 29,97 fps) só vale com PROVA nas janelas (ver driftCheck), nunca por si só */
         public double nearUnitEps = 0.0015;
         /** prova de deriva: janelas confiáveis (mínimo), cobertura do filme pelas janelas (fração e mínimo em ms), resíduo máximo da reta (ms), piso do resíduo
@@ -728,14 +739,17 @@ public final class AudioAligner {
                     && on[5] >= P.onsetMinWins && on[6] <= P.onsetWinSpreadMs;
         }
         R.rawOffsetMs = R.offsetMs;
-        boolean willMove = !(R.accepted && R.segments == null && Math.abs(R.scale - 1.0) < 1e-9 && Math.abs(R.offsetMs) < P.deadbandMs);
+        double corr = Math.max(-P.onsetClampMs, Math.min(P.onsetClampMs, R.onsetMed - P.onsetLeadMs));
+        boolean flat = R.accepted && R.segments == null && Math.abs(R.scale - 1.0) < 1e-9;
+        R.smallMove = flat && P.smallMoveMs > 0 && !P.legacy && P.onsetRefine && onsetEvidence && !R.bandAccepted
+                && R.driftConfident >= P.smallMinWins && R.unitResMs <= P.smallMaxResMs && Math.abs(R.offsetMs + corr) >= P.smallMoveMs;
+        boolean willMove = !flat || Math.abs(R.offsetMs) >= P.deadbandMs || R.smallMove;
         if (P.onsetRefine && R.accepted && willMove && R.segments == null && onsetEvidence) {
-            double corr = Math.max(-P.onsetClampMs, Math.min(P.onsetClampMs, R.onsetMed - P.onsetLeadMs));
             R.offsetMs += corr;
             R.onsetApplied = corr;
             R.rawOffsetMs = R.offsetMs;
         }
-        if (R.accepted && R.segments == null && Math.abs(R.scale - 1.0) < 1e-9 && Math.abs(R.offsetMs) < P.deadbandMs) {
+        if (R.accepted && R.segments == null && Math.abs(R.scale - 1.0) < 1e-9 && Math.abs(R.offsetMs) < P.deadbandMs && !R.smallMove) {
             R.inSync = true;
             R.offsetMs = 0;
         }
@@ -910,6 +924,7 @@ public final class AudioAligner {
                     R.scale, bestRes, unit[1], R.driftMeasMs, R.driftContentMs, bestN, bestDrop >= 0 ? " (1 janela fora da reta descartada)" : "");
             return;
         }
+        if (P.slowDrift && nearUnitModel && slowLine(R, x, y, wt, widx, n, durMs, P)) return;
         if (Math.abs(R.scale - 1.0) > 1e-9 && nearUnitModel) {
             // a escala 1,001 que o ajuste fino encaixou não tem prova: se a reta sem escala explica as janelas, é 1,0 (o encaixe era ruído)
             if (unit[1] <= P.driftMaxResMs) {
@@ -928,6 +943,38 @@ public final class AudioAligner {
             R.driftSuspect = true;
             if (ws != null && cues != null && W < P.maxDriftWindows) R.driftMore = moreSpread(cues, ws, durMs, P);
         }
+    }
+
+    /** desvio gradual sem razão de fps (ver Params.slowDrift): a reta livre das janelas confiáveis, com UMA fora no máximo; true = provado e posto em R */
+    private static boolean slowLine(Result R, double[] x, double[] y, double[] w, int[] widx, int n, long durMs, Params P) {
+        double bestRes = Double.MAX_VALUE, bestAl = 0, bestBeta = 0, bestUnit = 0, bestSpan = 0;
+        int bestDrop = -1, bestN = 0;
+        for (int d = -1; d < n; d++) {
+            int m = d < 0 ? n : n - 1;
+            if (m < P.slowMinWins) continue;
+            if (d >= 0 && bestRes <= P.slowMaxResMs && bestDrop < 0) break;   // todas cabem: não se larga nenhuma
+            double[] xs = new double[m], ys = new double[m], ws = new double[m];
+            double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
+            int q = 0;
+            for (int i = 0; i < n; i++) if (i != d) { xs[q] = x[i]; ys[q] = y[i]; ws[q] = w[i]; q++; lo = Math.min(lo, x[i]); hi = Math.max(hi, x[i]); }
+            double al = freeSlope(xs, ys, ws, m);
+            if (Double.isNaN(al)) continue;
+            double[] f = fitFixedAlpha(xs, ys, ws, m, al);
+            if (f[1] < bestRes) { bestRes = f[1]; bestAl = al; bestBeta = f[0]; bestUnit = fitFixedAlpha(xs, ys, ws, m, 0.0)[1]; bestSpan = hi - lo; bestDrop = d; bestN = m; }
+        }
+        double meas = Math.abs(bestAl) * bestSpan;
+        if (bestN < P.slowMinWins || bestRes > P.slowMaxResMs || Math.abs(bestAl) > P.slowMaxAlpha || bestSpan < P.slowMinSpanFrac * durMs || meas < P.slowMinDriftMs
+                || bestUnit < P.slowRatio * Math.max(bestRes, P.driftResFloorMs)) return false;
+        R.scale = 1.0 / (1.0 - bestAl);
+        R.offsetMs = bestBeta * R.scale;
+        R.scaleKnown = true;
+        R.driftScale = true;
+        R.driftDropWin = bestDrop >= 0 ? widx[bestDrop] : -1;
+        R.driftResMs = bestRes;
+        R.driftMeasMs = meas;
+        R.driftContentMs = Math.abs(bestAl) * durMs;
+        R.driftNote = "desvio gradual provado: " + Math.round(R.driftContentMs) + " ms no filme, resíduo " + Math.round(bestRes) + " ms (sem escala " + Math.round(bestUnit) + " ms), " + bestN + " janelas confiáveis";
+        return true;
     }
 
     // ------------------------------------------------------------------ v5: razões de fps vizinhas (25/23,976 x 25/24...)

@@ -69,7 +69,7 @@ struct AudioDecision {
         target = max(-600_000, min(600_000, target))
         o.targetDelay = jround(target / 10.0) * 10
         let scaled = abs(a - 1.0) > 1e-9
-        o.kind = (scaled || abs(Double(o.targetDelay - currentDelay)) >= P.deadbandMs) ? .fix : .ok
+        o.kind = (scaled || abs(Double(o.targetDelay - currentDelay)) >= (r.smallMove ? P.smallMoveMs : P.deadbandMs)) ? .fix : .ok
         o.note += String(format: " escala=%.5f deslocamento=%.0f ms", a, off) + (r.driftScale ? " (deriva provada pelas janelas)" : "")
         o.estErrMs = r.winMaxDev
         if o.kind == .fix { markSuspect(&o, r, P) }
@@ -184,7 +184,7 @@ enum AudioCandidateScan {
         let t0 = Int(DispatchTime.now().uptimeNanoseconds / 1_000_000)
         // v4 passo 3 / R1: a aceitação por banda é para a legenda ATIVA; uma legenda que vai TROCAR a escolhida tem de passar nas portas todas
         var Pn = P
-        Pn.band = false
+        Pn.band = false; Pn.slowDrift = false; Pn.smallMoveMs = 0   // o desvio gradual e a correção pequena também
         r.result = AudioSyncSession.solveCached(c.cues, cached, durMs, Pn, 3)
         if let res = r.result { var d = AudioDecision.of(res, nowMs, currentDelay, P); AudioDecision.quiet(&d, durMs, P); r.decision = d }
         r.ms = Int(DispatchTime.now().uptimeNanoseconds / 1_000_000) - t0

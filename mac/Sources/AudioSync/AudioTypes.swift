@@ -73,6 +73,8 @@ final class AudioResult {
     var wins: [Win] = []
     /** v4 passo 3 / R1: aceite por BANDA (as janelas confiáveis cabem numa banda estreita; o modelo é a mediana): largura da banda (ms) e quantas janelas */
     var bandAccepted = false
+    /** correção pequena provada (entre Params.smallMoveMs e deadbandMs): é para aplicar */
+    var smallMove = false
     var bandSpanMs = 0.0
     var bandWins = 0
     /** a escala (1,001 ou outra razão de fps) foi aceita pela evidência das janelas */

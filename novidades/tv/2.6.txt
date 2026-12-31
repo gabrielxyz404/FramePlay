@@ -1,11 +1,11 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: Os botões da Disney, Pixar, Marvel, Star Wars, National Geographic e DC ganham vida quando os selecionas.
-pt: A Marvel e a DC têm agora listas por herói e por equipa.
-en: The Disney, Pixar, Marvel, Star Wars, National Geographic and DC buttons come to life when you select them.
-en: Marvel and DC now have lists by hero and by team.
-es: Los botones de Disney, Pixar, Marvel, Star Wars, National Geographic y DC cobran vida al seleccionarlos.
-es: Marvel y DC tienen ahora listas por héroe y por equipo.
-fr: Les boutons Disney, Pixar, Marvel, Star Wars, National Geographic et DC s'animent quand tu les sélectionnes.
-fr: Marvel et DC ont maintenant des listes par héros et par équipe.
-de: Die Knöpfe von Disney, Pixar, Marvel, Star Wars, National Geographic und DC werden lebendig, wenn du sie auswählst.
-de: Marvel und DC haben jetzt Listen nach Helden und Teams.
+pt: As legendas com um atraso pequeno, a partir de 0,35 segundos, também ficam certas com o som.
+pt: As legendas que se vão desviando ao longo do episódio também são acertadas.
+en: Subtitles that are only slightly off, from 0.35 seconds, are now matched to the sound too.
+en: Subtitles that drift little by little during the episode are now corrected as well.
+es: Los subtítulos con un desfase pequeño, desde 0,35 segundos, también se ajustan al sonido.
+es: Los subtítulos que se desvían poco a poco durante el episodio también se corrigen.
+fr: Les sous-titres légèrement décalés, dès 0,35 seconde, sont aussi calés sur le son.
+fr: Les sous-titres qui dérivent peu à peu pendant l'épisode sont aussi corrigés.
+de: Auch Untertitel mit kleiner Abweichung, ab 0,35 Sekunden, werden an den Ton angepasst.
+de: Untertitel, die sich während der Folge langsam verschieben, werden ebenfalls korrigiert.

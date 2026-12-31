@@ -427,7 +427,8 @@ public final class AudioSyncSession {
     public static boolean earlyThree(Result r, AudioAligner.Params P) {
         return r.accepted && (r.driftMore == null || r.driftMore.length == 0) && !r.cutsWarning && !r.driftSuspect && !r.driftScale && !r.planB
                 && Math.abs(r.scale - 1.0) < 1e-9 && (r.segments == null || r.segments.length <= 1)
-                && Math.abs(r.rawOffsetMs) < P.bigShiftMs && r.winMaxDev <= P.suspectErrMs;
+                && Math.abs(r.rawOffsetMs) < P.bigShiftMs && r.winMaxDev <= P.suspectErrMs
+                && !(r.smallMove && Math.abs(r.offsetMs) < P.deadbandMs);   // a pequena espera pela 2.ª metade do filme (NearFlow.finishSmall)
     }
 
     /** v4/T2: com 2 janelas, "já certa" só se as 2 são FORTES, concordam entre si e com o modelo a early2AgreeMs, e o deslocamento é ~0 (a regra de suspeita de 300 ms continua a valer) */
