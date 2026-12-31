@@ -154,3 +154,22 @@ html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b { border-radius: 0
 html[data-fp-marca="dc"] .fp-svcpage .fp-sub.is-seg .fp-sub-b.is-active { background: var(--tb); color: var(--tf); }
 /* o logótipo da DC é redondo: com a altura dos outros ficava pequeno */
 html[data-fp-route="servico"][data-fp-svc][data-fp-marca="dc"] .fp-svcpage .fp-ctab.has-logo[data-tab="DC"] .fp-lg { max-height: 26px; }
+
+/* DC e Marvel: listas por equipa e por herói */
+.fp-svcpage .fp-lm-h { margin: 28px 0 14px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.fp-svcpage .fp-filas > .fp-lm-h:first-child { margin-top: 12px; }
+html[data-fp-svc="hbo"] .fp-svcpage .fp-lm-h + .fp-row .fp-row-title { border-top: 0; padding-top: 0; }
+.fp-svcpage .fp-lm .fp-row-track { display: flex; align-items: flex-start; gap: 10px; }
+.fp-lm-b { flex: 0 0 84px; width: 84px; padding: 0; border: 0; background: none; color: #d8cdd0; font: 500 12px/1.25 inherit; font-family: inherit; text-align: center; }
+.fp-lm-i { display: grid; place-items: center; width: 72px; height: 72px; margin: 2px auto 8px; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 700; font-size: 17px; }
+.fp-lm-i img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.fp-lm-b.is-active { color: #fff; font-weight: 700; } .fp-lm-b.is-active .fp-lm-i { box-shadow: 0 0 0 2px var(--sb), 0 0 0 5px var(--tb); }
+html[data-fp-svc="hbo"] .fp-lm-i { border-radius: 0; }
+/* cartões das marcas com a foto de um título por baixo do logótipo; sem foto fica a cor de sempre */
+.fp-marca { position: relative; overflow: hidden; isolation: isolate; }
+.fp-marca-f { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.has-foto .fp-marca-f { opacity: 1; }
+.has-foto::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 36, 0.30), rgba(8, 14, 36, 0.62)); }
+.has-foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.has-foto .fp-lg { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55)); }
+@media (max-width: 700px) { .fp-marca { height: 84px; } .fp-marcas.is-uma .fp-marca { height: 116px; } }

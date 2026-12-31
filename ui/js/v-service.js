@@ -15,6 +15,8 @@
     var MARCAS_INICIO = { hbo: [['DC', 'dc']] };   // as marcas com cartão no Início do serviço (as do Disney+ são todas as de DISNEY_BRANDS)
     var DISNEY_BRANDS = [['Disney', 'disney'], ['Pixar', 'pixar'], ['Marvel', 'marvel'], ['Star Wars', 'starwars'], ['National Geographic', 'natgeo']];
     function brandId(name) { for (var i = 0; i < DISNEY_BRANDS.length; i++) if (DISNEY_BRANDS[i][0] === name) return DISNEY_BRANDS[i][1]; return ''; }
+    // a imagem de fundo do cartão de cada marca: a foto de um título do catálogo, pedida ao mesmo sítio que as outras fotos (nada fica guardado no repositório)
+    var MARCA_FOTO = { marvel: ['disney-marvel', 'tt0848228'], dc: ['hbo-dc', 'tt0974015'], disney: ['disney-disney', 'tt0101414'], pixar: ['disney-pixar', 'tt0435761'], starwars: ['disney-starwars', 'tt0080684'], natgeo: ['disney-natgeo', 'tt43661815'] };
     // a marca que um separador mostra: as do Disney+ e a DC dentro da HBO Max. «Tudo» no seletor só existe onde há um catálogo completo da marca (Marvel e DC)
     function marcaDe(s, tab) { return s.id === 'disney' ? brandId(tab) : s.id === 'hbo' && tab === 'DC' ? 'dc' : ''; }
     function temTudo(tab) { return tab === 'Marvel' || tab === 'DC'; }
@@ -115,6 +117,16 @@
         }).catch(function () { yearsP = null; return []; });
         return yearsP;
     }
+    // DC e Marvel: listas por equipa e por herói (data/marcas-listas.json, escolhidas à mão, só códigos IMDb): cada uma vai buscar os títulos ao catálogo completo da marca, pela ordem do ficheiro
+    var listasP = {};
+    function marcaListas(id) {
+        if (!listasP[id]) listasP[id] = Promise.all([FP.json(FP.DATA + 'marcas-listas.json?v=' + FP.dataVer), loadCatalog({ file: id === 'dc' ? 'hbo-dc' : 'disney-marvel' })]).then(function (r) {
+            var byId = {}; r[1].forEach(function (m) { byId[m.id] = m; });
+            return ((r[0] && r[0][id]) || []).map(function (l, i) { return { t: l.t, title: l.n, id: id + '-' + i, metas: l.ids.map(function (x) { return byId[x]; }).filter(Boolean) }; }).filter(function (l) { return l.metas.length > 2; });
+        }).catch(function (e) { delete listasP[id]; throw e; });
+        return listasP[id];
+    }
+    var PREVIA = FP.ls.get('fp.previa') || '1';   // PRÉVIA: 1 = listas, 2 = escolher o herói
     function loadIds(svc) {
         if (!idsCache[svc]) {
             idsCache[svc] = FP.json(FP.DATA + svc + '-ids.json?v=' + FP.dataVer).catch(function () {
@@ -156,12 +168,12 @@
                     // uma lista de cada vez, escolhida no seletor Filmes | Séries (antes eram duas grelhas empilhadas e as séries ficavam lá em baixo, depois de toda a grelha dos filmes)
                     var secs = [sub === 'Séries' ? { title: 'Séries', file: f + '-series', grid: true } : { title: 'Filmes', file: f + '-movie', grid: true }];
                     // Marvel: linha do tempo («Pela ordem da história», os mesmos dados e ordem da antiga «Ordem cronológica») e, por baixo, Tudo | Filmes | Séries (Tudo = o catálogo completo da marca)
-                    if (tab === 'Marvel') { if (sub === 'Tudo') secs = [{ title: 'Tudo', file: f, grid: true }]; secs.forEach(function (x) { x.noTitle = true; }); secs.unshift(   /* o seletor já diz o que se vê: sem título por cima da grelha (fica só para leitores de ecrã) */{ title: 'Pela ordem da história', file: 'disney-marvel-cronologia', numbered: true, timeline: true }); }
+                    if (tab === 'Marvel') { if (sub === 'Tudo') secs = [{ title: 'Tudo', file: f, grid: true }]; secs.forEach(function (x) { x.noTitle = true; }); secs.unshift(   /* o seletor já diz o que se vê: sem título por cima da grelha (fica só para leitores de ecrã) */{ title: 'Pela ordem da história', file: 'disney-marvel-cronologia', numbered: true, timeline: true }, { marca: 'marvel' }); }
                     return secs;
                 }
             }
         }
-        if (marcaDe(s, tab) === 'dc') return [{ title: sub, file: 'hbo-dc' + (sub === 'Filmes' ? '-movie' : sub === 'Séries' ? '-series' : ''), grid: true, noTitle: true }];
+        if (marcaDe(s, tab) === 'dc') return [{ marca: 'dc' }, { title: sub, file: 'hbo-dc' + (sub === 'Filmes' ? '-movie' : sub === 'Séries' ? '-series' : ''), grid: true, noTitle: true }];
         switch (tab) {
             case 'Início': return [{ filas: s.id }];
             case 'Filmes': return [{ title: 'Todos os filmes', file: s.id + '-movie', grid: true, byGenre: true }];
@@ -559,12 +571,13 @@
             ph.appendChild(tr); box.appendChild(ph);
         }
         ctx.busy++;
-        filasData(sec.filas).then(function (d) {
+        (sec.marca ? marcaListas(sec.marca).then(function (l) { return { filas: l }; }) : filasData(sec.filas)).then(function (d) {
             ctx.busy--;
             if (!ctx.alive()) return;
             box.textContent = '';
             if (hero && d.destaque) { var dq = destaques([d.destaque].concat((d.filas[0] || {}).metas || [])); hero(dq[0] || d.destaque, '', dq); }
             d.filas.forEach(function (f, i) {
+                if (f.t && (!i || d.filas[i - 1].t !== f.t)) box.appendChild(el('h2', 'fp-lm-h', FP.t(f.t === 'e' ? 'Equipas' : 'Heróis')));
                 var fs = { title: f.title, a: f.a, list: f.metas, top10: f.top10 || /^top10/.test(f.id), id: f.id };
                 box.appendChild(renderSection(fs, ctx, hero && !d.destaque && i === 0 ? hero : null, i >= FILAS_LOGO));
             });
@@ -748,11 +761,28 @@
             while (picker.nextSibling) host.body.removeChild(picker.nextSibling);
             subVis = FP.visWatcher();
             var c2 = Object.assign({}, base, { vis: subVis, busy: 0, cleanups: subCl, alive: function () { return base.alive() && sg === subGen; } });
-            sectionsFor(s, tab, sub).forEach(function (sec) { if (!sec.numbered) host.body.appendChild(renderSection(sec, c2)); });
+            sectionsFor(s, tab, sub).forEach(function (sec) { if (!sec.numbered && !sec.marca) host.body.appendChild(renderSection(escolhida ? Object.assign({}, sec, { file: '', list: filtra(escolhida) }) : sec, c2)); });
             if (Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
             setTimeout(function () { if (sg === subGen) host.body.style.minHeight = ''; }, 1200);   // a grelha nova já tem altura; a página pode voltar a encolher
         }
 
+        // PRÉVIA 2: a fila de heróis e equipas; tocar num mostra só os títulos dele na grelha
+        var escolhida = null;
+        function filtra(l) { return l.metas.filter(function (m) { return sub === 'Tudo' || (m.type === 'series') === (sub === 'Séries'); }); }
+        function heroisRail(sec, ctx) {
+            var row = el('section', 'fp-row fp-lm'), tr = el('div', 'fp-row-track'); escolhida = null; row.appendChild(el('h2', 'fp-row-title', FP.t('Escolhe um herói ou uma equipa'))); row.appendChild(tr);
+            marcaListas(sec.marca).then(function (ls) {
+                if (!ctx.alive()) return;
+                [null].concat(ls).forEach(function (l) {
+                    var b = el('button', 'fp-lm-b' + (l ? '' : ' is-active')), c = el('span', 'fp-lm-i'); b.type = 'button'; b.setAttribute('data-fp', 'lista');
+                    if (l) { var im = el('img'); im.alt = ''; im.src = l.metas[0].poster.replace('/s332/img', '/s332/img.webp'); im.onerror = function () { im.remove(); c.textContent = l.title.charAt(0); }; c.appendChild(im); } else c.textContent = FP.t('Tudo');
+                    b.appendChild(c); b.appendChild(el('span', 'fp-lm-n', l ? l.title : FP.t('Tudo')));
+                    b.addEventListener('click', function () { escolhida = l; [].forEach.call(tr.children, function (x) { x.classList.toggle('is-active', x === b); }); renderSub(page.querySelector('.fp-sub')); });
+                    tr.appendChild(b);
+                });
+            });
+            return row;
+        }
         function brandTiles(bar, marcas) {
             var g = el('div', 'fp-marcas' + (marcas.length === 1 ? ' is-uma' : '')); g.setAttribute('role', 'group'); g.setAttribute('aria-label', s.name);
             marcas.forEach(function (br) {
@@ -765,8 +795,13 @@
                 FP.logos.brand(bid, function (lg) {
                     if (!lg || !alive || my !== gen) return;
                     var im = FP.logos.img(lg, function () { c.textContent = name; c.removeAttribute('aria-label'); });
-                    im.style.setProperty('--a', String(lg.a || 1)); c.textContent = ''; c.setAttribute('aria-label', name); c.appendChild(im);
+                    im.style.setProperty('--a', String(lg.a || 1)); [].slice.call(c.childNodes).forEach(function (x) { if (!x.classList || !x.classList.contains('fp-marca-f')) x.remove(); }); c.setAttribute('aria-label', name); c.appendChild(im);
                 });
+                var ft = MARCA_FOTO[bid];
+                if (ft) loadCatalog({ file: ft[0] }).then(function (l) {
+                    var m = l.filter(function (x) { return x.id === ft[1]; })[0]; if (!m || !m.background || !alive || my !== gen) return;
+                    var fi = el('img', 'fp-marca-f'); fi.alt = ''; fi.decoding = 'async'; fi.onload = function () { c.classList.add('has-foto'); }; fi.onerror = function () { fi.remove(); }; fi.src = FP.leve(m.background); c.insertBefore(fi, c.firstChild);
+                }, function () {});
                 g.appendChild(c);
             });
             return g;
@@ -872,8 +907,9 @@
                 return function (m, l, list) { if (!m) return; if (falhou) showHero(m, l, list); else if (!reserva) reserva = [m, l, list]; };
             }
             sectionsFor(s, tab, sub).forEach(function (sec, n) {
+                if (sec.marca) { body.appendChild(PREVIA === '2' ? heroisRail(sec, ctx) : renderFilas(sec, ctx)); return; }
                 if (sec.filas) { body.appendChild(renderFilas(sec, ctx, heroDa(n))); return; }
-                if (isBrand && !subDone && !sec.numbered) { subDone = true; var pk = subPicker(); body.appendChild(pk); subHost = { gen: my, body: body }; }   // a «Ordem cronológica» (Marvel) fica por cima; o seletor vem antes da grelha
+                if (isBrand && !subDone && !sec.numbered) { subDone = true; var pk = subPicker(); if (temTudo(tab) && PREVIA !== '2') body.appendChild(el('h2', 'fp-lm-h', FP.t('Todos os títulos'))); body.appendChild(pk); subHost = { gen: my, body: body }; }   // a «Ordem cronológica» (Marvel) fica por cima; o seletor vem antes da grelha
                 body.appendChild(renderSection(sec, ctx, heroDa(n)));
             });
             box.appendChild(body); page.appendChild(box);
