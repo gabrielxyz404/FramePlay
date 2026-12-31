@@ -20,6 +20,7 @@ with sync_playwright() as p:
             pg.goto(f"{BASE}/ui/index.html#/servico/{s}"); pg.reload(); pg.wait_for_selector(".fp-mc-f", state="attached", timeout=25000); pg.wait_for_timeout(2500)
             if q == "phone": pg.screenshot(path=f"{OUT}/inicio-{s}.jpg", type="jpeg", quality=90)
             pg.add_style_tag(content=".fp-mc,.fp-mc *,.fp-mc::before{animation:none!important}.fp-mc{opacity:1!important}.fp-mc::before,.fp-mc::after{display:none}.fp-marca{color:transparent!important;border-radius:0!important}.fp-marca .fp-lg{visibility:hidden}")
+            pg.wait_for_timeout(700)
             for n in range(len(BG[t])):
                 pg.evaluate("""([u,t])=>new Promise(r=>{const f=document.querySelector('.is-'+t+' .fp-mc-f');f.onload=f.onerror=()=>setTimeout(r,400);f.src=FP.leve(u)})""", [BG[t][n], t]) if n else None
                 pg.locator(f".fp-marca[data-marca={t}]").screenshot(path=f"{OUT}/cartao-{q}-{t}-{n}.png")
