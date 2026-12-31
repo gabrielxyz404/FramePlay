@@ -299,7 +299,7 @@ public class TvCatalogActivity extends TvBase {
 
     private void intoContent(View from) {
         if (errorBtn != null) errorBtn.requestFocus();
-        else if (outer != null) { int[] loc = new int[2]; from.getLocationOnScreen(loc); focusRow(0, loc[0], 0); }
+        else if (outer != null) { int[] loc = new int[2]; from.getLocationOnScreen(loc); focusRow(0, tab >= HEADER_TABS && brands != null ? 0 : loc[0], 0); }   // na Marvel e na DC entra-se pelo primeiro da fila
         else if (!brandSeg.isEmpty()) brandSeg.get(brandSel).requestFocus();
         else if (gridView != null && gridView.getAdapter() != null && gridView.getAdapter().getItemCount() > 0) PosterAdapter.focusAt(gridView, 0);
     }

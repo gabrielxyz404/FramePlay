@@ -225,10 +225,14 @@
     // o sítio da página onde se está ou, se ela ainda está a repor o sítio de antes (abrir e voltar depressa), esse: senão guardava-se um sítio a meio do caminho
     var curY = null;
     function sitio() { return (curY && curY()) || w.scrollY; }
+    // as filas fora do ecrã têm uma altura estimada (content-visibility): ao voltar, cada uma recebe a que tinha, senão o que está por baixo ficava deslocado
+    function alturas() {
+        return [].map.call(document.querySelectorAll('.fp-svcpage .fp-filas > .fp-row'), function (r) { var c = w.getComputedStyle(r); return Math.round((r.getBoundingClientRect().height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) * 100) / 100; });
+    }
     function restoreSub() { return curSub ? curSub() : 'Filmes'; }
     var curSel = null;    // géneros escolhidos na página aberta, por ficheiro: { 'netflix-movie': 2 }
     function open(m, svc, tab) {
-        restore = { svc: svc, tab: tab, sub: restoreSub(), y: sitio(), sel: curSel };
+        restore = { svc: svc, tab: tab, sub: restoreSub(), y: sitio(), sel: curSel, alt: alturas() };
         FP.openTitle(m, svc);
     }
     // ahead = capa de uma fila horizontal: o pedido da imagem fica adiado até armRow() a ver chegar (ver abaixo); sem isso, é o carregamento preguiçoso do navegador que decide
@@ -616,7 +620,9 @@
             d.filas.forEach(function (f, i) {
                 if (f.t && (!i || d.filas[i - 1].t !== f.t)) box.appendChild(el('h2', 'fp-lm-h', FP.t(f.t === 'e' ? 'Equipas' : 'Heróis')));
                 var fs = { title: f.title, a: f.a, list: f.metas, top10: f.top10 || /^top10/.test(f.id), id: f.id };
-                box.appendChild(renderSection(fs, ctx, hero && !d.destaque && i === 0 ? hero : null, i >= FILAS_LOGO));
+                var sr = renderSection(fs, ctx, hero && !d.destaque && i === 0 ? hero : null, i >= FILAS_LOGO), ah = ctx.alt && ctx.alt[i];
+                if (ah) sr.style.containIntrinsicSize = 'auto ' + ah + 'px';
+                box.appendChild(sr);
             });
             if (!d.filas.length) { box.appendChild(el('div', 'fp-row-msg', FP.t('Nenhum título encontrado.'))); if (hero) hero(false); }
             ctx.settle();
@@ -688,7 +694,7 @@
         FP.longPress(b, function () { pressed = true; FP.continueMenu(it, b); });
         b.addEventListener('click', function (e) {
             if (pressed) { pressed = false; e.preventDefault(); e.stopImmediatePropagation(); return; }
-            e.stopImmediatePropagation(); restore = { svc: ctx.s.id, tab: ctx.tab, sub: restoreSub(), y: sitio(), sel: curSel }; FP.resume(it);
+            e.stopImmediatePropagation(); restore = { svc: ctx.s.id, tab: ctx.tab, sub: restoreSub(), y: sitio(), sel: curSel, alt: alturas() }; FP.resume(it);
         }, true);
         return b;
     }
@@ -727,6 +733,7 @@
         curSub = function () { return sub; };
         var meuY = curY = function () { return alive ? pendingY : 0; };
         curSel = sel;
+        var alt = (restore && restore.svc === s.id && restore.alt) || [];
         restore = null;
         var cleanups = [], alive = true, library = null, gen = 0, ctx = null;
         // Mac e telemóvel: o logótipo do serviço (ou o nome, se não houver pasta de logótipos) vai para o topo, ao lado do cubo da app; a seta de voltar sai (Esc, gfBack e o Voltar do sistema continuam; o navegador largo mantém o cabeçalho de sempre)
@@ -831,12 +838,13 @@
             var my = ++gen, vis = FP.visWatcher(), io = null, waiting = []; subHost = null; subGen++;
             paintBase(s, tab);
             // um contexto por desenho: os pedidos de um separador que já saiu não mexem no seguinte
-            ctx = { s: s, tab: tab, cleanups: cleanups, settle: settle, vis: vis, busy: 0, alive: function () { return alive && my === gen; },
+            ctx = { s: s, tab: tab, cleanups: cleanups, settle: settle, vis: vis, busy: 0, alt: alt, alive: function () { return alive && my === gen; },
                 defer: function (node, fn) {   // preenche quando a fila chega perto do ecrã
                     if (!('IntersectionObserver' in w)) { fn(); return; }
                     if (!io) io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); for (var k = 0; k < waiting.length; k++) if (waiting[k][0] === e.target) { var f = waiting[k][1]; waiting.splice(k, 1); f(); break; } }); }, { rootMargin: '1500px 0px' });
                     waiting.push([node, fn]); io.observe(node);
                 } };
+            alt = [];
             var oldTabs = tabSwitch && page.querySelector('.fp-ctabs'), tabsScroll = oldTabs ? oldTabs.scrollLeft : 0;
             cleanups.splice(0).forEach(function (f) { f(); });
             cleanups.push(vis.stop, function () { if (io) io.disconnect(); waiting.length = 0; subCl.splice(0).forEach(function (f) { f(); }); if (subVis) subVis.stop(); });
