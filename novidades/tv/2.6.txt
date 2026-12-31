@@ -1,11 +1,11 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: Os convidados entram só com o código, têm um mês de acesso e podem renovar com um código novo.
-pt: O aviso de Real-Debrid em uso já não aparece dentro da mesma internet.
-en: Guests sign in with just their code, get a month of access and can renew with a new code.
-en: The Real-Debrid in use notice no longer appears on the same internet connection.
-es: Los invitados entran solo con el código, tienen un mes de acceso y pueden renovar con un código nuevo.
-es: El aviso de Real-Debrid en uso ya no aparece dentro de la misma conexión a internet.
-fr: Les invités entrent avec leur code, ont un mois d'accès et peuvent renouveler avec un nouveau code.
-fr: L'avis Real-Debrid en cours d'utilisation n'apparaît plus sur la même connexion internet.
-de: Gäste melden sich nur mit dem Code an, haben einen Monat Zugang und verlängern mit einem neuen Code.
-de: Der Hinweis „Real-Debrid in Benutzung“ erscheint nicht mehr in derselben Internetverbindung.
+pt: Os botões da Disney, Pixar, Marvel, Star Wars, National Geographic e DC ganham vida quando os selecionas.
+pt: A Marvel e a DC têm agora listas por herói e por equipa.
+en: The Disney, Pixar, Marvel, Star Wars, National Geographic and DC buttons come to life when you select them.
+en: Marvel and DC now have lists by hero and by team.
+es: Los botones de Disney, Pixar, Marvel, Star Wars, National Geographic y DC cobran vida al seleccionarlos.
+es: Marvel y DC tienen ahora listas por héroe y por equipo.
+fr: Les boutons Disney, Pixar, Marvel, Star Wars, National Geographic et DC s'animent quand tu les sélectionnes.
+fr: Marvel et DC ont maintenant des listes par héros et par équipe.
+de: Die Knöpfe von Disney, Pixar, Marvel, Star Wars, National Geographic und DC werden lebendig, wenn du sie auswählst.
+de: Marvel und DC haben jetzt Listen nach Helden und Teams.

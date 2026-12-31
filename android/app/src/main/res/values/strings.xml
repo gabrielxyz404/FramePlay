@@ -63,7 +63,8 @@
     <string name="t7542efa6" formatted="false">Apagar</string>
     <string name="t5c58d348" formatted="false">Apagar o perfil %s?</string>
     <string name="t73101b86" formatted="false">Apagar perfil</string>
-    <string name="t10f7feec" formatted="false">Arrowverse</string>
+    <string name="t35e724fe" formatted="false">Aquaman</string>
+    <string name="td900e3ef" formatted="false">Arqueiro, Flash e companhia</string>
     <string name="ta6bf96d6" formatted="false">As fontes com esta língua aparecem primeiro.</string>
     <string name="ta05694fc" formatted="false">As palavras-passe não são iguais.</string>
     <string name="te7998e67" formatted="false">Atualizar agora</string>
@@ -75,7 +76,9 @@
     <string name="t4d6a8" formatted="false">A–Z</string>
     <string name="t762d2145" formatted="false">Batman</string>
     <string name="t7b0afa50" formatted="false">Biografia</string>
+    <string name="t10ba4406" formatted="false">Blade e Ghost Rider</string>
     <string name="tfc82e84b" formatted="false">Cancelar</string>
+    <string name="t2ab6005b" formatted="false">Capitão América</string>
     <string name="t1523de3d" formatted="false">Carrega em «Entrar».</string>
     <string name="t4b58c644" formatted="false">Carrega outra vez em Voltar para sair.</string>
     <string name="ta8a63b1d" formatted="false">Catálogos</string>
@@ -92,6 +95,7 @@
     <string name="te11d7733" formatted="false">Concluir</string>
     <string name="t430f0b39" formatted="false">Concursos</string>
     <string name="t32d6857" formatted="false">Confirmar palavra-passe</string>
+    <string name="tdd7ee08a" formatted="false">Constantine, Lúcifer e Sandman</string>
     <string name="tc3b4e79f" formatted="false">Conta e perfis</string>
     <string name="t5f66880f" formatted="false">Continuar</string>
     <string name="t5fe05013" formatted="false">Continuar a ver</string>
@@ -105,14 +109,17 @@
     <string name="t89a183a4" formatted="false">Curta-metragem</string>
     <string name="t17a570a" formatted="false">Código de convite</string>
     <string name="t87f" formatted="false">DC</string>
+    <string name="ta8ff4356" formatted="false">Deadpool e Wolverine</string>
     <string name="t3a91647b" formatted="false">Definições</string>
     <string name="tf3c9f16d" formatted="false">Demasiadas tentativas. Tenta daqui a 15 minutos.</string>
+    <string name="t8eecdde" formatted="false">Demolidor e os Defensores</string>
     <string name="t79ce971e" formatted="false">Descer</string>
     <string name="tdfb42054" formatted="false">Desligado</string>
     <string name="t8b72d28f" formatted="false">Desmarcar temporada</string>
     <string name="t4141135c" formatted="false">Desporto</string>
     <string name="tb23c2052" formatted="false">Documentário</string>
     <string name="t9547ea61" formatted="false">Documentários</string>
+    <string name="tc6d6f239" formatted="false">Doutor Estranho e Wanda</string>
     <string name="t3f38a47" formatted="false">Drama</string>
     <string name="t786b8a3f" formatted="false">E-mail</string>
     <string name="t1adbbdd5" formatted="false">E-mail ou palavra-passe errados.</string>
@@ -137,7 +144,7 @@
     <string name="t7c4763e7" formatted="false">Espaço</string>
     <string name="t7750c1c2" formatted="false">Especiais</string>
     <string name="t87fa58d4" formatted="false">Especial</string>
-    <string name="t7c9bb593" formatted="false">Esquadrão Suicida</string>
+    <string name="tadbfa027" formatted="false">Esquadrão Suicida e Pacificador</string>
     <string name="tbe6b0d01" formatted="false">Esse código não serve. Confirma-o ou pede um novo.</string>
     <string name="t1346c31f" formatted="false">Esta conta não está autorizada no FramePlay.</string>
     <string name="t604dc2f2" formatted="false">Esta fonte é torrent: só toca com Real-Debrid no addon.</string>
@@ -164,6 +171,7 @@
     <string name="t7a45f78b" formatted="false">Filtrar por género</string>
     <string name="t7034149f" formatted="false">Filtrar por género: %s</string>
     <string name="t3e1188f9" formatted="false">Filtros e ordem</string>
+    <string name="t40cffd0" formatted="false">Flash</string>
     <string name="t40e8dd6" formatted="false">Fonte</string>
     <string name="t7dc32d5d" formatted="false">Fontes</string>
     <string name="t53e7bef1" formatted="false">Foto de %s</string>
@@ -171,10 +179,15 @@
     <string name="t494fdc49" formatted="false">Gerir perfis em Definições</string>
     <string name="tb22cc2fe" formatted="false">Guarda aqui os filmes e as séries que queres ver depois. Na página de um título, escolhe «Mais Tarde»: fica nesta lista, à espera de ti.</string>
     <string name="t790dad76" formatted="false">Guardar</string>
+    <string name="tde7b737f" formatted="false">Guardiões da Galáxia</string>
     <string name="t7fc875aa" formatted="false">Guerra</string>
     <string name="t4dc6df64" formatted="false">Guerra e política</string>
     <string name="t862f02b6" formatted="false">Género</string>
     <string name="tb4d31179" formatted="false">História</string>
+    <string name="t2f518d23" formatted="false">Homem de Ferro</string>
+    <string name="t381cb916" formatted="false">Homem-Aranha</string>
+    <string name="tcfca2820" formatted="false">Homem-Formiga</string>
+    <string name="t227f6c" formatted="false">Hulk</string>
     <string name="t4dabb352" formatted="false">Há uma versão nova</string>
     <string name="td748e0f6" formatted="false">Imediato</string>
     <string name="tdbc3a29" formatted="false">Infantil</string>
@@ -183,8 +196,12 @@
     <string name="t830d1b81" formatted="false">Início</string>
     <string name="t4331d88f" formatted="false">Italiano</string>
     <string name="tf671ac61" formatted="false">Japonês</string>
+    <string name="t77ca56c3" formatted="false">Joker, Pinguim e Gotham</string>
+    <string name="t82f77968" formatted="false">Jovens Titãs</string>
+    <string name="tbbcae207" formatted="false">Justiceiro</string>
     <string name="te5b16257" formatted="false">Já existe uma conta com este e-mail. Usa «Entrar».</string>
     <string name="t8006498f" formatted="false">Já tens 5 perfis.</string>
+    <string name="t846ac69f" formatted="false">Lanterna Verde</string>
     <string name="t6b34a51f" formatted="false">Legendas</string>
     <string name="t7e3bc9dd" formatted="false">Liga da Justiça</string>
     <string name="t87a83e02" formatted="false">Ligado</string>
@@ -204,6 +221,7 @@
     <string name="t24897f" formatted="false">Menu</string>
     <string name="tbc34662c" formatted="false">Mistério</string>
     <string name="t41d97809" formatted="false">Muda na hora, sem botão de guardar.</string>
+    <string name="t369b8dcf" formatted="false">Mulher-Maravilha e Supergirl</string>
     <string name="tb76c9cf0" formatted="false">Musical</string>
     <string name="t915df901" formatted="false">Música</string>
     <string name="ta066fbf6" formatted="false">Música e musical</string>
@@ -220,7 +238,6 @@
     <string name="t945e9b0e" formatted="false">Nos cinemas e lançamentos</string>
     <string name="t699bdeb2" formatted="false">Notícias</string>
     <string name="t8b6d5dc5" formatted="false">Novela</string>
-    <string name="tef13a10a" formatted="false">Novo Universo DC</string>
     <string name="t65f77c1d" formatted="false">Novo ep.</string>
     <string name="tf2450452" formatted="false">Novo episódio</string>
     <string name="td5ef452" formatted="false">Novo perfil</string>
@@ -254,9 +271,9 @@
     <string name="t49031dd" formatted="false">Outra</string>
     <string name="t511529f3" formatted="false">Outra fonte</string>
     <string name="t8d760a36" formatted="false">Outras</string>
-    <string name="tb03426fa" formatted="false">Outros mundos</string>
     <string name="tcbc0c346" formatted="false">Palavra-passe</string>
     <string name="tcc295e92" formatted="false">Palavra-passe (8 ou mais caracteres)</string>
+    <string name="t2665b41c" formatted="false">Pantera Negra</string>
     <string name="tf6451562" formatted="false">Para começares</string>
     <string name="tdd6c7dce" formatted="false">Para ver em família</string>
     <string name="t8092d51d" formatted="false">Parou aqui</string>
@@ -277,6 +294,7 @@
     <string name="t89177634" formatted="false">Procurar atualização</string>
     <string name="t8efe49ae" formatted="false">Pronta</string>
     <string name="tb72567c0" formatted="false">Qualquer</string>
+    <string name="te2644553" formatted="false">Quarteto Fantástico</string>
     <string name="t4c586ccc" formatted="false">Quem está a ver?</string>
     <string name="t9bd18ee" formatted="false">Quem pode criar conta</string>
     <string name="tb5f59eed" formatted="false">Reality show</string>
@@ -310,11 +328,12 @@
     <string name="tcc3d360f" formatted="false">Semelhantes</string>
     <string name="t1fbeb7ce" formatted="false">Serviços do Início</string>
     <string name="t466f1698" formatted="false">Sessão iniciada como %s.</string>
+    <string name="t58a35e31" formatted="false">Shazam e Black Adam</string>
     <string name="t4c59219" formatted="false">Sobre</string>
     <string name="t14571" formatted="false">Som</string>
     <string name="t4c84b49" formatted="false">Subir</string>
+    <string name="ta4f91a5c" formatted="false">Super-Homem</string>
     <string name="t303cb4da" formatted="false">Super-heróis</string>
-    <string name="ta01e241f" formatted="false">Superman</string>
     <string name="ta422bc01" formatted="false">Surpresa</string>
     <string name="ta5d1cd9a" formatted="false">Suspense</string>
     <string name="t5e5169ad" formatted="false">Suspense e mistério</string>
@@ -339,8 +358,8 @@
     <string name="te71feae1" formatted="false">Tentar de novo</string>
     <string name="tf5d5bedc" formatted="false">Terminar sessão</string>
     <string name="t951be634" formatted="false">Terror</string>
+    <string name="tefdac1e5" formatted="false">Thor e Loki</string>
     <string name="tbf0bc00f" formatted="false">Thriller e mistério</string>
-    <string name="t4d140af" formatted="false">Titãs</string>
     <string name="tf60e7f7d" formatted="false">Tocar a melhor</string>
     <string name="t32b4a9e4" formatted="false">Todas as séries</string>
     <string name="t4d3b0cd" formatted="false">Todos</string>
@@ -352,23 +371,26 @@
     <string name="t1bd5b2e3" formatted="false">Trailer indisponível</string>
     <string name="t3cfa570e" formatted="false">Trocar de perfil</string>
     <string name="t27f2ec" formatted="false">Tudo</string>
-    <string name="t8e55c6e" formatted="false">Universo Estendido</string>
     <string name="t54f875e" formatted="false">Usa o e-mail e a palavra-passe com que entras no telemóvel.</string>
     <string name="t791ff282" formatted="false">Vai ser preciso o e-mail e a palavra-passe para voltar a entrar.</string>
     <string name="ted74b5fc" formatted="false">Vais precisar do teu código de convite para voltar a entrar.</string>
     <string name="tf34e73cf" formatted="false">Vencedores de Óscares</string>
+    <string name="t9316ff3c" formatted="false">Venom, Morbius e Kraven</string>
     <string name="t14f83" formatted="false">Ver</string>
     <string name="taf02b7f3" formatted="false">Ver catálogo</string>
     <string name="t2a497a52" formatted="false">Versão %s</string>
-    <string name="td597ef0b" formatted="false">Vertigo e outras histórias</string>
+    <string name="t775c1740" formatted="false">Vingadores</string>
     <string name="t4ed5e6d" formatted="false">Vista</string>
     <string name="t4ed5e7b" formatted="false">Visto</string>
+    <string name="t65f1144" formatted="false">Viúva Negra e a S.H.I.E.L.D.</string>
     <string name="t990fce12" formatted="false">Voltar</string>
     <string name="taff3f6b8" formatted="false">Voltar fecha as Definições</string>
     <string name="t344038bf" formatted="false">Voltar fecha este ecrã</string>
     <string name="t3273853f" formatted="false">Voltar: outras formas de entrar</string>
     <string name="t1316f801" formatted="false">Várias línguas</string>
+    <string name="tfe285104" formatted="false">Watchmen e outras histórias</string>
     <string name="tad226d32" formatted="false">Western</string>
+    <string name="t4edb6c1" formatted="false">X-Men</string>
     <string name="ta79b1ecb" formatted="false">ampliado</string>
     <string name="tfa3d9371" formatted="false">e guardaste %s em Mais tarde.</string>
     <string name="t61bc925e" formatted="false">escolhido</string>

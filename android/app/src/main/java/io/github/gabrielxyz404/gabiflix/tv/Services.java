@@ -81,9 +81,12 @@ final class Services {
         }
         if (s.id.equals("disney")) {
             for (String[] b : DISNEY_BRANDS) if (b[0].equals(tab)) {
-                if (tab.equals("Marvel")) {   // linha do tempo e, por baixo, as abas Tudo | Filmes | Séries com a grade (TvCatalogActivity.showMarvel)
+                if (tab.equals("Marvel")) {   // a linha do tempo e, por baixo, uma fila por equipa e por herói; no fim, todos os filmes e todas as séries
                     out.add(new Section("Pela ordem da história").file("disney-marvel-cronologia").numbered().timeline());
-                    out.add(new Section("Tudo").file("disney-marvel").grid());
+                    Section l = new Section("");
+                    l.filas = true;
+                    l.home = "disney-marvel";
+                    out.add(l);
                     return out;
                 }
                 // botões Filmes | Séries no topo e, por baixo, a grade como em «Todos os filmes» (TvCatalogActivity.showBrand)
@@ -92,7 +95,7 @@ final class Services {
                 return out;
             }
         }
-        if (s.id.equals("hbo") && tab.equals("DC")) {   // o destaque e uma fila por universo ou personagem, como na app do telemóvel (Services.dc)
+        if (s.id.equals("hbo") && tab.equals("DC")) {   // o destaque e uma fila por herói e por equipa, como na app do telemóvel (Services.marca)
             Section d = new Section("");
             d.filas = true;
             d.home = "hbo-dc";
@@ -117,10 +120,12 @@ final class Services {
 
     /** data/<serviço>-filas.json (tools/build-filas.mjs), já por ordem e sem repetidos; se faltar, monta-se com o que houver, também sem repetidos */
     static JSONObject filas(String svc) throws Exception {
-        if (svc.equals("hbo-dc")) {
-            JSONObject g = null;
-            try { g = Conta.data("hbo-dc-grupos"); } catch (Exception ignored) {}   // sem os grupos ficam as duas filas com o catálogo completo
-            return dc(g, Conta.data("hbo-dc").optJSONArray("metas"), (int) (System.currentTimeMillis() / 86400000L));
+        if (svc.equals("hbo-dc") || svc.equals("disney-marvel")) {
+            final boolean dc = svc.equals("hbo-dc");
+            JSONArray listas = null, destaques = null;
+            try { listas = Conta.data("marcas-listas").optJSONArray(dc ? "dc" : "marvel"); } catch (Exception ignored) {}   // sem as listas ficam as duas filas com o catálogo completo
+            if (dc) try { destaques = Conta.data("hbo-dc-grupos").optJSONArray("destaques"); } catch (Exception ignored) {}
+            return marca(dc ? "dc" : "marvel", listas, destaques, Conta.data(svc).optJSONArray("metas"), (int) (System.currentTimeMillis() / 86400000L));
         }
         try {
             JSONObject d = Conta.data(svc + "-filas");
@@ -136,8 +141,8 @@ final class Services {
         return fallback(svc, home, lists);
     }
 
-    /** A DC dentro da HBO Max: data/hbo-dc-grupos.json traz só os códigos de cada universo ou personagem; os títulos são os de data/hbo-dc.json. No fim, o catálogo completo. O destaque muda de dia para dia. */
-    static JSONObject dc(JSONObject grupos, JSONArray metas, int dia) throws JSONException {
+    /** Marvel e DC: data/marcas-listas.json traz só os códigos de cada equipa e herói; os títulos são os do catálogo da marca. No fim, o catálogo completo. O destaque (DC) muda de dia para dia. */
+    static JSONObject marca(String id, JSONArray listas, JSONArray destaques, JSONArray metas, int dia) throws JSONException {
         Map<String, JSONObject> por = new HashMap<>();
         JSONArray filmes = new JSONArray(), series = new JSONArray(), out = new JSONArray();
         for (int i = 0; metas != null && i < metas.length(); i++) {
@@ -145,16 +150,15 @@ final class Services {
             if (m == null || por.put(m.optString("id"), m) != null) continue;
             ("series".equals(m.optString("type")) ? series : filmes).put(m);
         }
-        JSONArray gs = grupos == null ? null : grupos.optJSONArray("filas");
-        for (int i = 0; gs != null && i < gs.length(); i++) {
-            JSONObject g = gs.optJSONObject(i);
+        for (int i = 0; listas != null && i < listas.length(); i++) {
+            JSONObject g = listas.optJSONObject(i);
             JSONArray l = g == null ? new JSONArray() : escolhe(g.optJSONArray("ids"), por);
-            if (l.length() > 2) out.put(new JSONObject().put("id", "dc-" + g.optString("id")).put("title", g.optString("title")).put("max", l.length()).put("metas", l));
+            if (l.length() > 2) out.put(new JSONObject().put("id", id + "-" + i).put("title", g.optString("n")).put("max", l.length()).put("metas", l));
         }
-        if (filmes.length() > 0) out.put(new JSONObject().put("id", "dc-filmes").put("title", "Todos os filmes").put("max", filmes.length()).put("metas", filmes));
-        if (series.length() > 0) out.put(new JSONObject().put("id", "dc-series").put("title", "Todas as séries").put("max", series.length()).put("metas", series));
+        if (filmes.length() > 0) out.put(new JSONObject().put("id", id + "-filmes").put("title", "Todos os filmes").put("max", filmes.length()).put("metas", filmes));
+        if (series.length() > 0) out.put(new JSONObject().put("id", id + "-series").put("title", "Todas as séries").put("max", series.length()).put("metas", series));
         JSONObject r = new JSONObject().put("filas", out);
-        JSONArray d = grupos == null ? new JSONArray() : escolhe(grupos.optJSONArray("destaques"), por);
+        JSONArray d = escolhe(destaques, por);
         if (d.length() > 0) r.put("destaque", new JSONArray().put(d.getJSONObject(Math.abs(dia % d.length()))));
         return r;
     }

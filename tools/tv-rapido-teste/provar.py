@@ -16,9 +16,10 @@ P = [
     ('direita-e-logo-baixo', 'netflix:0', f'{D}*3@900 {R}*14@40h {D}*1@40', 'f3', ''), ('escada', 'netflix:0', f'{D}*1@900 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60 {R}*1@60 {D}*1@60', 'f4', 'f+'),
     ('fim-da-fila-segura', 'netflix:0', f'{D}*1@900 {R}*20@50h', 'f0c9', 'c+'),
     ('grade-baixo-segura', 'netflix:1', f'{D}*2@900 {D}*15@50h', 'linha15', 'g+'), ('grade-direita', 'netflix:1', f'{D}*2@900 {D}*3@60 {R}*4@50h', 'g+', ''), ('grade-baixo-cima', 'netflix:1', f'{D}*2@900 {D}*12@50h {U}*7@50h', 'linha5', ''),
-    ('dc-fila-comprida', 'hbo:3', f'{D}*2@900 {R}*40@45h', 'f1c40', 'c+'), ('baixo-seguro-longo', 'netflix:0', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'), ('dc-baixo-seguro', 'hbo:3', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'),   # DC na HBO Max: 11 filas e, no fim, todos os filmes e todas as séries
+    ('dc-fila-comprida', 'hbo:3', f'{D}*2@900 {R}*40@45h', 'f0c34', 'c+'), ('marvel-historia', 'disney:5', f'{D}*2@900 {R}*20@45h', 'f0c20', 'c+'), ('marvel-baixo-seguro', 'disney:5', f'{D}*1@900 {D}*12@60h', 'f11', 'f+'), ('marvel-sobe', 'disney:5', f'{D}*2@900 {D}*5@60h {U}*4@60h', 'f1', ''), ('baixo-seguro-longo', 'netflix:0', f'{D}*1@900 {D}*12@60h', 'f12', 'f+'), ('dc-baixo-seguro', 'hbo:3', f'{D}*1@900 {D}*12@60h', 'f11', 'f+'),   # Marvel e DC: a 1.ª seta pára no cartão da marca; depois uma fila por herói e por equipa e, no fim, o catálogo completo
     ('marca-grade', 'disney:7', f'{D}*2@900 {D}*2@900 {D}*10@50h', 'grade', 'g+'), ('seta-e-ok', 'netflix:0', f'{D}*3@900 {R}*6@40h {OK}*1@60', 'ficha-certa', ''), ('ok-duplo', 'netflix:0', f'{D}*3@900 {OK}*2@90', 'uma-ficha', ''),
 ]
+subprocess.Popen([sys.executable, '-m', 'http.server', '8077', '--bind', '127.0.0.1'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); SITE = 'http://10.0.2.2:8077/'   # os dados deste ramo, não os que já estão no ar
 adb('root'); time.sleep(3); adb('wait-for-device'); adb('uninstall', PKG); adb('install', '-r', '-g', apk, t=300); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity'); time.sleep(12); adb('shell', 'am', 'force-stop', PKG)
 if 'uid=0' not in adb('shell', 'id'): sys.exit('FALHA: o emulador recusou o adb root; a prova não pode começar')
 dono = adb('shell', 'stat', '-c', '%u', f'/data/data/{PKG}').strip(); col = {}; mau = 0; linhas = []
@@ -26,7 +27,7 @@ for nome, onde, teclas, quer, ordem in P:
     open('/tmp/gf-teclas', 'w').write(f'{nome} {teclas}\n'); F = f'/data/data/{PKG}/files'
     for tent in range(3):
         adb('shell', 'am', 'force-stop', PKG); adb('shell', f'mkdir -p {F}'); adb('push', '/tmp/gf-teclas', f'{F}/gf-teclas'); adb('shell', f'chown {dono}:{dono} {F} {F}/gf-teclas; chmod 666 {F}/gf-teclas; restorecon -R {F}')
-        adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity', '--es', 'gfTestScreen', f'catalog:{onde}')
+        adb('shell', 'input', 'keyevent', 'DPAD_RIGHT'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', f'{PKG}/.tv.TvHomeActivity', '--es', 'gfTestScreen', f'catalog:{onde}', '--es', 'gfTestSite', SITE)
         t0 = time.time(); log = ''
         while time.time() - t0 < 75 and f'fim|{nome}|' not in log: time.sleep(2); log = adb('logcat', '-d', '-s', 'GFTECLAS:I', 'AndroidRuntime:E')
         if f'fim|{nome}|' in log: break
