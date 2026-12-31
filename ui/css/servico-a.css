@@ -165,11 +165,44 @@ html[data-fp-svc="hbo"] .fp-svcpage .fp-lm-h + .fp-row .fp-row-title { border-to
 .fp-lm-i img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .fp-lm-b.is-active { color: #fff; font-weight: 700; } .fp-lm-b.is-active .fp-lm-i { box-shadow: 0 0 0 2px var(--sb), 0 0 0 5px var(--tb); }
 html[data-fp-svc="hbo"] .fp-lm-i { border-radius: 0; }
-/* cartões das marcas com a foto de um título por baixo do logótipo; sem foto fica a cor de sempre */
+/* cartões das marcas com movimento. Ecrã de toque: sempre à vista; com rato: aparece ao passar por cima (ou com o teclado). Só transform e opacity */
 .fp-marca { position: relative; overflow: hidden; isolation: isolate; }
-.fp-marca-f { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
-.has-foto .fp-marca-f { opacity: 1; }
-.has-foto::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 36, 0.30), rgba(8, 14, 36, 0.62)); }
-.has-foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
-.has-foto .fp-lg { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55)); }
+.fp-mc { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; transition: opacity 0.25s ease; }
+.fp-mc svg, .fp-mc-f { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fp-mc-f { object-fit: cover; object-position: 50% 6%; }
+.fp-mc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 50%, rgba(4, 10, 32, 0.34), rgba(4, 10, 32, 0.08) 75%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.fp-mc.is-marvel::after, .fp-mc.is-dc::after { background: linear-gradient(180deg, rgba(8, 10, 24, 0.3), rgba(8, 10, 24, 0.58)); }
+.fp-mc.is-disney { background: linear-gradient(180deg,#2a1a78,#2b63d9); }
+.fp-mc.is-pixar { background: linear-gradient(180deg,#2f7fdc,#7fc0fb); }
+.fp-mc.is-starwars { background: radial-gradient(circle at 50% 50%,#16305f,#02040b 72%); }
+.fp-mc.is-natgeo { background: linear-gradient(180deg,#123a86,#6fb0ea 75%,#d8ecfb); }
+.fp-mc.is-marvel { background: linear-gradient(180deg, #8d1017, #3a0508); } .fp-mc.is-dc { background: linear-gradient(180deg, #3a2170, #1f1145); }
+.fp-marca .fp-lg { position: relative; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.45)); }
+.fp-mc svg g, .fp-mc svg circle { transform-box: view-box; transform-origin: 50% 50%; }
+.mc-a { animation: mc-pisca 2.4s ease-in-out infinite alternate; } .mc-b { animation: mc-pisca 2.4s ease-in-out -2.4s infinite alternate-reverse; }
+.mc-arco { transform-origin: 50% 93% !important; animation: mc-arco 4.8s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+.mc-n1 { animation: mc-nuvem 34s linear infinite; } .mc-n2 { animation: mc-nuvem 20s linear infinite; }
+.mc-h1, .mc-h2, .mc-h3 { animation: mc-salto 3s linear infinite; } .mc-h2 { animation-delay: -1s; } .mc-h3 { animation-delay: -2s; }
+.mc-sol { transform-origin: 73.3% 21.7% !important; animation: mc-sol 4s ease-in-out infinite alternate; }
+.mc-p1 { animation: mc-lado 12s ease-in-out infinite alternate; } .mc-p2 { animation: mc-lado 7s ease-in-out infinite alternate-reverse; }
+.is-marvel .fp-mc-f { animation: mc-zoom 9s ease-in-out infinite alternate; }
+.is-dc .fp-mc-f { animation: mc-zoom 11s ease-in-out infinite alternate; }
+.fp-mc.is-marvel::before, .fp-mc.is-dc::before { content: ""; position: absolute; z-index: 1; inset: 0; }
+.fp-mc.is-marvel::before { background: linear-gradient(105deg, transparent 38%, rgba(237, 29, 36, 0.7) 50%, transparent 62%); animation: mc-risca 5.5s ease-in-out infinite; }
+.fp-mc.is-dc::before { background: radial-gradient(ellipse at 70% 0, rgba(190, 215, 255, 0.95), rgba(120, 150, 255, 0.2) 60%, transparent); opacity: 0; animation: mc-raio 6s linear infinite; }
+@keyframes mc-pisca { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes mc-arco { 0% { transform: rotate(-8deg); opacity: 0; } 8% { opacity: 1; } 55% { transform: rotate(172deg); opacity: 1; } 64%, 100% { transform: rotate(186deg); opacity: 0; } }
+@keyframes mc-nuvem { to { transform: translateX(-240px); } }
+@keyframes mc-salto { 0% { transform: scale(0.35); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes mc-sol { from { transform: scale(0.85); } to { transform: scale(1.25); } }
+@keyframes mc-lado { from { transform: translateX(-9px); } to { transform: translateX(9px); } }
+@keyframes mc-zoom { from { transform: scale(1.02); } to { transform: scale(1.16) translateX(-2%); } }
+@keyframes mc-risca { 0%, 35% { transform: translateX(-110%); } 75%, 100% { transform: translateX(110%); } }
+@keyframes mc-raio { 0%, 52% { opacity: 0; } 54% { opacity: 0.75; } 56% { opacity: 0.1; } 58% { opacity: 0.55; } 66%, 100% { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) {
+    .fp-marca:not(:hover):not(:focus-visible) .fp-mc { opacity: 0; } .fp-marca:not(:hover):not(:focus-visible) .fp-mc, .fp-marca:not(:hover):not(:focus-visible) .fp-mc * , .fp-marca:not(:hover):not(:focus-visible) .fp-mc::before { animation-play-state: paused; }
+    .fp-marca { transition: transform 0.2s ease, box-shadow 0.2s ease; } .fp-marca:hover, .fp-marca:focus-visible, .fp-marcas.is-uma .fp-marca:hover { transform: scale(1.04); box-shadow: 0 0 0 3px #fff, 0 10px 26px rgba(0, 0, 0, 0.45); outline: 0; } .fp-marcas.is-uma .fp-marca:hover { transform: scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) { .fp-mc, .fp-mc *, .fp-mc::before { animation: none !important; } }
 @media (max-width: 700px) { .fp-marca { height: 84px; } .fp-marcas.is-uma .fp-marca { height: 116px; } }
+@media (min-width: 701px) { .fp-marca, .fp-marca:nth-child(n+4) { height: 104px; } .fp-marcas.is-uma .fp-marca { height: 132px; } }
