@@ -129,6 +129,7 @@ jobs:
           prova trailers trailers.py   # «Trailers»: entradas, um só iframe, som, «Mais tarde», dados móveis, trailer recusado, teclas no Mac, menu com 5 cartões (YouTube de imitação)
           prova perfis perfis.py   # perfis; «Língua do áudio preferida» grava no perfil
           prova menu menu_test.py
+          prova bugs-dez31 bugs_dez31.py   # addons, perfis, vistos, progresso e fontes não se perdem com a rede lenta, a sessão a acabar ou a troca de perfil
           node ../continuar-netflix-test/selo.test.js || echo progresso-regra >> /tmp/falhas.txt
           prova progresso progresso.py BASE_OLD=http://localhost:8098   # selo de progresso nas capas (Mais tarde e Continuar a ver)
           prova ronda-dez23 ronda_dez23.py BASE_OLD=http://localhost:8098   # Transferências no menu, pesquisa por ator, saída do «Fundo preto puro», «Marcar temporada como vista»

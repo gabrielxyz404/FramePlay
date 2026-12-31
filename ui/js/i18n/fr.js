@@ -454,6 +454,8 @@
 "Feito":"Terminé",
 "{a} usados · {b} livres":"{a} utilisés · {b} libres",
 "Ainda não transferiste nada. Abre um filme ou um episódio e toca em «Transferir».":"Rien de téléchargé pour l’instant. Ouvre un film ou un épisode et touche « Télécharger ».",
+"{n} temporada":"{n} saison",
+"{n} temporadas":"{n} saisons",
 "{n} episódios":"{n} épisodes",
 "Abrir":"Ouvrir",
 "Só por Wi-Fi":"Wi-Fi uniquement",

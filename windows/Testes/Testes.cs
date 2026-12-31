@@ -276,6 +276,14 @@ static partial class Testes
         var fresh = S("Torrentio", "[RD+] Torrentio 1080p", "Show.S01E03.1080p.WEB-DL.DDP5.1.x265-NTb.mkv\n👤 12 💾 1.4 GB", "http://rd/e3?token=NEW");
         Check("link renovado", EpisodeFlow.Refresh(cur, new[] { other, fresh })?.Url, "http://rd/e3?token=NEW");
         Check("sem o mesmo arquivo", EpisodeFlow.Refresh(cur, new[] { other })?.Url, null);
+        // links diretos: só a última linha distingue o servidor
+        const string linhas = "🐦‍🔥 Os Vingadores Unidos\n⏸️ T01 EP01\n🇧🇷 Dublado\n";
+        Func<string, string, Src> fenix = (sv, url) => new Src { Addon = "FenixFlix", Name = "FenixFlix 1080p", Title = linhas + sv, Url = url };
+        var magix = fenix("✨ Magix", "http://a/1"); var atlas = fenix("🔋 Atlas", "http://b/1");
+        Check("servidor", EpisodeFlow.Server(magix), "magix");
+        Check("link renovado no mesmo servidor", EpisodeFlow.Refresh(magix, new[] { atlas, fenix("✨ Magix", "http://a/2") })?.Url, "http://a/2");
+        Check("só há outro servidor: não troca às escondidas", EpisodeFlow.Refresh(magix, new[] { atlas })?.Url, null);
+        foreach (var s in new[] { "🇧🇷 Dublado", "1080p WEB-DL", "🇵🇹 / 🇬🇧", "Áudio Original", "T01 EP01" }) Check("não é servidor: " + s, EpisodeFlow.Server(new Src { Title = "A\nB\n" + s }), "");
         var names = new[] { "Track 1 - [English]", "Track 2 - [Japanese]", "Track 3 - [Portuguese]" };
         Check("áudio: mesmo nome", EpisodeFlow.PickAudioByPreference("Track 2 - [Japanese]", names), 1);
         Check("áudio: mesmo idioma", EpisodeFlow.PickAudioByPreference("Japanese - AAC 2.0", names), 1);

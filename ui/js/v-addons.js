@@ -401,7 +401,7 @@
         function remover(a) {
             var rem = lerRem().filter(function (x) { return x.a.transportUrl !== a.transportUrl; });
             rem.unshift({ t: Date.now(), a: { manifest: a.manifest, transportUrl: a.transportUrl, flags: a.flags || { official: false, protected: false } } }); gravarRem(rem);
-            S.addonUninstall(a.transportUrl).then(function (ok) { if (ok) aviso('success', FP.t('Addon removido'), nomeDe(a.manifest), 5000); pintarRemovidos(); });
+            S.addonUninstall(a.transportUrl).then(function (ok) { if (ok) aviso('success', FP.t('Addon removido'), nomeDe(a.manifest), 5000); pintarRemovidos(); }, function () { aviso('error', FP.t('Não foi possível guardar a alteração.'), FP.t('Tenta de novo.'), 7000); pintarRemovidos(); });
             pintarRemovidos();
         }
         function pintarRemovidos() {

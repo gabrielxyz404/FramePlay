@@ -350,7 +350,7 @@
             if (!items.length && !with_.length) {
                 vis.stop(); vis = FP.visWatcher(); grid = null; grid2 = null; nodes = {};
                 body.replaceChildren();
-                if (data.loading || !data.total) {
+                if (data.loading) {
                     var sk = el('div', 'fp-s-grid'); sk.setAttribute('data-fp', 'search-loading');
                     for (var i = 0; i < 9; i++) sk.appendChild(el('div', 'fp-s-skel'));
                     body.appendChild(sk);

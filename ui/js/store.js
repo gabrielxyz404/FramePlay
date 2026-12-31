@@ -26,29 +26,41 @@
 
     // ---------- carregar ----------
     S.refreshAddons = function () {
-        return api.addonCollection().then(function (a) { S.addons = a; S.addonsReady = true; FP.ls.setJSON('fp.addons', a); FP.emit('addons'); return a; });
+        var k = api.authKey();
+        return api.addonCollection().then(function (a) { if (api.authKey() !== k) throw new Error('outra sessão'); S.addons = a; S.addonsReady = true; FP.ls.setJSON('fp.addons', a); FP.emit('addons'); return a; });
     };
     // instalar / desinstalar addons: muda a lista local (e avisa quem a usa) e grava na conta, na mesma ordem
     function saveAddons(list) {
         // a app atual grava todos os manifestos normalizados
         list = list.map(function (a) { return FP.normManifest && a.manifest ? { manifest: FP.normManifest(a.manifest), transportUrl: a.transportUrl, flags: { official: !!(a.flags && a.flags.official), protected: !!(a.flags && a.flags.protected) } } : a; });
-        S.addons = list; S.addonsReady = true; FP.ls.setJSON('fp.addons', list); FP.emit('addons');
-        return api.addonCollectionSet(list).catch(function () { return S.refreshAddons().catch(function () {}); });
+        var antes = S.addons;
+        function usa(l) { S.addons = l; FP.ls.setJSON('fp.addons', l); FP.emit('addons'); }
+        usa(list);
+        // a conta não aceitou: volta-se ao que ela tem (ou, sem rede, ao que havia) e quem pediu fica a saber
+        return api.addonCollectionSet(list).catch(function (e) { return S.refreshAddons().catch(function () { if (S.addons === list) usa(antes); }).then(function () { throw e; }); });
     }
+    // grava-se a lista inteira: sem a da conta à frente (ainda não chegou, falhou, ou só há a cópia deste aparelho) apagavam-se os addons que faltassem
+    function addonsDaConta() { return S.addons && S.addonsReady ? Promise.resolve() : S.refreshAddons(); }
     S.addonInstalled = function (url) { return (S.addons || []).some(function (a) { return a.transportUrl === url; }); };
     S.addonInstall = function (desc) {
-        var list = (S.addons || []).slice(), i = -1;
-        list.forEach(function (a, k) { if (a.transportUrl === desc.transportUrl) i = k; });
-        if (i >= 0) list[i] = desc; else list.push(desc);
-        return saveAddons(list);
+        return addonsDaConta().then(function () {
+            var list = S.addons.slice(), i = -1;
+            list.forEach(function (a, k) { if (a.transportUrl === desc.transportUrl) i = k; });
+            if (i >= 0) list[i] = desc; else list.push(desc);
+            return saveAddons(list);
+        });
     };
     S.addonUninstall = function (url) {
-        var a = (S.addons || []).filter(function (x) { return x.transportUrl === url; })[0];
-        if (!a || (a.flags && a.flags.protected)) return Promise.resolve(false);
-        return saveAddons(S.addons.filter(function (x) { return x !== a; })).then(function () { return true; });
+        return addonsDaConta().then(function () {
+            var a = S.addons.filter(function (x) { return x.transportUrl === url; })[0];
+            if (!a || (a.flags && a.flags.protected)) return false;
+            return saveAddons(S.addons.filter(function (x) { return x !== a; })).then(function () { return true; });
+        });
     };
     S.refreshLibrary = function () {
+        var k = LK();
         return api.library().then(function (arr) {
+            if (LK() !== k) return S.lib;   // entretanto trocou-se de perfil: esta lista é do outro
             var map = {};
             arr.forEach(function (it) { if (it && it._id) map[it._id] = it; });
             var p = pending();
@@ -78,8 +90,11 @@
         var l = LK() ? FP.ls.getJSON(LK(), null) : null;
         if (Array.isArray(l)) { S.lib = {}; l.forEach(function (it) { if (it && it._id) S.lib[it._id] = it; }); }
         FP.emit('library');
-        return LK() && api.signedIn() ? S.refreshLibrary().catch(function () {}) : Promise.resolve();
+        var r = LK() && api.signedIn() ? S.refreshLibrary().catch(function () {}) : null;
+        return S.lib || !r ? Promise.resolve() : r;   // com a cópia deste aparelho entra-se já; a da conta chega por trás
     };
+    // sair da conta: nada dela fica na memória para quem entrar a seguir
+    S.forget = function () { S.lib = null; S.addons = null; S.libReady = S.addonsReady = false; };
     // espera os addons (cache ou rede) sem atrasar quem já os tem
     S.addonsNow = function () {
         if (S.addons) return Promise.resolve(S.addons);
@@ -90,14 +105,17 @@
     S.item = function (id) { return S.lib ? S.lib[id] || null : null; };
     S.inLibrary = function (id) { var it = S.item(id); return !!it && !it.removed && !it.temp; };
     // ---------- Continuar a ver: o episódio certo, o cartão e a limpeza (regras em continuar.js, as mesmas da TV) ----------
-    var CT = FP.continuar, vasked = {}, cleaned = {}, healed = {}, vcache = FP.lru(40, function (id) { delete vasked[id]; });   // listas de episódios: no máximo 40 séries em memória
+    var CT = FP.continuar, vasked = {}, cleaned = {}, healed = {}, vcache = FP.lru(40, function (id) { delete vasked[id]; delete vquando[id]; });   // listas de episódios: no máximo 40 séries em memória
+    var vquando = {}, VTTL = 6 * 3600 * 1000;   // a app do Mac fica aberta dias: ao fim de 6 h a lista volta a pedir-se, senão um episódio novo nunca aparecia
+    function velha(id) { return Date.now() - (vquando[id] || 0) > VTTL; }
     S.videosOf = function (id) { return vcache.get(id) || null; };
     // a lista de episódios de uma série (uma ida à rede por série); avisa quem desenha quando chega
     S.loadVideos = function (id, type) {
-        var vc = vcache.get(id); if (vc) return Promise.resolve(vc);
-        if (vasked[id]) return vasked[id];
+        var vc = vcache.get(id); if (vc && !velha(id)) return Promise.resolve(vc);
+        if (vasked[id] && !vc) return vasked[id];
+        if (vc) vquando[id] = Date.now() - VTTL + 10 * 60000;   // a lista antiga serve enquanto a nova não chega; se falhar, só se insiste daqui a 10 min
         vasked[id] = FP.addons.meta(type || 'series', id).then(function (m) {
-            if (m && m.videos && m.videos.length) { vcache.set(id, m.videos); FP.emit('library'); return m.videos; }
+            if (m && m.videos && m.videos.length) { vcache.set(id, m.videos); vquando[id] = Date.now(); FP.emit('library'); return m.videos; }
             delete vasked[id]; return null;
         }, function () { delete vasked[id]; return null; });
         return vasked[id];
@@ -174,7 +192,7 @@
             var it = S.lib[k], st = it.state;
             if (!st || it.type === 'other' || !visible(it) || !(st.timeOffset > 0)) return;
             if (it.type === 'movie') { if (CT.stuckMovie(st)) { stuck.push(it); return; } }
-            else if (vcache.has(it._id)) { var p = S.plan(it); if (p.advancedFrom) heals.push(it); if (p.kind === 'NONE') return; }
+            else if (vcache.has(it._id)) { var p = S.plan(it); if (velha(it._id)) need.push(it); if (p.advancedFrom) heals.push(it); if (p.kind === 'NONE') return; }
             else need.push(it);
             out.push(it);
         });
@@ -198,7 +216,7 @@
     S.resumeVideo = function (id) { var it = S.item(id), v = it && it.state && it.state.video_id; return v && v !== 'null' ? v : null; };
 
     // "Remover" do Continuar a ver: a linha do tempo volta ao início
-    S.rewind = function (id) { var it = S.item(id); if (!it) return Promise.resolve(); it.state.timeOffset = 0; return put(it); };
+    S.rewind = function (id) { var it = S.item(id); if (!it) return Promise.resolve(); return muda({ id: id, type: it.type, name: it.name, poster: it.poster }, function (x) { x.state.timeOffset = 0; }); };
 
     // ---------- fonte escolhida: o Continuar a ver abre direto no player ----------
     S.rememberSource = function (videoId, stream) {
@@ -288,12 +306,16 @@
         return it;
     }
     // sem rede o que se gravou fica em fp.lib.pend.<perfil> e segue quando ela voltar
+    var donos = new WeakMap();   // item -> perfil de quem ele é (uma gravação pode acabar já com outro perfil escolhido)
     function PK() { var p = FP.profiles && FP.profiles.id(); return p ? 'fp.lib.pend.' + p : ''; }
     function pending() { var k = PK(); return k ? FP.ls.getJSON(k, {}) : {}; }
     function setPending(id, it) { var k = PK(); if (!k) return; var all = FP.ls.getJSON(k, {}); if (it) all[id] = it; else delete all[id]; FP.ls.setJSON(k, all); }
     function seenAt(it) { return String((it && it.state && it.state.lastWatched) || ''); }
     function put(it) {
-        it._mtime = iso(); saveLibCache(); FP.emit('library');
+        var k = donos.get(it);
+        it._mtime = iso();
+        if (k && k !== PK()) { var o = FP.ls.getJSON(k, {}); o[it._id] = it; FP.ls.setJSON(k, o); return Promise.resolve(null); }   // trocou-se de perfil a meio: segue quando se voltar a ele
+         saveLibCache(); FP.emit('library');
         return api.libraryPut(it).then(function (r) { setPending(it._id, null); return r; }, function (e) { if (!e || !e.api) setPending(it._id, it); throw e; });
     }
     // nunca passa por cima de um progresso mais recente de outro aparelho
@@ -314,21 +336,41 @@
     };
 
     S.setInLibrary = function (meta, add) {
-        var it = itemFor(meta);
-        it.removed = !add; it.temp = false;
-        return put(it);
+        return muda(meta, function (it) { it.removed = !add; it.temp = false; });
     };
 
     // lê o item na conta antes de gravar: se outro aparelho andou entretanto, parte do que lá está (não apaga esse progresso)
     function freshItem(meta) {
-        var mine = itemFor(meta);
+        var mine = itemFor(meta), k = PK(); donos.set(mine, k);
         return api.libraryItem(meta.id).then(function (remote) {
             if (!remote) return mine;
-            S.lib[meta.id] = remote;
+            var p = k ? FP.ls.getJSON(k, {})[meta.id] : null;   // o que ainda não chegou à conta conta como feito (senão a gravação seguinte apagava-o)
+            if (p && seenAt(p) >= seenAt(remote)) remote = p;
+            donos.set(remote, k);
+            if (PK() === k) S.lib[meta.id] = remote;
             remote.name = meta.name || remote.name; remote.type = meta.type || remote.type;
             if (meta.poster) remote.poster = meta.poster;
             return remote;
         }, function () { return mine; });
+    }
+
+    // muda um título: vê-se logo aqui e grava-se sobre o que a conta tem agora (a cópia deste aparelho pode ser de antes de outro ter andado).
+    // Vários toques seguidos no mesmo título juntam-se na mesma gravação, pela ordem. fn(item) pode devolver uma promessa
+    var filas = {};
+    function muda(meta, fn) {
+        var it = itemFor(meta), k = PK() + '|' + meta.id, f = filas[k];
+        function mostra() { saveLibCache(); FP.emit('library'); }
+        var aqui = fn(it); if (aqui) aqui.then(mostra); else mostra();
+        if (f && !f.fechada) { f.fns.push(fn); return f.p; }
+        var g = filas[k] = { fns: [fn], fechada: false };
+        g.p = Promise.all([aqui, f && f.p.catch(function () {})]).then(function () { return freshItem(meta); }).then(function (rem) {
+            g.fechada = true;
+            if (rem === it) return rem;   // sem rede (ou título novo): já mudou em cima
+            return g.fns.reduce(function (c, h) { return c.then(function () { return h(rem); }); }, Promise.resolve()).then(function () { return rem; });
+        }).then(put);
+        function fim() { if (filas[k] === g) delete filas[k]; }
+        g.p.then(fim, fim);
+        return g.p;
     }
 
     // episódios pela ordem (temporada, episódio)
@@ -357,19 +399,27 @@
     function bytesToB64(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
     function b64ToBytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
     function pipe(bytes, stream) { return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+    // os bits guardados, alinhados com a lista de hoje. O texto diz em que lugar estava o último episódio: se entraram outros antes dele (um especial novo), tudo anda esse tanto.
+    // null = não se sabe alinhar (esse episódio já não existe). A mesma conta de EpisodeFlow.aligned (TV)
+    function alinhados(serialized, ids) {
+        var c2 = serialized.lastIndexOf(':'), c1 = c2 > 0 ? serialized.lastIndexOf(':', c2 - 1) : -1;
+        return pipe(b64ToBytes(serialized.substring(c2 + 1)), new DecompressionStream('deflate')).then(function (old) {
+            var ai = c1 > 0 ? ids.indexOf(serialized.substring(0, c1)) : -1, len = parseInt(serialized.substring(c1 + 1, c2), 10);
+            if (ai < 0 || !(len > 0)) return { bits: old, certo: false };
+            var d = ai + 1 - len, bits = new Uint8Array(Math.ceil(ids.length / 8)), certo = true;
+            for (var i = 0; i < old.length * 8; i++) if (old[i >> 3] & (1 << (i & 7))) { var j = i + d; if (j < 0 || j >= ids.length) certo = false; else bits[j >> 3] |= 1 << (j & 7); }
+            return { bits: bits, certo: certo };
+        });
+    }
     function markWatched(serialized, ids, videoId, on) {
         if (on === undefined) on = true;
         var idxs = [].concat(videoId).map(function (v) { return ids.indexOf(v); }).filter(function (i) { return i >= 0; });
         if (!idxs.length || typeof CompressionStream === 'undefined') return Promise.resolve(serialized);
         var bits = new Uint8Array(Math.ceil(ids.length / 8)), base;
         if (serialized && serialized !== 'null') {
-            var c2 = serialized.lastIndexOf(':'), c1 = c2 > 0 ? serialized.lastIndexOf(':', c2 - 1) : -1;
-            if (c1 <= 0) return Promise.resolve(serialized);
-            var anchor = serialized.substring(0, c1), len = parseInt(serialized.substring(c1 + 1, c2), 10), ai = ids.indexOf(anchor);
-            if (ai < 0 || ai + 1 !== len) return Promise.resolve(serialized);   // a lista de episódios mudou: deixa como está
-            base = pipe(b64ToBytes(serialized.substring(c2 + 1)), new DecompressionStream('deflate')).then(function (old) {
-                if (old.length > bits.length) throw new Error('longo');
-                bits.set(old);
+            base = Promise.resolve().then(function () { return alinhados(serialized, ids); }).then(function (a) {
+                if (!a.certo) throw new Error('não alinha');   // nunca estraga o que lá está
+                bits.set(a.bits);
             });
         } else base = Promise.resolve();
         return base.then(function () {
@@ -383,8 +433,7 @@
     // ---------- vistos ----------
     var wcache = {};
     function decodeWatched(w, ids) {
-        var c2 = w.lastIndexOf(':'), bytes = b64ToBytes(w.substring(c2 + 1));
-        return pipe(bytes, new DecompressionStream('deflate')).then(function (b) { var m = {}; ids.forEach(function (id, i) { if ((i >> 3) < b.length && (b[i >> 3] & (1 << (i & 7)))) m[id] = 1; }); return m; });
+        return Promise.resolve().then(function () { return alinhados(w, ids); }).then(function (a) { var b = a.bits, m = {}; ids.forEach(function (id, i) { if ((i >> 3) < b.length && (b[i >> 3] & (1 << (i & 7)))) m[id] = 1; }); return m; });
     }
     // o episódio está nos vistos? (lê da cópia já descodificada; a primeira vez descodifica e avisa)
     S.episodeWatched = function (id, videoId, videos) {
@@ -397,12 +446,14 @@
     };
     // "Marcar visto": filme = contador do item; episódio = lista de vistos da série
     S.setWatched = function (meta, videoId, on, videos) {
-        var it = itemFor(meta), st = it.state;
+        return muda(meta, function (it) {
+        var st = it.state;
         if (!videoId) {
             st.timesWatched = on ? Math.max(1, (st.timesWatched || 0) + 1) : 0; if (!meta.fromCatalog || !on) st.flaggedWatched = on ? 1 : 0; if (on) st.timeOffset = 0;
-            st.lastWatched = iso(); return put(it);
+            st.lastWatched = iso(); return null;
         }
-        return markWatched(st.watched == null ? null : String(st.watched), episodeIds(videos), videoId, on).then(function (nw) { if (nw) st.watched = nw; st.lastWatched = iso(); return put(it); });
+        return markWatched(st.watched == null ? null : String(st.watched), episodeIds(videos), videoId, on).then(function (nw) { if (nw) st.watched = nw; st.lastWatched = iso(); });
+        });
     };
 
     // ---------- temporada inteira ----------

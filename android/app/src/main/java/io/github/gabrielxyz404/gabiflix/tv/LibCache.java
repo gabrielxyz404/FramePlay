@@ -14,6 +14,7 @@ final class LibCache<T> {
     private volatile T value;
     private volatile long at;        // quando foi pedida; 0 = a cópia já não é de confiança (mudou algo localmente durante o pedido)
     private volatile int mut;        // alterações locais (gravar progresso, Mais Tarde...)
+    private volatile int gen;        // sobe em clear(): um pedido começado antes trouxe os dados de outra conta ou de outro perfil
     private final Object lock = new Object();
     /** relógio em ms (interface própria: java.util.function.LongSupplier só existe a partir do Android 7) */
     interface Clock { long now(); }
@@ -29,7 +30,8 @@ final class LibCache<T> {
     void set(T v) { value = v; at = v == null ? 0 : clock.now(); }
 
     /** esquece a cópia (sair da conta, entrar noutra, "Atualizar") */
-    void clear() { value = null; at = 0; }
+    void clear() { synchronized (state) { gen++; value = null; at = 0; } }
+    private final Object state = new Object();
 
     /** o que está na cópia foi alterado aqui: um pedido que estava a correr pode ter trazido o estado de antes, por isso a cópia que ele deixa não vale como "acabada de pedir" */
     void mutated() { mut++; }
@@ -46,11 +48,14 @@ final class LibCache<T> {
         if (have != null && fresh(maxAgeMs)) return have;
         synchronized (lock) {
             if (value != null && fresh(maxAgeMs)) return value;   // o pedido de quem estava à frente acabou entretanto
-            final int mut0 = mut;
-            T v = loader.load();
-            value = v;
-            at = mut == mut0 ? clock.now() : 0;
-            return v;
+            while (true) {
+                final int mut0 = mut, gen0 = gen;
+                T v = loader.load();
+                synchronized (state) {
+                    if (gen == gen0) { value = v; at = mut == mut0 ? clock.now() : 0; return v; }
+                }
+                // a cópia foi esquecida a meio (mudou o perfil ou a conta): o que veio é do anterior, pede-se de novo
+            }
         }
     }
 }

@@ -156,7 +156,8 @@
         }
         function choose(id, btn) {
             btn.disabled = true;
-            P.select(id).then(function () { if (alive) FP.router.go(after()); }, function () { btn.disabled = false; });
+            // um perfil noutra língua redesenha esta página pelo caminho: entra-se na mesma
+            P.select(id).then(function () { if (alive || /^#\/perfis/.test(location.hash)) FP.router.go(after()); }, function () { btn.disabled = false; });
         }
         function grid() {
             // convidado: tem um só perfil, o dele; entra direto
@@ -184,7 +185,7 @@
                 var nm = inp.value.replace(/\s+/g, ' ').trim(); err.hidden = true;
                 if (!nm) { err.textContent = FP.t('Escreve um nome.'); err.hidden = false; inp.focus(); return; }
                 go.disabled = true;
-                P.create({ name: nm, avatar: av, appLang: FP.langPref() }).then(function (p) { return P.select(p.id); }).then(function () { if (alive) FP.router.go(after()); },
+                P.create({ name: nm, avatar: av, appLang: FP.langPref() }).then(function (p) { return P.select(p.id); }).then(function () { if (alive || /^#\/perfis/.test(location.hash)) FP.router.go(after()); },
                     function () { go.disabled = false; err.textContent = FP.t('Sem ligação. Tenta outra vez.'); err.hidden = false; });
             }
             go.addEventListener('click', make); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); make(); } });

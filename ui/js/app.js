@@ -84,7 +84,9 @@
             if (!ty && cw) ty = cw.type;
             if (!id || !ty) return;
             e.preventDefault(); close();
-            var im = t.querySelector('img'), meta = { id: id, type: ty, name: cw ? cw.name : t.getAttribute('aria-label') || '', poster: cw && cw.poster || im && im.src || '' };
+            // o que se guarda na conta é o nome e o cartaz de origem, não o nome traduzido nem o cartaz leve que se está a ver
+            var im = t.querySelector('img'), de = cw || FP.store.item(id) || t._m || (FP.data.indexMap() || {})[id] || {};
+            var meta = { id: id, type: ty, name: de.name || t.getAttribute('aria-label') || '', poster: de.poster || (im && im.src || '').replace(/^(https:\/\/images\.justwatch\.com\/.*\/img)\.(avif|webp)$/, '$1') };
             var inLib = FP.store.inLibrary(id), seen = false;
             var root = FP.el('div', 'fp-mt-layer is-pop is-in'), scrim = FP.el('div', 'fp-mt-scrim'), box = FP.el('div', 'fp-mt-pop'); box.setAttribute('role', 'menu'); box.setAttribute('aria-label', meta.name || FP.t('Ações'));
             var btns = [];

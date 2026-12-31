@@ -75,6 +75,7 @@
     "servico-nova": ["tools/ui-propria-test/servico_nova.py", "@servico"],
     "login-nova": ["tools/ui-propria-test/login_nova.py", "ui/js/v-login.js", "ui/css/login.css"],
     "ecra-todo": ["tools/ui-propria-test/ecra_todo.py", "tools/ui-propria-test/trailer_tel.py", "tools/ui-propria-test/trailer_stub.js", "ui/js/*", "ui/css/*"],
+    "bugs-dez31": ["tools/ui-propria-test/bugs_dez31.py", "ui/js/v-*.js", "ui/js/perfis.js"],
     "bugs": ["tools/ui-propria-test/bugs_fluidez.py", "ui/js/*", "ui/css/*"]
   },
   "grupos": {

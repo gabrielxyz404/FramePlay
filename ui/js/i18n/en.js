@@ -455,6 +455,8 @@
 "Feito":"Done",
 "{a} usados · {b} livres":"{a} used · {b} free",
 "Ainda não transferiste nada. Abre um filme ou um episódio e toca em «Transferir».":"Nothing downloaded yet. Open a movie or an episode and tap “Download”.",
+"{n} temporada":"{n} season",
+"{n} temporadas":"{n} seasons",
 "{n} episódios":"{n} episodes",
 "Abrir":"Open",
 "Só por Wi-Fi":"Wi-Fi only",

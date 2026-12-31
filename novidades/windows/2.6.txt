@@ -1,11 +1,16 @@
 # Novidades do Windows na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: As legendas com um atraso pequeno, a partir de 0,35 segundos, também ficam certas com o som.
-pt: As legendas que se vão desviando ao longo do episódio também são acertadas.
-en: Subtitles that are only slightly off, from 0.35 seconds, are now matched to the sound too.
-en: Subtitles that drift little by little during the episode are now corrected as well.
-es: Los subtítulos con un desfase pequeño, desde 0,35 segundos, también se ajustan al sonido.
-es: Los subtítulos que se desvían poco a poco durante el episodio también se corrigen.
-fr: Les sous-titres légèrement décalés, dès 0,35 seconde, sont aussi calés sur le son.
-fr: Les sous-titres qui dérivent peu à peu pendant l'épisode sont aussi corrigés.
-de: Auch Untertitel mit kleiner Abweichung, ab 0,35 Sekunden, werden an den Ton angepasst.
-de: Untertitel, die sich während der Folge langsam verschieben, werden ebenfalls korrigiert.
+pt: Os vistos, o Mais Tarde e o Continuar a ver já não se perdem nem se misturam entre perfis.
+pt: Se saíres de um vídeo e escolheres logo outra fonte, ela abre à primeira.
+pt: Quando a ligação de uma fonte é renovada, continuas no mesmo ficheiro.
+en: Watched marks, Watch Later and Continue Watching no longer get lost or mixed between profiles.
+en: If you leave a video and pick another source right away, it opens the first time.
+en: When a source link is renewed, you stay on the same file.
+es: Los vistos, Ver más tarde y Seguir viendo ya no se pierden ni se mezclan entre perfiles.
+es: Si sales de un vídeo y eliges enseguida otra fuente, se abre a la primera.
+es: Cuando se renueva el enlace de una fuente, sigues en el mismo archivo.
+fr: Les titres vus, « Plus tard » et « Reprendre la lecture » ne se perdent plus et ne se mélangent plus entre profils.
+fr: Si tu quittes une vidéo et choisis aussitôt une autre source, elle s'ouvre du premier coup.
+fr: Quand le lien d'une source est renouvelé, tu restes sur le même fichier.
+de: Gesehenes, Später ansehen und Weiterschauen gehen nicht mehr verloren und vermischen sich nicht mehr zwischen Profilen.
+de: Wenn du ein Video verlässt und gleich eine andere Quelle wählst, öffnet sie sich sofort.
+de: Wenn der Link einer Quelle erneuert wird, bleibst du bei derselben Datei.

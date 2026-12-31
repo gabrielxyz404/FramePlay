@@ -60,7 +60,7 @@
     // ---------- o que este Mac está a ver ----------
     var ses = null, queue = Promise.resolve();
     function chain(fn) { queue = queue.then(fn).catch(function () {}); }
-    function call(method, body) { return FP.api.call(method, body); }
+    function call(method, body, key) { return FP.api.call(method, body, key); }
     function sendStart(s) {
         var i = identity(); if (!i) return;
         return call('playingStart', { type: 'PlayingStart', provider: s.provider, profileId: i.profileId, profileName: i.profileName, device: i.device, deviceId: i.deviceId, title: s.title })
@@ -81,8 +81,8 @@
         });
     }
     function stop() {
-        var s = ses; ses = null;
-        if (s) chain(function () { return s.playId ? call('playingStop', { type: 'PlayingStop', playId: s.playId }) : null; });
+        var s = ses, key = FP.api.authKey(); ses = null;   // ao sair da conta a sessão acaba antes de este pedido seguir
+        if (s) chain(function () { return s.playId ? call('playingStop', { type: 'PlayingStop', playId: s.playId }, key) : null; });
     }
     var lastTitle = '';
     w.gfPlayerState = function (open, name, desc) {
