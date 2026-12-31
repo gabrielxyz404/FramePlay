@@ -1,0 +1,61 @@
+OK    phone, seta: Marvel volta ao Início do serviço [['#/servico/disney', 'Marvel', 'marvel', 300], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (Marvel) volta à página inicial #/
+OK    phone, seta: Pixar volta ao Início do serviço [['#/servico/disney', 'Pixar', '', 300], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (Pixar) volta à página inicial #/
+OK    phone, seta: Disney volta ao Início do serviço [['#/servico/disney', 'Disney', '', 300], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (Disney) volta à página inicial #/
+OK    phone, seta: Star Wars volta ao Início do serviço [['#/servico/disney', 'Star Wars', '', 140], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (Star Wars) volta à página inicial #/
+OK    phone, seta: National Geographic volta ao Início do serviço [['#/servico/disney', 'National Geographic', '', 300], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (National Geographic) volta à página inicial #/
+OK    phone, seta: DC volta ao Início do serviço [['#/servico/hbo', 'DC', 'dc', 300], '.fp-vd-back', ['#/servico/hbo', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (DC) volta à página inicial #/
+OK    phone, seta: Filmes volta ao Início do serviço [['#/servico/netflix', 'Filmes', '', 300], '.fp-vd-back', ['#/servico/netflix', 'Início', '', 0]]
+OK    phone, seta: do Início do serviço (Filmes) volta à página inicial #/
+OK    phone, sistema: Marvel volta ao Início do serviço [['#/servico/disney', 'Marvel', 'marvel', 300], True, ['#/servico/disney', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (Marvel) volta à página inicial #/
+OK    phone, sistema: Pixar volta ao Início do serviço [['#/servico/disney', 'Pixar', '', 300], True, ['#/servico/disney', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (Pixar) volta à página inicial #/
+OK    phone, sistema: Disney volta ao Início do serviço [['#/servico/disney', 'Disney', '', 300], True, ['#/servico/disney', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (Disney) volta à página inicial #/
+OK    phone, sistema: Star Wars volta ao Início do serviço [['#/servico/disney', 'Star Wars', '', 140], True, ['#/servico/disney', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (Star Wars) volta à página inicial #/
+OK    phone, sistema: National Geographic volta ao Início do serviço [['#/servico/disney', 'National Geographic', '', 300], True, ['#/servico/disney', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (National Geographic) volta à página inicial #/
+OK    phone, sistema: DC volta ao Início do serviço [['#/servico/hbo', 'DC', 'dc', 300], True, ['#/servico/hbo', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (DC) volta à página inicial #/
+OK    phone, sistema: Filmes volta ao Início do serviço [['#/servico/netflix', 'Filmes', '', 300], True, ['#/servico/netflix', 'Início', '', 0]]
+OK    phone, sistema: do Início do serviço (Filmes) volta à página inicial #/
+OK    phone: Pixar, Séries: a fila dos separadores volta a aparecer [True, [0, 0]]
+OK    phone: sem estrelas por cima dos botões da Pixar 
+OK    phone: sem erros []
+OK    mac, seta: Marvel volta ao Início do serviço [['#/servico/disney', 'Marvel', 'marvel', 300], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (Marvel) volta à página inicial #/
+OK    mac, seta: Pixar volta ao Início do serviço [['#/servico/disney', 'Pixar', '', 301], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (Pixar) volta à página inicial #/
+OK    mac, seta: Disney volta ao Início do serviço [['#/servico/disney', 'Disney', '', 301], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (Disney) volta à página inicial #/
+OK    mac, seta: Star Wars volta ao Início do serviço [['#/servico/disney', 'Star Wars', '', 0], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (Star Wars) volta à página inicial #/
+OK    mac, seta: National Geographic volta ao Início do serviço [['#/servico/disney', 'National Geographic', '', 301], '.fp-vd-back', ['#/servico/disney', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (National Geographic) volta à página inicial #/
+OK    mac, seta: DC volta ao Início do serviço [['#/servico/hbo', 'DC', 'dc', 300], '.fp-vd-back', ['#/servico/hbo', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (DC) volta à página inicial #/
+OK    mac, seta: Filmes volta ao Início do serviço [['#/servico/netflix', 'Filmes', '', 301], '.fp-vd-back', ['#/servico/netflix', 'Início', '', 0]]
+OK    mac, seta: do Início do serviço (Filmes) volta à página inicial #/
+OK    mac, sistema: Marvel volta ao Início do serviço [['#/servico/disney', 'Marvel', 'marvel', 300], True, ['#/servico/disney', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (Marvel) volta à página inicial #/
+OK    mac, sistema: Pixar volta ao Início do serviço [['#/servico/disney', 'Pixar', '', 301], True, ['#/servico/disney', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (Pixar) volta à página inicial #/
+OK    mac, sistema: Disney volta ao Início do serviço [['#/servico/disney', 'Disney', '', 301], True, ['#/servico/disney', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (Disney) volta à página inicial #/
+OK    mac, sistema: Star Wars volta ao Início do serviço [['#/servico/disney', 'Star Wars', '', 0], True, ['#/servico/disney', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (Star Wars) volta à página inicial #/
+OK    mac, sistema: National Geographic volta ao Início do serviço [['#/servico/disney', 'National Geographic', '', 301], True, ['#/servico/disney', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (National Geographic) volta à página inicial #/
+OK    mac, sistema: DC volta ao Início do serviço [['#/servico/hbo', 'DC', 'dc', 300], True, ['#/servico/hbo', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (DC) volta à página inicial #/
+OK    mac, sistema: Filmes volta ao Início do serviço [['#/servico/netflix', 'Filmes', '', 301], True, ['#/servico/netflix', 'Início', '', 0]]
+OK    mac, sistema: do Início do serviço (Filmes) volta à página inicial #/
+OK    mac: sem erros []
+FALHAS: 0

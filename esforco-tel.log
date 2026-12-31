@@ -1,0 +1,19 @@
+OK    phone chromium início: 30 deslizes seguidos no destaque 
+OK    phone chromium início: os elementos não se acumulam 
+OK    phone chromium início: gestos ao calhas, em diagonal e interrompidos 
+OK    phone chromium início: dois dedos a meio do deslize 
+OK    phone chromium início: rodar a meio do deslize 
+OK    phone chromium início: rodar de volta 
+OK    phone chromium netflix: 30 deslizes seguidos no destaque 
+OK    phone chromium netflix: os elementos não se acumulam 
+OK    phone chromium netflix: gestos ao calhas, em diagonal e interrompidos 
+OK    phone chromium netflix: dois dedos a meio do deslize 
+OK    phone chromium netflix: rodar a meio do deslize 
+OK    phone chromium netflix: rodar de volta 
+OK    phone chromium hbo: 30 deslizes seguidos no destaque 
+OK    phone chromium hbo: os elementos não se acumulam 
+OK    phone chromium hbo: gestos ao calhas, em diagonal e interrompidos 
+OK    phone chromium hbo: dois dedos a meio do deslize 
+OK    phone chromium hbo: rodar a meio do deslize 
+OK    phone chromium hbo: rodar de volta 
+FALHAS: 0 []

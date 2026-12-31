@@ -1,0 +1,18 @@
+OK    arranca sem salto [(16.899999999906868, -4), (16.899999999906868, -4)]
+OK    a foto e o nome andam sempre juntos 
+OK    um gesto curto volta ao mesmo título Filme 0
+OK    ao largar não dispara 1.75
+OK    nunca anda para trás []
+OK    apanhada a meio do movimento não salta 40.5
+OK    apanhada a meio: juntos 
+OK    seis deslizes seguidos: fica uma só folha, no lugar [1, 1, 'none']
+OK    para cima a página rola e o destaque não muda [0, 75]
+OK    sem erros []
+OK    tablet: a foto e o nome seguem o dedo, juntos e sem saltos [135, True, [(17.0, -14), (17.0, -14)]]
+OK    tablet: as duas folhas andam encostadas 
+OK    tablet: passa ao título seguinte Filme 1
+OK    tablet: a troca sozinha também desliza e fica uma só folha ['Filme 2', 42, [1, 1], []]
+OK    mac: a troca não mexe a foto nem o texto do sítio ['Filme 0', 'Filme 1', [('I', 0, 0), ('T', 0, 0)], 30, []]
+OK    windows: a troca não mexe a foto nem o texto do sítio ['Filme 0', 'Filme 1', [('I', 0, 0), ('T', 0, 0)], 32, []]
+OK    browser: a troca não mexe a foto nem o texto do sítio ['Filme 0', 'Filme 1', [('I', 0, 0), ('T', 0, 0)], 29, []]
+FALHAS: 0

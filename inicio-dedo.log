@@ -1,0 +1,29 @@
+OK    phone: a foto de uma folha não tapa a do lado 0
+OK    phone: o título não escurece ao andar [255, 255]
+OK    phone: o destaque segue o dedo e passa ao seguinte ['1|Sugestão 48|none', '1|Sugestão 36|none']
+OK    phone: vai sempre para o mesmo lado e sem saltos [84, -0.10466490912824611, -31.14288330078125]
+OK    phone: as duas folhas andam encostadas 
+OK    phone: para o outro lado volta ao anterior 1|Sugestão 48|none
+OK    phone: um gesto curto não troca 1|Sugestão 48|none
+OK    phone: deslizes seguidos deixam uma só folha no lugar 1|Sugestão 30|none
+OK    phone: a troca sozinha também desliza ['1|Sugestão 30|none', '1|Sugestão 14|none']
+OK    phone: o menu abre 
+OK    phone: puxar pouco: o menu volta ao lugar sem saltar [[623, 292], 655, 5.913330078125]
+OK    phone: puxar para baixo fecha o menu, sempre a descer [42, [913.7630615234375, 914.561279296875, 914.9412841796875]]
+OK    phone: e volta a abrir no lugar 
+OK    phone: o menu sai com movimento 
+OK    phone: sem erros []
+OK    tablet: a foto de uma folha não tapa a do lado 0
+OK    tablet: o título não escurece ao andar [255, 255]
+OK    tablet: o destaque segue o dedo e passa ao seguinte ['1|Sugestão 48|none', '1|Sugestão 36|none']
+OK    tablet: vai sempre para o mesmo lado e sem saltos [165, -0.3095703125, -90.83258056640625]
+OK    tablet: as duas folhas andam encostadas 
+OK    tablet: para o outro lado volta ao anterior 1|Sugestão 48|none
+OK    tablet: um gesto curto não troca 1|Sugestão 48|none
+OK    tablet: deslizes seguidos deixam uma só folha no lugar 1|Sugestão 20|none
+OK    tablet: a troca sozinha também desliza ['1|Sugestão 20|none', '1|Sugestão 30|none']
+OK    tablet: o menu abre 
+OK    tablet: o menu sai com movimento 
+OK    tablet: sem erros []
+OK    mac: o destaque seguinte aparece por cima, aos poucos ['1|Sugestão 48|none', '1|Sugestão 36|none', []]
+FALHAS: 0

@@ -1,0 +1,94 @@
+OK    tel: antes de entrar não se fala em renovar 
+OK    tel: entra direto no Início, sem escolher nem criar perfil #/
+OK    tel: tem os addons do dono 
+OK    tel: Definições sem «Perfis», «Trocar de perfil» nem «Convites» 
+OK    tel: diz até quando tem acesso O meu código
+Tens acesso até 30/01/2027.
+É a chave da tua conta: serve para entrar na TV ou noutro aparelho. Guarda-o e não o partilhes.
+Ver código
+OK    tel: #/settings?s=perfis não abre perfis nem convites 
+OK    tel: #/settings/perfis não abre perfis nem convites 
+OK    tel: #/settings/convites não abre perfis nem convites 
+OK    tel: #/perfis não abre perfis nem convites 
+OK    tel: o servidor recusa inviteList 
+OK    tel: o servidor recusa inviteCreate 
+OK    tel: o servidor recusa ler a biblioteca do dono 
+OK    tel: o que guarda não aparece na conta do dono 
+OK    tel: o dono vê até quando Rita
+64··-····-····
+Em uso até 30/01/2027
+Mudar nome
+Novo código
+Bloquear
+OK    tel: acabado o mês aparece «Renovar o acesso» com o campo do código 
+OK    tel: nem os addons nem a sessão ficam no aparelho 
+OK    tel: sem rolagem lateral 
+OK    tel: o código antigo já não entra O teu mês de acesso acabou. Pede um código novo a quem te convidou.
+OK    tel: ao reabrir a app continua em «Renovar» 
+OK    tel: o código novo é outro e espera pela pessoa 
+OK    tel: com o código novo volta a entrar, com o que tinha guardado 
+OK    tel: depois de renovar, sair volta ao ecrã normal 
+OK    tel: sem erros []
+OK    tablet: antes de entrar não se fala em renovar 
+OK    tablet: entra direto no Início, sem escolher nem criar perfil #/
+OK    tablet: tem os addons do dono 
+OK    tablet: Definições sem «Perfis», «Trocar de perfil» nem «Convites» 
+OK    tablet: diz até quando tem acesso O meu código
+Tens acesso até 30/01/2027.
+É a chave da tua conta: serve para entrar na TV ou noutro aparelho. Guarda-o e não o partilhes.
+Ver código
+OK    tablet: #/settings?s=perfis não abre perfis nem convites 
+OK    tablet: #/settings/perfis não abre perfis nem convites 
+OK    tablet: #/settings/convites não abre perfis nem convites 
+OK    tablet: #/perfis não abre perfis nem convites 
+OK    tablet: o servidor recusa inviteList 
+OK    tablet: o servidor recusa inviteCreate 
+OK    tablet: o servidor recusa ler a biblioteca do dono 
+OK    tablet: o que guarda não aparece na conta do dono 
+OK    tablet: o dono vê até quando Rita
+J9··-····-····
+Em uso até 30/01/2027
+Mudar nome
+Novo código
+Bloquear
+OK    tablet: acabado o mês aparece «Renovar o acesso» com o campo do código 
+OK    tablet: nem os addons nem a sessão ficam no aparelho 
+OK    tablet: sem rolagem lateral 
+OK    tablet: o código antigo já não entra O teu mês de acesso acabou. Pede um código novo a quem te convidou.
+OK    tablet: ao reabrir a app continua em «Renovar» 
+OK    tablet: o código novo é outro e espera pela pessoa 
+OK    tablet: com o código novo volta a entrar, com o que tinha guardado 
+OK    tablet: depois de renovar, sair volta ao ecrã normal 
+OK    tablet: sem erros []
+OK    mac: antes de entrar não se fala em renovar 
+OK    mac: entra direto no Início, sem escolher nem criar perfil #/
+OK    mac: tem os addons do dono 
+OK    mac: Definições sem «Perfis», «Trocar de perfil» nem «Convites» 
+OK    mac: diz até quando tem acesso O meu código
+Tens acesso até 30/01/2027.
+É a chave da tua conta: serve para entrar na TV ou noutro aparelho. Guarda-o e não o partilhes.
+Ver código
+OK    mac: #/settings?s=perfis não abre perfis nem convites 
+OK    mac: #/settings/perfis não abre perfis nem convites 
+OK    mac: #/settings/convites não abre perfis nem convites 
+OK    mac: #/perfis não abre perfis nem convites 
+OK    mac: o servidor recusa inviteList 
+OK    mac: o servidor recusa inviteCreate 
+OK    mac: o servidor recusa ler a biblioteca do dono 
+OK    mac: o que guarda não aparece na conta do dono 
+OK    mac: o dono vê até quando Rita
+JA··-····-····
+Em uso até 30/01/2027
+Mudar nome
+Novo código
+Bloquear
+OK    mac: acabado o mês aparece «Renovar o acesso» com o campo do código 
+OK    mac: nem os addons nem a sessão ficam no aparelho 
+OK    mac: sem rolagem lateral 
+OK    mac: o código antigo já não entra O teu mês de acesso acabou. Pede um código novo a quem te convidou.
+OK    mac: ao reabrir a app continua em «Renovar» 
+OK    mac: o código novo é outro e espera pela pessoa 
+OK    mac: com o código novo volta a entrar, com o que tinha guardado 
+OK    mac: depois de renovar, sair volta ao ecrã normal 
+OK    mac: sem erros []
+FALHAS: 0

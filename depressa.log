@@ -1,0 +1,38 @@
+OK    phone: separadores depressa: fica o último, uma só grelha, só com títulos dele {'a': 'Pixar', 'c': 1, 'g': 1, 'ids': ['tt29355505', 'tt1049413', 'tt0114709', 'tt0382932', 'tt2380307', 'tt26443616', 'tt2096673', 'tt3606756', 'tt22022452', 'tt0910970', 'tt12801262', 'tt1216475', 'tt0198781', 'tt0435761', 'tt2948372', 'tt0120363', 'tt0266543', 'tt0317705', 'tt1979376', 'tt0317219', 'tt0120623', 'tt8097030', 'tt0131409', 'tt1453405', 'tt4900148', 'tt1217209', 'tt3606752', 'tt10298810', 'tt15789038'
+OK    phone: Filmes | Séries depressa {'n': 'Séries', 'g': 1, 't': ['series']}
+OK    phone: toques seguidos na capa 0: só a ficha dela ['#/detail/movie/tt36408401', 0, 1, 0]
+OK    phone: um Voltar chega ao serviço, no mesmo sítio (capa 0) ['#/servico/netflix', 0, 0]
+OK    phone: toques seguidos na capa 3: só a ficha dela ['#/detail/movie/tt7527682', 0, 1, 0]
+OK    phone: um Voltar chega ao serviço, no mesmo sítio (capa 3) ['#/servico/netflix', 0, 0]
+OK    phone: duas capas ao mesmo tempo abrem uma ficha 1
+OK    phone: abrir e voltar depressa volta sempre ao mesmo sítio ['#/servico/netflix', 8400, 8400, 'Filmes']
+OK    phone: rolar a fundo: todos os títulos, sem repetidos nem capas vazias [[2000, 2000, 0, 0], 1500]
+OK    phone: trocar de separador no fundo da página não deixa o ecrã vazio [0, 3080, 12]
+OK    telemóvel: destaque deslizado sem parar: fica uma foto e um nome, no sítio {'b': 1, 'i': 1, 'x': [0, 0]}
+OK    phone: trocar de serviço depressa: fica o último, completo [1, 'paramount', 139, 'block']
+OK    phone: sem erros de JavaScript []
+OK    tablet: separadores depressa: fica o último, uma só grelha, só com títulos dele {'a': 'Pixar', 'c': 1, 'g': 1, 'ids': ['tt29355505', 'tt1049413', 'tt0114709', 'tt0382932', 'tt2380307', 'tt26443616', 'tt2096673', 'tt3606756', 'tt22022452', 'tt0910970', 'tt12801262', 'tt1216475', 'tt0198781', 'tt0435761', 'tt2948372', 'tt0120363', 'tt0266543', 'tt0317705', 'tt1979376', 'tt0317219', 'tt0120623', 'tt8097030', 'tt0131409', 'tt1453405', 'tt4900148', 'tt1217209', 'tt3606752', 'tt10298810', 'tt15789038'
+OK    tablet: Filmes | Séries depressa {'n': 'Séries', 'g': 1, 't': ['series']}
+OK    tablet: toques seguidos na capa 0: só a ficha dela ['#/detail/movie/tt36408401', 0, 1, 0]
+OK    tablet: um Voltar chega ao serviço, no mesmo sítio (capa 0) ['#/servico/netflix', 0, 0]
+OK    tablet: toques seguidos na capa 3: só a ficha dela ['#/detail/movie/tt7527682', 0, 1, 0]
+OK    tablet: um Voltar chega ao serviço, no mesmo sítio (capa 3) ['#/servico/netflix', 0, 0]
+OK    tablet: duas capas ao mesmo tempo abrem uma ficha 1
+OK    tablet: abrir e voltar depressa volta sempre ao mesmo sítio ['#/servico/netflix', 8400, 8400, 'Filmes']
+OK    tablet: rolar a fundo: todos os títulos, sem repetidos nem capas vazias [[2000, 2000, 0, 0], 1500]
+OK    tablet: trocar de separador no fundo da página não deixa o ecrã vazio [0, 2736, 24]
+OK    tablet: trocar de serviço depressa: fica o último, completo [1, 'paramount', 117, 'block']
+OK    tablet: sem erros de JavaScript []
+OK    mac: separadores depressa: fica o último, uma só grelha, só com títulos dele {'a': 'Pixar', 'c': 1, 'g': 1, 'ids': ['tt29355505', 'tt1049413', 'tt0114709', 'tt0382932', 'tt2380307', 'tt26443616', 'tt2096673', 'tt3606756', 'tt22022452', 'tt0910970', 'tt12801262', 'tt1216475', 'tt0198781', 'tt0435761', 'tt2948372', 'tt0120363', 'tt0266543', 'tt0317705', 'tt1979376', 'tt0317219', 'tt0120623', 'tt8097030', 'tt0131409', 'tt1453405', 'tt4900148', 'tt1217209', 'tt3606752', 'tt10298810', 'tt15789038'
+OK    mac: Filmes | Séries depressa {'n': 'Séries', 'g': 1, 't': ['series']}
+OK    mac: toques seguidos na capa 0: só a ficha dela ['#/detail/movie/tt36408401', 0, 1, 0]
+OK    mac: um Voltar chega ao serviço, no mesmo sítio (capa 0) ['#/servico/netflix', 0, 0]
+OK    mac: toques seguidos na capa 3: só a ficha dela ['#/detail/movie/tt7527682', 0, 1, 0]
+OK    mac: um Voltar chega ao serviço, no mesmo sítio (capa 3) ['#/servico/netflix', 0, 0]
+OK    mac: duas capas ao mesmo tempo abrem uma ficha 1
+OK    mac: abrir e voltar depressa volta sempre ao mesmo sítio ['#/servico/netflix', 8400, 8400, 'Filmes']
+OK    mac: rolar a fundo: todos os títulos, sem repetidos nem capas vazias [[2000, 2000, 0, 0], 1500]
+OK    mac: trocar de separador no fundo da página não deixa o ecrã vazio [0, 1309, 32]
+OK    mac: trocar de serviço depressa: fica o último, completo [1, 'paramount', 117, 'block']
+OK    mac: sem erros de JavaScript []
+FALHAS: 0

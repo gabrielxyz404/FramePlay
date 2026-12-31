@@ -1,0 +1,990 @@
+{
+ "phone": {
+  "inicio": {
+   "servicos_visiveis_ms": 594,
+   "destaque_com_imagem_ms": 602,
+   "fcp_ms": 408,
+   "lcp_ms": 608,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "rede": {
+    "pedidos": {
+     "total": 105,
+     "Document": 1,
+     "Font": 5,
+     "Stylesheet": 22,
+     "Script": 43,
+     "Other": 7,
+     "Image": 18,
+     "Fetch": 9
+    },
+    "kB": {
+     "total": 1943,
+     "Stylesheet": 391,
+     "Font": 171,
+     "Document": 9,
+     "Other": 3,
+     "Script": 827,
+     "Image": 505,
+     "Fetch": 38
+    },
+    "duplicados": 9,
+    "dup_urls": [
+     "frameplay-contas.frameplay-casa.workers.dev/api/addonCollectionGet x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/datastoreGet x4",
+     "frameplay-contas.frameplay-casa.workers.dev/api/getUser x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/profilesGet x2",
+     "frameplay-logos.frameplay-casa.workers.dev/ x2",
+     "images.metahub.space/background/small/tt0816692/img x2"
+    ]
+   },
+   "nos_dom": 271
+  },
+  "servico": {
+   "primeiras_capas_ms": 435,
+   "fim_ms": 1651,
+   "long_tasks": {
+    "n": 1,
+    "total_ms": 56,
+    "max_ms": 56
+   },
+   "trabalho": {
+    "LayoutCount": 19,
+    "RecalcStyleCount": 36,
+    "LayoutDuration": 0.042,
+    "RecalcStyleDuration": 0.148,
+    "ScriptDuration": 0.044,
+    "TaskDuration": 0.584,
+    "Nodes": 1426,
+    "JSEventListeners": 546
+   },
+   "rede": {
+    "pedidos": {
+     "total": 69,
+     "Fetch": 1,
+     "Font": 2,
+     "Image": 66
+    },
+    "kB": {
+     "total": 3011,
+     "Font": 61,
+     "Fetch": 77,
+     "Image": 2872
+    },
+    "duplicados": 4,
+    "dup_urls": [
+     "images.justwatch.com/poster/321173395/s592/img.avif x2",
+     "images.justwatch.com/poster/356918161/s592/img.avif x2",
+     "images.justwatch.com/poster/359186134/s592/img.avif x2",
+     "images.justwatch.com/poster/359496983/s592/img.avif x2"
+    ]
+   },
+   "nos_dom": 893,
+   "imagens_na_pagina": 169,
+   "imagens_carregadas": 58,
+   "ocioso_2s": {
+    "frames_pintados": 120,
+    "trabalho": {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 0,
+     "LayoutDuration": 0.0,
+     "RecalcStyleDuration": 0.0,
+     "ScriptDuration": 0.011,
+     "TaskDuration": 0.097,
+     "Nodes": 0,
+     "JSEventListeners": 0
+    }
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 80,
+     "p50_ms": 16.7,
+     "p95_ms": 16.8,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 9,
+      "RecalcStyleCount": 15,
+      "LayoutDuration": 0.008,
+      "RecalcStyleDuration": 0.009,
+      "ScriptDuration": 0.014,
+      "TaskDuration": 0.125,
+      "Nodes": 64,
+      "JSEventListeners": 6
+     }
+    },
+    "horizontal": {
+     "frames": 46,
+     "p50_ms": 16.7,
+     "p95_ms": 16.7,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 1,
+      "RecalcStyleCount": 3,
+      "LayoutDuration": 0.0,
+      "RecalcStyleDuration": 0.003,
+      "ScriptDuration": 0.012,
+      "TaskDuration": 0.172,
+      "Nodes": 6,
+      "JSEventListeners": 10
+     }
+    }
+   }
+  },
+  "separador": {
+   "primeiras_capas_ms": 191,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 7,
+    "RecalcStyleCount": 25,
+    "LayoutDuration": 0.007,
+    "RecalcStyleDuration": 0.041,
+    "ScriptDuration": 0.02,
+    "TaskDuration": 0.272,
+    "Nodes": 406,
+    "JSEventListeners": 220
+   },
+   "rede": {
+    "pedidos": {
+     "total": 62,
+     "Fetch": 2,
+     "Image": 60
+    },
+    "kB": {
+     "total": 2918,
+     "Fetch": 357,
+     "Image": 2561
+    },
+    "duplicados": 12,
+    "dup_urls": [
+     "images.justwatch.com/poster/256784120/s592/img.avif x2",
+     "images.justwatch.com/poster/259817782/s592/img.avif x2",
+     "images.justwatch.com/poster/302600856/s592/img.avif x2",
+     "images.justwatch.com/poster/321173395/s592/img.avif x2",
+     "images.justwatch.com/poster/331774858/s592/img.avif x2",
+     "images.justwatch.com/poster/347587185/s592/img.avif x2"
+    ]
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 79,
+     "p50_ms": 16.7,
+     "p95_ms": 16.8,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 0,
+      "RecalcStyleCount": 0,
+      "LayoutDuration": 0.0,
+      "RecalcStyleDuration": 0.0,
+      "ScriptDuration": 0.005,
+      "TaskDuration": 0.052,
+      "Nodes": 1,
+      "JSEventListeners": 0
+     }
+    },
+    "horizontal": {
+     "frames": 0
+    }
+   }
+  },
+  "ficha": {
+   "titulo_ms": 138,
+   "play_ms": 174,
+   "imagem_ms": 178,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 6,
+    "RecalcStyleCount": 25,
+    "LayoutDuration": 0.008,
+    "RecalcStyleDuration": 0.024,
+    "ScriptDuration": 0.032,
+    "TaskDuration": 0.196,
+    "Nodes": 297,
+    "JSEventListeners": 78
+   },
+   "rede": {
+    "pedidos": {
+     "total": 18,
+     "Fetch": 7,
+     "Image": 11
+    },
+    "kB": {
+     "total": 599,
+     "Image": 567,
+     "Fetch": 32
+    },
+    "duplicados": 1,
+    "dup_urls": [
+     "en.wikipedia.org/w/api.php x2"
+    ]
+   },
+   "redesenhos": null
+  },
+  "pesquisa": {
+   "1a_pesquisa_resultados_ms": 401,
+   "1a_pesquisa_completa_ms": 406,
+   "long_tasks": {
+    "n": 1,
+    "total_ms": 61,
+    "max_ms": 61
+   },
+   "rede": {
+    "pedidos": {
+     "total": 46,
+     "Fetch": 13,
+     "Image": 33
+    },
+    "kB": {
+     "total": 3546,
+     "Fetch": 2137,
+     "Image": 1409
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "2a_pesquisa_completa_ms": 146
+  },
+  "rotas_ms": {
+   "#/library": 38,
+   "#/settings": 36,
+   "#/addons": 32,
+   "#/": 49
+  },
+  "erros_consola": [],
+  "memoria_50_fichas": {
+   "apos_5": {
+    "heap_MB": 4.29,
+    "nos": 1482,
+    "ouvintes_js": 433,
+    "documentos": 12,
+    "intervalos": 0
+   },
+   "apos_55": {
+    "heap_MB": 10.69,
+    "nos": 1522,
+    "ouvintes_js": 611,
+    "documentos": 18,
+    "intervalos": 0
+   },
+   "crescimento_heap_MB": 6.4,
+   "crescimento_ouvintes": 178,
+   "crescimento_nos": 40,
+   "ouvintes_document_window": {
+    "window|keydown|1": [
+     1,
+     0
+    ],
+    "window|pointerdown|1": [
+     1,
+     0
+    ],
+    "window|scroll|1": [
+     1,
+     0
+    ],
+    "window|touchmove|1": [
+     1,
+     0
+    ],
+    "window|wheel|1": [
+     1,
+     0
+    ]
+   },
+   "tempo_50_fichas_s": 5.9,
+   "rede_50_fichas": {
+    "pedidos": {
+     "total": 733,
+     "Fetch": 202,
+     "Image": 531
+    },
+    "kB": {
+     "total": 35252,
+     "Fetch": 5001,
+     "Image": 30250
+    },
+    "duplicados": 614,
+    "dup_urls": [
+     "localhost:8098/ui/img/cinetime.svg x11",
+     "images.metahub.space/background/small/tt0816692/img x11",
+     "images.metahub.space/background/small/tt0944947/img x11",
+     "images.metahub.space/poster/large/tt0800036/img x11",
+     "images.metahub.space/poster/large/tt0800048/img x11",
+     "images.metahub.space/poster/large/tt0944947/img x50"
+    ]
+   },
+   "separadores_x20": {
+    "nos": [
+     766,
+     584
+    ],
+    "ouvintes_js": [
+     271,
+     197
+    ]
+   },
+   "janela_fontes_x15": {
+    "nos": [
+     966,
+     443
+    ],
+    "ouvintes_js": [
+     338,
+     127
+    ],
+    "ouvintes_document_window": {}
+   }
+  }
+ },
+ "mac": {
+  "inicio": {
+   "servicos_visiveis_ms": 211,
+   "destaque_com_imagem_ms": 215,
+   "fcp_ms": 160,
+   "lcp_ms": 244,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "rede": {
+    "pedidos": {
+     "total": 103,
+     "Document": 1,
+     "Font": 6,
+     "Stylesheet": 22,
+     "Script": 43,
+     "Other": 7,
+     "Fetch": 9,
+     "Image": 15
+    },
+    "kB": {
+     "total": 2008,
+     "Document": 9,
+     "Font": 202,
+     "Stylesheet": 391,
+     "Other": 3,
+     "Script": 827,
+     "Fetch": 38,
+     "Image": 538
+    },
+    "duplicados": 9,
+    "dup_urls": [
+     "frameplay-contas.frameplay-casa.workers.dev/api/addonCollectionGet x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/datastoreGet x4",
+     "frameplay-contas.frameplay-casa.workers.dev/api/getUser x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/profilesGet x2",
+     "frameplay-logos.frameplay-casa.workers.dev/ x2",
+     "images.metahub.space/background/small/tt0816692/img x2"
+    ]
+   },
+   "nos_dom": 266
+  },
+  "servico": {
+   "primeiras_capas_ms": 224,
+   "fim_ms": 1441,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 14,
+    "RecalcStyleCount": 29,
+    "LayoutDuration": 0.01,
+    "RecalcStyleDuration": 0.053,
+    "ScriptDuration": 0.007,
+    "TaskDuration": 0.205,
+    "Nodes": 1440,
+    "JSEventListeners": 470
+   },
+   "rede": {
+    "pedidos": {
+     "total": 56,
+     "Image": 54,
+     "Fetch": 1,
+     "Font": 1
+    },
+    "kB": {
+     "total": 2510,
+     "Image": 2403,
+     "Fetch": 77,
+     "Font": 30
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "nos_dom": 836,
+   "imagens_na_pagina": 145,
+   "imagens_carregadas": 54,
+   "ocioso_2s": {
+    "frames_pintados": 120,
+    "trabalho": {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 0,
+     "LayoutDuration": 0.0,
+     "RecalcStyleDuration": 0.0,
+     "ScriptDuration": 0.003,
+     "TaskDuration": 0.028,
+     "Nodes": 0,
+     "JSEventListeners": 0
+    }
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 63,
+     "p50_ms": 16.7,
+     "p95_ms": 16.8,
+     "max_ms": 0,
+     "janky_%": 1.6,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 30,
+      "RecalcStyleCount": 66,
+      "LayoutDuration": 0.01,
+      "RecalcStyleDuration": 0.069,
+      "ScriptDuration": 0.009,
+      "TaskDuration": 0.362,
+      "Nodes": 1177,
+      "JSEventListeners": 573
+     }
+    },
+    "horizontal": {
+     "frames": 25,
+     "p50_ms": 16.7,
+     "p95_ms": 16.8,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 0,
+      "RecalcStyleCount": 17,
+      "LayoutDuration": 0.0,
+      "RecalcStyleDuration": 0.001,
+      "ScriptDuration": 0.0,
+      "TaskDuration": 0.042,
+      "Nodes": 0,
+      "JSEventListeners": 0
+     }
+    }
+   }
+  },
+  "separador": {
+   "primeiras_capas_ms": 100,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 12,
+    "RecalcStyleCount": 28,
+    "LayoutDuration": 0.003,
+    "RecalcStyleDuration": 0.016,
+    "ScriptDuration": 0.006,
+    "TaskDuration": 0.078,
+    "Nodes": 409,
+    "JSEventListeners": 196
+   },
+   "rede": {
+    "pedidos": {
+     "total": 34,
+     "Fetch": 2,
+     "Image": 32
+    },
+    "kB": {
+     "total": 1723,
+     "Fetch": 357,
+     "Image": 1366
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 61,
+     "p50_ms": 16.7,
+     "p95_ms": 16.7,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 30,
+      "RecalcStyleCount": 64,
+      "LayoutDuration": 0.01,
+      "RecalcStyleDuration": 0.02,
+      "ScriptDuration": 0.006,
+      "TaskDuration": 0.133,
+      "Nodes": 614,
+      "JSEventListeners": 360
+     }
+    },
+    "horizontal": {
+     "frames": 0
+    }
+   }
+  },
+  "ficha": {
+   "titulo_ms": 93,
+   "play_ms": 138,
+   "imagem_ms": 140,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 21,
+    "RecalcStyleCount": 106,
+    "LayoutDuration": 0.009,
+    "RecalcStyleDuration": 0.011,
+    "ScriptDuration": 0.013,
+    "TaskDuration": 0.115,
+    "Nodes": 700,
+    "JSEventListeners": 173
+   },
+   "rede": {
+    "pedidos": {
+     "total": 43,
+     "Image": 32,
+     "Fetch": 11
+    },
+    "kB": {
+     "total": 3238,
+     "Image": 2860,
+     "Fetch": 378
+    },
+    "duplicados": 5,
+    "dup_urls": [
+     "en.wikipedia.org/w/api.php x2",
+     "images.metahub.space/thumb/11.jpg x3",
+     "images.metahub.space/thumb/12.jpg x2",
+     "images.metahub.space/thumb/13.jpg x2"
+    ]
+   },
+   "redesenhos": null
+  },
+  "pesquisa": {
+   "1a_pesquisa_resultados_ms": 221,
+   "1a_pesquisa_completa_ms": 229,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "rede": {
+    "pedidos": {
+     "total": 80,
+     "Fetch": 13,
+     "Image": 67
+    },
+    "kB": {
+     "total": 4997,
+     "Fetch": 2137,
+     "Image": 2860
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "2a_pesquisa_completa_ms": 6
+  },
+  "rotas_ms": {
+   "#/library": 20,
+   "#/settings": 31,
+   "#/addons": 31,
+   "#/": 31
+  },
+  "erros_consola": [],
+  "memoria_50_fichas": {
+   "apos_5": {
+    "heap_MB": 4.26,
+    "nos": 1604,
+    "ouvintes_js": 552,
+    "documentos": 11,
+    "intervalos": 0
+   },
+   "apos_55": {
+    "heap_MB": 4.93,
+    "nos": 2187,
+    "ouvintes_js": 887,
+    "documentos": 17,
+    "intervalos": 0
+   },
+   "crescimento_heap_MB": 0.67,
+   "crescimento_ouvintes": 335,
+   "crescimento_nos": 583,
+   "ouvintes_document_window": {},
+   "tempo_50_fichas_s": 5.8,
+   "rede_50_fichas": {
+    "pedidos": {
+     "total": 1337,
+     "Fetch": 200,
+     "Image": 1137
+    },
+    "kB": {
+     "total": 103536,
+     "Fetch": 2870,
+     "Image": 100667
+    },
+    "duplicados": 1211,
+    "dup_urls": [
+     "localhost:8098/ui/img/cinetime.svg x11",
+     "images.metahub.space/background/large/tt0800036/img x11",
+     "images.metahub.space/background/large/tt0800048/img x11",
+     "images.metahub.space/background/medium/tt0944947/img x50",
+     "images.metahub.space/background/small/tt0005501/img x53",
+     "images.metahub.space/background/small/tt0005502/img x49"
+    ]
+   },
+   "separadores_x20": {
+    "nos": [
+     969,
+     618
+    ],
+    "ouvintes_js": [
+     391,
+     225
+    ]
+   },
+   "janela_fontes_x15": {
+    "nos": [
+     966,
+     463
+    ],
+    "ouvintes_js": [
+     375,
+     144
+    ],
+    "ouvintes_document_window": {}
+   }
+  }
+ },
+ "browser": {
+  "inicio": {
+   "servicos_visiveis_ms": 183,
+   "fcp_ms": 188,
+   "lcp_ms": 188,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "rede": {
+    "pedidos": {
+     "total": 82,
+     "Document": 1,
+     "Font": 6,
+     "Stylesheet": 22,
+     "Script": 43,
+     "Image": 2,
+     "Fetch": 4,
+     "Other": 4
+    },
+    "kB": {
+     "total": 1450,
+     "Document": 9,
+     "Stylesheet": 391,
+     "Font": 200,
+     "Script": 827,
+     "Image": 17,
+     "Other": 0,
+     "Fetch": 5
+    },
+    "duplicados": 4,
+    "dup_urls": [
+     "frameplay-contas.frameplay-casa.workers.dev/api/addonCollectionGet x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/datastoreGet x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/getUser x2",
+     "frameplay-contas.frameplay-casa.workers.dev/api/profilesGet x2"
+    ]
+   },
+   "nos_dom": 171
+  },
+  "servico": {
+   "primeiras_capas_ms": 185,
+   "fim_ms": 1390,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 17,
+    "RecalcStyleCount": 33,
+    "LayoutDuration": 0.008,
+    "RecalcStyleDuration": 0.047,
+    "ScriptDuration": 0.01,
+    "TaskDuration": 0.203,
+    "Nodes": 1243,
+    "JSEventListeners": 458
+   },
+   "rede": {
+    "pedidos": {
+     "total": 60,
+     "Other": 1,
+     "Fetch": 2,
+     "Font": 1,
+     "Image": 56
+    },
+    "kB": {
+     "total": 2600,
+     "Other": 0,
+     "Fetch": 81,
+     "Image": 2488,
+     "Font": 32
+    },
+    "duplicados": 1,
+    "dup_urls": [
+     "frameplay-logos.frameplay-casa.workers.dev/ x2"
+    ]
+   },
+   "nos_dom": 843,
+   "imagens_na_pagina": 145,
+   "imagens_carregadas": 57,
+   "ocioso_2s": {
+    "frames_pintados": 120,
+    "trabalho": {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 0,
+     "LayoutDuration": 0.0,
+     "RecalcStyleDuration": 0.0,
+     "ScriptDuration": 0.002,
+     "TaskDuration": 0.019,
+     "Nodes": 0,
+     "JSEventListeners": 0
+    }
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 60,
+     "p50_ms": 16.7,
+     "p95_ms": 33.3,
+     "max_ms": 0,
+     "janky_%": 5.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 33,
+      "RecalcStyleCount": 65,
+      "LayoutDuration": 0.014,
+      "RecalcStyleDuration": 0.081,
+      "ScriptDuration": 0.012,
+      "TaskDuration": 0.375,
+      "Nodes": 1132,
+      "JSEventListeners": 645
+     }
+    },
+    "horizontal": {
+     "frames": 12,
+     "p50_ms": 16.7,
+     "p95_ms": 16.7,
+     "max_ms": 0,
+     "janky_%": 0.0,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 0,
+      "RecalcStyleCount": 10,
+      "LayoutDuration": 0.0,
+      "RecalcStyleDuration": 0.001,
+      "ScriptDuration": 0.0,
+      "TaskDuration": 0.027,
+      "Nodes": 0,
+      "JSEventListeners": 0
+     }
+    }
+   }
+  },
+  "separador": {
+   "primeiras_capas_ms": 223,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 20,
+    "RecalcStyleCount": 31,
+    "LayoutDuration": 0.014,
+    "RecalcStyleDuration": 0.025,
+    "ScriptDuration": 0.007,
+    "TaskDuration": 0.182,
+    "Nodes": 663,
+    "JSEventListeners": 377
+   },
+   "rede": {
+    "pedidos": {
+     "total": 91,
+     "Fetch": 1,
+     "Image": 90
+    },
+    "kB": {
+     "total": 4111,
+     "Fetch": 269,
+     "Image": 3842
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "scroll": {
+    "vertical": {
+     "frames": 58,
+     "p50_ms": 16.7,
+     "p95_ms": 16.8,
+     "max_ms": 0,
+     "janky_%": 1.7,
+     "n": 0,
+     "total_ms": 0,
+     "trabalho": {
+      "LayoutCount": 34,
+      "RecalcStyleCount": 65,
+      "LayoutDuration": 0.014,
+      "RecalcStyleDuration": 0.02,
+      "ScriptDuration": 0.007,
+      "TaskDuration": 0.164,
+      "Nodes": 585,
+      "JSEventListeners": 360
+     }
+    },
+    "horizontal": {
+     "frames": 0
+    }
+   }
+  },
+  "ficha": {
+   "titulo_ms": 67,
+   "play_ms": 84,
+   "imagem_ms": 85,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "trabalho": {
+    "LayoutCount": 13,
+    "RecalcStyleCount": 96,
+    "LayoutDuration": 0.006,
+    "RecalcStyleDuration": 0.013,
+    "ScriptDuration": 0.011,
+    "TaskDuration": 0.107,
+    "Nodes": 738,
+    "JSEventListeners": 174
+   },
+   "rede": {
+    "pedidos": {
+     "total": 36,
+     "Image": 25,
+     "Fetch": 11
+    },
+    "kB": {
+     "total": 2613,
+     "Image": 2235,
+     "Fetch": 378
+    },
+    "duplicados": 7,
+    "dup_urls": [
+     "en.wikipedia.org/w/api.php x2",
+     "images.metahub.space/thumb/11.jpg x3",
+     "images.metahub.space/thumb/12.jpg x3",
+     "images.metahub.space/thumb/13.jpg x3"
+    ]
+   },
+   "redesenhos": null
+  },
+  "pesquisa": {
+   "1a_pesquisa_resultados_ms": 245,
+   "1a_pesquisa_completa_ms": 254,
+   "long_tasks": {
+    "n": 0,
+    "total_ms": 0,
+    "max_ms": 0
+   },
+   "rede": {
+    "pedidos": {
+     "total": 80,
+     "Fetch": 13,
+     "Image": 67
+    },
+    "kB": {
+     "total": 4997,
+     "Fetch": 2137,
+     "Image": 2860
+    },
+    "duplicados": 0,
+    "dup_urls": []
+   },
+   "2a_pesquisa_completa_ms": 7
+  },
+  "rotas_ms": {
+   "#/library": 34,
+   "#/settings": 30,
+   "#/addons": 31,
+   "#/": 31
+  },
+  "erros_consola": [],
+  "memoria_50_fichas": {
+   "apos_5": {
+    "heap_MB": 4.08,
+    "nos": 1252,
+    "ouvintes_js": 387,
+    "documentos": 1,
+    "intervalos": 0
+   },
+   "apos_55": {
+    "heap_MB": 4.55,
+    "nos": 1088,
+    "ouvintes_js": 324,
+    "documentos": 1,
+    "intervalos": 0
+   },
+   "crescimento_heap_MB": 0.47,
+   "crescimento_ouvintes": -63,
+   "crescimento_nos": -164,
+   "ouvintes_document_window": {},
+   "tempo_50_fichas_s": 5.2,
+   "rede_50_fichas": {
+    "pedidos": {
+     "total": 1241,
+     "Fetch": 200,
+     "Image": 1041
+    },
+    "kB": {
+     "total": 95918,
+     "Fetch": 2870,
+     "Image": 93049
+    },
+    "duplicados": 1121,
+    "dup_urls": [
+     "images.metahub.space/background/medium/tt0944947/img x50",
+     "images.metahub.space/background/small/tt0005501/img x50",
+     "images.metahub.space/background/small/tt0005502/img x50",
+     "images.metahub.space/background/small/tt0005509/img x50",
+     "images.metahub.space/background/small/tt0005510/img x50",
+     "images.metahub.space/background/small/tt0005517/img x50"
+    ]
+   }
+  }
+ }
+}

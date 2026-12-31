@@ -1,0 +1,29 @@
+ok    addons: adicionar sem a lista carregada não apaga os outros da conta
+ok    addons: sem conseguir ler a lista não grava nada e avisa
+ok    addons: gravação falhada é dita como falha
+ok    perfis: a resposta atrasada de um perfil não entra noutro
+ok    perfis: escolher um perfil noutra língua entra logo
+ok    perfis: com a cópia local, a rede lenta não prende «Quem está a ver?»
+ok    progresso: entregue antes de escolher o perfil não se perde
+ok    progresso: do perfil Um não vai para o Dois
+ok    sessão expirada: as fontes tocadas saem
+ok    sessão expirada: volta à Entrada
+ok    sessão expirada: o que estava por enviar segue ao voltar a entrar
+ok    progresso: o episódio que falhou a gravar continua visto depois do seguinte
+ok    vistos: um especial novo não empurra os vistos para o lado
+ok    vistos: e continua a dar para marcar mais
+ok    vistos: marcar aqui não puxa para trás o que a TV viu
+ok    sair: addons e biblioteca saem da memória
+ok    sair: quem entra a seguir com outra conta não fica com as fontes desta
+ok    sair: a conta deixa de dizer que está a ver
+ok    leitor: o toque repetido não abre dois, outra fonte abre logo
+ok    leitor: a língua escolhida nas fontes só vale nesse vídeo
+ok    Continuar um filme sem fonte guardada abre a janela de fontes
+ok    fontes: depois de uma falha, abrir de novo volta a pedir
+ok    ficha larga: em português, o nome português
+ok    pesquisa: sem addons e sem resultados, diz que não há
+ok    línguas: vale a última escolhida
+ok    ficha: depois de 20 minutos volta a pedir os episódios
+ok    serviços: em inglês, os nomes ingleses
+ok    botão direito: guarda o cartaz de origem
+FALHAS: nenhuma
