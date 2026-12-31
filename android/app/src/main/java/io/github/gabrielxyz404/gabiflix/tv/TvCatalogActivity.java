@@ -46,17 +46,15 @@ public class TvCatalogActivity extends TvBase {
     private TvGenres.Bar genreBar;                                       // título da grade Filmes/Séries com o botão do género (null nas outras)
     private final Map<String, Integer> genreSel = new HashMap<>();       // género escolhido por ficheiro; só enquanto esta página está aberta (ao entrar de novo, "Todos")
     private int pending;         // seções que ainda não responderam
-    // Marvel (linha do tempo + abas Tudo | Filmes | Séries + grade)
-    private static final int MARVEL_BG = 0xFF13060A, MARVEL_RED = 0xFF7F0C13;
+    private static final int MARVEL_BG = 0xFF13060A;
     private View stageView;
     private TvPalco.Tema tema;                  // as cores e o recorte deste serviço
     private int cardH, artRgb;                  // altura do destaque (px) e a cor do fundo desenhado na imagem
-    private LinearLayout brands;                // Disney+: as marcas em cartões no fundo do destaque (são separadores, fora do topo)
+    private LinearLayout brands;                // Disney+ e HBO Max (DC): as marcas em cartões no fundo do destaque (são separadores, fora do topo)
+    private final Map<String, MarcaCena> cenas = new HashMap<>();   // o fundo com movimento de cada cartão
+    private final Map<String, android.graphics.Bitmap> fotos = new HashMap<>();   // Marvel e DC: a foto do cartão
     private int lastBrand = 3;                  // a marca que teve o foco por último (índice do separador)
     private int ambientColor;
-    private RecyclerView tlView;                 // a linha do tempo (1.ª fila focável)
-    private final List<TextView> segViews = new ArrayList<>();
-    private int segSel;                          // 0 Tudo, 1 Filmes, 2 Séries
     // página do serviço: a área de cima (fundo à direita, logo/título, informação e botões) fica fixa; só as fileiras rolam por baixo
     private int accent, accent2, ambientRgb = 0x07070A;
     private ImageView spotBg, spotBg2, spotCur;   // dois fundos que se alternam: o novo aparece por cima do antigo (sem corte, mesmo vindo da memória)
@@ -79,12 +77,14 @@ public class TvCatalogActivity extends TvBase {
 
     /** altura (dp) da lista de uma fileira */
     private int listDp() { return Ui.POSTER_H + 14; }
-    private static final int HEADER_TABS = 3;      // Disney+: Início, Filmes e Séries ficam no topo; o resto são as marcas
+    /** serviços com cartões de marcas no Início: a Disney+ e a HBO Max (DC) */
+    private boolean marcas() { return service.id.equals("disney") || service.id.equals("hbo"); }
+    private static final int HEADER_TABS = 3;      // Disney+ e HBO Max: Início, Filmes e Séries ficam no topo; o resto são as marcas
         private static final int CARD_MARGIN_DP = 28, PANEL_W_DP = 600;
 
     /** capas das filas em dp (99 x 143; na Disney+, com as marcas por cima, 87 x 125) */
-    private int rowW() { return service.id.equals("disney") ? 87 : 99; }
-    private int rowH() { return service.id.equals("disney") ? 125 : 143; }
+    private int rowW() { return marcas() ? 87 : 99; }
+    private int rowH() { return marcas() ? 125 : 143; }
 
     static final class RecycledViewPool extends RecyclerView.RecycledViewPool {
         RecycledViewPool() { setMaxRecycledViews(0, 40); setMaxRecycledViews(1, 40); setMaxRecycledViews(2, 24); }
@@ -100,7 +100,7 @@ public class TvCatalogActivity extends TvBase {
         accent2 = Ui.accent2(service.id, color);
         tema = TvPalco.tema(service.id);
         final int ambient = tema.fundo;   // o tom do serviço, escuro, o mesmo em toda a página
-        cardH = Ui.du(this, service.id.equals("disney") ? 716 : 680);   // a Disney+ leva as marcas por cima da 1.ª fila
+        cardH = Ui.du(this, marcas() ? 732 : 680);   // a Disney+ e a HBO Max levam as marcas por cima da 1.ª fila
         ambientRgb = ambient & 0xFFFFFF;
         ambientColor = ambient;
         artRgb = ambient;
@@ -115,11 +115,11 @@ public class TvCatalogActivity extends TvBase {
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         tabs.setGravity(Gravity.CENTER_VERTICAL);
         tabs.setClipChildren(false);
-        final boolean disney = service.id.equals("disney");
-        if (disney) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setBaselineAligned(false); brands.setClipChildren(false); }
+        final boolean comMarcas = marcas();
+        if (comMarcas) { brands = new LinearLayout(this); brands.setOrientation(LinearLayout.HORIZONTAL); brands.setBaselineAligned(false); brands.setClipChildren(false); }
         for (int i = 0; i < service.tabs.length; i++) {
             final int idx = i;
-            final boolean brand = disney && i >= HEADER_TABS;
+            final boolean brand = comMarcas && i >= HEADER_TABS;
             TextView t = Ui.textPx(this, Tr.t(service.tabs[i]), 28, true, Ui.TEXT);
             t.setTypeface(Ui.interXBold(this));   // a letra escura sobre a pílula clara lê-se fraca na TV com o peso normal
             t.setFocusable(true);
@@ -128,9 +128,10 @@ public class TvCatalogActivity extends TvBase {
             t.setOnClickListener(v -> selectTab(idx));
             t.setOnFocusChangeListener((v, has) -> {
                 if (has && brand) lastBrand = idx;
-                v.animate().scaleX(has ? 1.08f : 1f).scaleY(has ? 1.08f : 1f).setDuration(110).start();
+                final float z = has ? brand ? 1.04f : 1.08f : 1f;
+                v.animate().scaleX(z).scaleY(z).setDuration(110).start();
             });
-            LinearLayout.LayoutParams lp = brand ? new LinearLayout.LayoutParams(Ui.du(this, 210), Ui.du(this, 92))
+            LinearLayout.LayoutParams lp = brand ? new LinearLayout.LayoutParams(Ui.du(this, marcaW()), Ui.du(this, 110))
                     : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.du(this, 64));
             lp.rightMargin = Ui.du(this, brand ? 18 : 12);
             (brand ? brands : tabs).addView(t, lp);
@@ -177,9 +178,9 @@ public class TvCatalogActivity extends TvBase {
         stage.getViewTreeObserver().addOnGlobalFocusChangeListener((oldF, newF) -> {
             if (newF == null || aCaminho() && !isInside(newF, content)) return;   // o foco vai a caminho de um cartão que ainda não existe: um pouso de passagem no topo não faz a página descer
             spotMode(isInside(newF, content));
-            marvelMode(newF);
         });
         selectTab(0);
+        if (comMarcas) pedeFotos();
         if (io.github.gabrielxyz404.gabiflix.BuildConfig.GF_BENCH) { int tt = getIntent().getIntExtra("gfTestTab", 0); if (tt > 0 && tt < service.tabs.length) selectTab(tt); }   // só nos testes de capturas
         if (io.github.gabrielxyz404.gabiflix.BuildConfig.GF_BENCH) TvTeclasTeste.corre(this);
         focusLater(spotPlay); // entra com o foco no "Ver"
@@ -211,19 +212,41 @@ public class TvCatalogActivity extends TvBase {
 
     /**
      * separadores em pílulas cheias: o ativo na cor do serviço, os outros escuros; o que tem o foco fica vermelho e cresce um pouco (se for o ativo, mantém a cor e ganha um aro vermelho).
-     * Disney+: as marcas são cartões com o logótipo (se existir) no lugar do texto
+     * Disney+ e HBO Max: as marcas são cartões com o logótipo (se existir) no lugar do texto; com o foco ganham movimento (MarcaCena)
      */
+    private int marcaW() { return service.id.equals("hbo") ? 1100 : 331; }
+
+    /** a foto do cartão da Marvel (Vingadores) e da DC (Liga da Justiça): a de um título do catálogo, pedida ao mesmo sítio que as outras */
+    private void pedeFotos() {
+        final boolean dc = service.id.equals("hbo");
+        final String marca = dc ? "dc" : "marvel", ficheiro = dc ? "hbo-dc" : "disney-marvel", titulo = dc ? "tt0974015" : "tt2395427";
+        Net.async(() -> {
+            for (JSONObject m : Conta.metas(Conta.data(ficheiro).optJSONArray("metas"))) if (titulo.equals(m.optString("id"))) return TvImages.backdropUrl(m);
+            return "";
+        }, (url, err) -> {
+            if (url == null || url.isEmpty() || !alive()) return;   // sem foto fica o fundo na cor da marca
+            int w = Ui.du(this, marcaW() * 1.12f), h = Ui.du(this, dc ? 170 : 187);
+            com.bumptech.glide.Glide.with(this).asBitmap().load(TvImages.sized(url, w, true)).format(com.bumptech.glide.load.DecodeFormat.PREFER_RGB_565).override(w, h).transform(new TvScrims.TopCrop(0f))
+                    .into(new com.bumptech.glide.request.target.CustomTarget<android.graphics.Bitmap>(w, h) {
+                        @Override public void onResourceReady(@NonNull android.graphics.Bitmap bm, com.bumptech.glide.request.transition.Transition<? super android.graphics.Bitmap> t) { poe(bm); }
+                        @Override public void onLoadCleared(android.graphics.drawable.Drawable d) { poe(null); }
+                        private void poe(android.graphics.Bitmap bm) { fotos.put(marca, bm); MarcaCena c = cenas.get(marca); if (c != null) c.foto(bm); }
+                    });
+        });
+    }
+
     private void paintTabs() {
         final int claro = 0xFFF4F4F6, escuro = 0xFF14141C;
         for (int i = 0; i < tabViews.size(); i++) {
             TextView t = tabViews.get(i);
             final boolean on = i == tab, brand = brands != null && i >= HEADER_TABS;
             android.graphics.drawable.Drawable focused, idle;
+            final String bid = brand ? brandId(service.tabs[i]) : "";
             if (brand) {
                 float r = Ui.du(this, 14);
-                android.graphics.drawable.GradientDrawable f = Ui.round(on ? claro : Ui.FOCO, r); if (on) f.setStroke(Math.max(3, Ui.du(this, 5)), Ui.FOCO);
+                android.graphics.drawable.GradientDrawable f = Ui.round(claro, r); f.setStroke(Math.max(3, Ui.du(this, 5)), Ui.FOCO);
                 focused = f;
-                idle = Ui.round(on ? claro : 0xE6141C30, r);
+                idle = Ui.round(claro, r);
             } else {
                 focused = on ? TvPalco.pilula(this, tema, tema.aba, tema.aba2, Ui.FOCO) : TvPalco.pilula(this, tema, Ui.FOCO, Ui.FOCO, 0);
                 idle = on ? TvPalco.pilula(this, tema, tema.aba, tema.aba2, 0) : TvPalco.pilula(this, tema, 0x73000000, 0x73000000, 0);
@@ -233,11 +256,16 @@ public class TvCatalogActivity extends TvBase {
             sd.addState(new int[]{}, idle);
             final int texto = !on ? 0xFFFFFFFF : brand ? escuro : tema.abaTexto;
             t.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{texto, texto}));
-            t.setBackground(sd);
+            if (brand && !on) {   // em repouso liso; com o foco, o cenário da marca com movimento e o aro vermelho
+                MarcaCena c = new MarcaCena(t, bid, service.id.equals("hbo") ? 0xF02A1858 : 0xE6182444, Ui.FOCO, Ui.du(this, 14), Math.max(3, Ui.du(this, 5)),
+                        android.os.Build.VERSION.SDK_INT >= 26 && !android.animation.ValueAnimator.areAnimatorsEnabled());
+                c.foto(fotos.get(bid));
+                cenas.put(bid, c);
+                t.setBackground(c);
+            } else { cenas.remove(bid); t.setBackground(sd); }
             t.setPadding(brand ? 0 : Ui.du(this, 30), 0, brand ? 0 : Ui.du(this, 30), 0);
-            String bid = brand ? brandId(service.tabs[i]) : "";
             if (bid.isEmpty()) continue;
-            int logoH = Ui.du(this, 52), maxW = Ui.du(this, 150);
+            int logoH = Ui.du(this, bid.equals("dc") ? 78 : 58), maxW = Ui.du(this, 190);
             android.graphics.Bitmap bm = ServiceLogos.brand(this, bid, logoH);
             if (bm == null) continue;
             // peso ótico igual: um wordmark largo (Pixar, National Geographic) fica mais baixo
@@ -253,7 +281,7 @@ public class TvCatalogActivity extends TvBase {
             ls.setBounds(0, 0, bm.getWidth(), bm.getHeight());
             t.setText("");
             t.setGravity(Gravity.CENTER_VERTICAL);
-            t.setPadding(Math.max(0, (Ui.du(this, 210) - bm.getWidth()) / 2), 0, 0, 0);
+            t.setPadding(Math.max(0, (Ui.du(this, marcaW()) - bm.getWidth()) / 2), 0, 0, 0);
             t.setCompoundDrawables(ls, null, null, null);
             t.setContentDescription(Tr.t(service.tabs[i]));
         }
@@ -273,7 +301,6 @@ public class TvCatalogActivity extends TvBase {
         if (errorBtn != null) errorBtn.requestFocus();
         else if (outer != null) { int[] loc = new int[2]; from.getLocationOnScreen(loc); focusRow(0, loc[0], 0); }
         else if (!brandSeg.isEmpty()) brandSeg.get(brandSel).requestFocus();
-        else if (tlView != null) PosterAdapter.focusAt(tlView, 0);
         else if (gridView != null && gridView.getAdapter() != null && gridView.getAdapter().getItemCount() > 0) PosterAdapter.focusAt(gridView, 0);
     }
 
@@ -287,6 +314,7 @@ public class TvCatalogActivity extends TvBase {
             case "Marvel": return "marvel";
             case "Star Wars": return "starwars";
             case "National Geographic": return "natgeo";
+            case "DC": return "dc";
             default: return "";
         }
     }
@@ -304,8 +332,7 @@ public class TvCatalogActivity extends TvBase {
         errorBox = null; errorBtn = null; loadingView = null;
         if (TvPerf.on) android.util.Log.i("GFPERF", "tab-switch|" + idx + "|recycled=" + (TvPerf.recycled - recycledBefore));
         contRow = null;
-        featured = null; spotPending = null; gridView = null; outer = null; genreBar = null; tlView = null; segViews.clear();
-        marvelCol = null; marvelCollapsed = false; content.setClipChildren(true); brandSeg.clear();
+        featured = null; spotPending = null; gridView = null; outer = null; genreBar = null; content.setClipChildren(true); brandSeg.clear();
         boolean marvel = service.id.equals("disney") && service.tabs[idx].equals("Marvel");   // tema vermelho só na Marvel
         final int marvelBg = MARVEL_BG;
         stageView.setBackgroundColor(marvel ? marvelBg : ambientColor); getWindow().getDecorView().setBackgroundColor(marvel ? marvelBg : ambientColor);
@@ -314,8 +341,7 @@ public class TvCatalogActivity extends TvBase {
         spotBox.removeCallbacks(spotApply);
         String name = service.tabs[idx];
         List<Services.Section> secs = Services.sections(service, name);
-        if (secs.size() == 2 && secs.get(0).timeline) showMarvel(secs.get(0), secs.get(1));
-        else if (secs.size() == 2 && secs.get(0).grid && secs.get(1).grid) showBrand(secs.get(0), secs.get(1));
+        if (secs.size() == 2 && secs.get(0).grid && secs.get(1).grid) showBrand(secs.get(0), secs.get(1));
         else if (secs.size() == 1 && secs.get(0).grid) showGrid(secs.get(0), content);
         else showRows(secs);
         // troca de aba com um esmaecer rápido
@@ -375,18 +401,6 @@ public class TvCatalogActivity extends TvBase {
             View f = getCurrentFocus();
             if (f != null && !tabViews.contains(f) && edgeOfRow(f, k == android.view.KeyEvent.KEYCODE_DPAD_RIGHT, e.getRepeatCount() > 0)) return true;
         }
-        if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && tlView != null && (k == android.view.KeyEvent.KEYCODE_DPAD_UP || k == android.view.KeyEvent.KEYCODE_DPAD_DOWN)) {
-            // Marvel: abas de cima -> linha do tempo -> Tudo | Filmes | Séries -> grade (e ao contrário)
-            View f = getCurrentFocus();
-            boolean up = k == android.view.KeyEvent.KEYCODE_DPAD_UP;
-            if (f != null && tabViews.contains(f) && f.getParent() == brands) { if (!up) { PosterAdapter.focusAt(tlView, 0); return true; } }
-            else if (f != null && tlView.findContainingItemView(f) != null) { if (up) tabViews.get(tab).requestFocus(); else segViews.get(segSel).requestFocus(); return true; }
-            else if (f != null && segViews.contains(f)) { if (up) PosterAdapter.focusAt(tlView, 0); else if (gridView != null && gridView.getAdapter() != null && gridView.getAdapter().getItemCount() > 0) PosterAdapter.focusAt(gridView, 0); return true; }
-            else if (f != null && gridView != null && up && gridView.findContainingItemView(f) != null) {
-                int pos = PosterAdapter.destino(gridView, gridView.getChildAdapterPosition(gridView.findContainingItemView(f))), span = ((PosterAdapter.Grid) gridView.getLayoutManager()).getSpanCount();
-                if (pos >= 0 && pos < span) { segViews.get(segSel).requestFocus(); return true; }
-            }
-        }
         if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && !brandSeg.isEmpty() && brandSeg.contains(getCurrentFocus()) && (k == android.view.KeyEvent.KEYCODE_DPAD_UP || k == android.view.KeyEvent.KEYCODE_DPAD_DOWN)) {
             // Disney/Pixar/Star Wars/NatGeo: abas de cima -> Filmes | Séries -> botão do género -> grade
             if (k == android.view.KeyEvent.KEYCODE_DPAD_UP) tabViews.get(tab).requestFocus();
@@ -427,7 +441,6 @@ public class TvCatalogActivity extends TvBase {
     private void semRumo() {
         alvo = null; alvoTok++;
         if (gridView != null) PosterAdapter.desiste(gridView);
-        if (tlView != null) PosterAdapter.desiste(tlView);
         if (outer != null) for (int i = 0; i < outer.getChildCount(); i++) {
             RecyclerView.ViewHolder vh = outer.getChildViewHolder(outer.getChildAt(i));
             if (vh instanceof RowsAdapter.RH) PosterAdapter.desiste(((RowsAdapter.RH) vh).list);
@@ -473,7 +486,7 @@ public class TvCatalogActivity extends TvBase {
 
     /** leva a página e o foco à fileira pedida; pedidos seguidos substituem o anterior */
     private void irPara(int target, int x) {
-        if (target < 0) { semRumo(); (brands != null && tab < HEADER_TABS ? tabViews.get(lastBrand) : spotPlay).requestFocus(); return; }
+        if (target < 0) { semRumo(); (brands != null ? tabViews.get(tab < HEADER_TABS ? lastBrand : tab) : spotPlay).requestFocus(); return; }
         if (target >= rows.shown.size()) return;
         final Row r = rows.shown.get(target);
         final int tok = ++alvoTok;
@@ -917,146 +930,12 @@ public class TvCatalogActivity extends TvBase {
         for (int i = 0; i < brandSeg.size(); i++) Ui.separador(brandSeg.get(i), i == brandSel, Ui.du(this, 18), 0xFFFFFFFF);
     }
 
-    // ---------- Marvel: linha do tempo, abas Tudo | Filmes | Séries e grade ----------
-
-    private void showMarvel(Services.Section tl, Services.Section gs) {
-        final int gen = generation;
-        int pad = Math.round(Ui.safeX(this) / getResources().getDisplayMetrics().density) - 7;
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setClipChildren(false);
-        TextView title = Ui.text(this, Tr.t(tl.title), 20, true, 0xFFFFFFFF);
-        title.setTypeface(Ui.inter(this, true));
-        title.setPadding(Ui.safeX(this), Ui.dp(this, 12), Ui.safeX(this), Ui.dp(this, 2));
-        col.addView(title);
-        // 1) a linha do tempo: a 1.ª fila focável
-        RecyclerView tlv = PosterAdapter.list(this);
-        tlView = tlv;
-        tlv.setPadding(Ui.safeX(this) - Ui.dp(this, 7), 0, Ui.safeX(this), 0);
-        PosterAdapter.Linear llm = new PosterAdapter.Linear(this, RecyclerView.HORIZONTAL);
-        llm.smooth = true;
-        tlv.setLayoutManager(llm);
-        tlv.setItemViewCacheSize(4);
-        tlv.setClipChildren(false);
-        tlv.addItemDecoration(new RecyclerView.ItemDecoration() {   // a linha fina por trás dos pontos
-            final android.graphics.Paint pt = new android.graphics.Paint();
-            @Override public void onDraw(@NonNull android.graphics.Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State st) {
-                if (parent.getChildCount() == 0) return;
-                pt.setColor(0xFF4A2229);
-                float y = parent.getChildAt(0).getTop() + Ui.dp(parent.getContext(), 12), h = Ui.dp(parent.getContext(), 1);
-                c.drawRect(0, y - h, parent.getWidth(), y + h, pt);
-            }
-        });
-        PosterAdapter ta = new PosterAdapter(Ui.POSTER_W, Ui.POSTER_H);
-        ta.accent = accent; ta.cinema = true; ta.timeline = true; ta.numbered = true;
-        tlv.setAdapter(ta);
-        col.addView(tlv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, listDp() + 50)));
-        // 2) as abas Tudo | Filmes | Séries
-        LinearLayout seg = new LinearLayout(this);
-        seg.setOrientation(LinearLayout.HORIZONTAL);
-        seg.setBackground(Ui.round(0xFF24100F, Ui.du(this, 12)));
-        seg.setPadding(Ui.du(this, 6), Ui.du(this, 6), Ui.du(this, 6), Ui.du(this, 6));
-        String[] names = {Tr.t("Tudo"), Tr.t("Filmes"), Tr.t("Séries")};
-        segSel = 0;
-        for (int i = 0; i < 3; i++) {
-            final int idx = i;
-            TextView t = Ui.textPx(this, names[i], 28, true, 0xFFE6CFD1);
-            t.setGravity(Gravity.CENTER); t.setFocusable(true); t.setClickable(true);
-            t.setPadding(Ui.du(this, 44), Ui.du(this, 12), Ui.du(this, 44), Ui.du(this, 12));
-            t.setContentDescription(names[i]);
-            t.setOnClickListener(v -> { segSel = idx; paintSeg(); applyMarvelFilter(); });
-            seg.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            segViews.add(t);
-        }
-        paintSeg();
-        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sl.setMargins(Ui.safeX(this), Ui.dp(this, 6), 0, Ui.dp(this, 4));
-        col.addView(seg, sl);
-        // 3) a grade
-        RecyclerView grid = PosterAdapter.list(this);
-        gridView = grid;
-        grid.setPadding(Ui.dp(this, pad), Ui.dp(this, 6), Ui.dp(this, pad), Ui.dp(this, 30));
-        PosterAdapter.Grid gm = new PosterAdapter.Grid(this, PosterAdapter.span(this, Ui.POSTER_W, pad));
-        grid.setLayoutManager(gm);
-        PosterAdapter.armExtra(grid, gm, Ui.dp(this, 175));
-        PosterAdapter a = new PosterAdapter(Ui.POSTER_W, Ui.POSTER_H);
-        a.accent = accent; a.cinema = true; a.palco = tema;
-        grid.setItemViewCacheSize(PosterAdapter.span(this, Ui.POSTER_W, pad) * 2);
-        grid.getRecycledViewPool().setMaxRecycledViews(0, 40);
-        grid.setAdapter(a);
-        marvelGrid = a; marvelAll = null;
-        FrameLayout corte = new FrameLayout(this);   // a coluna não recorta (os cartões da linha do tempo crescem): sem esta caixa os cartazes que sobem passavam por cima de «Tudo | Filmes | Séries»
-        corte.addView(grid, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        col.addView(corte, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        // a linha do tempo é a parte de cima da página: com o foco na grade a coluna sobe (o título e a linha saem do ecrã) e a grade ganha essa altura; ao subir ao seletor volta
-        title.measure(View.MeasureSpec.makeMeasureSpec(getResources().getDisplayMetrics().widthPixels, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-        marvelH = title.getMeasuredHeight() + Ui.dp(this, listDp() + 50) - Math.max(0, Ui.safeY(this) - Ui.dp(this, 6));   // com a grade aberta, os separadores ficam dentro da zona segura e não colados ao cimo
-        marvelTopo = new View[]{title, tlv};
-        marvelCol = col; marvelCollapsed = false;
-        content.setClipChildren(false);
-        content.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, getResources().getDisplayMetrics().heightPixels + marvelH));
-        showLoading();
-        pending = 2;
-        final Retry[] r1 = new Retry[1], r2 = new Retry[1];
-        r1[0] = new Retry(() -> loadMarvel(tl, gen, r1[0], true, ta));
-        r2[0] = new Retry(() -> loadMarvel(gs, gen, r2[0], false, null));
-        retries.add(r1[0]); retries.add(r2[0]);
-        loadMarvel(tl, gen, r1[0], true, ta);
-        loadMarvel(gs, gen, r2[0], false, null);
-    }
-
-    private PosterAdapter marvelGrid;
-    private LinearLayout marvelCol;
-    private int marvelH;
-    private View[] marvelTopo;   // o que sai do ecrã com o foco na grade
-    private boolean marvelCollapsed;
-
-    private void marvelMode(View f) {
-        if (marvelCol == null || gridView == null) return;
-        boolean c = isInside(f, gridView);
-        if (c == marvelCollapsed) return;
-        marvelCollapsed = c;
-        marvelCol.animate().cancel();
-        for (View v : marvelTopo) { v.animate().cancel(); v.animate().alpha(c ? 0f : 1f).setDuration(220).start(); }
-        marvelCol.animate().translationY(c ? -marvelH : 0f).setDuration(220).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
-    }
-    private List<JSONObject> marvelAll;
-
-    private void loadMarvel(Services.Section sec, int gen, Retry rt, boolean timeline, PosterAdapter ta) {
-        Net.async(() -> load(sec), (list, err) -> {
-            if (gen != generation || !alive()) return;
-            if (list == null) { rt.fail(); return; }
-            rt.ok();
-            if (timeline) ta.set(cap(list, 100));
-            else { marvelAll = list; applyMarvelFilter(); if (spotPending == null && !list.isEmpty()) spotlight(list.get(0), true); }
-            if (pending > 0) pending--;
-            if (pending == 0) removeLoading();
-        });
-    }
-
-    private void applyMarvelFilter() {
-        if (marvelGrid == null || marvelAll == null) return;
-        List<JSONObject> out = new ArrayList<>();
-        for (JSONObject m : marvelAll) {
-            String t = m.optString("type");
-            if (segSel == 0 || (segSel == 1 && "movie".equals(t)) || (segSel == 2 && "series".equals(t))) out.add(m);
-        }
-        marvelGrid.set(null);   // a troca é uma só (como no filtro de género)
-        marvelGrid.set(out);
-        if (gridView != null) gridView.scrollToPosition(0);
-    }
-
-    /** abas Tudo | Filmes | Séries: a ativa a branco com texto escuro; o foco é vermelho */
-    private void paintSeg() {
-        for (int i = 0; i < segViews.size(); i++) Ui.separador(segViews.get(i), i == segSel, Ui.du(this, 8), 0xFFE6CFD1);
-    }
-
     // ---------- fileiras ----------
 
     static final class Row {
         String title;
         List<JSONObject> metas;
-        boolean numbered, cont, loaded;
+        boolean numbered, cont, loaded, timeline;
         boolean answered, failed;   // já respondeu (certo ou errado) uma vez / o último pedido falhou
         boolean filasAdded;         // (só a linha das filas) as fileiras do ficheiro já foram acrescentadas
         boolean prefetched; // os pôsteres desta fileira já foram pedidos ao Glide
@@ -1087,6 +966,7 @@ public class TvCatalogActivity extends TvBase {
             r.title = Tr.t(sec.title);
             r.numbered = sec.numbered || sec.top10;
             r.cont = sec.cont;
+            r.timeline = sec.timeline;
             rows.slots.add(r);
             if (sec.cont) {
                 contRow = r;
@@ -1451,20 +1331,30 @@ public class TvCatalogActivity extends TvBase {
             t.setPadding(Ui.safeX(c), Ui.du(c, 24), Ui.safeX(c), Ui.du(c, 4));
             v.addView(t);
             RecyclerView l = PosterAdapter.list(c);
-            l.setPadding(Ui.safeX(c) - Ui.dp(c, 5), 0, Ui.safeX(c), 0);
+            final boolean tempo = viewType == 1;   // Marvel: «Pela ordem da história», com o ano por cima e o tipo por baixo
+            l.setPadding(Ui.safeX(c) - Ui.dp(c, tempo ? 7 : 5), 0, Ui.safeX(c), 0);
             PosterAdapter.Linear llm = new PosterAdapter.Linear(c, RecyclerView.HORIZONTAL);
             llm.smooth = true; // o pôster selecionado desliza em vez de saltar
             PosterAdapter.armExtra(l, llm, Ui.dp(c, 220)); // dois cartões a mais já montados para lá das pontas (só depois da primeira imagem, para não atrasar a abertura)
             l.setLayoutManager(llm);
             l.setItemViewCacheSize(4);
-            l.setRecycledViewPool(pool);
+            if (!tempo) l.setRecycledViewPool(pool);   // os cartões da linha do tempo têm outra forma: não se misturam
             PosterAdapter a = new PosterAdapter(rowW(), rowH());
             a.accent = accent;
-            a.cinema = true; a.palco = tema;   // Top 10: o número numa etiqueta pequena na cor do serviço
+            a.cinema = true; if (tempo) { a.timeline = true; a.numbered = true; } else a.palco = tema;   // Top 10: o número numa etiqueta pequena na cor do serviço
             l.setClipChildren(false); v.setClipChildren(false);
+            if (tempo) l.addItemDecoration(new RecyclerView.ItemDecoration() {   // a linha fina por trás dos pontos
+                final android.graphics.Paint pt = new android.graphics.Paint();
+                @Override public void onDraw(@NonNull android.graphics.Canvas q, @NonNull RecyclerView rv, @NonNull RecyclerView.State st) {
+                    if (rv.getChildCount() == 0) return;
+                    pt.setColor(0xFF4A2229);
+                    float y = rv.getChildAt(0).getTop() + Ui.dp(rv.getContext(), 12), h = Ui.dp(rv.getContext(), 1);
+                    q.drawRect(0, y - h, rv.getWidth(), y + h, pt);
+                }
+            });
             l.addItemDecoration(new Pontas(artRgb));   // as fileiras vivem no fundo liso do serviço
             l.setAdapter(a);
-            v.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(c, rowH() + 14)));
+            v.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(c, rowH() + (tempo ? 60 : 14))));
             RH rh = new RH(v, t, l, a);
             a.onFocusItem = (item, pos, has) -> rowFocus(rh, item, pos, has);
             return rh;
@@ -1497,7 +1387,7 @@ public class TvCatalogActivity extends TvBase {
             Row r = shown.get(position);
             RH h = (RH) vh;
             h.title.setText(r.title);
-            h.adapter.mode(r.numbered, r.cont);
+            if (!r.timeline) h.adapter.mode(r.numbered, r.cont);
             h.adapter.longPress = r.cont ? (item, p) -> removeDialog(item, r) : null;
             h.adapter.opener = r.cont ? TvCatalogActivity.this::openContinue : null;
             h.adapter.set(r.metas);
@@ -1506,6 +1396,7 @@ public class TvCatalogActivity extends TvBase {
         }
 
         @Override public int getItemCount() { return shown.size(); }
+        @Override public int getItemViewType(int position) { return shown.get(position).timeline ? 1 : 0; }
     }
 
     // ---------- textos de estado ----------

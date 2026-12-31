@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fotos do Início, dos separadores e das grelhas da Marvel e da Pixar na TV, com o foco em cada sítio. Uso: fotos_tv.py APK (no emulador, com adb root). Grava em shots/."""
+"""Fotos do Início, dos separadores e da Marvel na TV, com o foco em cada sítio. Uso: fotos_tv.py APK (no emulador, com adb root). Grava em shots/."""
 import os, subprocess, sys, time
 PKG = 'io.github.gabrielxyz404.gabiflix'; apk = sys.argv[1]; os.makedirs('shots', exist_ok=True); L = []
 def adb(*a, t=180):
@@ -23,8 +23,7 @@ tecla('RIGHT'); foto('1-inicio-direita', 1); tecla('DOWN'); foto('2-inicio-ver',
 tecla('UP', 3); foto('3-inicio-topo', 1)
 aba('netflix:0'); time.sleep(20); tecla('UP'); foto('4-netflix-aberta', 1); tecla('RIGHT', 2); foto('5-netflix-outra', 1)
 aba('disney:3'); foto('6-disney', 22)
-aba('disney:5'); foto('7-marvel', 25); tecla('DOWN', 1, 1.2); foto('8-marvel-baixo-1', 1); tecla('DOWN', 1, 1.2); foto('9-marvel-baixo-2', 1); tecla('DOWN', 1, 1.2); foto('10-marvel-baixo-3', 1); tecla('RIGHT'); foto('11-marvel-direita', 1)
-tecla('DOWN', 1, 1.2); foto('12-marvel-grelha-1', 2); tecla('DOWN', 3); foto('13-marvel-grelha-4', 3); tecla('UP', 5); foto('14-marvel-volta', 2)
+aba('disney:5'); foto('7-marvel', 25); tecla('DOWN', 2, 1.2); foto('8-marvel-historia', 1); tecla('DOWN', 1, 1.2); foto('9-marvel-equipa', 1)
 abre('--es', 'gfTestScreen', 'account'); foto('15-definicoes', 15); tecla('DOWN'); foto('16-definicoes-linha', 1)
 abre('--es', 'gfTestMeta', '\'{"id":"tt0903747","type":"series","name":"Breaking Bad"}\'', api='127.0.0.1'); foto('17-ficha', 22); tecla('RIGHT'); foto('18-ficha-botao', 1); tecla('DOWN'); foto('19-ficha-temporadas', 3); tecla('DOWN'); foto('20-ficha-episodios', 2); L += [x[-300:] for x in adb('logcat', '-d', '-s', 'GFFICHA:E').decode('utf8', 'ignore').splitlines()[:40]]
 abre('--es', 'gfTestQuery', 'batman', '--ez', 'gfTestQueryGrid', 'true'); foto('21-pesquisa', 15); tecla('UP', 2); foto('22-pesquisa-separador', 1)

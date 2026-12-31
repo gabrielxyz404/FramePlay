@@ -11,7 +11,7 @@ RES = os.path.join(RAIZ, 'android/app/src/main/res')
 LINGUAS = ['en', 'es', 'fr', 'de']
 # textos traduzidos só ao mostrar (Tr.t(variavel)), por isso não aparecem como Tr.t("...") no código
 EXTRAS = ['Início', 'Filmes', 'Séries', 'Nos cinemas', 'Clássicos', 'Tudo', 'Em alta em', 'Nos cinemas e lançamentos', 'Filmes fora dos streamings', 'Séries fora dos streamings', 'Pela ordem da história', 'Todos os filmes', 'Todas as séries',
-          'DC', 'Novo Universo DC', 'Universo Estendido', 'Outros mundos', 'Liga da Justiça', 'Esquadrão Suicida', 'Titãs', 'Vertigo e outras histórias', 'Batman', 'Superman', 'Arrowverse',
+          'DC',
           'Top 10 filmes hoje', 'Top 10 séries hoje', 'Top 10 hoje', 'Filmes brasileiros', 'Séries brasileiras', 'Adicionados recentemente', 'Filmes mais bem avaliados', 'Séries mais bem avaliadas', 'Séries para maratonar', 'Filmes até 90 minutos', 'Para ver em família', 'Vencedores de Óscares',
           'Crimes reais', 'Comédias românticas', 'Séries coreanas', 'Clássicos dos anos 80 e 90', 'Séries de uma temporada', 'Anos 2000', 'Séries espanholas', 'Séries turcas', 'Feito em Portugal', 'Suspense e mistério', 'Documentários', 'Reality shows', 'Continuar a ver', 'Adicionados há pouco', 'A–Z', 'Ano',
           'Marcar temporada como vista', 'Desmarcar temporada', 'Temporada marcada como vista', 'Temporada desmarcada', 'Com %s', 'Realizado por %s', '%1$d títulos com %2$s', '%1$d títulos realizados por %2$s',
@@ -19,6 +19,8 @@ EXTRAS = ['Início', 'Filmes', 'Séries', 'Nos cinemas', 'Clássicos', 'Tudo', '
           'Ação', 'Aventura', 'Biografia', 'Film-noir', 'Concursos', 'Música', 'Musical', 'Mistério', 'Notícias', 'Curta-metragem', 'Talk-show', 'Suspense', 'Adulto', 'Super-heróis', 'Infantil', 'Adolescentes', 'Novela', 'Guerra e política',
           'Ficção científica e fantasia', 'Telefilme', 'Anime', '%d título', '%d títulos', '%d título escolhido', '%d títulos escolhidos', 'Remover %d título?', 'Remover %d títulos?',
           'A sessão acabou. Entra outra vez.', 'E-mail ou palavra-passe errados.', 'Esta conta não está autorizada no FramePlay.', 'Demasiadas tentativas. Tenta daqui a 15 minutos.', 'Já existe uma conta com este e-mail. Usa «Entrar».', 'Esse código não serve. Confirma-o ou pede um novo.', 'O teu mês de acesso acabou. Pede um código novo a quem te convidou.']
+
+EXTRAS += [l['n'] for v in json.load(open(os.path.join(RAIZ, 'data/marcas-listas.json'), encoding='utf-8')).values() for l in v]   # as filas da Marvel e da DC
 
 def java_hash(s):
     b = s.encode('utf-16-be'); h = 0
