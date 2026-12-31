@@ -1,0 +1,36 @@
+OK    dados: catálogo completo, com filmes e séries 319
+OK    dados (página da DC na TV): as filas e os destaques só têm títulos do catálogo 
+OK    tel: no Início da HBO a DC não está na fila de separadores ['Início', 'Filmes', 'Séries']
+OK    tel: um cartão com o logótipo da DC entre o destaque e a primeira fila {'nome': 'DC', 'logo': True, 'entre': True, 'alto': 116, 'larg': 0.9029126213592233, 'dentro': True}
+OK    tel: o cartão abre o separador da DC, com o logótipo 
+OK    tel: na página da DC o separador dela aparece, inteiro 
+OK    tel: sem destaque; as listas por herói e por equipa, e o catálogo completo por baixo [False, ['Heróis', 'Equipas', 'Todos os títulos'], 14, True, ['Batman', 'Joker, Pinguim e Gotham', 'Super-Homem', 'Mulher-Maravilha e Supergirl', 'Flash', 'Aquaman', 'Lanterna Verde', 'Shazam e Black Adam', 'Constantine, Lúcifer e Sandman', 'Liga da Justiça', 'Esquadrão Suicida e Pacificador', 'Jove
+OK    tel: «Tudo» mostra filmes e séries 
+OK    tel: «Séries» troca só a grelha, sem mexer na posição [3196, 3196]
+OK    tel: «Filmes» troca só a grelha, sem mexer na posição [3196, 3196]
+OK    tel: ao voltar de um filme a grelha está no mesmo sítio do ecrã [498, 498, 3196, ['DC', 'Filmes', 3196]]
+OK    tel: nada transborda 
+OK    tel: sem erros []
+OK    tel-estreito: no Início da HBO a DC não está na fila de separadores ['Início', 'Filmes', 'Séries']
+OK    tel-estreito: um cartão com o logótipo da DC entre o destaque e a primeira fila {'nome': 'DC', 'logo': True, 'entre': True, 'alto': 116, 'larg': 0.8888888888888888, 'dentro': True}
+OK    tel-estreito: o cartão abre o separador da DC, com o logótipo 
+OK    tel-estreito: na página da DC o separador dela aparece, inteiro 
+OK    tel-estreito: sem destaque; as listas por herói e por equipa, e o catálogo completo por baixo [False, ['Heróis', 'Equipas', 'Todos os títulos'], 14, True, ['Batman', 'Joker, Pinguim e Gotham', 'Super-Homem', 'Mulher-Maravilha e Supergirl', 'Flash', 'Aquaman', 'Lanterna Verde', 'Shazam e Black Adam', 'Constantine, Lúcifer e Sandman', 'Liga da Justiça', 'Esquadrão Suicida e Pacificador', 'Jove
+OK    tel-estreito: «Tudo» mostra filmes e séries 
+OK    tel-estreito: «Séries» troca só a grelha, sem mexer na posição [2977, 2977]
+OK    tel-estreito: «Filmes» troca só a grelha, sem mexer na posição [2978, 2978]
+OK    tel-estreito: ao voltar de um filme a grelha está no mesmo sítio do ecrã [410, 410, 2978, ['DC', 'Filmes', 2978]]
+OK    tel-estreito: nada transborda 
+OK    tel-estreito: sem erros []
+OK    mac: no Início da HBO a DC não está na fila de separadores ['Início', 'Filmes', 'Séries']
+OK    mac: um cartão com o logótipo da DC entre o destaque e a primeira fila {'nome': 'DC', 'logo': True, 'entre': True, 'alto': 132, 'larg': 0.95, 'dentro': True}
+OK    mac: o cartão abre o separador da DC, com o logótipo 
+OK    mac: na página da DC o separador dela aparece, inteiro 
+OK    mac: sem destaque; as listas por herói e por equipa, e o catálogo completo por baixo [False, ['Heróis', 'Equipas', 'Todos os títulos'], 14, True, ['Batman', 'Joker, Pinguim e Gotham', 'Super-Homem', 'Mulher-Maravilha e Supergirl', 'Flash', 'Aquaman', 'Lanterna Verde', 'Shazam e Black Adam', 'Constantine, Lúcifer e Sandman', 'Liga da Justiça', 'Esquadrão Suicida e Pacificador', 'Jove
+OK    mac: «Tudo» mostra filmes e séries 
+OK    mac: «Séries» troca só a grelha, sem mexer na posição [3819, 3819]
+OK    mac: «Filmes» troca só a grelha, sem mexer na posição [3819, 3819]
+OK    mac: ao voltar de um filme a grelha está no mesmo sítio do ecrã [490, 490, 3819, ['DC', 'Filmes', 3819]]
+OK    mac: nada transborda 
+OK    mac: sem erros []
+FALHAS: 0
