@@ -32,9 +32,10 @@ public final class CandidateScan {
         Row r = new Row(c);
         long t0 = System.nanoTime();
         // v4 passo 3 / R1: a aceitação por banda é para a legenda ATIVA; uma legenda que vai TROCAR a escolhida tem de passar nas portas todas
-        boolean band0 = P.band;
-        P.band = false;
-        try { r.result = AudioSyncSession.solveCached(c.cues, cached, durMs, P, 3); } finally { P.band = band0; }
+        boolean band0 = P.band, slow0 = P.slowDrift;
+        double small0 = P.smallMoveMs;
+        P.band = false; P.slowDrift = false; P.smallMoveMs = 0;   // o desvio gradual e a correção pequena também
+        try { r.result = AudioSyncSession.solveCached(c.cues, cached, durMs, P, 3); } finally { P.band = band0; P.slowDrift = slow0; P.smallMoveMs = small0; }
         if (r.result != null) { r.decision = Decision.of(r.result, nowMs, currentDelay, P); Decision.quiet(r.decision, durMs, P); }
         r.ms = (System.nanoTime() - t0) / 1_000_000;
         return r;

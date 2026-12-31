@@ -60,6 +60,8 @@ public final class Result {
     public Win[] wins = new Win[0];
     /** v4 passo 3 / R1: aceite por BANDA (as janelas confiáveis cabem numa banda estreita; o modelo é a mediana): largura da banda (ms) e quantas janelas */
     public boolean bandAccepted;
+    /** correção pequena provada (entre Params.smallMoveMs e deadbandMs): é para aplicar */
+    public boolean smallMove;
     public double bandSpanMs;
     public int bandWins;
     /** a escala (1,001 ou outra razão de fps) foi aceita pela evidência das janelas (não por chute) */

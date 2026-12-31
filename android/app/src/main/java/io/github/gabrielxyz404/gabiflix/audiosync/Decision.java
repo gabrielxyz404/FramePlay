@@ -56,7 +56,7 @@ public final class Decision {
         target = Math.max(-600_000, Math.min(600_000, target));
         o.targetDelay = (int) (Math.round(target / 10.0) * 10);
         boolean scaled = Math.abs(a - 1.0) > 1e-9;
-        o.kind = scaled || Math.abs(o.targetDelay - currentDelay) >= P.deadbandMs ? FIX : OK;
+        o.kind = scaled || Math.abs(o.targetDelay - currentDelay) >= (r.smallMove ? P.smallMoveMs : P.deadbandMs) ? FIX : OK;
         o.note += String.format(Locale.ROOT, " escala=%.5f deslocamento=%.0f ms", a, off) + (r.driftScale ? " (deriva provada pelas janelas)" : "");
         o.estErrMs = r.winMaxDev;
         if (o.kind == FIX) markSuspect(o, r, P);

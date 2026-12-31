@@ -53,6 +53,15 @@ enum AudioAligner {
         var acceptMinZ = 9.0
         var unitAlpha = 6e-4
         var deadbandMs = 1100.0
+        /** correção PEQUENA (escala 1,0, entre smallMoveMs e deadbandMs): só com a prova dos inícios de fala (que tira a antecedência normal da legenda), >= smallMinWins janelas confiáveis a menos
+         *  de smallMaxResMs umas das outras e sem ser aceite por banda. Abaixo de smallMoveMs fica "já certa": as legendas certas medem até ~0,25 s. 0 = desligado (só a zona morta de deadbandMs) */
+        var smallMoveMs = 350.0, smallMaxResMs = 200.0
+        var smallMinWins = 3
+        /** desvio GRADUAL (a legenda anda um pouco mais depressa ou devagar do que o filme, sem ser uma razão de fps): reta livre com >= slowMinWins janelas confiáveis em >= slowMinSpanFrac do filme,
+         *  resíduo <= slowMaxResMs (pode largar UMA janela), deriva medida >= slowMinDriftMs e a reta sem escala a deixar >= slowRatio vezes o resíduo */
+        var slowDrift = true
+        var slowMinWins = 8
+        var slowMaxAlpha = 8e-4, slowMinSpanFrac = 0.5, slowMaxResMs = 150.0, slowMinDriftMs = 600.0, slowRatio = 3.0
         /** a "família 1,001" (0,999 e 1,001001) só vale com PROVA nas janelas (driftCheck), nunca por si só */
         var nearUnitEps = 0.0015
         var driftMinWins = 3
@@ -772,14 +781,17 @@ enum AudioAligner {
                 && Int(on[5]) >= P.onsetMinWins && on[6] <= P.onsetWinSpreadMs
         }
         R.rawOffsetMs = R.offsetMs
-        let willMove = !(R.accepted && R.segments == nil && abs(R.scale - 1.0) < 1e-9 && abs(R.offsetMs) < P.deadbandMs)
+        let corr = max(-P.onsetClampMs, min(P.onsetClampMs, R.onsetMed - P.onsetLeadMs))
+        let flat = R.accepted && R.segments == nil && abs(R.scale - 1.0) < 1e-9
+        let smallOk = flat && P.smallMoveMs > 0 && !P.legacy && P.onsetRefine && onsetEvidence && !R.bandAccepted
+        R.smallMove = smallOk && R.driftConfident >= P.smallMinWins && R.unitResMs <= P.smallMaxResMs && abs(R.offsetMs + corr) >= P.smallMoveMs
+        let willMove = !flat || abs(R.offsetMs) >= P.deadbandMs || R.smallMove
         if P.onsetRefine && R.accepted && willMove && R.segments == nil && onsetEvidence {
-            let corr = max(-P.onsetClampMs, min(P.onsetClampMs, R.onsetMed - P.onsetLeadMs))
             R.offsetMs += corr
             R.onsetApplied = corr
             R.rawOffsetMs = R.offsetMs
         }
-        if R.accepted && R.segments == nil && abs(R.scale - 1.0) < 1e-9 && abs(R.offsetMs) < P.deadbandMs {
+        if R.accepted && R.segments == nil && abs(R.scale - 1.0) < 1e-9 && abs(R.offsetMs) < P.deadbandMs && !R.smallMove {
             R.inSync = true
             R.offsetMs = 0
         }
@@ -958,6 +970,7 @@ enum AudioAligner {
                                  R.scale, bestRes, unit.1, R.driftMeasMs, R.driftContentMs, bestN, bestDrop >= 0 ? " (1 janela fora da reta descartada)" : "")
             return
         }
+        if P.slowDrift && nearUnitModel && slowLine(R, x, y, wt, widx, n, durMs, P) { return }
         if abs(R.scale - 1.0) > 1e-9 && nearUnitModel && unit.1 <= P.driftMaxResMs {
             R.scale = 1.0
             R.offsetMs = unit.0
@@ -974,6 +987,40 @@ enum AudioAligner {
             R.driftSuspect = true
             if let ws = ws, let cues = cues, W < P.maxDriftWindows { R.driftMore = moreSpread(cues, ws, durMs, P) }
         }
+    }
+
+    /** desvio gradual sem razão de fps (porte de AudioAligner.slowLine): a reta livre das janelas confiáveis, com UMA fora no máximo; true = provado e posto em R */
+    private static func slowLine(_ R: AudioResult, _ x: [Double], _ y: [Double], _ w: [Double], _ widx: [Int], _ n: Int, _ durMs: Int, _ P: Params) -> Bool {
+        var bestRes = Double.greatestFiniteMagnitude, bestAl = 0.0, bestBeta = 0.0, bestUnit = 0.0, bestSpan = 0.0
+        var bestDrop = -1, bestN = 0
+        for d in -1..<n {
+            let m = d < 0 ? n : n - 1
+            if m < P.slowMinWins { continue }
+            if d >= 0 && bestRes <= P.slowMaxResMs && bestDrop < 0 { break }   // todas cabem: não se larga nenhuma
+            var xs: [Double] = [], ys: [Double] = [], ws: [Double] = []
+            for i in 0..<n where i != d { xs.append(x[i]); ys.append(y[i]); ws.append(w[i]) }
+            guard let al = freeSlope(xs, ys, ws, m), let lo = xs.min(), let hi = xs.max() else { continue }
+            let f = fitFixedAlpha(xs, ys, ws, m, al)
+            if f.1 < bestRes {
+                bestRes = f.1; bestAl = al; bestBeta = f.0
+                bestUnit = fitFixedAlpha(xs, ys, ws, m, 0.0).1
+                bestSpan = hi - lo; bestDrop = d; bestN = m
+            }
+        }
+        let meas = abs(bestAl) * bestSpan
+        if bestN < P.slowMinWins || bestRes > P.slowMaxResMs || abs(bestAl) > P.slowMaxAlpha { return false }
+        if bestSpan < P.slowMinSpanFrac * Double(durMs) || meas < P.slowMinDriftMs { return false }
+        if bestUnit < P.slowRatio * max(bestRes, P.driftResFloorMs) { return false }
+        R.scale = 1.0 / (1.0 - bestAl)
+        R.offsetMs = bestBeta * R.scale
+        R.scaleKnown = true
+        R.driftScale = true
+        R.driftDropWin = bestDrop >= 0 ? widx[bestDrop] : -1
+        R.driftResMs = bestRes
+        R.driftMeasMs = meas
+        R.driftContentMs = abs(bestAl) * Double(durMs)
+        R.driftNote = "desvio gradual provado: \(jround(R.driftContentMs)) ms no filme, resíduo \(jround(bestRes)) ms (sem escala \(jround(bestUnit)) ms), \(bestN) janelas confiáveis"
+        return true
     }
 
     // ------------------------------------------------------------------ v5: razões de fps vizinhas (25/23,976 x 25/24...)

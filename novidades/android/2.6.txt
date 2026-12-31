@@ -1,16 +1,11 @@
 # Novidades do telemóvel e do tablet na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
-pt: Início novo, com os teus serviços à vista.
-pt: Os nove serviços têm página nova.
-pt: O Início sugere 5 filmes e séries novos todos os dias, para cada perfil.
-en: A new Home, with your services in view.
-en: All nine services have a new page.
-en: Home suggests 5 new movies and series every day, for each profile.
-es: Inicio nuevo, con tus servicios a la vista.
-es: Los nueve servicios tienen página nueva.
-es: Inicio sugiere 5 películas y series nuevas cada día, para cada perfil.
-fr: Nouvel accueil, avec tes services bien visibles.
-fr: Les neuf services ont une nouvelle page.
-fr: L'accueil propose 5 nouveaux films et séries chaque jour, pour chaque profil.
-de: Neue Startseite, mit deinen Diensten im Blick.
-de: Alle neun Dienste haben eine neue Seite.
-de: Die Startseite schlägt jeden Tag 5 neue Filme und Serien vor, für jedes Profil.
+pt: As legendas com um atraso pequeno, a partir de 0,35 segundos, também ficam certas com o som.
+pt: As legendas que se vão desviando ao longo do episódio também são acertadas.
+en: Subtitles that are only slightly off, from 0.35 seconds, are now matched to the sound too.
+en: Subtitles that drift little by little during the episode are now corrected as well.
+es: Los subtítulos con un desfase pequeño, desde 0,35 segundos, también se ajustan al sonido.
+es: Los subtítulos que se desvían poco a poco durante el episodio también se corrigen.
+fr: Les sous-titres légèrement décalés, dès 0,35 seconde, sont aussi calés sur le son.
+fr: Les sous-titres qui dérivent peu à peu pendant l'épisode sont aussi corrigés.
+de: Auch Untertitel mit kleiner Abweichung, ab 0,35 Sekunden, werden an den Ton angepasst.
+de: Untertitel, die sich während der Folge langsam verschieben, werden ebenfalls korrigiert.
