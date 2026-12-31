@@ -53,6 +53,9 @@ public final class NearFlow {
         // v4 passo 3 / N1: uma correção GRANDE (|desloc| >= bigShiftMs) ou com escala != 1, vista só até onde as janelas de perto chegam, só é final com uma janela confiável na 2.ª metade do filme
         // (antes este ramo nunca corria: a função saía acima dele para tudo o que não era suspeito)
         boolean far = P.farConfirm && d.kind == Decision.FIX && d.pieces == null && (Math.abs(r.rawOffsetMs) >= P.bigShiftMs || Math.abs(r.scale - 1.0) > 1e-9);
+        // uma correção PEQUENA (Result.smallMove) também: se a 2.ª metade do filme a contradiz (desvio gradual, corte), fica como estava, sem recusar
+        boolean small = P.farConfirm && d.kind == Decision.FIX && r.smallMove && Math.abs(d.targetDelay - currentDelay) < P.deadbandMs;
+        if (small && !d.suspect) return finishSmall(o, cues, r, durMs, nowMs, currentDelay, P, heard, lenMs, grab, stop);
         if (!refused && !d.suspect && !far) return o;
         // 1) as outras legendas, contra o que já foi ouvido
         if ((refused || d.suspect) && others != null && !others.isEmpty() && heard != null && heard.length >= Math.max(1, P.altMinWins)) {
@@ -118,6 +121,39 @@ public final class NearFlow {
         n.note = d.note + " [recusada: " + o.note + "]";
         n.msg = "Sem confiança: o áudio não confirma esta correção em todo o filme. Não mexi; usa o ajuste manual.";
         o.dec = n;
+        return o;
+    }
+
+    private static Out finishSmall(Out o, Cue[] cues, Result r, long durMs, long nowMs, int currentDelay, AudioAligner.Params P, Window[] heard, long lenMs, Grab grab, CandidateScan.Stop stop) throws Exception {
+        final long lateFrom = Math.round(P.farConfirmFrac * durMs);
+        double dev = 0;
+        boolean sure = false;
+        if (heard != null) for (Window w : heard) {
+            if (w.startMs + w.durationMs() / 2 < lateFrom) continue;
+            AudioAligner.ModelCheck ck = AudioAligner.checkModel(cues, w, r.scale, r.fitOffsetMs, P);
+            if (ck.strong && (!sure || Math.abs(ck.devMs) > Math.abs(dev))) { dev = ck.devMs; sure = true; }
+        }
+        if (!sure) {
+            long[] have = new long[heard == null ? 0 : heard.length];
+            for (int i = 0; i < have.length; i++) have[i] = heard[i].startMs;
+            for (long[] p : AudioSyncSession.planConfirm(cues, r.scale, r.fitOffsetMs, durMs, P.confirmMaxWindows, lenMs, have, Math.max(0, lateFrom - lenMs / 2))) {
+                if (stop != null && stop.now()) break;
+                Window w = grab == null ? null : grab.get(p[0], p[1]);
+                if (w == null) continue;
+                o.confirmWins++;
+                AudioAligner.ModelCheck ck = AudioAligner.checkModel(cues, w, r.scale, r.fitOffsetMs, P);
+                if (ck.strong) { dev = ck.devMs; sure = true; break; }
+            }
+        }
+        if (sure && Math.abs(dev) <= P.smallTolMs) {
+            o.confirmed = true;
+            o.note = "correção pequena confirmada na 2.ª metade (desvio " + Math.round(dev) + " ms)";
+            return o;
+        }
+        r.smallMove = false;
+        o.dec = Decision.of(r, nowMs, currentDelay, P);
+        o.activeDec = o.dec;
+        o.note = "correção pequena não aplicada: " + (sure ? "a 2.ª metade do filme está a " + Math.round(dev) + " ms dela" : "a 2.ª metade do filme não a confirma");
         return o;
     }
 

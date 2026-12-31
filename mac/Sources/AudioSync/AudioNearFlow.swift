@@ -44,6 +44,9 @@ enum AudioNearFlow {
         // v4 passo 3 / N1: uma correção GRANDE (|desloc| >= bigShiftMs) ou com escala != 1, vista só até onde as janelas de perto chegam, só é final com uma janela confiável na 2.ª metade do filme
         // (antes este ramo nunca corria: a função saía acima dele para tudo o que não era suspeito)
         let far = P.farConfirm && d.kind == .fix && d.pieces == nil && (abs(r.rawOffsetMs) >= P.bigShiftMs || abs(r.scale - 1.0) > 1e-9)
+        // uma correção PEQUENA (AudioResult.smallMove) também: se a 2.ª metade do filme a contradiz (desvio gradual, corte), fica como estava, sem recusar
+        let small = P.farConfirm && d.kind == .fix && r.smallMove && abs(Double(d.targetDelay - currentDelay)) < P.deadbandMs
+        if small && !d.suspect { return finishSmall(o, cues, r, durMs, nowMs, currentDelay, P, heard, lenMs, grab, stop) }
         if !refused && !d.suspect && !far { return o }
         // 1) as outras legendas, contra o que já foi ouvido
         if let others = others, !others.isEmpty, (refused || d.suspect), heard.count >= max(1, P.altMinWins) {
@@ -110,6 +113,36 @@ enum AudioNearFlow {
         n.note = d.note + " [recusada: " + o.note + "]"
         n.msg = "Sem confiança: o áudio não confirma esta correção em todo o filme. Não mexi; usa o ajuste manual."
         o.dec = n
+        return o
+    }
+
+    private static func finishSmall(_ o: Out, _ cues: [AudioCue], _ r: AudioResult, _ durMs: Int, _ nowMs: Int, _ currentDelay: Int, _ P: AudioAligner.Params, _ heard: [AudioWindow],
+                                    _ lenMs: Int, _ grab: Grab?, _ stop: AudioCandidateScan.Stop?) -> Out {
+        let lateFrom = jround(P.farConfirmFrac * Double(durMs))
+        var dev = 0.0, sure = false
+        for w in heard where w.startMs + w.durationMs / 2 >= lateFrom {
+            let ck = AudioAligner.checkModel(cues, w, r.scale, r.fitOffsetMs, P)
+            if ck.strong && (!sure || abs(ck.devMs) > abs(dev)) { dev = ck.devMs; sure = true }
+        }
+        if !sure {
+            let have = heard.map { $0.startMs }
+            for p in AudioSyncSession.planConfirm(cues, r.scale, r.fitOffsetMs, durMs, P.confirmMaxWindows, lenMs, have, max(0, lateFrom - lenMs / 2)) {
+                if let s = stop, s() { break }
+                guard let g = grab, let w = g(p[0], p[1]) else { continue }
+                o.confirmWins += 1
+                let ck = AudioAligner.checkModel(cues, w, r.scale, r.fitOffsetMs, P)
+                if ck.strong { dev = ck.devMs; sure = true; break }
+            }
+        }
+        if sure && abs(dev) <= P.smallTolMs {
+            o.confirmed = true
+            o.note = "correção pequena confirmada na 2.ª metade (desvio \(jround(dev)) ms)"
+            return o
+        }
+        r.smallMove = false
+        o.dec = AudioDecision.of(r, nowMs, currentDelay, P)
+        o.activeDec = o.dec
+        o.note = "correção pequena não aplicada: " + (sure ? "a 2.ª metade do filme está a \(jround(dev)) ms dela" : "a 2.ª metade do filme não a confirma")
         return o
     }
 }

@@ -56,6 +56,8 @@ enum AudioAligner {
         /** correção PEQUENA (escala 1,0, entre smallMoveMs e deadbandMs): só com a prova dos inícios de fala (que tira a antecedência normal da legenda), >= smallMinWins janelas confiáveis a menos
          *  de smallMaxResMs umas das outras e sem ser aceite por banda. Abaixo de smallMoveMs fica "já certa": as legendas certas medem até ~0,25 s. 0 = desligado (só a zona morta de deadbandMs) */
         var smallMoveMs = 350.0, smallMaxResMs = 200.0
+        /** uma janela confiável da 2.ª metade do filme a mais disto da correção pequena desfaz a correção (é desvio gradual ou corte): fica como estava */
+        var smallTolMs = 200.0
         var smallMinWins = 3
         /** desvio GRADUAL (a legenda anda um pouco mais depressa ou devagar do que o filme, sem ser uma razão de fps): reta livre com >= slowMinWins janelas confiáveis em >= slowMinSpanFrac do filme,
          *  resíduo <= slowMaxResMs (pode largar UMA janela), deriva medida >= slowMinDriftMs e a reta sem escala a deixar >= slowRatio vezes o resíduo */

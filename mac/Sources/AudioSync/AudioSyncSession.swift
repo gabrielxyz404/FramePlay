@@ -366,6 +366,7 @@ final class AudioSyncSession {
         return r.accepted && (r.driftMore ?? []).isEmpty && !r.cutsWarning && !r.driftSuspect && !r.driftScale && !r.planB
             && abs(r.scale - 1.0) < 1e-9 && (r.segments?.count ?? 0) <= 1
             && abs(r.rawOffsetMs) < P.bigShiftMs && r.winMaxDev <= P.suspectErrMs
+            && !(r.smallMove && abs(r.offsetMs) < P.deadbandMs)   // a pequena espera pela 2.ª metade do filme (AudioNearFlow.finishSmall)
     }
 
     /** v4/T2: com 2 janelas, "já certa" só se as 2 são FORTES, concordam entre si e com o modelo a early2AgreeMs, e o deslocamento é ~0 */

@@ -7,7 +7,7 @@ import java.util.concurrent.*;
  * Bancada dos desvios PEQUENOS (menos de 1,1 s) e do desvio GRADUAL, pelo fluxo completo do leitor (V3Bench.afterV4), com o motor como está e com as duas regras desligadas.
  * Cada filme tem a sua antecedência normal da legenda sobre a fala (120 a 400 ms, sorteada) e cada fala treme ~80 ms: uma legenda certa não mede 0.
  * Por cenário: quantas vezes mexeu, o maior erro que fica no filme (mediana e pior, em ms) e quantas ficaram PIORES do que estavam (> 100 ms).
- * Uso: PequenosBench [sementes=20] [primeira=1]     Sai com erro se alguma ficar pior do que estava por mais de 250 ms.
+ * Uso: PequenosBench [sementes=20] [primeira=1] [parte do nome do cenário]    Sai com erro se alguma ficar pior do que estava por mais de 250 ms.
  */
 public class PequenosBench {
     interface Off { double at(double t); }
@@ -52,6 +52,7 @@ public class PequenosBench {
         for (int g : new int[]{600, 1000, 1500, 2500}) { sc.put("gradual " + g + " ms no filme", t -> 400 - g * t / DUR); sc.put("gradual -" + g + " ms no filme", t -> -200 + g * t / DUR); }
         for (int g : new int[]{500, 800, 1500}) sc.put("salto de " + g + " ms a meio", t -> t < DUR * 0.5 ? 0 : g);
         sc.put("dois saltos de 600 ms", t -> t < DUR * 0.33 ? 400 : t < DUR * 0.66 ? -200 : -800);
+        if (a.length > 2) sc.keySet().removeIf(k -> !k.contains(a[2]));
         ExecutorService ex = Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors()));
         int bad = 0;
         System.out.printf("%-30s | %-40s | %-40s%n", seeds + " filmes: mexeu/recusou; erro mediana/pior; piores", "ANTES", "DEPOIS");
