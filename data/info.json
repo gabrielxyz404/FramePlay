@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2026-12-30T21:23:41.599Z",
+  "updatedAt": "2026-12-31T07:57:35.148Z",
   "countries": [
     "BR",
     "PT"
@@ -8,14 +8,14 @@
   "counts": {
     "netflix-movie": 1500,
     "netflix-movie-extra": 500,
-    "netflix-series": 1457,
-    "netflix-series-extra": 543,
+    "netflix-series": 1459,
+    "netflix-series-extra": 541,
     "netflix-br": "30/30",
     "netflix-home-genres": 12,
-    "disney-movie": 1434,
-    "disney-movie-extra": 566,
-    "disney-series": 1200,
-    "disney-series-extra": 34,
+    "disney-movie": 1428,
+    "disney-movie-extra": 572,
+    "disney-series": 1199,
+    "disney-series-extra": 33,
     "disney-br": "30/30",
     "disney-home-genres": 12,
     "prime-movie": 1500,
@@ -24,10 +24,10 @@
     "prime-series-extra": 86,
     "prime-br": "30/30",
     "prime-home-genres": 12,
-    "hbo-movie": 1355,
-    "hbo-movie-extra": 474,
-    "hbo-series": 1291,
-    "hbo-series-extra": 306,
+    "hbo-movie": 1348,
+    "hbo-movie-extra": 436,
+    "hbo-series": 1282,
+    "hbo-series-extra": 275,
     "hbo-br": "30/30",
     "hbo-home-genres": 12,
     "appletv-movie": 124,
@@ -56,7 +56,7 @@
     "clarovideo-home-genres": 11,
     "cine-cinemas": 86,
     "cine-classicos": 300,
-    "cine-movie": 83,
+    "cine-movie": 86,
     "cine-series": 173,
     "netflix-top10-br-movie": 10,
     "netflix-top10-br-series": 10,
@@ -65,8 +65,8 @@
     "disney-pixar": 53,
     "disney-pixar-movie": 50,
     "disney-pixar-series": 3,
-    "disney-marvel": 101,
-    "disney-marvel-movie": 61,
+    "disney-marvel": 100,
+    "disney-marvel-movie": 60,
     "disney-marvel-series": 40,
     "disney-starwars": 34,
     "disney-starwars-movie": 12,
@@ -74,12 +74,12 @@
     "disney-natgeo": 21,
     "disney-natgeo-movie": 2,
     "disney-natgeo-series": 19,
-    "disney-disney": 385,
-    "disney-disney-movie": 233,
+    "disney-disney": 383,
+    "disney-disney-movie": 231,
     "disney-disney-series": 152,
     "disney-marvel-cronologia": 52,
-    "descriptions": 17118,
-    "nomesBR": 7061
+    "descriptions": 17039,
+    "nomesBR": 7035
   },
   "packages": {
     "BR": {
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2501
+    "eur": 2503
   }
 }
