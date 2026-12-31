@@ -172,7 +172,7 @@ html[data-fp-svc="hbo"] .fp-lm-i { border-radius: 0; }
 .fp-mc-f { object-fit: cover; object-position: 50% 0; transform-origin: 50% 12%; }
 .fp-mc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 50%, rgba(4, 10, 32, 0.34), rgba(4, 10, 32, 0.08) 75%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
 .fp-mc.is-marvel::after, .fp-mc.is-dc::after { background: linear-gradient(180deg, rgba(8, 10, 24, 0.3), rgba(8, 10, 24, 0.58)); }
-.fp-mc.is-disney { background: linear-gradient(180deg,#2a1a78,#2b63d9); }
+.fp-mc.is-disney { background: linear-gradient(180deg,#2a1a78,#3f7bf0); }
 .fp-mc.is-pixar { background: linear-gradient(180deg,#2f7fdc,#7fc0fb); }
 .fp-mc.is-starwars { background: radial-gradient(circle at 50% 50%,#16305f,#02040b 72%); }
 .fp-mc.is-natgeo { background: linear-gradient(180deg,#123a86,#6fb0ea 75%,#d8ecfb); }
