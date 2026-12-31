@@ -147,6 +147,7 @@ jobs:
           prova foto-destaque foto_destaque.py   # a foto mais nítida e a cara enquadrada no telemóvel
           prova sugestoes-inicio sugestoes_inicio.py   # o destaque da Início com as sugestões de cada perfil
           prova marcas marcas_animadas.py   # os cartões das marcas com movimento e as listas por herói e por equipa
+          prova top10 top10_numeros.py   # os números do Top 10 inteiros, em todos os ecrãs
           prova servico-dc servico_dc.py   # a página da DC dentro da HBO Max
           prova servico-voltar servico_voltar.py   # Voltar numa marca do Disney+ leva ao Início do serviço
           prova pesquisa-junta pesquisa_junta.py   # os resultados aparecem todos de uma vez
