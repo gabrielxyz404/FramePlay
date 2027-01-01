@@ -239,7 +239,9 @@ FP.cartazDe = function (m) {
     // a foto larga de um destaque em ecrã grande: as que ainda não foram medidas pedem-se ao menos no tamanho maior (o JustWatch dá 1440 de origem e também tem 1920)
     // Galaxy Tab A9+ e outros tablets com ecrã até 1920 pontos: a foto original (até 3840 de largura, 1,2 a 2,5 MB) ocupa 33 MB de memória depois de aberta e atrasa o deslizar; a de 1920 ocupa 8 e enche o ecrã
     FP.leveTablet = function (u) { return u && FP.form() === 'tablet' && Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1) < 2000 ? movel(u) : u; };
-    FP.grande = function (u) { u = FP.leveTablet(u); return u && window.innerWidth > 700 ? u.replace(/^(https:\/\/images\.justwatch\.com\/backdrop\/\d+\/)s\d+(\/img)/, '$1s1920$2') : u; };
+    // PC com mais de 1920 pontos de largura (2K, 4K): o fundo «medium» do metahub tem 1280 e via-se esticado para o dobro; o «large» tem 1920. Se não existir, quem o pede volta ao «medium»
+    var PC2K = FP.win && window.screen.width * (window.devicePixelRatio || 1) > 1920;
+    FP.grande = function (u) { u = FP.leveTablet(u); if (PC2K && u) u = u.replace(/^(https:\/\/images\.metahub\.space\/background\/)medium\//, '$1large/'); return u && window.innerWidth > 700 ? u.replace(/^(https:\/\/images\.justwatch\.com\/backdrop\/\d+\/)s\d+(\/img)/, '$1s1920$2') : u; };
     FP.foca = function (im, m, foto) { im.style.objectPosition = foto && m && m.hd && foto === movel(m.hd) && m.fx >= 0 && m.fx <= 100 ? m.fx + '% 25%' : ''; };
     // se a versão leve falhar, volta-se ao JPEG de sempre antes de quem a pediu dar por ela
     window.addEventListener('error', function (e) {
