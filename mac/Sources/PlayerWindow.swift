@@ -4791,6 +4791,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         } else if Date() > altPendingUntil { altClose("sem ocasião para perguntar") } else if free && player.state != .buffering {
             altCard.isHidden = false
             altUntil = Date().addingTimeInterval(SlowSource.showSeconds)
+            log("LEGENDA_CERTA à vista em \(Int(altCard.frame.minX)),\(Int(altCard.frame.minY)) janela=\(window?.isVisible ?? false)")
         }
     }
 

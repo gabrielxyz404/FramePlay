@@ -96,9 +96,9 @@ final class SlowCard extends FrameLayout {
             TextView t = i == 0 ? bKeep : bSwap;
             GradientDrawable d = new GradientDrawable();
             d.setCornerRadius(dp(getContext(), 12));
-            boolean on = tv && sel == i;
-            d.setColor(i == 1 ? (on ? 0xFFFFFFFF : 0xFFE50914) : (on ? 0xFFFFFFFF : 0x33FFFFFF));
-            t.setTextColor(on ? 0xFF000000 : Color.WHITE);
+            boolean on = tv ? sel == i : i == 1;   // vermelho: na TV o botão selecionado (pedido dele: nunca branco); no telemóvel o de trocar
+            d.setColor(on ? 0xFFE50914 : 0x33FFFFFF);
+            t.setTextColor(Color.WHITE);
             t.setBackground(d);
         }
     }
