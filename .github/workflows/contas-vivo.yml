@@ -1,0 +1,23 @@
+name: Contas no ar (só respostas de recusa)
+# Confirma que os três Workers respondem depois de publicados: só pedidos que têm de ser recusados, nada se guarda nem se apaga.
+on:
+  push:
+    branches: ['claude/project-thread-szuwo5']
+    paths: ['.github/workflows/contas-vivo.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          falhas=0; C=https://frameplay-contas.frameplay-casa.workers.dev/api; Z=$(printf 'f%.0s' $(seq 64))
+          pede() { r=$(curl -sS -m 20 -H 'Content-Type: application/json' -d "$3" "$2"); echo "$1: $r"; echo "$r" | grep -q "$4" || { echo "FALHA $1"; falhas=1; }; }
+          pede entrar $C/login '{"email":"ninguem@exemplo.test","password":"nao-existe-1"}' '"code":2'
+          pede criar $C/register '{"email":"ninguem@exemplo.test","password":"nao-existe-1"}' '"code":3'
+          pede codigo $C/codeLogin '{"code":"AAAA-AAAA-AAAA"}' '"code":13'
+          for m in getUser sessionsList sessionsEnd passwordChange addonCollectionGet; do pede $m $C/$m "{\"authKey\":\"$Z\"}" '"code":1[,}]'; done
+          pede logotipos https://frameplay-logos.frameplay-casa.workers.dev/ "{\"authKey\":\"$Z\",\"alvo\":\"web\"}" '"code":1[,}]'
+          s=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -d ' ' https://frameplay-relatorios.frameplay-casa.workers.dev/); echo "relatorios: $s"; [ "$s" = 400 ] || falhas=1
+          exit $falhas
