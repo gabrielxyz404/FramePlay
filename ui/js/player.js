@@ -3,7 +3,13 @@
 // O progresso volta pelo player em window.gfNativeProgress e é gravado na biblioteca da conta.
 (function (w) {
     'use strict';
-    var FP = w.FP, SESSION = 'gf-vlc-session', lastLaunch = 0;
+    var FP = w.FP, SESSION = 'gf-vlc-session', lastLaunch = 0, lastWhat = '';
+    // toques repetidos não abrem o player duas vezes; outra fonte ou outro vídeo abre (a de antes pode ter falhado logo)
+    function repetido(what) {
+        var d = Date.now() - lastLaunch;
+        if (d < 700 || (d < 4000 && what === lastWhat)) return true;
+        lastLaunch = Date.now(); lastWhat = what; return false;
+    }
 
     function episodeTitle(meta, videoId) {
         // filme: só o nome do filme (nunca o nome do ficheiro da fonte)
@@ -40,11 +46,10 @@
         var N = (w.FramePlayNative || w.GabiFlixNative);
         if (!stream || !/^https?:\/\//i.test(stream.url || '')) return false;
         if (!N || typeof N.playSession !== 'function') return false;
-        if (Date.now() - lastLaunch < 4000) return true;   // toques repetidos não abrem o player duas vezes
-        lastLaunch = Date.now();
+        if (repetido(videoId + '|' + stream.url)) return true;
         var slim = { id: meta.id, type: meta.type, name: meta.name, poster: meta.poster || '' };
         if (meta.type === 'series' && meta.videos) slim.videos = meta.videos.map(function (v) { return { id: v.id, season: v.season, episode: v.episode, number: v.number, released: v.released }; });
-        FP.ls.setJSON(SESSION, { stream: stream, streamBase: stream.addon && stream.addon.base || null, metaBase: FP.CINEMETA, type: meta.type, id: meta.id, videoId: videoId, at: Date.now(), meta: slim });
+        FP.ls.setJSON(SESSION, { stream: stream, streamBase: stream.addon && stream.addon.base || null, metaBase: FP.CINEMETA, type: meta.type, id: meta.id, videoId: videoId, at: Date.now(), perfil: perfil(), meta: slim });
         FP.store.rememberSource(videoId, stream);
         var start = FP.store.resumeFor(meta.id, videoId);
         var x = extras(meta, videoId, stream, FP.store.addons);
@@ -54,7 +59,7 @@
         try {
             if (typeof N.playSessionX === 'function') N.playSessionX(stream.url, '[]', String(meta.type || ''), String(videoId || ''), String(Math.round(start || 0)), JSON.stringify(x));
             else N.playSession(stream.url, '[]', String(meta.type || ''), String(videoId || ''), String(Math.round(start || 0)));
-        } catch (e) { return false; }
+        } catch (e) { lastLaunch = 0; return false; }
         if (FP.app === 'mac') FP.emUso.begin(stream, x.title);
         return true;
     }
@@ -63,12 +68,11 @@
     function playLocal(meta, videoId, url, subs) {
         var N = (w.FramePlayNative || w.GabiFlixNative);
         if (!N || typeof N.playSessionX !== 'function' || !/^file:\/\//.test(url || '')) return false;
-        if (Date.now() - lastLaunch < 4000) return true;
-        lastLaunch = Date.now();
-        FP.ls.setJSON(SESSION, { stream: { url: url }, streamBase: null, metaBase: FP.CINEMETA, type: meta.type, id: meta.id, videoId: videoId, at: Date.now(), meta: meta });
+        if (repetido(videoId + '|' + url)) return true;
+        FP.ls.setJSON(SESSION, { stream: { url: url }, streamBase: null, metaBase: FP.CINEMETA, type: meta.type, id: meta.id, videoId: videoId, at: Date.now(), perfil: perfil(), meta: meta });
         var x = { offline: 1, subsLocais: subs || [], bases: [], subBases: [], title: episodeTitle(meta, videoId), traducao: FP.settings.get('traducaoAparelho') !== false,
             perfil: (FP.profiles && FP.profiles.id()) || '', audioLang: lang('audioLang'), subLang: lang('subLang'), uiLang: FP.lang(), conta: FP.api.authKey() };
-        try { N.playSessionX(url, '[]', String(meta.type || ''), String(videoId || ''), String(Math.round(FP.store.resumeFor(meta.id, videoId) || 0)), JSON.stringify(x)); } catch (e) { return false; }
+        try { N.playSessionX(url, '[]', String(meta.type || ''), String(videoId || ''), String(Math.round(FP.store.resumeFor(meta.id, videoId) || 0)), JSON.stringify(x)); } catch (e) { lastLaunch = 0; return false; }
         return true;
     }
 
@@ -76,6 +80,16 @@
     // A sessão (o que foi tocado) NÃO se apaga ao esvaziar a fila: no Mac, quando o player passa sozinho ao episódio seguinte, o que acabou é entregue
     // logo e a entrega seguinte (fechar a meio do 2.º episódio, ou ele acabar) chega depois; sem sessão seria descartada. Atualiza-se (videoId, at) e
     // expira por idade (12 h) ou é substituída no play seguinte. Uma entrega repetida (mesmo vídeo, tempo e fim) não se grava duas vezes.
+    function perfil() { return (FP.profiles && FP.profiles.id()) || ''; }
+    // o que chega sem o perfil de quem viu escolhido (a app reabriu em «Quem está a ver?») espera aqui, com a sessão dele: a app já deu a entrega por feita
+    var ESPERA = 'fp.prog';
+    function guarda(q, s) { q.s = s; FP.ls.setJSON(ESPERA, FP.ls.getJSON(ESPERA, []).concat(q).slice(-20)); }
+    FP.on('profile', function () {
+        var p = perfil(), l = FP.ls.getJSON(ESPERA, []), minhas = l.filter(function (q) { return !q.s || !q.s.perfil || q.s.perfil === p; });
+        if (!p || !minhas.length) return;
+        l = l.filter(function (q) { return minhas.indexOf(q) < 0; }); if (l.length) FP.ls.setJSON(ESPERA, l); else FP.ls.del(ESPERA);
+        queue = queue.concat(minhas); pump();
+    });
     var SESSION_MAX_AGE = 12 * 3600 * 1000, queue = [], saving = false;
     function sig(videoId, q) { return [videoId, Math.round(q.time), Math.round(q.length || 0), q.ended ? 1 : 0].join('|'); }
     function sameTitle(s, q) {
@@ -84,7 +98,7 @@
     }
     function pump() {
         if (saving || !queue.length) return;
-        var q = queue.shift(), s = FP.ls.getJSON(SESSION, null);
+        var q = queue.shift(), s = q.s || FP.ls.getJSON(SESSION, null);
         // uma sessão antiga só cai se a entrega não for dela: um filme deixado em pausa de um dia para o outro perdia o ponto ao fim de 12 h
         if (s && s.at && Date.now() - s.at > SESSION_MAX_AGE && !sameTitle(s, q)) { FP.ls.del(SESSION); s = null; }
         if (!s || !s.meta || !(q.time > 0)) { pump(); return; }
@@ -99,6 +113,7 @@
             if (!was || was.url !== q.mediaUrl) FP.store.rememberSource(videoId, { url: q.mediaUrl, name: q.src.name, description: q.src.title, addon: { name: q.src.addon } });
         }
         if ((s.done || []).indexOf(sg) >= 0) { pump(); return; }                           // já gravado
+        if (!perfil() || (s.perfil && s.perfil !== perfil())) { guarda(q, s); pump(); return; }
         saving = true;
         if (FP.dl) FP.dl.watched(s.meta, videoId, !!q.ended || (q.length > 0 && FP.continuar.isDone({ timeOffset: time, duration: q.length, video_id: videoId, credits: q.credits > 0 ? { v: videoId, ms: q.credits } : null }, s.meta.type === 'movie')));
         FP.store.saveProgress(s.meta, videoId, time, q.length || 0, !!q.ended, { at: q.at, credits: q.credits }).catch(function () {}).then(function () {

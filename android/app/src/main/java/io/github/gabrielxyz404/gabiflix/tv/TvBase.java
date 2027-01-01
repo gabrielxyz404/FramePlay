@@ -183,6 +183,7 @@ public abstract class TvBase extends Activity {
     protected final void resumeDirect(final JSONObject meta, final String vid, boolean movie, final Runnable fallback) {
         final Conta.Source saved = Conta.savedSource(this, vid);
         final long t0 = android.os.SystemClock.elapsedRealtime();
+        audioFiltro = "";
         clickAt = t0;   // o «Continuar» da ficha: daqui até o filme andar
         if (Conta.fresh(saved, System.currentTimeMillis())) { srcHow = "fonte guardada ainda válida, sem pedir aos addons"; playUnlessBusy(meta, vid, saved, fallback); return; }
         final Conta.Source cur = saved != null ? saved : (movie ? null : Conta.latestSourceOfSeries(this, meta.optString("id"), vid));
@@ -225,7 +226,8 @@ public abstract class TvBase extends Activity {
         }
         Conta.rememberSource(this, videoId, src);
         getSharedPreferences(PLAY_PREFS, MODE_PRIVATE).edit()
-                .putString("meta", meta.toString()).putString("videoId", videoId).putString("url", src.url).apply();
+                .putString("meta", meta.toString()).putString("videoId", videoId).putString("url", src.url)
+                .putString("profile", Perfis.id() == null ? "" : Perfis.id()).apply();   // se a app for fechada durante o filme, o ponto continua a ser deste perfil
         Intent i = new Intent(this, PlayerActivity.class);
         i.putExtra("url", src.url);
         i.putExtra("type", meta.optString("type"));
@@ -243,6 +245,7 @@ public abstract class TvBase extends Activity {
         i.putExtra("gfSrcAddon", src.addon == null ? "" : src.addon).putExtra("gfSrcName", src.name == null ? "" : src.name)
                 .putExtra("gfSrcTitle", src.title == null ? "" : src.title);
         profileExtras(i);
+        audioFiltro = "";   // só para o vídeo que se escolheu nessa janela
         i.putExtra("gfConta", Conta.authKey(this));   // para ir buscar as legendas que outro aparelho da conta traduziu
         startActivity(i);
     }
@@ -305,7 +308,7 @@ public abstract class TvBase extends Activity {
                 if (videoId != null && !videoId.equals(myVideo)) rememberChained(videoId, url, lAddon, lName, lTitle);
                 items.put(ProgressQueue.item(videoId, time, length, ended, at, credits));
             }
-            if (metaJson != null && items.length() > 0) ProgressQueue.add(this, Perfis.id(), new JSONObject(metaJson), items);
+            if (metaJson != null && items.length() > 0) ProgressQueue.add(this, mine.getString("profile", Perfis.id()), new JSONObject(metaJson), items);
         } catch (Exception ignored) {}
         last.edit().clear().apply();
         chain.edit().clear().apply();

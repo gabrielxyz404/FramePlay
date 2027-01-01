@@ -77,4 +77,21 @@ public class LibCacheTest {
         catch (java.io.IOException expected) {}
         assertSame("a cópia antiga continua disponível (o Continuar a ver não perde a fila)", a, c.peek());
     }
+
+    /** o perfil mudou com o pedido do anterior ainda a correr: a biblioteca dele não fica na cópia, nem é entregue a quem já a pediu para o novo */
+    @Test public void aLoadStartedBeforeClearIsNotKept() throws Exception {
+        final LibCache<Object> c = cache();
+        final java.util.concurrent.CountDownLatch began = new java.util.concurrent.CountDownLatch(1), go = new java.util.concurrent.CountDownLatch(1);
+        final Object[] got = new Object[1];
+        Thread t = new Thread(() -> {
+            try { got[0] = c.get(0, () -> { if (loads.incrementAndGet() == 1) { began.countDown(); go.await(); return "perfil 1"; } return "perfil 2"; }); }
+            catch (Exception e) { throw new RuntimeException(e); }
+        });
+        t.start(); began.await();
+        c.clear();
+        go.countDown(); t.join(5000);
+        assertEquals("perfil 2", got[0]);
+        assertEquals("perfil 2", c.peek());
+        assertEquals("o pedido repete-se uma só vez", 2, loads.get());
+    }
 }

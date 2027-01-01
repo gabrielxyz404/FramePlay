@@ -185,7 +185,26 @@ namespace FramePlay.Regras
             return bs >= 60 ? best : null;
         }
 
-        public static string Identity(Src s) => s.Addon + "|" + (s.Filename.Length == 0 ? s.Title : s.Filename).ToLowerInvariant().Trim() + "|" + s.Size;
+        static readonly Regex Edges = new Regex("^[^0-9A-Za-z\\u00c0-\\u024f]+|[^0-9A-Za-z\\u00c0-\\u024f]+$");
+        static readonly Regex Label = new Regex(@"^[0-9A-Za-z\u00c0-\u024f][0-9A-Za-z\u00c0-\u024f .+_-]{1,23}$");
+        static readonly Regex NotServer = new Regex(@"(^|[ .+_-])(dub|dubbed|dublado|dublada|dobrado|leg|legendado|legendada|legendas|sub|subs|subbed|dual|multi|audio|nacional|original|portugues|portuguese|brazilian|english|ingles|spanish|espanol|french|german|italian|pt|br|en|\d{3,4}p|4k|uhd|fhd|hd|sd|cam|hdr|sdr|web|webrip|web-dl|bluray|remux|x26[45]|h26[45]|hevc|av1|aac|mp4|mkv|m3u8|hls|[st]\d+|ep?\d+)($|[ .+_-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// o servidor de um link direto (a última linha do texto da fonte: «Magix», «Atlas»), a mesma regra do SourceServer.java; "" se não há, ou se a fonte diz o tamanho
+        public static string Server(Src s)
+        {
+            if (s.Size > 0) return "";
+            var l = Regex.Split(s.Title.Trim(), @"\s*\n\s*");
+            if (l.Length < 3) return "";
+            var x = Edges.Replace(l[l.Length - 1], "");
+            var plain = Regex.Replace(x.Normalize(System.Text.NormalizationForm.FormD), "[\\u0300-\\u036f]", "");
+            return Label.IsMatch(x) && !NotServer.IsMatch(plain) ? x.ToLowerInvariant() : "";
+        }
+
+        public static string Identity(Src s)
+        {
+            var server = Server(s);
+            return s.Addon + "|" + (s.Filename.Length == 0 ? s.Title : s.Filename).ToLowerInvariant().Trim() + "|" + s.Size + (server.Length == 0 ? "" : "|" + server);
+        }
 
         /// o mesmo ficheiro com o link renovado
         public static Src Refresh(Src cur, IEnumerable<Src> cands)
@@ -194,7 +213,7 @@ namespace FramePlay.Regras
             Src best = null;
             foreach (var c in cands)
             {
-                if (c.Url.Length == 0 || c.Addon != cur.Addon) continue;
+                if (c.Url.Length == 0 || c.Addon != cur.Addon || Server(c) != Server(cur)) continue;
                 if (Identity(c) != id && !(cur.Filename.Length > 8 && string.Equals(cur.Filename, c.Filename, StringComparison.OrdinalIgnoreCase))) continue;
                 if (c.Url != cur.Url) return c;
                 best = best ?? c;

@@ -1,6 +1,16 @@
 # Novidades do Windows na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
+pt: Os vistos, o Mais Tarde e o Continuar a ver já não se perdem nem se misturam entre perfis.
+pt: Se saíres de um vídeo e escolheres logo outra fonte, ela abre à primeira.
 pt: Se mexeste no atraso da legenda e há outra que bate certo com o som, a app pergunta se queres trocar.
+en: Watched marks, Watch Later and Continue Watching no longer get lost or mixed between profiles.
+en: If you leave a video and pick another source right away, it opens the first time.
 en: If you adjusted the subtitle delay and another subtitle matches the sound, the app asks if you want to switch.
+es: Los vistos, Ver más tarde y Seguir viendo ya no se pierden ni se mezclan entre perfiles.
+es: Si sales de un vídeo y eliges enseguida otra fuente, se abre a la primera.
 es: Si ajustaste el desfase de los subtítulos y hay otros que encajan con el sonido, la app pregunta si quieres cambiar.
+fr: Les titres vus, « Plus tard » et « Reprendre la lecture » ne se perdent plus et ne se mélangent plus entre profils.
+fr: Si tu quittes une vidéo et choisis aussitôt une autre source, elle s'ouvre du premier coup.
 fr: Si tu as réglé le décalage des sous-titres et que d'autres correspondent au son, l'app propose d'en changer.
+de: Gesehenes, Später ansehen und Weiterschauen gehen nicht mehr verloren und vermischen sich nicht mehr zwischen Profilen.
+de: Wenn du ein Video verlässt und gleich eine andere Quelle wählst, öffnet sie sich sofort.
 de: Hast du die Untertitelverzögerung geändert und ein anderer Untertitel passt zum Ton, fragt die App, ob du wechseln willst.

@@ -248,4 +248,18 @@ public class EpisodeFlowTest {
         assertEquals("foob", new String(EpisodeFlow.base64Decode("Zm9vYg==")));
         assertEquals("fooba", new String(EpisodeFlow.base64Decode("Zm9vYmE")));
     }
+
+    /** entrou um especial novo antes dos episódios já vistos: os vistos acompanham o episódio, não o lugar na lista */
+    @Test public void watchedFollowsTheEpisodesWhenTheListGrows() {
+        List<String> before = Arrays.asList("tt1:1:1", "tt1:1:2", "tt1:1:3"), after = Arrays.asList("tt1:0:1", "tt1:1:1", "tt1:1:2", "tt1:1:3", "tt1:1:4");
+        String w = EpisodeFlow.markWatched(null, before, "tt1:1:2");
+        assertEquals(new java.util.HashSet<>(Arrays.asList("tt1:1:2")), EpisodeFlow.watchedSet(w, after));
+        assertTrue(EpisodeFlow.isWatched(w, after, "tt1:1:2"));
+        assertFalse(EpisodeFlow.isWatched(w, after, "tt1:1:1"));
+        String w2 = EpisodeFlow.markWatched(w, after, "tt1:1:3");
+        assertEquals(new java.util.HashSet<>(Arrays.asList("tt1:1:2", "tt1:1:3")), EpisodeFlow.watchedSet(w2, after));
+        // o último episódio de então já não existe: não se mexe no que lá está
+        List<String> other = Arrays.asList("tt1:1:1", "tt1:1:2");
+        assertEquals(w, EpisodeFlow.markWatched(w, other, "tt1:1:1"));
+    }
 }

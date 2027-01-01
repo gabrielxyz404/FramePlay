@@ -418,6 +418,8 @@
 "Feito":"Listo",
 "{a} usados · {b} livres":"{a} usados · {b} libres",
 "Ainda não transferiste nada. Abre um filme ou um episódio e toca em «Transferir».":"Aún no has descargado nada. Abre una película o un episodio y toca «Descargar».",
+"{n} temporada":"{n} temporada",
+"{n} temporadas":"{n} temporadas",
 "{n} episódios":"{n} episodios",
 "Abrir":"Abrir",
 "Só por Wi-Fi":"Solo con Wi-Fi",

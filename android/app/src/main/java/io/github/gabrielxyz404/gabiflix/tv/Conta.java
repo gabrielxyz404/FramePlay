@@ -85,14 +85,14 @@ final class Conta {
     /** só nos testes: a conta de mentira de testLogin (não passa por «Quem está a ver?») */
     static boolean isTestLogin(Context c) { return "teste".equals(authKey(c)); }
 
-    /** esquece addons e biblioteca guardados (vêm de novo no próximo pedido) */
-    static void forget() { addons = null; LIB.clear(); }
+    /** esquece addons, biblioteca e listas de episódios (vêm de novo no próximo pedido): corre em cada escolha de perfil, e assim um episódio novo aparece sem a app ter de fechar */
+    static void forget() { addons = null; LIB.clear(); EPS.clear(); EPS_ASKED.clear(); }
 
     static void logout(Context c) {
         prefs(c).edit().clear().apply();
+        c.getSharedPreferences("gf-tv-src", Context.MODE_PRIVATE).edit().clear().apply();   // as fontes tocadas são da conta que saiu; o progresso por enviar (ProgressQueue) fica
         ServiceLogos.clear(c);
-        addons = null;
-        LIB.clear();
+        forget();
         Perfis.clear();
     }
 
@@ -153,11 +153,13 @@ final class Conta {
     }
 
     private static JSONObject api(Context c, String method, JSONObject body) throws Exception {
-        body.put("authKey", authKey(c));
+        final String key = authKey(c);
+        body.put("authKey", key);
         try { return postTo(method, body); }
         catch (ContaErro e) {   // sessão recusada, ou acabou o mês de um convidado: sai (voltam os ecrãs de entrar; no 2.º caso, já no código)
-            if (e.code == 1 || e.code == 18) logout(c);
-            if (e.code == 18) prefs(c).edit().putBoolean("acabou", true).apply();
+            boolean mine = key != null && key.equals(authKey(c));   // a resposta atrasada de uma sessão antiga não fecha a que entrou entretanto
+            if (mine && (e.code == 1 || e.code == 18)) logout(c);
+            if (mine && e.code == 18) prefs(c).edit().putBoolean("acabou", true).apply();
             throw e;
         }
     }
@@ -1152,11 +1154,18 @@ final class Conta {
     /** tira o título da lista (Mais Tarde) como o serviço de origem: removed=true, sem passar a «só no Continuar a ver» (o temp volta se a pessoa o reabrir) */
     static void leaveList(JSONObject it) throws Exception { it.put("removed", true).put("temp", false); }
 
+    private static final Object LIST_LOCK = new Object();
+
+    /** a cópia muda logo (o botão responde), depois relê-se a conta para não apagar o que outro aparelho viu; se não gravou, a cópia volta ao que era */
     static void setInLibrary(Context c, JSONObject meta, boolean add) throws Exception {
         JSONObject it = itemFor(c, meta);
-        it.put("removed", !add);
-        it.put("temp", false);
-        put(c, it);
+        final boolean removed = it.optBoolean("removed"), temp = it.optBoolean("temp");
+        it.put("removed", !add).put("temp", false);
+        synchronized (LIST_LOCK) {   // dois toques seguidos gravam-se pela ordem em que foram feitos
+            it = freshItem(c, meta);
+            it.put("removed", !add).put("temp", false);
+            try { put(c, it); } catch (Exception e) { it.put("removed", removed).put("temp", temp); throw e; }
+        }
     }
 
     /**
@@ -1201,8 +1210,11 @@ final class Conta {
     static void rewind(Context c, String id) throws Exception {
         JSONObject it = library(c, false).get(id);
         if (it == null) return;
+        final long was = it.getJSONObject("state").optLong("timeOffset");
         it.getJSONObject("state").put("timeOffset", 0);
-        put(c, it);
+        it = freshItem(c, new JSONObject().put("id", id).put("type", it.optString("type")).put("name", it.optString("name")).put("poster", it.optString("poster", "")));   // o que outro aparelho marcou entretanto fica
+        it.getJSONObject("state").put("timeOffset", 0);
+        try { put(c, it); } catch (Exception e) { it.getJSONObject("state").put("timeOffset", was); throw e; }
     }
 
     // ---------- fonte escolhida: o Continuar assistindo abre direto no player ----------

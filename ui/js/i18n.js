@@ -39,10 +39,11 @@
         try { return new Intl.RelativeTimeFormat(LOC[lang], { numeric: 'auto', style: u[0] === 'minute' || u[0] === 'hour' ? 'short' : 'long' }).format(-n, u[0]); } catch (e) { return ''; }
     };
     // escolhe a língua: 'auto' | 'pt' | 'en' | 'es' | 'fr' | 'de'. Carrega o dicionário se falta e desenha de novo a vista atual
+    var pedido = 0;
     FP.setLang = function (p) {
         try { if (p === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, p); } catch (e) {}
-        var l = pick(p === 'auto' ? 'auto' : p);
-        function done() { use(l); if (FP.shellReset) FP.shellReset(); FP.emit('lang', l); if (FP.router) FP.router.refresh(); }
+        var l = pick(p === 'auto' ? 'auto' : p), meu = ++pedido;
+        function done() { if (meu !== pedido) return; use(l); if (FP.shellReset) FP.shellReset(); FP.emit('lang', l); if (FP.router) FP.router.refresh(); }
         if (l === 'pt' || (w.FPL && w.FPL[l])) { done(); return; }
         var s = document.createElement('script'); s.src = (w.FP_I18N_SRC && w.FP_I18N_SRC(l)) || ('js/i18n/' + l + '.js'); s.onload = done; s.onerror = done; document.head.appendChild(s);
     };

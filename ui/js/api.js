@@ -30,11 +30,14 @@
             });
     }
     // chamada com a sessão; se a conta recusar a sessão, sai (volta ao login)
-    function call(method, body) {
-        if (!auth) return Promise.reject(new Error('sem sessão'));
-        var b = Object.assign({ authKey: auth.key }, body);
+    // key: só para acabar o que a sessão que se fecha tinha a correr (emuso.js)
+    function call(method, body, key) {
+        key = key || (auth && auth.key);
+        if (!key) return Promise.reject(new Error('sem sessão'));
+        var b = Object.assign({ authKey: key }, body);
         return post(method, b).catch(function (e) {
-            if (e && e.api && (e.api.code === 1 || e.api.code === 18)) { if (e.api.code === 18) FP.ls.set(ENDED, '1'); api.logout(); FP.emit('signedout'); }
+            // (uma resposta atrasada da sessão anterior não fecha a de agora)
+            if (e && e.api && (e.api.code === 1 || e.api.code === 18) && auth && auth.key === key) { if (e.api.code === 18) FP.ls.set(ENDED, '1'); api.logout(true); FP.emit('signedout'); }
             throw e;
         });
     }
@@ -45,8 +48,15 @@
             auth = { key: r.authKey, email: email };
             if (extra) { auth.id = u._id || ''; auth.name = u.name || ''; auth.guest = true; auth.code = extra.code; auth.ver = u.codeVer || 0; }   // o código fica só neste aparelho, junto da sessão
             FP.ls.setJSON(KEY, auth); FP.ls.del(ENDED);
+            var de = FP.ls.get(DONO); FP.ls.del(DONO); if (de !== null && de !== api.owner()) limpa(SO_DELE);
             return auth;
         }, function (e) { var x = new Error(errText(e)); x.api = e && e.api; throw x; });
+    }
+    // o que é da conta e só existe neste aparelho. O que falta enviar (biblioteca e progresso) fica quando a sessão expira, para quando a mesma conta voltar a entrar; entrando outra,
+    // ou saindo de propósito, apaga-se. As fontes tocadas apagam-se sempre que se sai
+    var DONO = 'fp.saiu', SO_DELE = ['fp.lib.pend.', 'fp.prog', 'fp.src'];
+    function limpa(l) {
+        try { Object.keys(localStorage).forEach(function (k) { if (l.some(function (p) { return k.indexOf(p) === 0; })) localStorage.removeItem(k); }); } catch (e) {}
     }
     // XXXX-XXXX-XXXX (aceita colado com ou sem hífenes, espaços e em minúsculas)
     function cleanCode(v) { return String(v || '').toUpperCase().replace(/[\s\-\u2010-\u2015]/g, ''); }
@@ -90,13 +100,16 @@
         inviteRename: function (id, note) { return call('inviteRename', { type: 'InviteRename', id: id, note: note }); },
         inviteRenew: function (id, endSessions) { return call('inviteRenew', { type: 'InviteRenew', id: id, endSessions: endSessions }); },
         inviteBlock: function (id) { return call('inviteBlock', { type: 'InviteBlock', id: id }); },
-        logout: function () {
+        // expirou: a conta recusou a sessão (não foi a pessoa a sair)
+        logout: function (expirou) {
             if (FP.emUso) FP.emUso.stop();
+            if (expirou) { FP.ls.set(DONO, api.owner()); limpa(['fp.src']); } else { FP.ls.del(DONO); limpa(SO_DELE); }
             auth = null;
             FP.ls.del(KEY);
             FP.ls.del('fp.lib'); FP.ls.del('fp.addons'); FP.ls.del('gf-vlc-session'); FP.ls.del('fp.logos');
-            try { sessionStorage.removeItem('fp.perfil'); var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (k.indexOf('fp.lib.') === 0 || k.indexOf('fp.sug') === 0)) ks.push(k); } ks.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+            try { sessionStorage.removeItem('fp.perfil'); var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && ((k.indexOf('fp.lib.') === 0 && k.indexOf('fp.lib.pend.') !== 0) || k.indexOf('fp.sug') === 0)) ks.push(k); } ks.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
             if (FP.profiles) FP.profiles.reset();
+            if (FP.store) FP.store.forget();
         },
         getUser: function () { return call('getUser', { type: 'GetUser' }); },
         addonCollection: function () { return call('addonCollectionGet', { type: 'AddonCollectionGet', update: true }).then(function (r) { return (r && r.addons) || []; }); },
