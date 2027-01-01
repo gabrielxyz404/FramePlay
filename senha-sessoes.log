@@ -1,0 +1,33 @@
+OK    tel: sem a atual, pede-a Escreve a palavra-passe.
+OK    tel: nova curta demais A palavra-passe tem de ter entre 8 e 200 caracteres.
+OK    tel: as duas têm de ser iguais As palavras-passe não são iguais.
+OK    tel: atual errada A palavra-passe atual está errada.
+OK    tel: sem rolagem lateral (palavra-passe) 
+OK    tel: muda, fecha as outras sessões e fica nesta 
+OK    tel: lista os três, este em primeiro e sem botão ['Telemóvel\nEste aparelho\nEntrou a 1/01/2027', 'Windows\nUsado pela última vez a 1/01/2027\nEntrou a 1/01/2027\nTerminar sessão', 'TV\nUsado pela última vez a 1/01/2027\nEntrou a 1/01/2027\nTerminar sessão']
+OK    tel: sem rolagem lateral (aparelhos) 
+OK    tel: cancelar não fecha 
+OK    tel: fecha só a escolhida 
+OK    tel: «todas as outras» fecha as outras e deixa esta 
+OK    tel: «Terminar sessão» fecha-a também no servidor 
+OK    tel: o convidado não vê estas linhas 
+OK    tel: nem as abre pelo endereço (senha) 
+OK    tel: nem as abre pelo endereço (sessoes) 
+OK    tel: sem erros []
+OK    mac: sem a atual, pede-a Escreve a palavra-passe.
+OK    mac: nova curta demais A palavra-passe tem de ter entre 8 e 200 caracteres.
+OK    mac: as duas têm de ser iguais As palavras-passe não são iguais.
+OK    mac: atual errada A palavra-passe atual está errada.
+OK    mac: sem rolagem lateral (palavra-passe) 
+OK    mac: muda, fecha as outras sessões e fica nesta 
+OK    mac: lista os três, este em primeiro e sem botão ['Mac\nEste aparelho\nEntrou a 1/01/2027', 'Windows\nUsado pela última vez a 1/01/2027\nEntrou a 1/01/2027\nTerminar sessão', 'TV\nUsado pela última vez a 1/01/2027\nEntrou a 1/01/2027\nTerminar sessão']
+OK    mac: sem rolagem lateral (aparelhos) 
+OK    mac: cancelar não fecha 
+OK    mac: fecha só a escolhida 
+OK    mac: «todas as outras» fecha as outras e deixa esta 
+OK    mac: «Terminar sessão» fecha-a também no servidor 
+OK    mac: o convidado não vê estas linhas 
+OK    mac: nem as abre pelo endereço (senha) 
+OK    mac: nem as abre pelo endereço (sessoes) 
+OK    mac: sem erros []
+FALHAS: 0
