@@ -1,0 +1,47 @@
+OK    s25 Início: botões do destaque no ecrã {'x': 20, 'y': 556, 'r': 340, 'b': 604} em 360x780
+OK    s25 inicio: sem transbordo 360/360
+OK    s25 serviço: «Ver» no ecrã {'x': 20, 'y': 476.1875, 'r': 195, 'b': 524.1875} em 360x780
+OK    s25 servico: sem transbordo 360/360
+OK    s25 ficha: título no ecrã {'x': 20, 'y': 411.4375, 'r': 340, 'b': 501.03125} em 360x780
+OK    s25 ficha: «Ver» no ecrã {'x': 20, 'y': 551.03125, 'r': 340, 'b': 603.03125} em 360x780
+OK    s25 ficha: os separadores cabem [320, 320]
+OK    s25 ficha: sem transbordo 360/360
+OK    s25 Addons: nomes em duas linhas no máximo [1.3, 1.3, 1.3]
+OK    s25 addons: sem transbordo 360/360
+OK    s25: sem erros []
+OK    s25-deitado Início: botões do destaque no ecrã {'x': 36, 'y': 240, 'r': 428, 'b': 288} em 780x360
+OK    s25-deitado Início: fila dos serviços no ecrã {'x': 28, 'y': 300, 'r': 744, 'b': 348} em 780x360
+OK    s25-deitado inicio: sem transbordo 780/780
+OK    s25-deitado serviço: «Ver» no ecrã {'x': 36, 'y': 236, 'r': 137, 'b': 284} em 780x360
+OK    s25-deitado servico: sem transbordo 780/780
+OK    s25-deitado ficha: título no ecrã {'x': 269, 'y': 195.203125, 'r': 511, 'b': 240} em 780x360
+OK    s25-deitado ficha: «Ver» no ecrã {'x': 180, 'y': 290, 'r': 600, 'b': 342} em 780x360
+OK    s25-deitado ficha: os separadores cabem [740, 740]
+OK    s25-deitado ficha: sem transbordo 780/780
+OK    s25-deitado Addons: nomes em duas linhas no máximo [1.3, 1.3, 1.3]
+OK    s25-deitado addons: sem transbordo 780/780
+OK    s25-deitado: sem erros []
+OK    ultra Início: botões do destaque no ecrã {'x': 20, 'y': 667, 'r': 392, 'b': 715} em 412x891
+OK    ultra inicio: sem transbordo 412/412
+OK    ultra serviço: «Ver» no ecrã {'x': 20, 'y': 552.78125, 'r': 247, 'b': 600.78125} em 412x891
+OK    ultra servico: sem transbordo 412/412
+OK    ultra ficha: título no ecrã {'x': 82.09375, 'y': 511.59375, 'r': 329.90625, 'b': 556.390625} em 412x891
+OK    ultra ficha: «Ver» no ecrã {'x': 20, 'y': 606.390625, 'r': 392, 'b': 658.390625} em 412x891
+OK    ultra ficha: os separadores cabem [372, 372]
+OK    ultra ficha: sem transbordo 412/412
+OK    ultra Addons: nomes em duas linhas no máximo [1.3, 1.3, 1.3]
+OK    ultra addons: sem transbordo 412/412
+OK    ultra: sem erros []
+OK    ultra-deitado Início: botões do destaque no ecrã {'x': 36, 'y': 292, 'r': 539, 'b': 340} em 891x412
+OK    ultra-deitado Início: fila dos serviços no ecrã {'x': 28, 'y': 352, 'r': 855, 'b': 400} em 891x412
+OK    ultra-deitado inicio: sem transbordo 891/891
+OK    ultra-deitado serviço: «Ver» no ecrã {'x': 36, 'y': 282.796875, 'r': 137, 'b': 330.796875} em 891x412
+OK    ultra-deitado servico: sem transbordo 891/891
+OK    ultra-deitado ficha: título no ecrã {'x': 324.5, 'y': 247.203125, 'r': 566.5, 'b': 292} em 891x412
+OK    ultra-deitado ficha: «Ver» no ecrã {'x': 235.5, 'y': 342, 'r': 655.5, 'b': 394} em 891x412
+OK    ultra-deitado ficha: os separadores cabem [851, 851]
+OK    ultra-deitado ficha: sem transbordo 891/891
+OK    ultra-deitado Addons: nomes em duas linhas no máximo [1.3, 1.3, 1.3]
+OK    ultra-deitado addons: sem transbordo 891/891
+OK    ultra-deitado: sem erros []
+46/46
