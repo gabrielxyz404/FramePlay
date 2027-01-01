@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS sessions (
   hash       TEXT PRIMARY KEY,
   user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   created    TEXT NOT NULL,
-  last_used  TEXT NOT NULL
+  last_used  TEXT NOT NULL,               -- no máximo de hora a hora; 90 dias sem uso e a sessão deixa de valer
+  device     TEXT NOT NULL DEFAULT ''     -- phone|tablet|tv|mac|windows|web. Base antiga: ALTER TABLE sessions ADD COLUMN device TEXT NOT NULL DEFAULT '';
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
 
@@ -37,7 +38,7 @@ CREATE TABLE IF NOT EXISTS library (
 
 CREATE TABLE IF NOT EXISTS login_attempts (
   n          INTEGER PRIMARY KEY AUTOINCREMENT,
-  k          TEXT NOT NULL,               -- "e:<email>" ou "i:<ip>"
+  k          TEXT NOT NULL,               -- "p:<ligação> <email>", "e:<email>", "i:<ligação>", "c:<conta>" ou "g:code"
   ts         INTEGER NOT NULL             -- ms
 );
 CREATE INDEX IF NOT EXISTS login_attempts_k ON login_attempts(k, ts);

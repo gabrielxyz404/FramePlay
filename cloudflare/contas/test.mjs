@@ -43,8 +43,8 @@ test('registo fechado: email fora da lista não cria conta', async () => {
   assert.equal(env.DB.raw.prepare('SELECT COUNT(*) n FROM users').get().n, 0);
   assert.ok(await reg(env, A));
   assert.ok(await reg(env, 'B@Exemplo.pt'));   // maiúsculas na lista e no pedido
-  assert.equal((await call(env, 'register', { email: A, password: 'palavra-passe-1' })).error.code, 5);
-  assert.equal((await call(env, 'register', { email: 'x@x.pt', password: 'curta' })).error.code, 3);
+  assert.equal((await call(env, 'register', { email: A, password: 'palavra-passe-1' })).error.code, 3);   // a mesma resposta de um e-mail fora da lista
+  assert.equal((await call(env, 'register', { email: 'x@x.pt', password: 'curta' })).error.code, 4);   // a palavra-passe vê-se primeiro, seja qual for o e-mail
 });
 
 test('registo não precisa do Stremio; palavra-passe curta falha', async () => {
@@ -143,8 +143,11 @@ test('limite de tentativas de login (email e IP)', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await call(env, 'login', { email: A, password: 'x' })).error.code, 2);
   assert.equal((await call(env, 'login', { email: A, password: 'x' })).error.code, 429);
   assert.equal((await call(env, 'login', { email: A, password: 'palavra-passe-1' })).error.code, 429);   // nem a certa passa enquanto bloqueado
-  // IP diferente, mesmo email: continua bloqueado por email
-  assert.equal((await call(env, 'login', { email: A, password: 'palavra-passe-1' }, { 'CF-Connecting-IP': '2.2.2.2' })).error.code, 429);
+  // noutra ligação o mesmo e-mail continua a entrar; com 50 falhas ao todo pára em todas
+  const de = (ip, password) => call(env, 'login', { email: A, password }, { 'CF-Connecting-IP': ip });
+  assert.ok((await de('2.2.2.2', 'palavra-passe-1')).result);
+  for (let n = 0; n < 45; n++) assert.equal((await de('3.3.3.' + (n % 9), 'x')).error.code, 2);
+  assert.equal((await de('2.2.2.2', 'palavra-passe-1')).error.code, 429);
   // outro email do mesmo IP bloqueado por IP (20 falhas)
   const env2 = mk();
   for (let i = 0; i < 20; i++) await call(env2, 'login', { email: `u${i}@x.pt`, password: 'x' });
@@ -641,4 +644,62 @@ test('legendas traduzidas: recusa o que não é legenda, título ou língua; lim
   for (const x of [{ lang: '' }, { lang: 'xx' }]) assert.equal((await put(x)).error.code, 9);
   for (let i = 0; i < 503; i++) await put({ title: 'tt' + i });
   assert.equal(env.DB.raw.prepare('SELECT COUNT(*) n FROM subtitles').get().n, 500);
+});
+
+test('tentativas ao mesmo tempo contam todas; IPv6 conta por casa (/64)', async () => {
+  const env = mk(); await reg(env, A);
+  const r = await Promise.all(Array.from({ length: 40 }, (_, i) => call(env, 'login', { email: A, password: 'x' + i })));
+  assert.equal(r.filter((x) => x.error.code === 2).length, 5); assert.equal(r.filter((x) => x.error.code === 429).length, 35);
+  const v6 = await Promise.all(Array.from({ length: 30 }, (_, i) => call(env, 'codeLogin', { code: 'AAAABBBBCCCC' }, { 'CF-Connecting-IP': '2001:db8:1:2::' + (i + 1) })));
+  assert.equal(v6.filter((x) => x.error.code === 13).length, 20);
+  // quem acerta não gasta tentativas
+  for (let i = 0; i < 25; i++) assert.ok((await call(env, 'login', { email: A, password: 'palavra-passe-1' }, { 'CF-Connecting-IP': '9.9.9.9' })).result);
+});
+
+test('mudar a palavra-passe: pede a atual, fecha as outras sessões e fica nesta', async () => {
+  const env = mk(); const k1 = await reg(env, A), kb = await reg(env, B);
+  const k2 = (await call(env, 'login', { email: A, password: 'palavra-passe-1' })).result.authKey;
+  const muda = (b, h) => call(env, 'passwordChange', { authKey: k1, ...b }, h);
+  assert.equal((await muda({ password: 'palavra-passe-1', newPassword: 'curta' })).error.code, 4);
+  assert.equal((await muda({ password: 'errada', newPassword: 'outra-passe-2' })).error.code, 2);
+  assert.equal((await call(env, 'passwordChange', { authKey: 'f'.repeat(64), password: 'palavra-passe-1', newPassword: 'outra-passe-2' })).error.code, 1);
+  assert.deepEqual((await muda({ password: 'palavra-passe-1', newPassword: 'outra-passe-2' })).result, { success: true, ended: 1 });
+  assert.ok((await call(env, 'getUser', { authKey: k1 })).result); assert.ok((await call(env, 'getUser', { authKey: kb })).result);
+  assert.equal((await call(env, 'getUser', { authKey: k2 })).error.code, 1);
+  assert.equal((await call(env, 'login', { email: A, password: 'palavra-passe-1' })).error.code, 2);
+  assert.ok((await call(env, 'login', { email: A, password: 'outra-passe-2' })).result);
+  const r = await Promise.all(Array.from({ length: 20 }, () => muda({ password: 'x', newPassword: 'outra-passe-3' }, { 'CF-Connecting-IP': '5.5.5.5' })));
+  assert.equal(r.filter((x) => x.error.code === 2).length, 4);   // 5 por conta, e uma já se gastou em cima
+});
+
+test('sessões: só as da própria conta; fechar uma, ou todas menos esta', async () => {
+  const env = mk(); const UA = { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) Mobile GabiFlixApp/2.9' }; const k1 = await reg(env, A), kb = await reg(env, B);
+  const entra = async (ua) => (await call(env, 'login', { email: A, password: 'palavra-passe-1' }, { 'User-Agent': ua })).result.authKey;
+  const k2 = await entra('Dalvik/2.1.0 (Linux)'), k3 = await entra('Mozilla/5.0 (Macintosh) GabiFlixApp/mac/2.9 GabiFlixWin');
+  const l = (await call(env, 'sessionsList', { authKey: k1 }, UA)).result.sessions;
+  assert.equal(l.length, 3); assert.deepEqual(l.filter((x) => x.current).map((x) => x.device), ['phone']); assert.deepEqual(l.map((x) => x.device).sort(), ['phone', 'tv', 'windows']);
+  assert.ok(l.every((x) => /^[0-9a-f]{16}$/.test(x.id) && x.lastUsed));
+  await call(env, 'getUser', { authKey: k1 }, { 'User-Agent': 'Dalvik/2.1.0' });   // um pedido nativo do telemóvel não o transforma em TV
+  assert.equal((await call(env, 'sessionsList', { authKey: k3 }, { 'User-Agent': '' })).result.sessions.filter((x) => x.device === 'tv').length, 1);
+  const tv = l.find((x) => x.device === 'tv').id, mine = l.find((x) => x.current).id;
+  assert.equal((await call(env, 'sessionsEnd', { authKey: kb, id: tv })).result.ended, 0);   // de outra conta: nada
+  assert.equal((await call(env, 'sessionsEnd', { authKey: k1, id: mine })).result.ended, 0); // a própria fecha-se com logout
+  for (const id of ['', null, '%']) assert.equal((await call(env, 'sessionsEnd', { authKey: k1, id })).result.ended, 0);
+  assert.equal((await call(env, 'sessionsEnd', { authKey: k1, id: tv })).result.ended, 1);
+  assert.equal((await call(env, 'getUser', { authKey: k2 })).error.code, 1); assert.ok((await call(env, 'getUser', { authKey: k3 })).result);
+  assert.equal((await call(env, 'sessionsEnd', { authKey: k1 })).result.ended, 1);
+  assert.equal((await call(env, 'getUser', { authKey: k3 })).error.code, 1); assert.ok((await call(env, 'getUser', { authKey: k1 })).result); assert.ok((await call(env, 'getUser', { authKey: kb })).result);
+});
+
+test('sessão sem uso durante 90 dias deixa de valer; com uso renova-se', async () => {
+  const env = mk(); const key = await reg(env, A), dias = (n) => new Date(Date.now() - n * 86400000).toISOString(), poe = (n) => env.DB.raw.prepare('UPDATE sessions SET last_used = ?').run(dias(n));
+  poe(80); assert.ok((await call(env, 'getUser', { authKey: key })).result);
+  assert.ok(env.DB.raw.prepare('SELECT last_used FROM sessions').get().last_used > dias(1));
+  poe(91); assert.equal((await call(env, 'getUser', { authKey: key })).error.code, 1);
+});
+
+test('contas por código não mudam palavra-passe', async () => {
+  const env = mk(); const key = await reg(env, A); env.DB.raw.exec('INSERT INTO admins SELECT id FROM users');
+  const code = (await call(env, 'inviteCreate', { authKey: key })).result.code, g = (await call(env, 'codeLogin', { code })).result.authKey;
+  assert.equal((await call(env, 'passwordChange', { authKey: g, password: '!', newPassword: 'outra-passe-2' })).error.code, 403);
 });

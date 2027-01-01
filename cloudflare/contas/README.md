@@ -14,6 +14,9 @@ O esquema é aditivo (`CREATE TABLE IF NOT EXISTS`): aplicar `schema.sql` de nov
 ## Em uso (Real-Debrid 1 de cada vez, TorBox 5)
 `playingStart {provider:'rd'|'tb', profileId, profileName, device:'tv'|'phone'|'mac'|'web', deviceId, title}` -> `{playId, ttl:180}`; `playingBeat {playId}` -> `{ok}` (a cada 60 s; `ok:false` = expirou, voltar a fazer start); `playingStop {playId}`; `playingList {deviceId}` -> `{playing:[{provider,profileId,profileName,device,title}]}` (sem o próprio aparelho). Só informa: nunca para reprodução nenhuma.
 
+## Palavra-passe e sessões
+`passwordChange {password, newPassword}` -> `{success, ended}` (fecha as outras sessões; 403 nas contas por código; 2 palavra-passe atual errada, 4 nova inválida); `sessionsList` -> `{sessions:[{id,device,created,lastUsed,current}]}` (`device` phone|tablet|tv|mac|windows|web ou vazio, visto pelo User-Agent); `sessionsEnd {id?}` -> `{success, ended}` (sem `id`, todas menos a própria).
+
 ## Legendas traduzidas
 `subtitlePut {title, lang, file, srt}` (até 400 000 caracteres; 500 por conta, saem as mais antigas) e `subtitleGet {title, lang}` -> `{srt, file}` (`srt: null` = não há). Quem traduz envia; a TV, que não traduz, vai buscar. Cada conta só vê as suas. Erro 17: título ou legenda inválidos.
 
@@ -27,7 +30,7 @@ Falhas: 20 por IP e 300 no total (todos os IPs) em 15 min. Atingido o total, nin
 «Em uso» (`playingStart/List`) conta o dono e os convidados dele juntos; nas entradas de outra conta vêm vazios o título e o perfil. O Real-Debrid limita por internet, por isso as entradas `rd` da mesma internet de quem pergunta não vêm na lista (a rede fica guardada só como resumo SHA-256; IPv6 pelo /64). O TorBox conta sempre.
 
 ### Ligar numa base que já existe
-1. `wrangler d1 execute frameplay-contas --remote --file=schema.sql` (só cria as tabelas que faltam). Numa base anterior a 2026-12-31 faltam duas colunas: `ALTER TABLE invites ADD COLUMN until INTEGER;` e `ALTER TABLE playing ADD COLUMN net TEXT;`, antes de publicar o Worker.
+1. `wrangler d1 execute frameplay-contas --remote --file=schema.sql` (só cria as tabelas que faltam). Numa base anterior a 2027-01-01 falta `ALTER TABLE sessions ADD COLUMN device TEXT NOT NULL DEFAULT '';`; numa anterior a 2026-12-31 faltam duas colunas: `ALTER TABLE invites ADD COLUMN until INTEGER;` e `ALTER TABLE playing ADD COLUMN net TEXT;`, antes de publicar o Worker.
 2. Marcar o dono (trocar pelo teu e-mail de conta, sem o gravar em ficheiros):
    `wrangler d1 execute frameplay-contas --remote --command "INSERT OR IGNORE INTO admins (user_id) SELECT id FROM users WHERE email = 'O_TEU_EMAIL'"`
 3. `wrangler deploy` (o segredo ALLOWED_EMAILS não muda).
@@ -42,7 +45,7 @@ Falhas: 20 por IP e 300 no total (todos os IPs) em 15 min. Atingido o total, nin
 
 ## Segurança
 Palavra-passe PBKDF2-SHA256 (100 000 iterações, sal aleatório). authKey de 32 bytes aleatórios, só o SHA-256 fica na base.
-Login/registo limitados (5 falhas por email, 20 por IP, em 15 min; um código errado conta; há ainda o limite total dos códigos). CORS só para `gabrielxyz404.github.io`; apps nativas não mandam Origin.
+Entradas limitadas em 15 min: 5 falhas por e-mail na mesma ligação, 50 por e-mail em todas, 20 por ligação (IPv6 pelo /64, guardada só como resumo); há ainda o limite total dos códigos. Cada tentativa conta antes de ser vista e sai se acertar. Uma sessão sem uso durante 90 dias deixa de valer. CORS só para `gabrielxyz404.github.io`; apps nativas não mandam Origin.
 Nada de emails, palavras-passe, authKeys, códigos ou addons em logs. A tabela `addons` tem as chaves RD/TorBox: tratar a base como segredo.
 
 ## Testes

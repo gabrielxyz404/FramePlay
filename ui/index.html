@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="css/maistarde.css?v=d6939811">
 <link rel="stylesheet" href="css/trailers.css?v=bb47e033" media="print" data-lazy onload="this.media='all'">
 <link rel="stylesheet" href="css/login.css?v=74c0f6f6">
-<link rel="stylesheet" href="css/perfis.css?v=22ca256d">
+<link rel="stylesheet" href="css/perfis.css?v=70cefaad">
 <link rel="stylesheet" href="css/offline.css?v=071d59d5">
 <link rel="stylesheet" href="css/mac.css?v=269af98d" media="(min-width: 701px)">
 <link rel="stylesheet" href="css/inicio-a.css?v=a9c40d51">
@@ -46,12 +46,12 @@
 <script>/* folhas que o Início das apps não usa (ficha e janela de fontes; as outras são pequenas e uma página aberta logo a seguir deslocava-se ao chegarem) não bloqueiam o primeiro desenho: carregam em segundo plano (media=print até chegarem). Fora do Início das apps (ligação direta a outra página, web) são normais, como antes */
 (function(){try{var h=location.hash;if(/GabiFlixApp\//.test(navigator.userAgent)&&(!h||h==='#'||h==='#/'))return;var l=document.querySelectorAll('link[data-lazy]');for(var i=0;i<l.length;i++)l[i].media='all'}catch(e){var q=document.querySelectorAll('link[data-lazy]');for(var k=0;k<q.length;k=k+1)q[k].media='all'}})()</script>
 <script>/* língua da interface: só o dicionário da língua escolhida (Definições; Automática = a do aparelho se for en/es/fr/de) é pedido, em ordem com os outros scripts (defer). O português está no próprio código. Os ?v= acompanham tools/ui-versao.py */
-(function(w){var V={en:'js/i18n/en.js?v=4ba2b963',es:'js/i18n/es.js?v=1f24476a',fr:'js/i18n/fr.js?v=6d04ba2f',de:'js/i18n/de.js?v=b21679f0'};w.FP_I18N_SRC=function(l){return V[l]};try{var p=localStorage.getItem('fp.lang')||'auto',L=['pt','en','es','fr','de'],l=null;if(L.indexOf(p)>=0)l=p;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt'];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]||'').slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(l&&V[l])document.write('<script defer src="'+V[l]+'"><\/script>')}catch(e){}})(window)</script>
+(function(w){var V={en:'js/i18n/en.js?v=c3e71797',es:'js/i18n/es.js?v=cd81098d',fr:'js/i18n/fr.js?v=ac7d351d',de:'js/i18n/de.js?v=da6f435d'};w.FP_I18N_SRC=function(l){return V[l]};try{var p=localStorage.getItem('fp.lang')||'auto',L=['pt','en','es','fr','de'],l=null;if(L.indexOf(p)>=0)l=p;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt'];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]||'').slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(l&&V[l])document.write('<script defer src="'+V[l]+'"><\/script>')}catch(e){}})(window)</script>
 <script defer src="js/abertura.js?v=3474ffee"></script>
 <script defer src="js/fp.js?v=77a3084c"></script>
 <script defer src="js/i18n.js?v=f601d991"></script>
 <script defer src="js/scale.js?v=2ebbf540"></script>
-<script defer src="js/api.js?v=f9731b9b"></script>
+<script defer src="js/api.js?v=2174cf7e"></script>
 <script defer src="js/addons.js?v=1a8887a5"></script>
 <script defer src="js/sources.js?v=fdafc42d"></script>
 <script defer src="js/fontes.js?v=030a8822"></script>
@@ -82,7 +82,7 @@
 <script defer src="js/pessoas.js?v=0533725b"></script>
 <script defer src="js/trailer.js?v=ec9bf165"></script>
 <script defer src="js/v-detail.js?v=fed35333"></script>
-<script defer src="js/v-settings.js?v=6b9acf24"></script>
+<script defer src="js/v-settings.js?v=b3939a25"></script>
 <script defer src="js/v-search.js?v=fe60a999"></script>
 <script defer src="js/v-library.js?v=7890fb47"></script>
 <script defer src="js/v-addons.js?v=7908fb27"></script>

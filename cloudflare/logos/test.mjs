@@ -10,12 +10,12 @@ function mk() {
   const db = new DatabaseSync(':memory:');
   db.exec(readFileSync(new URL('../contas/schema.sql', import.meta.url), 'utf8') + readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
   db.exec("INSERT INTO users VALUES ('u1', 'a@exemplo.pt', 'x', '2026-12-01')");
-  db.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?)').run(createHash('sha256').update(KEY).digest('hex'), 'u1', 't', 't');
+  db.prepare('INSERT INTO sessions (hash, user_id, created, last_used) VALUES (?, ?, ?, ?)').run(createHash('sha256').update(KEY).digest('hex'), 'u1', new Date().toISOString(), new Date().toISOString());
   const ins = db.prepare('INSERT INTO logos VALUES (?, ?, ?, ?)');
   ins.run('mapa.json', 'application/json', '{"x":{"web":"web/x.png","tv":"tv/x.png","a":2}}', 'v1');
   for (const p of ['web/x.png', 'tv/x.png', 'marcas/m.png', 'marcas/m-escuro.png']) ins.run(p, 'image/png', 'AAAA', 'v1');
   const stmt = (sql, a = []) => ({ bind: (...b) => stmt(sql, b), first: async () => db.prepare(sql).get(...a) ?? null, all: async () => ({ results: db.prepare(sql).all(...a) }) });
-  return { DB: { prepare: (s) => stmt(s) } };
+  return { raw: db, DB: { prepare: (s) => stmt(s) } };
 }
 async function call(env, body, headers = {}, method = 'POST') {
   const r = await worker.fetch(new Request('https://x.test/', { method, headers, body: method === 'POST' ? JSON.stringify(body) : undefined }), env);
@@ -45,4 +45,12 @@ test('CORS só para o site', async () => {
   assert.equal((await call(env, { authKey: KEY }, { Origin: 'https://outro.test' })).status, 403);
   assert.equal((await call(env, null, { Origin: 'https://gabrielxyz404.github.io' }, 'OPTIONS')).status, 204);
   assert.equal((await call(env, { authKey: KEY }, { Origin: 'https://gabrielxyz404.github.io' })).headers.get('access-control-allow-origin'), 'https://gabrielxyz404.github.io');
+});
+test('segue as regras de sessão das contas: prazo do convidado e sessão sem uso', async () => {
+  const env = mk();
+  env.raw.exec("UPDATE users SET email = 'convite:u1'; INSERT INTO invites (id, hash, hint, created_by, created, expires, user_id, until) VALUES ('i', 'h', 'AB', 'u0', 0, 0, 'u1', 9e15)");
+  assert.ok((await call(env, { authKey: KEY })).result);
+  env.raw.exec('UPDATE invites SET until = 1'); assert.equal((await call(env, { authKey: KEY })).error.code, 1);
+  env.raw.exec("UPDATE users SET email = 'a@exemplo.pt'"); assert.ok((await call(env, { authKey: KEY })).result);
+  env.raw.exec("UPDATE sessions SET last_used = '2020-01-01'"); assert.equal((await call(env, { authKey: KEY })).error.code, 1);
 });
