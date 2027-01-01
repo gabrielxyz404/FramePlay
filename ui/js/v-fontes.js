@@ -139,7 +139,7 @@
             if (notFound) bar.appendChild(el('span', 'fp-fs-an', FP.t('Sem fontes em {a}: mostram-se todas', { a: FP.t(NOME[notFound] || notFound) })));
         }
         function nomeEm(c) { var n = FP.t(NOME[c] || c); return /^(pt|es|fr)$/.test(FP.lang()) ? n.toLowerCase() : n; }   // «em português», «in English»
-        function pickSt(it) { FP.audioFiltro = aud && aud !== 'Multi' ? aud.slice(0, 2).toLowerCase() : ''; o.onPick(it.st); }   // o leitor abre já nesta língua, se a fonte trouxer várias
+        function pickSt(it) { FP.audioFiltro = aud && aud !== 'Multi' ? aud.slice(0, 2).toLowerCase() : ''; try { o.onPick(it.st); } finally { FP.audioFiltro = ''; } }   // o leitor abre já nesta língua, se a fonte trouxer várias; o vídeo seguinte volta à do perfil
 
         var groupsEl = el('div', 'fp-fs-groups'); body.appendChild(groupsEl);
         var status = el('div', 'fp-fs-status'); status.setAttribute('role', 'status'); body.appendChild(status);

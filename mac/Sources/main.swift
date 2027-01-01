@@ -104,6 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var web: WKWebView!
     var player: PlayerWindowController?
     var lastOpen = Date.distantPast
+    var lastLink = ""
     var checkingUpdate = false
     // o aviso da página: quem mostra, o que a própria app leu da publicação e a transferência em curso
     private var webOwnsUpdate = false
@@ -518,8 +519,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         guard message.name == "frameplay" || message.name == "gabiflix", let body = message.body as? [String: Any],
               let link = body["url"] as? String, link.hasPrefix("http://") || link.hasPrefix("https://"),
               let url = URL(string: link) else { return }
-        if Date().timeIntervalSince(lastOpen) < 3 { return } // cliques repetidos
+        if Date().timeIntervalSince(lastOpen) < (link == lastLink ? 3 : 0.7) { return } // cliques repetidos; outra fonte escolhida logo a seguir abre
         lastOpen = Date()
+        lastLink = link
         let type = body["type"] as? String ?? ""
         let id = body["id"] as? String ?? ""
         let start = Int64(body["start"] as? String ?? "0") ?? 0

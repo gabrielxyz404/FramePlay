@@ -137,10 +137,11 @@
         var holder = el('div', 'fp-d'); page.appendChild(holder);
 
         // ---------- fontes ----------
-        function loadStreams(videoId) {
+        // outra: ao abrir a janela, uma lista que acabou vazia (falhou a rede) ou com links já velhos volta a pedir-se
+        function loadStreams(videoId, outra) {
             var e = streamsFor[videoId];
-            if (e) return e;
-            e = streamsFor[videoId] = { list: [], done: false, cancel: null };
+            if (e && !(outra && e.done && (!e.list.length || Date.now() - e.t > FP.store.SRC_FRESH_MS))) return e;
+            e = streamsFor[videoId] = { list: [], done: false, cancel: null, t: Date.now() };
             var li = FP.store.item(id), going = !!li && (FP.store.resumeFor(id, videoId) > 0 || type !== 'movie'), warm = going && FP.store.warmContinue({ id: id, type: type }, videoId);
             FP.store.addonsNow().then(function (addons) {
                 if (dead) return;
@@ -150,7 +151,7 @@
         }
         function openSheet(videoId, v, autoplay) {
             sheet = { autoplay: !!autoplay, since: Date.now(), videoId: videoId, tab: null, label: v && v.season != null ? epLabel(v) + (realName(v) ? ' · ' + realName(v) : '') : '', notice: '' };
-            loadStreams(videoId);
+            loadStreams(videoId, true);
             renderSheet();
             if (autoplay) setTimeout(function () { if (sheet && sheet.autoplay) renderSheet(); }, 6100);
         }
@@ -535,7 +536,7 @@
             var bits = [];
             if (meta.releaseInfo) bits.push(meta.releaseInfo);
             if (!isSeries && meta.runtime) bits.push(fmtRuntime(meta.runtime));
-            if (isSeries && meta.videos) { var ss = {}; meta.videos.forEach(function (v) { if (v.season > 0) ss[v.season] = 1; }); var ns = Object.keys(ss).length; if (ns) bits.push(ns + (ns > 1 ? ' temporadas' : ' temporada')); }
+            if (isSeries && meta.videos) { var ss = {}; meta.videos.forEach(function (v) { if (v.season > 0) ss[v.season] = 1; }); var ns = Object.keys(ss).length; if (ns) bits.push(FP.t(ns > 1 ? '{n} temporadas' : '{n} temporada', { n: ns })); }
             var chips = phChips(videoId), age = phAge(meta), imdb = meta.imdbRating ? String(meta.imdbRating) : '';
             phSet('meta', [bits.join(' · '), imdb, age, chips.join()].join('|'), function () {
                 ph.info.replaceChildren();
@@ -785,7 +786,7 @@
                 return;
             }
             if (svc) c.appendChild(el('span', 'fp-dm-presents', FP.t('{s} APRESENTA', { s: svc.name.toUpperCase() })));
-            var nm = FP.lang() === 'pt' ? (m.name || '') : (meta ? meta.name || '' : FP.nm(m)), tl = el('h1', 'fp-dm-title' + (!mac && nm.length > 36 ? ' is-l2' : !mac && nm.length > 22 ? ' is-l1' : ''), nm), tbox = null;
+            var nm = FP.lang() === 'pt' ? (nomePt() || m.name || '') : (meta ? meta.name || '' : FP.nm(m)), tl = el('h1', 'fp-dm-title' + (!mac && nm.length > 36 ? ' is-l2' : !mac && nm.length > 22 ? ' is-l1' : ''), nm), tbox = null;
             if (mac) {
                 // caixa de tamanho fixo: logótipo (encostado ao fundo, centrado) ou, sem ele, o título em texto; nada se mexe quando o logótipo chega
                 startLogo(meta);
@@ -796,7 +797,7 @@
             var info = el('div', 'fp-dm-meta'), bits = [];
             if (meta.releaseInfo) bits.push(meta.releaseInfo);
             if (!isSeries && meta.runtime) bits.push(fmtRuntime(meta.runtime));
-            if (isSeries && meta.videos) { var ss = {}; meta.videos.forEach(function (v) { if (v.season > 0) ss[v.season] = 1; }); var ns = Object.keys(ss).length; if (ns) bits.push(ns + (ns > 1 ? ' temporadas' : ' temporada')); }
+            if (isSeries && meta.videos) { var ss = {}; meta.videos.forEach(function (v) { if (v.season > 0) ss[v.season] = 1; }); var ns = Object.keys(ss).length; if (ns) bits.push(FP.t(ns > 1 ? '{n} temporadas' : '{n} temporada', { n: ns })); }
             var genres = metaLinks('Genres'), cast = metaLinks('Cast'), dir = metaLinks('Directors');
             if (genres.length) bits.push(genres.slice(0, 3).map(function (g) { return FP.t(GENRES[g] || g); }).join(', '));
             bits.forEach(function (b) { info.appendChild(el('span', null, b)); });
@@ -947,6 +948,7 @@
             if (m.type === 'movie' || !(m.videos && m.videos.length > 1)) loadStreams(id);
             else { var t = targetEpisode(seriesEpisodes(m), FP.store.item(id)).v; if (t) loadStreams(t.id); }
             if (urlVideo && m.videos) { var v = m.videos.filter(function (x) { return x.id === urlVideo; })[0]; if (v) openSheet(urlVideo, v); }
+            if (urlVideo === id && type === 'movie') openSheet(id, null);   // «Continuar» um filme sem fonte guardada: a janela, como nas séries
         }).catch(function () {
             if (dead) return;
             failed = true; redraw();   // como na app atual: o esqueleto fica e aparece a mensagem por baixo

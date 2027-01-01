@@ -27,6 +27,7 @@ namespace FramePlay
         Uri app;                    // endereço da UI: só esta origem (e esta pasta) fala com a ponte
         string bridgeId;
         DateTime lastOpen = DateTime.MinValue;
+        string lastLink = "";
         readonly Timer playing = new Timer { Interval = 10000 };
         string playingName = "", playingTitle = "";
         bool leftoverTried;
@@ -399,8 +400,9 @@ namespace FramePlay
             }
             var link = b.Str("url");
             if (m.Str("h") != "frameplay" || !(link.StartsWith("http://") || link.StartsWith("https://")) || !Uri.TryCreate(link, UriKind.Absolute, out var url)) return;
-            if (DateTime.Now - lastOpen < TimeSpan.FromSeconds(3)) return;   // cliques repetidos
+            if (DateTime.Now - lastOpen < TimeSpan.FromSeconds(link == lastLink ? 3 : 0.7)) return;   // cliques repetidos; outra fonte escolhida logo a seguir abre
             lastOpen = DateTime.Now;
+            lastLink = link;
             var play = new Play(url, b);
             if (Textos.Usar(play.UiLang)) SysMenu();   // antes de se desenhar o leitor
             OpenPlayer(play);

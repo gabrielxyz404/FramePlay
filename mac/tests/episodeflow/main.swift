@@ -95,6 +95,13 @@ check("reservas esgotadas: nenhuma (nunca em ciclo)", EpisodeFlow.fallback(cur: 
 let fresh = src("Torrentio", "[RD+] Torrentio 1080p", "Show.S01E03.1080p.WEB-DL.DDP5.1.x265-NTb.mkv\n👤 12 💾 1.4 GB", "http://rd/e3?token=NEW")
 check("link renovado do mesmo arquivo", EpisodeFlow.refresh(cur: cur, cands: [other, fresh])?.url, "http://rd/e3?token=NEW")
 check("sem o mesmo arquivo", EpisodeFlow.refresh(cur: cur, cands: [other])?.url, nil)
+// links diretos: só a última linha distingue o servidor
+let linhas = "🐦‍🔥 Os Vingadores Unidos\n⏸️ T01 EP01\n🇧🇷 Dublado\n"
+let magix = src("FenixFlix", "FenixFlix 1080p", linhas + "✨ Magix", "http://a/1"), atlas = src("FenixFlix", "FenixFlix 1080p", linhas + "🔋 Atlas", "http://b/1"), magix2 = src("FenixFlix", "FenixFlix 1080p", linhas + "✨ Magix", "http://a/2")
+check("servidor", EpisodeFlow.server(magix), "magix")
+check("link renovado no mesmo servidor", EpisodeFlow.refresh(cur: magix, cands: [atlas, magix2])?.url, "http://a/2")
+check("só há outro servidor: não troca às escondidas", EpisodeFlow.refresh(cur: magix, cands: [atlas])?.url, nil)
+for s in ["🇧🇷 Dublado", "1080p WEB-DL", "🇵🇹 / 🇬🇧", "Áudio Original", "T01 EP01"] { check("não é servidor: \(s)", EpisodeFlow.server(src("A", "A", "A\nB\n" + s, "http://x")), "") }
 
 // áudio
 let names = ["Track 1 - [English]", "Track 2 - [Japanese]", "Track 3 - [Portuguese]"]

@@ -386,16 +386,8 @@ public final class EpisodeFlow {
         try {
             byte[] bits = new byte[(videoIds.size() + 7) / 8];
             if (serialized != null && !serialized.isEmpty() && !"null".equals(serialized)) {
-                int c2 = serialized.lastIndexOf(':');
-                int c1 = c2 > 0 ? serialized.lastIndexOf(':', c2 - 1) : -1;
-                if (c1 <= 0) return serialized;
-                String anchorId = serialized.substring(0, c1);
-                int anchorLen = Integer.parseInt(serialized.substring(c1 + 1, c2));
-                byte[] old = inflate(base64Decode(serialized.substring(c2 + 1)));
-                int anchorIdx = videoIds.indexOf(anchorId);
-                if (anchorIdx < 0 || anchorIdx + 1 != anchorLen) return serialized;   // a lista de episódios mudou: deixa como está
-                if (old.length > bits.length) return serialized;
-                System.arraycopy(old, 0, bits, 0, old.length);
+                bits = aligned(serialized, videoIds, true);
+                if (bits == null) return serialized;   // não se sabe alinhar com a lista de hoje: deixa como está
             }
             bits[idx / 8] |= (byte) (1 << (idx % 8));
             int last = videoIds.size() - 1;
@@ -403,13 +395,32 @@ public final class EpisodeFlow {
         } catch (Exception e) { return serialized; }
     }
 
+    /**
+     * Os bits guardados, alinhados com a lista de hoje. O texto diz em que lugar estava o último episódio: se entraram outros antes dele (um especial novo), tudo anda esse tanto.
+     * Se esse episódio já não existe não se sabe alinhar: os bits como estão, ou null com {@code strict} (também null se algum visto cairia fora da lista). A mesma conta de alinhados (ui/js/store.js).
+     */
+    private static byte[] aligned(String serialized, List<String> videoIds, boolean strict) throws Exception {
+        int c2 = serialized.lastIndexOf(':'), c1 = c2 > 0 ? serialized.lastIndexOf(':', c2 - 1) : -1;
+        byte[] old = inflate(base64Decode(serialized.substring(c2 + 1)));
+        int anchor = c1 > 0 ? videoIds.indexOf(serialized.substring(0, c1)) : -1, len = 0;
+        try { len = Integer.parseInt(serialized.substring(c1 + 1, Math.max(c1 + 1, c2))); } catch (NumberFormatException ignored) {}
+        if (anchor < 0 || len <= 0) return strict ? null : old;
+        byte[] bits = new byte[(videoIds.size() + 7) / 8];
+        for (int i = 0; i < old.length * 8; i++) {
+            if ((old[i / 8] & (1 << (i % 8))) == 0) continue;
+            int j = i + anchor + 1 - len;
+            if (j >= 0 && j < videoIds.size()) bits[j / 8] |= (byte) (1 << (j % 8));
+            else if (strict) return null;
+        }
+        return bits;
+    }
+
     /** os ids dos episódios marcados como vistos neste texto (vazio se não se lê sem dúvida); videoIds = ids dos episódios na ordem do serviço de origem */
     public static java.util.Set<String> watchedSet(String serialized, List<String> videoIds) {
         java.util.Set<String> out = new java.util.HashSet<>();
         if (serialized == null || serialized.isEmpty() || "null".equals(serialized) || videoIds == null) return out;
         try {
-            int c2 = serialized.lastIndexOf(':');
-            byte[] b = inflate(base64Decode(serialized.substring(c2 + 1)));
+            byte[] b = aligned(serialized, videoIds, false);
             for (int i = 0; i < videoIds.size(); i++) if (i / 8 < b.length && (b[i / 8] & (1 << (i % 8))) != 0) out.add(videoIds.get(i));
         } catch (Exception e) { /* ilegível: ninguém visto */ }
         return out;
@@ -419,8 +430,7 @@ public final class EpisodeFlow {
     public static boolean isWatched(String serialized, List<String> videoIds, String videoId) {
         try {
             int idx = videoIds.indexOf(videoId);
-            int c2 = serialized.lastIndexOf(':');
-            byte[] b = inflate(base64Decode(serialized.substring(c2 + 1)));
+            byte[] b = aligned(serialized, videoIds, false);
             return idx >= 0 && idx / 8 < b.length && (b[idx / 8] & (1 << (idx % 8))) != 0;
         } catch (Exception e) { return false; }
     }

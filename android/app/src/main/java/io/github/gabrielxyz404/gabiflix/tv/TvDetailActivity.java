@@ -733,6 +733,7 @@ public class TvDetailActivity extends TvBase {
         if (similarList == null) return;
         simAdapter.set(similarList);
         simBlock.setVisibility(View.VISIBLE);
+        if (castRow.hasFocus()) focusSimilar();
         if (TvPerf.on) android.util.Log.i("GFFICHA", "semelhantes n=" + similarList.size() + " ids=" + similarIds());
     }
 
@@ -1199,6 +1200,14 @@ public class TvDetailActivity extends TvBase {
         return chipsRow.getChildCount() > 0 ? chipsRow.getChildAt(0) : null;
     }
 
+    /** a segunda página só tem o elenco (os Semelhantes ainda não chegaram, ou não há): o foco fica nele, sem realce, e passa para os Semelhantes quando chegarem (showSimilar) */
+    private void holdOnCast() {
+        if (android.os.Build.VERSION.SDK_INT >= 26) castRow.setDefaultFocusHighlightEnabled(false);
+        castRow.setFocusable(true);
+        castRow.setOnFocusChangeListener((v, has) -> { if (!has) v.post(() -> { if (!v.hasFocus()) v.setFocusable(false); }); });   // as setas não voltam a parar aqui
+        castRow.requestFocus();
+    }
+
     private void focusEpisodes() {
         int n = epAdapter.items.size();
         if (n == 0) return;
@@ -1298,7 +1307,7 @@ public class TvDetailActivity extends TvBase {
         lower.animate().translationY(0).alpha(1f).setDuration(240).setInterpolator(DECEL).start();
         backdrop.animate().cancel();
         backdrop.animate().alpha(FUNDO_EPISODIOS).setDuration(240).start();
-        if (hasEpisodes()) focusEpisodes(); else focusSimilar();
+        if (hasEpisodes()) focusEpisodes(); else if (simAdapter.items.size() > 0) focusSimilar(); else holdOnCast();
     }
 
     private void closeLower() {

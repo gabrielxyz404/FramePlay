@@ -237,7 +237,7 @@
     }
     // ahead = capa de uma fila horizontal: o pedido da imagem fica adiado até armRow() a ver chegar (ver abaixo); sem isso, é o carregamento preguiçoso do navegador que decide
     function posterEl(m, numbered, ctx, ahead) {
-        var b = el('button', 'fp-poster is-filled'); b.type = 'button'; b.setAttribute('aria-label', m.name || FP.t('Título')); b.setAttribute('data-fp', 'poster'); b.setAttribute('data-id', m.id); if (m.type) b.setAttribute('data-type', m.type);
+        var b = el('button', 'fp-poster is-filled'); b.type = 'button'; b.setAttribute('aria-label', FP.nm(m) || FP.t('Título')); b._m = m; b.setAttribute('data-fp', 'poster'); b.setAttribute('data-id', m.id); if (m.type) b.setAttribute('data-type', m.type);
         var img = el('img'); img.alt = ''; img.loading = ahead ? 'eager' : 'lazy'; img.decoding = 'async';
         img.onload = function () { if (!b.classList.contains('img-ready')) FP.nitida(img, m.poster); b.classList.add('img-ready'); if (ctx.vis) ctx.vis.unwatch(b); if (ahead && img.decode) img.decode().catch(function () {}); };   // descodificada antes de entrar no ecrã: a rolagem não paga a descodificação
         img.onerror = function () { img.remove(); b.classList.add('no-img'); if (ctx.vis) ctx.vis.unwatch(b); };
@@ -245,7 +245,7 @@
         src = FP.leve(src, true);
         if (src) { if (ahead) img.setAttribute('data-src', src); else img.src = src; if (ctx.vis) ctx.vis.watch(b); } else b.classList.add('no-img');
         b.appendChild(img);
-        b.appendChild(el('span', 'fp-poster-name', m.name || ''));
+        b.appendChild(el('span', 'fp-poster-name', FP.nm(m)));
         if (numbered && m.order) b.appendChild(el('span', 'fp-order', String(m.order)));
         b.addEventListener('click', function () { open(m, ctx.s.id, ctx.tab); });
         return b;
@@ -447,8 +447,8 @@
         var badges = el('div', 'fp-hero-badges');
         badges.appendChild(el('span', 'fp-hero-tag', label || FP.t('Em destaque')));
         inner.appendChild(badges);
-        var len = m ? String(m.name || '').length : 0;
-        inner.appendChild(el('div', 'fp-hero-title' + (len > 34 ? ' is-xl' : len > 20 ? ' is-long' : ''), m ? m.name : (m === false ? FP.t('Destaque indisponível') : FP.t('A carregar…'))));
+        var len = m ? FP.nm(m).length : 0;
+        inner.appendChild(el('div', 'fp-hero-title' + (len > 34 ? ' is-xl' : len > 20 ? ' is-long' : ''), m ? FP.nm(m) : (m === false ? FP.t('Destaque indisponível') : FP.t('A carregar…'))));
         if (m) {
             var gn = (m.g || []).slice(0, 2).map(function (i) { return FP.t(GENRE_NAMES[i]); }).filter(Boolean);
             var meta = [m.type === 'series' ? FP.t('Série') : FP.t('Filme'), m.releaseInfo].concat(gn).filter(Boolean).join(' · ');

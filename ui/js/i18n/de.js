@@ -462,6 +462,8 @@
 "Feito":"Fertig",
 "{a} usados · {b} livres":"{a} belegt · {b} frei",
 "Ainda não transferiste nada. Abre um filme ou um episódio e toca em «Transferir».":"Noch nichts heruntergeladen. Öffne einen Film oder eine Folge und tippe auf „Herunterladen“.",
+"{n} temporada":"{n} Staffel",
+"{n} temporadas":"{n} Staffeln",
 "{n} episódios":"{n} Folgen",
 "Abrir":"Öffnen",
 "Só por Wi-Fi":"Nur über WLAN",

@@ -1041,6 +1041,7 @@ public class MainActivity extends Activity {
     /** Ponte chamada pelo site: abre o vídeo no player embutido (VLC). */
     private final class NativeBridge {
         private long lastOpen = 0;
+        private String lastLink = "";
 
         /** player principal: link, legendas PT, tipo/código do título e onde começar (ms) */
         @JavascriptInterface
@@ -1053,8 +1054,9 @@ public class MainActivity extends Activity {
             final boolean local = OfflineBridge.markedOffline(extraJson) && OfflineBridge.isLocalVideo(MainActivity.this, link);
             if (link == null || !(local || link.startsWith("http://") || link.startsWith("https://"))) return;
             long now = System.currentTimeMillis();
-            if (now - lastOpen < 3000) return; // toques repetidos
+            if (now - lastOpen < (link.equals(lastLink) ? 3000 : 700)) return; // toques repetidos; outra fonte escolhida logo a seguir abre
             lastOpen = now;
+            lastLink = link;
             final long openAt = android.os.SystemClock.elapsedRealtime();
             ArrayList<String> list = new ArrayList<>();
             try {

@@ -88,7 +88,7 @@
     function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
     function storedMeta(k) {
         var raw = ssGet(META_KEY + k); if (!raw) return null;
-        try { var o = JSON.parse(raw); if (o && o.m && Date.now() - o.t < META_TTL) return o.m; } catch (e) {}
+        try { var o = JSON.parse(raw); if (o && o.m && Date.now() - o.t < META_TTL) return o; } catch (e) {}
         ssDel(META_KEY + k); return null;
     }
     function storeMeta(k, m) {
@@ -102,8 +102,8 @@
     }
     function meta(type, id) {
         var k = type + '/' + id;
-        var mc = metaCache.get(k); if (mc) return Promise.resolve(mc);
-        var sm = storedMeta(k); if (sm) { metaCache.set(k, sm); return Promise.resolve(sm); }
+        var mc = metaCache.get(k); if (mc && Date.now() - mc.t < META_TTL) return Promise.resolve(mc.m);
+        var sm = storedMeta(k); if (sm) { metaCache.set(k, { t: sm.t, m: sm.m }); return Promise.resolve(sm.m); }
         if (!metaInflight[k]) {
             var other = type === 'movie' ? 'series' : type === 'series' ? 'movie' : null;
             var ask = function (t) { return FP.fetchJSON(FP.CINEMETA + '/meta/' + encodeURIComponent(t) + '/' + encodeURIComponent(id) + '.json', { timeout: 7000 }).then(function (d) { if (!d || !d.meta) throw new Error('sem ficha'); return d.meta; }); };
@@ -116,7 +116,7 @@
                 if (!other || !poor(m)) return m;
                 return ask(other).then(function (o) { return seasons(o) ? o : m; }, function () { return m; });
             }, function (e) { if (!other) throw e; return ask(other); }).then(fix)
-                .then(function (m) { metaCache.set(k, m); storeMeta(k, m); if (m.type && m.type !== type) { metaCache.set(m.type + '/' + id, m); } return m; })
+                .then(function (m) { var e = { t: Date.now(), m: m }; metaCache.set(k, e); storeMeta(k, m); if (m.type && m.type !== type) { metaCache.set(m.type + '/' + id, e); } return m; })
                 .then(function (m) { delete metaInflight[k]; return m; }, function (e) { delete metaInflight[k]; throw e; });
         }
         return metaInflight[k];

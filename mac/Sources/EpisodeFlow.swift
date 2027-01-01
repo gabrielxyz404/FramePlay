@@ -230,7 +230,20 @@ enum EpisodeFlow {
     }
 
     static func identity(_ s: Src) -> String {
-        return s.addon + "|" + (s.filename.isEmpty ? s.title : s.filename).lowercased().trimmingCharacters(in: .whitespaces) + "|" + String(s.size)
+        let sv = server(s)
+        return s.addon + "|" + (s.filename.isEmpty ? s.title : s.filename).lowercased().trimmingCharacters(in: .whitespaces) + "|" + String(s.size) + (sv.isEmpty ? "" : "|" + sv)
+    }
+
+    /// o servidor de um link direto (a última linha do texto da fonte: «Magix», «Atlas»), a mesma regra do SourceServer.java; "" se não há, ou se a fonte diz o tamanho
+    static func server(_ s: Src) -> String {
+        if s.size > 0 { return "" }
+        let l = s.title.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard l.count >= 3, let last = l.last else { return "" }
+        let x = last.replacingOccurrences(of: #"^[^0-9A-Za-z\u00c0-\u024f]+|[^0-9A-Za-z\u00c0-\u024f]+$"#, with: "", options: .regularExpression)
+        let plain = x.decomposedStringWithCanonicalMapping.replacingOccurrences(of: #"[\u0300-\u036f]"#, with: "", options: .regularExpression)
+        guard x.range(of: #"^[0-9A-Za-z\u00c0-\u024f][0-9A-Za-z\u00c0-\u024f .+_-]{1,23}$"#, options: .regularExpression) != nil else { return "" }
+        let other = #"(^|[ .+_-])(dub|dubbed|dublado|dublada|dobrado|leg|legendado|legendada|legendas|sub|subs|subbed|dual|multi|audio|nacional|original|portugues|portuguese|brazilian|english|ingles|spanish|espanol|french|german|italian|pt|br|en|\d{3,4}p|4k|uhd|fhd|hd|sd|cam|hdr|sdr|web|webrip|web-dl|bluray|remux|x26[45]|h26[45]|hevc|av1|aac|mp4|mkv|m3u8|hls|[st]\d+|ep?\d+)($|[ .+_-])"#
+        return plain.range(of: other, options: [.regularExpression, .caseInsensitive]) == nil ? x.lowercased() : ""
     }
 
     /// o mesmo arquivo com o link renovado (os links do debrid expiram): mesmo addon e mesmo nome de arquivo
@@ -238,7 +251,7 @@ enum EpisodeFlow {
         let id = identity(cur)
         var best: Src? = nil
         for c in cands {
-            if c.url.isEmpty || c.addon != cur.addon { continue }
+            if c.url.isEmpty || c.addon != cur.addon || server(c) != server(cur) { continue }
             if identity(c) != id && !(cur.filename.count > 8 && cur.filename.caseInsensitiveCompare(c.filename) == .orderedSame) { continue }
             if c.url != cur.url { return c }
             if best == nil { best = c }
