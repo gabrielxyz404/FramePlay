@@ -12,9 +12,8 @@
     function errText(e) {
         var c = e && e.api && e.api.code;
         if (c === 2) return FP.t('E-mail ou palavra-passe errados.');
-        if (c === 3) return FP.t('Esta conta não está autorizada no FramePlay.');
+        if (c === 3) return FP.t('Não dá para criar conta com este e-mail. Se já tens conta, usa «Entrar».');
         if (c === 4) return FP.t('A palavra-passe tem de ter entre 8 e 200 caracteres.');
-        if (c === 5) return FP.t('Já existe uma conta com este e-mail. Usa «Entrar».');
         if (c === 13) return FP.t('Esse código não serve. Confirma-o ou pede um novo.');
         if (c === 18) return FP.t('O teu mês de acesso acabou. Pede um código novo a quem te convidou.');
         if (c === 429 || (e && e.status === 429)) return FP.t('Demasiadas tentativas. Tenta daqui a 15 minutos.');
@@ -94,6 +93,11 @@
         // convites: só o dono os vê (o servidor é que manda; isto só decide se a linha aparece). Fica guardado com a sessão para não piscar.
         isAdmin: function () { return !!(auth && auth.admin); },
         refreshUser: function () { var mine = auth; return api.getUser().then(function (u) { if (auth === mine && u) learn(u); }); },
+        // a palavra-passe e as sessões da conta (as contas por código não têm palavra-passe)
+        passwordChange: function (old, next) { return call('passwordChange', { type: 'PasswordChange', password: old, newPassword: next }); },
+        sessionsList: function () { return call('sessionsList', { type: 'SessionsList' }); },
+        /** com id fecha essa sessão; sem id, todas menos a deste aparelho */
+        sessionsEnd: function (id) { return call('sessionsEnd', id ? { type: 'SessionsEnd', id: id } : { type: 'SessionsEnd' }); },
         inviteCreate: function (note) { return call('inviteCreate', { type: 'InviteCreate', note: note }); },
         inviteList: function () { return call('inviteList', { type: 'InviteList' }); },
         inviteCancel: function (id) { return call('inviteCancel', { type: 'InviteCancel', id: id }); },
@@ -103,7 +107,7 @@
         // expirou: a conta recusou a sessão (não foi a pessoa a sair)
         logout: function (expirou) {
             if (FP.emUso) FP.emUso.stop();
-            if (expirou) { FP.ls.set(DONO, api.owner()); limpa(['fp.src']); } else { FP.ls.del(DONO); limpa(SO_DELE); }
+            if (expirou) { FP.ls.set(DONO, api.owner()); limpa(['fp.src']); } else { FP.ls.del(DONO); limpa(SO_DELE); if (auth) post('logout', { type: 'Logout', authKey: auth.key }).catch(function () {}); }   // ao sair, a sessão fecha também no servidor
             auth = null;
             FP.ls.del(KEY);
             FP.ls.del('fp.lib'); FP.ls.del('fp.addons'); FP.ls.del('gf-vlc-session'); FP.ls.del('fp.logos');

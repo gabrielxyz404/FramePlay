@@ -34,7 +34,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{SHOTS}/{tag}-criar-erro.png")
         pg.fill("[data-fp=reg-conf]", "palavra-passe-1"); pg.fill("[data-fp=reg-email]", "intruso@exemplo.test")
         pg.click("[data-fp=reg-submit]"); pg.wait_for_timeout(800)
-        ok(pg.is_visible("#lg-reg-email-err") and "autorizada" in pg.inner_text("#lg-reg-email-err"), f"{tag}: e-mail não autorizado mostra erro claro")
+        ok(pg.is_visible("#lg-reg-email-err") and "Não dá para criar conta" in pg.inner_text("#lg-reg-email-err"), f"{tag}: e-mail não autorizado mostra erro claro")
         pg.screenshot(path=f"{SHOTS}/{tag}-criar.png")
         pg.fill("[data-fp=reg-email]", "autorizado@exemplo.test"); pg.click("[data-fp=reg-submit]"); pg.wait_for_timeout(1500)
         ok(pg.evaluate("!!localStorage.getItem('fp.auth2')") and "#/login" not in pg.evaluate("location.hash"), f"{tag}: e-mail autorizado cria a conta e entra")

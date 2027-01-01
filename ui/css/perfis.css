@@ -86,6 +86,8 @@ html .fp-pf-grid .fp-pf-card:focus-visible { outline: none; box-shadow: none; } 
 .fp-inv-d .fp-pfs-r { display: flex; flex-wrap: wrap; column-gap: 10px; white-space: normal; }
 .fp-inv-row[data-state="active"] .fp-pfs-r span + span, .fp-inv-row[data-state="inuse"] .fp-pfs-r span + span { color: #86efac; }
 .fp-inv-row[data-state="blocked"] .fp-pfs-r span + span { color: #ff8a8a; }
+.fp-ses-row .fp-pf-btn { align-self: flex-start; }
+@media (min-width: 701px) { .fp-ses-row { flex-direction: row; align-items: center; } .fp-ses-row .fp-inv-d { flex: 1; } .fp-ses-row .fp-pf-btn { align-self: center; } }
 .fp-inv-acts, .fp-inv-rename { display: flex; flex-wrap: wrap; gap: 8px; }
 .fp-inv-rename .fp-pf-input { flex: 1 1 180px; width: auto; height: 44px; }
 .fp-inv-row .fp-pf-btn { min-height: 44px; padding: 0 14px; font-size: 14px; }

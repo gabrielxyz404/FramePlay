@@ -5,7 +5,8 @@
 
 const ORIGINS = ['https://gabrielxyz404.github.io'];
 const ITER = 100000;                 // máximo que o WebCrypto do Workers aceita no PBKDF2
-const FAIL_EMAIL = 5, FAIL_IP = 20, WINDOW_MS = 15 * 60 * 1000;
+const FAIL_PAIR = 5, FAIL_EMAIL = 50, FAIL_IP = 20, WINDOW_MS = 15 * 60 * 1000;   // por e-mail nesta ligação, por e-mail em todas, por ligação
+const IDLE_MS = 90 * 24 * 3600 * 1000, TOUCH_MS = 3600 * 1000;   // uma sessão sem uso durante 90 dias deixa de valer; o último uso regista-se no máximo de hora a hora
 const MAX_BODY = 8 * 1024 * 1024, MAX_CHANGES = 5000, MAX_ADDONS = 300, CHUNK = 40;
 const COLLECTIONS = new Set(['libraryItem']);
 // convites: 12 letras/números sem os ambíguos (0 O 1 I) = 60 bits. O primeiro uso (até 30 dias) cria a conta; depois o mesmo código entra nela.
@@ -66,9 +67,21 @@ async function userFull(env, u) {
   return (await isAdmin(env, u.id)) ? { ...userOut(u), admin: true } : userOut(u);
 }
 
-async function newSession(env, userId) {
+const idleSince = () => new Date(Date.now() - IDLE_MS).toISOString();
+// que aparelho é, pelo que ele diz de si no User-Agent ('' = não se sabe). Os pedidos nativos do Android são os da TV (e uns poucos do telemóvel, que a página depois corrige)
+function deviceOf(ua) {
+  if (/GabiFlixWin/.test(ua)) return 'windows';
+  if (/GabiFlixApp\/mac/.test(ua)) return 'mac';
+  if (/GabiFlixApp\//.test(ua)) return /Mobile/.test(ua) ? 'phone' : 'tablet';
+  return /^Dalvik\//.test(ua) ? 'tv' : /^Mozilla\//.test(ua) ? 'web' : '';
+}
+async function newSession(env, userId, ua, pass) {
   const key = hex(rand(32)), t = iso();
-  await env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used) VALUES (?, ?, ?, ?)').bind(await sha256hex(key), userId, t, t).run();
+  const res = await env.DB.batch([
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND last_used < ?').bind(userId, idleSince()),
+    env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used, device) SELECT ?, id, ?, ?, ? FROM users WHERE id = ? AND pass = ?').bind(await sha256hex(key), t, t, deviceOf(ua), userId, pass),
+  ]);
+  if (!res[1].meta.changes) throw new ApiError('Invalid user or password', 2);   // a palavra-passe mudou a meio da entrada
   return key;
 }
 const isGuest = (u) => !u.email.includes('@');
@@ -77,8 +90,11 @@ async function authed(env, body, ended = false) {
   const k = body.authKey;
   if (typeof k !== 'string' || !/^[0-9a-f]{64}$/.test(k)) throw new ApiError('Session does not exist', 1);
   const h = await sha256hex(k);
-  const u = await env.DB.prepare('SELECT u.id, u.email, u.created FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ?').bind(h).first();
+  const u = await env.DB.prepare('SELECT u.id, u.email, u.created, s.last_used, s.device FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ? AND s.last_used >= ?').bind(h, idleSince()).first();
   if (!u) throw new ApiError('Session does not exist', 1);
+  const dev = deviceOf(body.ua), known = dev && dev !== u.device && (dev !== 'tv' || !u.device) ? dev : u.device;
+  if (known !== u.device || Date.now() - Date.parse(u.last_used) > TOUCH_MS) await env.DB.prepare('UPDATE sessions SET last_used = ?, device = ? WHERE hash = ?').bind(iso(), known, h).run();
+  u.session = h;
   // convidados: só dentro do mês. A sessão fica (logout ainda funciona), mas não dá acesso a nada
   if (isGuest(u)) {
     u.invite = await env.DB.prepare('SELECT note, created_by, until FROM invites WHERE user_id = ?').bind(u.id).first();
@@ -87,43 +103,42 @@ async function authed(env, body, ended = false) {
   return u;
 }
 
-async function tooMany(env, keys) {
-  const since = Date.now() - WINDOW_MS;
-  for (const [k, max] of keys) {
-    const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE k = ? AND ts > ?').bind(k, since).first();
-    if (r && r.n >= max) throw new ApiError('Too many attempts, try again later', 429);
-  }
-}
-async function fail(env, keys) {
+// Cada tentativa conta antes de se ver se está certa, numa só instrução (as que chegam ao mesmo tempo também contam). Se acertar, giveBack tira-a.
+async function attempt(env, keys) {
   const t = Date.now();
-  await env.DB.batch(keys.map((k) => env.DB.prepare('INSERT INTO login_attempts (k, ts) VALUES (?, ?)').bind(k, t)));
   await env.DB.prepare('DELETE FROM login_attempts WHERE ts < ?').bind(t - WINDOW_MS).run();
+  const { results } = await env.DB.prepare(`INSERT INTO login_attempts (k, ts) SELECT json_extract(value, '$[0]'), ? FROM json_each(?)
+    WHERE NOT EXISTS (SELECT 1 FROM json_each(?) m WHERE (SELECT COUNT(*) FROM login_attempts a WHERE a.k = json_extract(m.value, '$[0]') AND a.ts > ?) >= json_extract(m.value, '$[1]')) RETURNING n`)
+    .bind(t, JSON.stringify(keys), JSON.stringify(keys), t - WINDOW_MS).all();
+  if (!results.length) throw new ApiError('Too many attempts, try again later', 429);
+  return results.map((r) => r.n);
 }
+const giveBack = (env, ids) => env.DB.prepare('DELETE FROM login_attempts WHERE n IN (SELECT value FROM json_each(?))').bind(JSON.stringify(ids)).run();
 
 // ---------- métodos ----------
 async function login(env, body, ip) {
   const email = normEmail(body.email), pass = typeof body.password === 'string' ? body.password : '';
   if (!email || !pass) throw new ApiError('Invalid user or password', 2);
-  const ke = 'e:' + email, ki = 'i:' + ip;
-  await tooMany(env, [[ke, FAIL_EMAIL], [ki, FAIL_IP]]);
+  const net = await netOf(ip), pair = 'p:' + net + ' ' + email, mine = await attempt(env, [[pair, FAIL_PAIR], ['e:' + email, FAIL_EMAIL], ['i:' + net, FAIL_IP]]);
   const u = await env.DB.prepare('SELECT id, email, pass, created FROM users WHERE email = ?').bind(email).first();
   const ok = await checkPass(pass, u && u.pass);
-  if (!u || !ok) { await fail(env, [ke, ki]); throw new ApiError('Invalid user or password', 2); }
-  await env.DB.prepare('DELETE FROM login_attempts WHERE k = ?').bind(ke).run();
-  return { authKey: await newSession(env, u.id), user: await userFull(env, u) };
+  if (!u || !ok) throw new ApiError('Invalid user or password', 2);
+  await giveBack(env, mine);
+  await env.DB.prepare('DELETE FROM login_attempts WHERE k = ?').bind(pair).run();
+  return { authKey: await newSession(env, u.id, body.ua, u.pass), user: await userFull(env, u) };
 }
 
 async function register(env, body, ip) {
   const email = normEmail(body.email), pass = typeof body.password === 'string' ? body.password : '';
   const allowed = String(env.ALLOWED_EMAILS || '').split(',').map(normEmail).filter(Boolean);
-  const ki = 'i:' + ip;
-  await tooMany(env, [[ki, FAIL_IP]]);
-  if (!email || !allowed.includes(email)) { await fail(env, [ki]); throw new ApiError('Registration is closed', 3); }
+  const mine = await attempt(env, [['i:' + await netOf(ip), FAIL_IP]]);
   if (pass.length < 8 || pass.length > 200) throw new ApiError('Password must have 8 to 200 characters', 4);
-  if (await env.DB.prepare('SELECT 1 AS x FROM users WHERE email = ?').bind(email).first()) throw new ApiError('Account already exists', 5);
-  const id = hex(rand(12)), t = iso();
-  await env.DB.prepare('INSERT INTO users (id, email, pass, created) VALUES (?, ?, ?, ?)').bind(id, email, await hashPass(pass), t).run();
-  return { authKey: await newSession(env, id), user: userOut({ id, email, created: t }) };
+  // a mesma resposta para um e-mail fora da lista e para um que já tem conta
+  if (!email || !allowed.includes(email) || await env.DB.prepare('SELECT 1 AS x FROM users WHERE email = ?').bind(email).first()) throw new ApiError('Registration is closed', 3);
+  const id = hex(rand(12)), t = iso(), stored = await hashPass(pass);
+  await env.DB.prepare('INSERT INTO users (id, email, pass, created) VALUES (?, ?, ?, ?)').bind(id, email, stored, t).run();
+  await giveBack(env, mine);
+  return { authKey: await newSession(env, id, body.ua, stored), user: userOut({ id, email, created: t }) };
 }
 
 // ---------- convites (contas por código) ----------
@@ -135,14 +150,14 @@ const showCode = (code) => code.match(/.{4}/g).join('-');
 
 // a 1.ª vez cria a conta e começa o mês; depois entra nela, noutros aparelhos, até o mês acabar (erro 18). Um código novo do dono começa outro mês quando for usado. A mesma resposta para errado, cancelado, expirado e bloqueado.
 async function codeLogin(env, body, ip) {
-  const keys = [['i:' + ip, FAIL_IP], ['g:code', FAIL_CODE_ALL]];
-  await tooMany(env, keys);
-  const bad = async () => { await fail(env, keys.map((k) => k[0])); return new ApiError('Invalid invite code', 13); };
+  const mine = await attempt(env, [['i:' + await netOf(ip), FAIL_IP], ['g:code', FAIL_CODE_ALL]]);
+  const bad = () => new ApiError('Invalid invite code', 13);
   const code = cleanCode(body.code);
-  if (code.length !== INVITE_LEN) throw await bad();
+  if (code.length !== INVITE_LEN) throw bad();
   const hash = await sha256hex(code), now = Date.now();
   const inv = await env.DB.prepare(`SELECT until FROM invites WHERE hash = ? AND cancelled IS NULL AND blocked IS NULL AND (user_id IS NOT NULL OR (${INVITE_NEW}))`).bind(hash, now).first();
-  if (!inv) throw await bad();
+  if (!inv) throw bad();
+  await giveBack(env, mine);
   if (inv.until && inv.until <= now) throw accessEnded();
   const id = hex(rand(12)), t = new Date(now).toISOString(), key = hex(rand(32)), keyHash = await sha256hex(key);
   // uma só transação. Dois primeiros usos ao mesmo tempo: o segundo já encontra a conta ligada, não cria outra e entra na mesma.
@@ -151,10 +166,10 @@ async function codeLogin(env, body, ip) {
     env.DB.prepare(`INSERT INTO users (id, email, pass, created) SELECT ?, ?, '!', ? WHERE EXISTS (SELECT 1 FROM invites WHERE hash = ? AND ${INVITE_NEW})`).bind(id, 'convite:' + id, t, hash, now),
     env.DB.prepare('UPDATE invites SET user_id = ?, used = ? WHERE hash = ? AND user_id IS NULL AND EXISTS (SELECT 1 FROM users WHERE id = ?)').bind(id, now, hash, id),
     env.DB.prepare('UPDATE invites SET until = ? WHERE hash = ? AND user_id IS NOT NULL AND until IS NULL AND blocked IS NULL').bind(now + GUEST_MS, hash),
-    env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used) SELECT ?, user_id, ?, ? FROM invites WHERE hash = ? AND user_id IS NOT NULL AND cancelled IS NULL AND blocked IS NULL AND until > ?').bind(keyHash, t, t, hash, now),
+    env.DB.prepare('INSERT INTO sessions (hash, user_id, created, last_used, device) SELECT ?, user_id, ?, ?, ? FROM invites WHERE hash = ? AND user_id IS NOT NULL AND cancelled IS NULL AND blocked IS NULL AND until > ?').bind(keyHash, t, t, deviceOf(body.ua), hash, now),
   ]);
   const u = await env.DB.prepare('SELECT u.id, u.email, u.created FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ?').bind(keyHash).first();
-  if (!u) throw await bad();
+  if (!u) throw bad();
   return { authKey: key, user: await userFull(env, u) };
 }
 
@@ -219,6 +234,36 @@ async function logout(env, body) {
   await authed(env, body, true);
   await env.DB.prepare('DELETE FROM sessions WHERE hash = ?').bind(await sha256hex(body.authKey)).run();
   return { success: true };
+}
+
+// ---------- palavra-passe e sessões da própria conta ----------
+async function passwordChange(env, u, body, ip) {
+  noGuest(u);
+  const old = typeof body.password === 'string' ? body.password : '', next = typeof body.newPassword === 'string' ? body.newPassword : '';
+  if (next.length < 8 || next.length > 200) throw new ApiError('Password must have 8 to 200 characters', 4);
+  const mine = await attempt(env, [['c:' + u.id, FAIL_PAIR], ['i:' + await netOf(ip), FAIL_IP]]);
+  const cur = await env.DB.prepare('SELECT pass FROM users WHERE id = ?').bind(u.id).first();
+  if (!(await checkPass(old, cur && cur.pass))) throw new ApiError('Invalid user or password', 2);
+  await giveBack(env, mine);
+  // a palavra-passe nova fecha todas as outras sessões; só muda se entretanto ninguém a mudou
+  const pass = await hashPass(next);
+  const res = await env.DB.batch([
+    env.DB.prepare('UPDATE users SET pass = ? WHERE id = ? AND pass = ?').bind(pass, u.id, cur.pass),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND hash <> ? AND EXISTS (SELECT 1 FROM users WHERE id = ? AND pass = ?)').bind(u.id, u.session, u.id, pass),
+  ]);
+  if (!res[0].meta.changes) throw new ApiError('Invalid user or password', 2);
+  return { success: true, ended: res[1].meta.changes };
+}
+const sessionId = (hash) => hash.slice(0, 16);   // para a pessoa apontar uma sessão: uma parte do resumo, que não serve para entrar
+async function sessionsList(env, u) {
+  const rows = (await env.DB.prepare('SELECT hash, created, last_used, device FROM sessions WHERE user_id = ? AND last_used >= ? ORDER BY last_used DESC').bind(u.id, idleSince()).all()).results;
+  return { sessions: rows.map((r) => ({ id: sessionId(r.hash), device: r.device, created: r.created, lastUsed: r.last_used, current: r.hash === u.session })) };
+}
+// id: fecha essa sessão; sem id: fecha todas menos a de quem pede (para sair da própria há o logout)
+async function sessionsEnd(env, u, body) {
+  const one = body.id !== undefined;
+  const r = await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND hash <> ?' + (one ? ' AND substr(hash, 1, 16) = ?' : '')).bind(u.id, u.session, ...(one ? [String(body.id)] : [])).run();
+  return { success: true, ended: r.meta.changes };
 }
 
 async function addonCollectionGet(env, u) {
@@ -422,6 +467,9 @@ const METHODS = {
   register: (env, b, ip) => register(env, b, ip),
   codeLogin: (env, b, ip) => codeLogin(env, b, ip),
   logout: (env, b) => logout(env, b),
+  passwordChange: async (env, b, ip) => passwordChange(env, await authed(env, b), b, ip),
+  sessionsList: async (env, b) => sessionsList(env, await authed(env, b)),
+  sessionsEnd: async (env, b) => sessionsEnd(env, await authed(env, b), b),
   getUser: async (env, b) => userFull(env, await authed(env, b)),
   inviteCreate: async (env, b) => inviteCreate(env, await owner(env, b), b),
   inviteList: async (env, b) => { await owner(env, b); return inviteList(env); },
@@ -460,6 +508,7 @@ export default {
       let body; try { body = JSON.parse(raw); } catch (e) { throw new ApiError('Invalid JSON', 400); }
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw new ApiError('Invalid request', 400);
       const ip = req.headers.get('CF-Connecting-IP') || 'local';
+      body.ua = req.headers.get('User-Agent') || '';
       return reply({ result: await fn(env, body, ip) }, o);
     } catch (e) {
       if (e instanceof ApiError) return reply({ error: { message: e.message, code: e.code } }, o);

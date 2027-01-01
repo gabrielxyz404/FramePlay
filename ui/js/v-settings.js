@@ -270,7 +270,9 @@
     function accountGroup(box, title) {
         var P = FP.profiles, profiles = P && !FP.api.isGuest() && row(FP.t('Perfis'), { fp: 'tab-perfis', fn: function () { go('perfis'); } });
         function count() { if (profiles && P.list().length) profiles.value_.textContent = FP.t('{n} de {m}', { n: P.list().length, m: P.MAX }); }
-        var g = group(title, [profiles]) || (FP.api.isGuest() && el('div')); if (!g) return;   // o convidado não tem a linha «Perfis»: fica só o cartão do código
+        var g = group(title, [profiles,
+            !FP.api.isGuest() && row(FP.t('Mudar a palavra-passe'), { fp: 'set-senha', fn: function () { go('senha'); } }),
+            !FP.api.isGuest() && row(FP.t('Aparelhos com sessão iniciada'), { fp: 'set-sessoes', fn: function () { go('sessoes'); } })]) || (FP.api.isGuest() && el('div')); if (!g) return;   // o convidado não tem a linha «Perfis»: fica só o cartão do código
         count(); if (P) P.load().then(count, function () {});
         box.appendChild(g);
         var card = g.querySelector('.fp-df-card'), extra = el('div'), shown = null; box.appendChild(extra);
@@ -285,6 +287,64 @@
         }
         fill();
         if (!FP.offline) FP.api.refreshUser().then(function () { if (extra.isConnected) fill(); }, function () {});
+    }
+
+    // ---------- a palavra-passe e os aparelhos com sessão (não há nas contas por código) ----------
+    function passwordView(box) {
+        var wrap = el('div', 'fp-sa-card fp-sa-wide'), f = el('form', 'fp-pfs-ed'), busy = false; wrap.setAttribute('data-fp', 'senha'); f.noValidate = true; wrap.appendChild(f); box.appendChild(wrap);
+        f.appendChild(el('div', 'fp-sa-d', FP.t('Ao mudar, a sessão termina em todos os outros aparelhos. Este continua com a sessão iniciada.')));
+        var mail = el('input'); mail.type = 'text'; mail.name = 'username'; mail.autocomplete = 'username'; mail.value = FP.api.email(); mail.hidden = true; f.appendChild(mail);   // para o gestor de palavras-passe saber de que conta é
+        function field(id, label, auto) {
+            var d = el('div'), l = el('label', 'fp-pfs-lab', FP.t(label)), i = el('input', 'fp-pf-input'); l.htmlFor = i.id = 'fp-' + id; l.style.display = 'block';
+            i.type = 'password'; i.maxLength = 200; i.autocomplete = auto; i.setAttribute('data-fp', id); i.setAttribute('aria-describedby', 'fp-senha-erro'); d.appendChild(l); d.appendChild(i); f.appendChild(d); return i;
+        }
+        var old = field('senha-atual', 'Palavra-passe atual', 'current-password'), next = field('senha-nova', 'Palavra-passe nova (pelo menos 8 caracteres)', 'new-password'), again = field('senha-repete', 'Repete a palavra-passe nova', 'new-password');
+        var err = el('div', 'fp-pf-err'); err.id = 'fp-senha-erro'; err.setAttribute('role', 'alert'); err.setAttribute('data-fp', 'senha-erro'); err.hidden = true; f.appendChild(err);
+        var ok = el('button', 'fp-pf-btn is-main', FP.t('Mudar a palavra-passe')); ok.type = 'submit'; ok.setAttribute('data-fp', 'senha-guardar'); f.appendChild(ok);
+        function bad(text, i) { err.textContent = text; err.hidden = false; [old, next, again].forEach(function (x) { x.toggleAttribute('aria-invalid', x === i); }); if (i) i.focus(); }
+        f.addEventListener('submit', function (e) {
+            e.preventDefault(); if (busy) return;
+            if (!old.value) return bad(FP.t('Escreve a palavra-passe.'), old);
+            if (next.value.length < 8) return bad(FP.t('A palavra-passe tem de ter entre 8 e 200 caracteres.'), next);
+            if (next.value !== again.value) return bad(FP.t('As palavras-passe não são iguais.'), again);
+            bad('', null); err.hidden = true; busy = ok.disabled = true;
+            FP.api.passwordChange(old.value, next.value).then(function () {
+                FP.toast('success', FP.t('Palavra-passe mudada'), FP.t('Nos outros aparelhos é preciso entrar outra vez.')); if (f.isConnected) go('conta');
+            }, function (x) {
+                busy = ok.disabled = false; var c = x && x.api && x.api.code;
+                if (c === 2) bad(FP.t('A palavra-passe atual está errada.'), old); else bad(FP.api.errText(x), c === 4 ? next : null);
+            });
+        });
+    }
+    var DEVICES = { phone: 'Telemóvel', tablet: 'Tablet', tv: 'TV', mac: 'Mac', windows: 'Windows', web: 'Navegador' };
+    function sessionsView(box) {
+        var wrap = el('div', 'fp-sa-card fp-sa-wide'), f = el('div', 'fp-pfs-ed'); wrap.setAttribute('data-fp', 'sessoes'); wrap.appendChild(f); box.appendChild(wrap);
+        f.appendChild(el('div', 'fp-sa-d', FP.t('Se não reconheces um aparelho, termina a sessão dele e muda a palavra-passe. Uma sessão sem uso durante 90 dias termina sozinha.')));
+        var err = el('div', 'fp-pf-err'); err.setAttribute('role', 'alert'); err.hidden = true; f.appendChild(err);
+        var list = el('div', 'fp-pfs-list'); list.setAttribute('aria-busy', 'true'); f.appendChild(list);
+        var all = el('button', 'fp-pf-btn fp-pfs-del', FP.t('Terminar todas as outras')); all.type = 'button'; all.hidden = true; all.setAttribute('data-fp', 'sessoes-todas'); f.appendChild(all);
+        function fail(e) { err.textContent = FP.api.errText(e); err.hidden = false; list.removeAttribute('aria-busy'); }
+        function end(id) { err.hidden = true; FP.api.sessionsEnd(id).then(load, function (e) { fail(e); }); }
+        all.addEventListener('click', function () { FP.confirmBox(FP.t('Terminar a sessão em todos os outros aparelhos?'), FP.t('Terminar todas'), function () { end(); }, 'sessoes-confirmar'); });
+        function load() {
+            return FP.api.sessionsList().then(function (r) {
+                var l = ((r && r.sessions) || []).slice().sort(function (a, b) { return (b.current ? 1 : 0) - (a.current ? 1 : 0); });
+                list.removeAttribute('aria-busy'); list.replaceChildren(); all.hidden = l.length < 3;   // com uma só, chega o botão dela
+                l.forEach(function (s) {
+                    var name = FP.t(DEVICES[s.device] || 'Aparelho sem nome'), r = el('div', 'fp-inv-row fp-ses-row'), d = el('div', 'fp-inv-d'), sub = el('div', 'fp-pfs-r'); r.setAttribute('data-fp', 'sessao-' + s.id); r.setAttribute('data-device', s.device);
+                    d.appendChild(el('div', 'fp-pfs-name', name));
+                    sub.appendChild(el('span', '', s.current ? FP.t('Este aparelho') : FP.t('Usado pela última vez a {d}', { d: FP.fmtDate(s.lastUsed) })));
+                    sub.appendChild(el('span', '', FP.t('Entrou a {d}', { d: FP.fmtDate(s.created) }))); d.appendChild(sub); r.appendChild(d);
+                    if (!s.current) {
+                        var b = el('button', 'fp-pf-btn fp-pfs-del', FP.t('Terminar sessão')); b.type = 'button'; b.setAttribute('data-fp', 'sessao-fechar'); b.setAttribute('aria-label', FP.t('Terminar sessão') + ': ' + name);
+                        b.addEventListener('click', function () { FP.confirmBox(FP.t('Terminar a sessão neste aparelho: {n}?', { n: name }), FP.t('Terminar sessão'), function () { end(s.id); }, 'sessoes-confirmar'); });
+                        r.appendChild(b);
+                    }
+                    list.appendChild(r);
+                });
+            }, fail);
+        }
+        load();
     }
 
     // ---------- serviços no Início: quais e por que ordem (neste aparelho, por perfil) ----------
@@ -379,10 +439,12 @@
     function addonsGroup(title) { return group(title, [row('Addons', { fp: 'set-addons', fn: function () { FP.router.go('#/addons'); } })]); }
 
     // ---------- as páginas das escolhas ----------
-    var TITLES = { perfis: 'Perfis', convites: 'Convites', audio: 'Língua do áudio', legendas: 'Legendas', lingua: 'Língua da app', tamanho: 'Tamanho da interface', servicos: 'Serviços no Início', novidades: 'Novidades desta versão' };
+    var TITLES = { perfis: 'Perfis', convites: 'Convites', senha: 'Mudar a palavra-passe', sessoes: 'Aparelhos com sessão iniciada', audio: 'Língua do áudio', legendas: 'Legendas', lingua: 'Língua da app', tamanho: 'Tamanho da interface', servicos: 'Serviços no Início', novidades: 'Novidades desta versão' };
     function detail(box, sec) {
         if (sec === 'perfis' && FP.profiles && !FP.api.isGuest()) profilesCard(box, function () {});
         else if (sec === 'convites') { if (FP.api.isAdmin()) invitesView(box, FP.form() === 'phone' ? null : function () { go('conta'); }); }
+        else if (sec === 'senha') { if (!FP.api.isGuest()) passwordView(box); }
+        else if (sec === 'sessoes') { if (!FP.api.isGuest()) sessionsView(box); }
         else if (sec === 'audio') box.appendChild(choices('set-audioLang', FP.t('Língua do áudio'), AUDIO_LANGS.map(function (o) { return [o[0], FP.t(o[1]), 'audio-' + (o[0] || 'none')]; }), audioNow, function (v) {
             if (!FP.profiles) { FP.settings.set('audioLang', v); return; }
             FP.profiles.saveAudio(v).catch(function () { go('audio'); FP.router.refresh(); FP.toast('error', FP.t('Não foi possível guardar'), FP.t('Verifica a ligação e tenta de novo.')); });
@@ -423,7 +485,7 @@
         addons: 'M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM16 13v6M13 16h6', ajuda: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.8M12 16.3v.1',
         sobre: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 11v5M12 8v.1'
     };
-    var PARENT = { perfis: 'conta', convites: 'conta', audio: 'ver', lingua: 'aspeto', tamanho: 'aspeto', interface: 'aspeto', novidades: 'sobre', servicos: 'inicio', leitor: 'ajuda' };
+    var PARENT = { perfis: 'conta', convites: 'conta', senha: 'conta', sessoes: 'conta', audio: 'ver', lingua: 'aspeto', tamanho: 'aspeto', interface: 'aspeto', novidades: 'sobre', servicos: 'inicio', leitor: 'ajuda' };
     function secNow() { var m = /[?&]sec=(\w+)/.exec(location.hash); return m ? m[1] : ''; }
     function phonePage(page) {
         var sec = secNow(), col = el('div', 'fp-df-col'); page.appendChild(col);
