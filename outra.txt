@@ -1,0 +1,222 @@
+=== OUTRA ===
+perfil=- legendas=- áudio=-
+língua das legendas: pt (omissão)
+motor: exo | TV
+buffer: 40 MB (1080p ou menos) | livre-limiar 1003 MB, total 1981 MB, pilha Java livre 506 MB, poucaMemoria=false, baixaRAM=false, pedido=false
+hash=fa27695bfcfd9d2a tamanho=91526045 arquivo=teste.mkv
+arranque: ponto guardado 0 ms, exo abre do início
+ciclo: onStart, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+ciclo: onResume, tocando=false, tempo=0, escala=0, atraso=0, vista=TextureView 0x0, vout=true
+motor Exo: faixas lidas: vídeo video/avc, áudio 2 (a tocar audio/mp4a-latm), legendas embutidas de texto 0
+cadência: valor guardado da versão antiga (desligado) passa a ligado, uma vez
+ciclo: evento Vout, saídas=1
+Hash calculado (o addon não confirma a correspondência); addon: 0 itens, PT=0, referências=0 (palpite), hash igual=0
+candidatas para baixar: 0 (do site: 1)
+legendas PT válidas: 0 de 0; referências baixadas: 0
+alinhamento com 0 referência(s):
+  sem referência (nem outro idioma, nem PT do hash) e menos de 2 PT para comparar: ranking antigo
+  alinhadas: 0
+pré-arranque: duração do ficheiro pelo cabeçalho 300 s; espera extra 0 ms (sonda 995 ms desde o início, 131072 bytes)
+créditos: começam em 270021 ms de 300021 ms (fim)
+vista: faixa 1280x720 -> fica TextureView
+legenda PT embutida: não há
+legenda da conta: sem sessão
+4K real: imagem 1280x720
+vistas do vídeo: TextureView(vídeo)
+AUDIOSYNC T0 primeiro_quadro
+AUDIOSYNC pronto (sem limite de dados; automático=true, começa 0 s depois de a legenda ficar ativa; resultado confiante vale 30 dias e não se reverifica; sem confiança: 1 nova tentativa em 45 s; salto grande = 600 s)
+pos 1552 spu=-1 atraso=0
+pos 1875 spu=-1 atraso=0
+pos 2369 spu=-1 atraso=0
+AUDIOSYNC estado: st=- executando=false tocando=true carregando=false faixa=-1 baixadas=0 addedSubs=0 embeddedKnown=true faixas=[-1:Desativado; ] cand=false | pss=61MB java=20/512MB nativo=16MB livre=1099MB limiar=144MB poucaMemoria=false
+pos 2861 spu=-1 atraso=0
+cadência: filme ? quadros/s (quadro, a tocar), ecrã 1920x1080 a 60 Hz, modos [1920x1080@60.000#1]
+cadência: sem troca (cadência desconhecida)
+pos 3270 spu=-1 atraso=0
+pos 3707 spu=-1 atraso=0
+pos 4106 spu=-1 atraso=0
+pos 4527 spu=-1 atraso=0
+pos 4921 spu=-1 atraso=0
+pos 5330 spu=-1 atraso=0
+pos 5747 spu=-1 atraso=0
+pos 6151 spu=-1 atraso=0
+pos 6579 spu=-1 atraso=0
+pos 6987 spu=-1 atraso=0
+pos 7398 spu=-1 atraso=0
+pos 7806 spu=-1 atraso=0
+pos 8238 spu=-1 atraso=0
+pos 8649 spu=-1 atraso=0
+pos 9061 spu=-1 atraso=0
+pos 9463 spu=-1 atraso=0
+pos 9869 spu=-1 atraso=0
+pos 10819 spu=-1 atraso=0
+pos 11223 spu=-1 atraso=0
+pos 11638 spu=-1 atraso=0
+pos 12037 spu=-1 atraso=0
+pos 12462 spu=-1 atraso=0
+pos 12860 spu=-1 atraso=0
+pos 13195 spu=-1 atraso=0
+pos 13972 spu=-1 atraso=0
+pos 14378 spu=-1 atraso=0
+pos 14772 spu=-1 atraso=0
+pos 15182 spu=-1 atraso=0
+pos 15595 spu=-1 atraso=0
+pos 16008 spu=-1 atraso=0
+pos 16397 spu=-1 atraso=0
+pos 16834 spu=-1 atraso=0
+pos 17246 spu=-1 atraso=0
+pos 17644 spu=-1 atraso=0
+pos 18056 spu=-1 atraso=0
+pos 18464 spu=-1 atraso=0
+pos 18873 spu=-1 atraso=0
+pos 19339 spu=-1 atraso=0
+pos 19740 spu=-1 atraso=0
+pos 20140 spu=-1 atraso=0
+pos 20539 spu=-1 atraso=0
+pos 20832 spu=-1 atraso=0
+pos 21236 spu=-1 atraso=0
+pos 21633 spu=-1 atraso=0
+pos 22069 spu=-1 atraso=0
+pos 22472 spu=-1 atraso=0
+pos 22876 spu=-1 atraso=0
+AUDIOSYNC estado: st=- executando=false tocando=true carregando=false faixa=-1 baixadas=0 addedSubs=0 embeddedKnown=true faixas=[-1:Desativado; ] cand=false | pss=78MB java=26/512MB nativo=27MB livre=1092MB limiar=144MB poucaMemoria=false
+pos 23292 spu=-1 atraso=0
+pos 23709 spu=-1 atraso=0
+pos 24130 spu=-1 atraso=0
+pos 24534 spu=-1 atraso=0
+pos 24938 spu=-1 atraso=0
+memória do filme: pss=78 MB nativo=27 MB | pico_pss=78 MB pico_nativo=27 MB (amostras=3)
+pos 25336 spu=-1 atraso=0
+pos 25744 spu=-1 atraso=0
+pos 26142 spu=-1 atraso=0
+pos 26550 spu=-1 atraso=0
+pos 26971 spu=-1 atraso=0
+pos 27369 spu=-1 atraso=0
+pos 27766 spu=-1 atraso=0
+pos 28176 spu=-1 atraso=0
+pos 28577 spu=-1 atraso=0
+pos 28977 spu=-1 atraso=0
+pos 29376 spu=-1 atraso=0
+teste: ação do usuário outra 1
+LEGENDA_CERTA pergunta se troca para Legenda de teste
+pos 29791 spu=-1 atraso=0
+pos 30200 spu=-1 atraso=0
+pos 30603 spu=-1 atraso=0
+pos 31007 spu=-1 atraso=0
+pos 31409 spu=-1 atraso=0
+pos 31811 spu=-1 atraso=0
+pos 32214 spu=-1 atraso=0
+pos 32628 spu=-1 atraso=0
+pos 33045 spu=-1 atraso=0
+pos 33442 spu=-1 atraso=0
+pos 33845 spu=-1 atraso=0
+pos 34252 spu=-1 atraso=0
+pos 34671 spu=-1 atraso=0
+pos 35085 spu=-1 atraso=0
+pos 35496 spu=-1 atraso=0
+pos 35897 spu=-1 atraso=0
+pos 36227 spu=-1 atraso=0
+pos 36769 spu=-1 atraso=0
+pos 37167 spu=-1 atraso=0
+pos 37563 spu=-1 atraso=0
+LEGENDA_CERTA trocar
+teste: a pessoa disse que sim
+pos 37968 spu=-1 atraso=0
+pos 38367 spu=-1 atraso=0
+pos 38770 spu=-1 atraso=0
+pos 39178 spu=-1 atraso=0
+pos 39577 spu=-1 atraso=0
+pos 39982 spu=-1 atraso=0
+pos 40383 spu=-1 atraso=0
+pos 40792 spu=-1 atraso=0
+pos 41195 spu=-1 atraso=0
+pos 41595 spu=-1 atraso=0
+pos 42017 spu=-1 atraso=0
+pos 42421 spu=-1 atraso=0
+pos 42824 spu=-1 atraso=0
+AUDIOSYNC estado: st=- executando=false tocando=true carregando=false faixa=-1 baixadas=0 addedSubs=0 embeddedKnown=true faixas=[-1:Desativado; ] cand=false | pss=80MB java=28/512MB nativo=27MB livre=1118MB limiar=144MB poucaMemoria=false
+pos 43241 spu=-1 atraso=0
+pos 43643 spu=-1 atraso=0
+pos 44039 spu=-1 atraso=0
+pos 44468 spu=-1 atraso=0
+pos 44877 spu=-1 atraso=0
+pos 45290 spu=-1 atraso=0
+pos 45706 spu=-1 atraso=0
+pos 46107 spu=-1 atraso=0
+pos 46508 spu=-1 atraso=0
+pos 46925 spu=-1 atraso=0
+pos 47334 spu=-1 atraso=0
+pos 47734 spu=-1 atraso=0
+teste: ação do usuário outra 1
+LEGENDA_CERTA pergunta se troca para Legenda de teste
+pos 48121 spu=-1 atraso=0
+pos 48537 spu=-1 atraso=0
+pos 48932 spu=-1 atraso=0
+pos 49340 spu=-1 atraso=0
+pos 49742 spu=-1 atraso=0
+pos 50146 spu=-1 atraso=0
+pos 50541 spu=-1 atraso=0
+pos 50965 spu=-1 atraso=0
+pos 51374 spu=-1 atraso=0
+LEGENDA_CERTA manter esta
+pos 51768 spu=-1 atraso=0
+pos 52170 spu=-1 atraso=0
+pos 52585 spu=-1 atraso=0
+pos 52985 spu=-1 atraso=0
+pos 53375 spu=-1 atraso=0
+pos 53788 spu=-1 atraso=0
+pos 54183 spu=-1 atraso=0
+pos 54594 spu=-1 atraso=0
+pos 54991 spu=-1 atraso=0
+pos 55397 spu=-1 atraso=0
+pos 55807 spu=-1 atraso=0
+pos 56214 spu=-1 atraso=0
+pos 56616 spu=-1 atraso=0
+teste: ação do usuário outra 1
+LEGENDA_CERTA pergunta se troca para Legenda de teste
+pos 57016 spu=-1 atraso=0
+pos 57415 spu=-1 atraso=0
+pos 57826 spu=-1 atraso=0
+pos 58220 spu=-1 atraso=0
+pos 58628 spu=-1 atraso=0
+pos 59030 spu=-1 atraso=0
+pos 59432 spu=-1 atraso=0
+pos 59835 spu=-1 atraso=0
+pos 60248 spu=-1 atraso=0
+pos 60646 spu=-1 atraso=0
+pos 61047 spu=-1 atraso=0
+pos 61445 spu=-1 atraso=0
+pos 61846 spu=-1 atraso=0
+pos 62254 spu=-1 atraso=0
+pos 62663 spu=-1 atraso=0
+pos 63071 spu=-1 atraso=0
+AUDIOSYNC estado: st=- executando=false tocando=true carregando=false faixa=-1 baixadas=0 addedSubs=0 embeddedKnown=true faixas=[-1:Desativado; ] cand=false | pss=82MB java=30/512MB nativo=28MB livre=1127MB limiar=144MB poucaMemoria=false
+pos 63470 spu=-1 atraso=0
+pos 63870 spu=-1 atraso=0
+pos 64277 spu=-1 atraso=0
+pos 64692 spu=-1 atraso=0
+pos 65098 spu=-1 atraso=0
+pos 65504 spu=-1 atraso=0
+pos 65904 spu=-1 atraso=0
+pos 66300 spu=-1 atraso=0
+pos 66705 spu=-1 atraso=0
+pos 67114 spu=-1 atraso=0
+pos 67515 spu=-1 atraso=0
+pos 67931 spu=-1 atraso=0
+pos 68331 spu=-1 atraso=0
+pos 68728 spu=-1 atraso=0
+LEGENDA_CERTA ignorado
+pos 69125 spu=-1 atraso=0
+pos 69526 spu=-1 atraso=0
+pos 69945 spu=-1 atraso=0
+pos 70348 spu=-1 atraso=0
+pos 70758 spu=-1 atraso=0
+pos 71155 spu=-1 atraso=0
+pos 71562 spu=-1 atraso=0
+pos 71966 spu=-1 atraso=0
+pos 72364 spu=-1 atraso=0
+pos 72786 spu=-1 atraso=0
+pos 73200 spu=-1 atraso=0
+pos 73625 spu=-1 atraso=0
+pos 74034 spu=-1 atraso=0
+pos 74435 spu=-1 atraso=0
