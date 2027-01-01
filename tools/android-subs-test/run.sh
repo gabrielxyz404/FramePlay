@@ -693,6 +693,32 @@ kill $LENADD $LENLAT 2>/dev/null
 adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
 note "LENTA falhas=$LENFAIL"
 
+# ================= 6r. OUTRA: «Há outra legenda que bate certo» =================
+# A pergunta do motor quando já há um ajuste à mão: aparece com o filme a andar; «Trocar» chama a troca, «Manter esta» e o Voltar só a fecham, e o filme continua.
+OUTFAIL=0
+outfail() { note "FALHA OUTRA: $1"; OUTFAIL=$((OUTFAIL+1)); }
+outcmd() { adb shell am broadcast -a io.github.gabrielxyz404.gabiflix.TEST --es cmd outra --es val 1 >/dev/null; sleep 3; }
+outlog() { glog | sed -n '/=== OUTRA/,$p' | grep -c "$1"; }
+adb shell am force-stop $PKG; sleep 1; adb shell pm clear $PKG >/dev/null; adb logcat -c; mark "OUTRA"
+if [ "$P" = tv ]; then adb shell "am start -n $PKG/.tv.TvHomeActivity --es gfTestUrl http://10.0.2.2:8000/teste.mkv --es gfTestSubs '' --es gfTestType movie --es gfTestId tt0000030 --es gfTestTitle 'Filme' --es gfTrace 1 --es gfRx 1"
+else adb shell "am start -n $PKG/.PlayerActivity --es url http://10.0.2.2:8000/teste.mkv --es type movie --es id tt0000030 --es title 'Filme' --es gfTrace 1 --es gfRx 1"; fi
+sleep 30
+outcmd; DUMPO=$(dump); snap 13y-outra-legenda
+echo "$DUMPO" | python3 tools/android-subs-test/ui.py texts > $OUT/outra-textos.txt
+for t in "Há outra legenda que bate certo" "Trocar de legenda" "Manter esta"; do grep -q "$t" $OUT/outra-textos.txt || outfail "falta «$t» no ecrã"; done
+if [ "$P" = tv ]; then key KEYCODE_DPAD_CENTER; else adb shell input tap $(echo "$DUMPO" | python3 tools/android-subs-test/ui.py xy "Trocar de legenda"); fi
+sleep 2; [ "$(outlog 'teste: a pessoa disse que sim')" = 1 ] || outfail "«Trocar de legenda» não chamou a troca"
+outcmd
+if [ "$P" = tv ]; then key KEYCODE_BACK; else adb shell input tap $(dump | python3 tools/android-subs-test/ui.py xy "Manter esta"); fi
+sleep 2; snap 13y-outra-manter
+[ "$(outlog 'LEGENDA_CERTA manter esta')" = 1 ] || outfail "«Manter esta» (ou o Voltar) não fechou a pergunta"
+[ "$(outlog 'teste: a pessoa disse que sim')" = 1 ] || outfail "fechar a pergunta trocou a legenda"
+outcmd; sleep 14; [ "$(outlog 'LEGENDA_CERTA ignorado')" = 1 ] || outfail "a pergunta não some sozinha"
+adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity" | grep -q "PlayerActivity" || outfail "saiu do leitor"
+glog | sed -n '/=== OUTRA/,$p' > $OUT/outra.txt
+adb logcat -d | grep -E "FATAL EXCEPTION" | head -5 >> $OUT/crash.txt
+note "OUTRA falhas=$OUTFAIL"
+
 # ================= 6q. BUFFER4K: buffer num vídeo 2160p de débito alto =================
 # TV (Exo): «main40» (extra gfBufferMb=40, o comportamento da main) contra «adaptativo». Telemóvel (libVLC): «antes» (gfNetCache=3000) contra «depois» (8000 ms, o que um 4K usa num telefone com >= 4 GB).
 # buffer4k.mkv (2160p, ~25 Mbps) servido por latencia.py (porta 8020, um servidor novo por corrida: as quedas caem sempre nos mesmos instantes) a 12 MB/s nominais,

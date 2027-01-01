@@ -1174,6 +1174,7 @@ public class PlayerActivity extends Activity {
                             }
                             else if (cmd.equals("taps")) runTapsProbe(val);   // só nos testes: N toques em «avançar» e o tempo até aparecer o quadro novo
                             else if (cmd.equals("lenta")) testShowSlow();   // só nos testes: faz aparecer o aviso «Esta fonte está lenta» já
+                            else if (cmd.equals("outra")) askAltSub("Legenda de teste", () -> glog("teste: a pessoa disse que sim"));   // só nos testes: faz a pergunta «Há outra legenda que bate certo»
                             else if (cmd.equals("estado")) {   // só nos testes: uma linha com o que está na tela (o teste de estresse confere cada ação por ela)
                                 glog("ESTADO tempo=" + player.getTime() + " tocando=" + player.isPlaying() + " fim=" + ended + " spu=" + player.getSpuTrack() + " audio=" + player.getAudioTrack()
                                     + " legenda=" + (subOverlay != null && subOverlay.getVisibility() == View.VISIBLE ? "visivel" : "nada") + " tela=" + SCALE_NAMES[scaleIndex]

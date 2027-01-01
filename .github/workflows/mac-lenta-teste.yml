@@ -67,6 +67,9 @@ jobs:
           grep -q "trocou=sim (mesma resolucao 2160p)" /tmp/frameplay-player.log || bad "o relatório não diz mesma resolução"
           [ "$(grep -c 'primeiro quadro' /tmp/frameplay-player.log)" -ge 2 ] || bad "a fonte nova não chegou a tocar"
           grep -c "estado=" /tmp/frameplay-player.log | sed 's/^/linhas de estado no registo de teste: /'
+          cmd "alt"; sleep 1; shot 03-outra-legenda
+          cmd "altswap"; sleep 1; shot 04-outra-legenda-fechada
+          grep -q "LEGENDA_CERTA trocar" /tmp/frameplay-player.log && grep -q "teste: a pessoa disse que sim" /tmp/frameplay-player.log || bad "«Trocar de legenda» não chamou a troca"
           cp /tmp/frameplay-player.log /tmp/telas/player.log 2>/dev/null || true
           pkill -x FramePlay || true
           echo "falhas: $FAILS"

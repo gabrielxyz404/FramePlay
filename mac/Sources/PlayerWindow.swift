@@ -3746,6 +3746,8 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         case "slowkeep": slowKeepTapped()   // só nos testes: o clique em «Continuar»
         case "slowswap": slowSwapTapped()   // só nos testes: o clique em «Trocar para outra fonte 4K» ou «… mais leve»
         case "slow": showSlowCard()   // só nos testes: faz aparecer o aviso «Esta fonte está lenta» já
+        case "alt": askAltSub("Legenda de teste") { [weak self] in self?.log("teste: a pessoa disse que sim") }   // só nos testes: a pergunta «Há outra legenda que bate certo»
+        case "altswap": altSwapBtn.performClick(nil)
         case "power": log("sono: segurando=\(PowerGuard.shared.isHeld) pausadoPeloUtilizador=\(userPaused) estado=\(player.state.rawValue) tempo=\(player.time.intValue)")
         case "watch": log("vigia: degrau=\(watchdog.level) refazeres=\(watchdog.rebuilds) parado=\(Int(watchdog.stalledSeconds(now: Date().timeIntervalSince1970))) s tempo=\(player.time.intValue)")
         case "seek": player.time = VLCTime(int: Int32(truncatingIfNeeded: n)); log("seek: \(n)")
