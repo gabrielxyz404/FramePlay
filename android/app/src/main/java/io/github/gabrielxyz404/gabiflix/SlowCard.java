@@ -22,7 +22,10 @@ final class SlowCard extends FrameLayout {
     private int sel = 1;
     private Listener listener;
 
-    SlowCard(Context c, boolean tv) {
+    SlowCard(Context c, boolean tv) { this(c, tv, SlowSource.TITLE, SlowSource.BTN_KEEP, SlowSource.BTN_LIGHTER); }
+
+    /** o mesmo cartão com outra pergunta (ex.: «Há outra legenda que bate certo») */
+    SlowCard(Context c, boolean tv, String title, String keep, String swap) {
         super(c);
         this.tv = tv;
         setVisibility(GONE);
@@ -37,11 +40,11 @@ final class SlowCard extends FrameLayout {
         bg.setStroke(dp(c, 1), 0x33FFFFFF);
         box.setBackground(bg);
 
-        head = label(c, SlowSource.TITLE, tv ? 22 : 16, true);
+        head = label(c, title, tv ? 22 : 16, true);
         LinearLayout row = new LinearLayout(c);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        bKeep = button(c, SlowSource.BTN_KEEP);
-        bSwap = button(c, SlowSource.BTN_LIGHTER);
+        bKeep = button(c, keep);
+        bSwap = button(c, swap);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(c, tv ? 52 : 44), 1f);
         lp.rightMargin = dp(c, 10);
         row.addView(bKeep, lp);

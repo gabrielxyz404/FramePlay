@@ -80,6 +80,8 @@ final class AudioSyncAuto {
         boolean switchTo(SubtitleSync.Cand c);
         /** reescreve os tempos da legenda por partes (cortes) e redesenha; thread da interface */
         void applyPieces(SubtitleSync.Cand c, Segment[] pieces);
+        /** o áudio confirmou OUTRA legenda, mas a pessoa já mexeu no atraso desta: o leitor pergunta se quer trocar (o nome dela e o que fazer se disser que sim); null = já não se aplica; thread da interface */
+        void offerAlt(String label, Runnable yes);
         /** quadros de vídeo perdidos até agora (diagnóstico; -1 se não sabe) */
         long lostFrames();
         /** texto de diagnóstico (faixa ativa, faixas, legendas ligadas) */
@@ -153,6 +155,8 @@ final class AudioSyncAuto {
         /** análises que terminaram sem confiança (recusada, erro, engasgo): no máximo 2 */
         int attempts;
         boolean retryPending, retryFromRefusal, interrupted;
+        /** já se perguntou se queria trocar esta legenda por outra confirmada (uma vez por filme) */
+        boolean altAsked;
         long retryAt, keySince;
         double mScale = 1.0, mOffset;
         int lastWritten;
@@ -501,6 +505,7 @@ final class AudioSyncAuto {
 
     /** a legenda ativa mudou: o estado de cada legenda fica guardado (religar a faixa ou voltar a ela não recomeça do zero) */
     private void switchSub(String k, long now) {
+        if (offerKey != null) { offerKey = null; h.offerAlt(null, null); }   // a pergunta era sobre a legenda que já não está ligada
         adopting = false;
         if (running && k != null && key != null && !k.equals(key)) {
             token.incrementAndGet();
@@ -710,7 +715,7 @@ final class AudioSyncAuto {
                 boolean isActive = c == cand;
                 if (isActive) activeId = i;
                 if (isActive && !more) continue;
-                if (s.manualRun) continue;   // com atraso manual só a escala pode entrar na ativa: não se troca de legenda
+                // com atraso manual nunca se troca sozinho de legenda: as outras testam-se na mesma, para perguntar (offerAlt)
                 Cue[] cues;
                 try { cues = Cue.parseSrt(c.text); } catch (Throwable t) { continue; }
                 int var = c.ptVariant >= 0 ? c.ptVariant : PtVariant.detect(c.lang, c.text);
@@ -869,6 +874,32 @@ final class AudioSyncAuto {
 
     private void finishRun(int tok, String k, int d0, AudioSyncCore.Outcome o) { finishRun(tok, k, d0, o, curPool); }
 
+    /** a legenda sobre a qual há uma pergunta à vista */
+    private String offerKey;
+
+    /**
+     * O áudio confirmou OUTRA legenda, mas nesta há um ajuste à mão: a escolha é da pessoa. Pergunta-se uma vez; se disser que sim, adopta-se como no caso normal
+     * (o atraso manual da antiga fica guardado, para se voltar a ela). true = perguntou-se.
+     */
+    private boolean offerAlt(String k, Sub s, AudioSyncCore.Outcome o) {
+        final AudioSyncCore.Alt alt = o.alt;
+        if (o.kind != AudioSyncCore.Outcome.REFUSED || s.altAsked || alt == null || alt.id < 0 || alt.id >= curPool.size()) return false;
+        final java.util.List<SubtitleSync.Cand> pool = curPool;
+        SubtitleSync.Cand c = pool.get(alt.id);
+        String k2 = h.keyOfCand(c);
+        if (c == null || k2 == null || k2.equals(k) || h.savedDelay(k2) != 0) return false;
+        s.altAsked = true;
+        offerKey = k;
+        log("legenda com ajuste manual: o áudio confirma a #" + alt.id + " (" + h.labelOf(c) + "); pergunto se troca");
+        h.offerAlt(h.labelOf(c), () -> {
+            if (stopped || running || !k.equals(offerKey) || !k.equals(key)) return;
+            offerKey = null;
+            curPool = pool;
+            if (!adoptAlt(s, k, h.delayMs(), o)) log("a pessoa quis trocar, mas a outra legenda já não está disponível");
+        });
+        return true;
+    }
+
     /**
      * A legenda ativa foi recusada mas o áudio (já ouvido) confirmou OUTRA legenda PT pelas mesmas portas: liga essa, aplica o ajuste dela e guarda o resultado.
      * Tudo na thread da interface; nada de captura nova (o resultado já está pronto).
@@ -887,11 +918,12 @@ final class AudioSyncAuto {
         Sub s2 = subs.get(k2);
         if (s2 == null) { s2 = new Sub(); s2.keySince = SystemClock.uptimeMillis(); subs.put(k2, s2); }
         AudioSyncCore.Outcome o2 = new AudioSyncCore.Outcome();
-        o2.kind = alt.dec.kind == io.github.gabrielxyz404.gabiflix.audiosync.Decision.FIX ? AudioSyncCore.Outcome.FIX : AudioSyncCore.Outcome.OK;
         o2.scale = alt.dec.scale; o2.offsetMs = alt.dec.offsetMs; o2.targetDelay = alt.dec.targetDelay; o2.drift = alt.dec.drift; o2.pieces = alt.dec.pieces;
         o2.result = alt.result; o2.note = alt.dec.note; o2.windows = o.windows;
         key = k2; keyNow = k2; cur = s2; expectInit = false; editSeenAt = 0; baseSince = SystemClock.uptimeMillis();
         int d2 = h.delayMs();
+        // «já certa» foi medido contra o atraso da ANTERIOR (que pode ser manual): aqui conta o desta
+        o2.kind = alt.dec.kind == io.github.gabrielxyz404.gabiflix.audiosync.Decision.FIX || Math.abs(alt.dec.targetDelay - d2) >= new AudioAligner.Params().deadbandMs ? AudioSyncCore.Outcome.FIX : AudioSyncCore.Outcome.OK;
         log("legenda trocada pelo áudio: #" + alt.id + " (" + h.labelOf(c) + ") passa nas portas com as janelas já ouvidas (" + alt.tested + " testadas em " + alt.scanMs + " ms); a anterior foi recusada");
         trigger("alternativa-confirmada", k2, "aplicar sem nova captura");
         applyOutcome(k2, s2, c, d2, o2, true);
@@ -949,7 +981,7 @@ final class AudioSyncAuto {
             d0 = h.delayMs();
             log("auditoria: revejo o resultado que já se mostrou (atraso agora " + d0 + " ms)");
         }
-        if (h.delayMs() != d0) { s.st = OFF; log("o usuário mexeu no atraso durante a análise: descartado"); sendReport(o, s, d0, "descartado: o usuário mexeu no atraso durante a análise"); return; }
+        if (h.delayMs() != d0) { s.st = OFF; log("o usuário mexeu no atraso durante a análise: descartado"); boolean asked = offerAlt(k, s, o); sendReport(o, s, d0, "descartado: o usuário mexeu no atraso durante a análise" + (asked ? " (perguntei se troca)" : "")); return; }
         // as quedas do processo de captura que a captura recuperou sozinha (outra configuração, na hora) fazem parte desta mesma tentativa
         if (o.note != null && (o.note.contains("recuper") || o.note.contains("caiu"))) log("tentativa " + (s.attempts + 1) + ": houve queda(s) do processo de captura, tratadas dentro desta mesma tentativa (a captura troca de configuração na hora); contam como UMA tentativa só");
         applyOutcome(k, s, null, d0, o, false);
@@ -1027,7 +1059,13 @@ final class AudioSyncAuto {
                 sendReport(o, s, d0, "ja_certa: nao_mexeu");
                 break;
             case AudioSyncCore.Outcome.REFUSED:
-                if (!alt && o.alt != null && adoptAlt(s, k, d0, o)) break;
+                if (!alt && s.manualRun && offerAlt(k, s, o)) {
+                    mark(k, "no", 1.0, 0, 0);
+                    s.st = OFF; s.retryPending = false;
+                    sendReport(o, s, d0, "recusou: manteve_o_manual (perguntei se troca)");
+                    break;
+                }
+                if (!alt && !s.manualRun && o.alt != null && adoptAlt(s, k, d0, o)) break;
                 mark(k, "no", 1.0, 0, 0);
                 log("o áudio não tem certeza: legenda deixada como estava");
                 sendReport(o, s, d0, "recusou: manteve" + (s.manualRun ? "_o_manual" : ""));

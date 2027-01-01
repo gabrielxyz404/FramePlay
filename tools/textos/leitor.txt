@@ -116,6 +116,9 @@ A trocar de fonte…|Switching source…|Cambiando de fuente…|Changement de so
 A abrir o próximo episódio…|Opening the next episode…|Abriendo el próximo episodio…|Ouverture de l'épisode suivant…|Nächste Folge wird geöffnet…
 Fonte trocada ✓|Source switched ✓|Fuente cambiada ✓|Source changée ✓|Quelle gewechselt ✓
 Outra versão do filme: fonte trocada|Another version of the film: source switched|Otra versión de la película: fuente cambiada|Autre version du film : source changée|Andere Fassung des Films: Quelle gewechselt
+Há outra legenda que bate certo|Another subtitle matches the film|Hay otros subtítulos que encajan|D'autres sous-titres correspondent|Ein anderer Untertitel passt
+Trocar de legenda|Switch subtitle|Cambiar subtítulos|Changer de sous-titres|Untertitel wechseln
+Manter esta|Keep this one|Mantener estos|Garder ceux-ci|Diesen behalten
 Esta fonte está lenta|This source is slow|Esta fuente va lenta|Cette source est lente|Diese Quelle ist langsam
 Trocar para uma mais leve|Switch to a lighter one|Cambiar a una más ligera|Passer à une plus légère|Zu einer leichteren wechseln
 Trocar para outra fonte {}|Switch to another {} source|Cambiar a otra fuente {}|Passer à une autre source {}|Zu einer anderen {}-Quelle wechseln

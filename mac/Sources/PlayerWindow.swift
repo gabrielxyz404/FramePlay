@@ -374,6 +374,13 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     private var slowUntil = Date.distantPast
     private var slowReq: FlowRequest?
     private var slowChoice: SlowSource.Choice?
+    // «Há outra legenda que bate certo»: a pergunta do motor quando já há um ajuste à mão (o cartão é igual ao da fonte lenta)
+    private let altCard = NSView()
+    private let altTitle = NSTextField(labelWithString: Textos.t("Há outra legenda que bate certo"))
+    private let altSwapBtn = NSButton(title: Textos.t("Trocar de legenda"), target: nil, action: nil)
+    private let altKeepBtn = NSButton(title: Textos.t("Manter esta"), target: nil, action: nil)
+    private var altYes: (() -> Void)?
+    private var altUntil = Date.distantPast, altPendingUntil = Date.distantPast
     private var slowGraceUntil = Date.distantPast
     private var slowShownFlag = false, slowSwapped = false
     private var statusGate = StatusLogGate()
@@ -480,16 +487,18 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         otherSourceBtn.isHidden = true
         otherSourceBtn.translatesAutoresizingMaskIntoConstraints = false
         root.addSubview(otherSourceBtn)
-        slowCard.wantsLayer = true
-        slowCard.layer?.cornerRadius = 12
-        slowCard.layer?.backgroundColor = NSColor(white: 0, alpha: 0.7).cgColor
-        slowCard.isHidden = true
-        slowCard.translatesAutoresizingMaskIntoConstraints = false
-        slowTitle.textColor = .white
-        slowTitle.font = .boldSystemFont(ofSize: 15)
-        slowTitle.alignment = .center
-        slowTitle.translatesAutoresizingMaskIntoConstraints = false
-        for (b, act) in [(slowSwapBtn, #selector(slowSwapTapped)), (slowKeepBtn, #selector(slowKeepTapped))] {
+        for (card, title) in [(slowCard, slowTitle), (altCard, altTitle)] {
+            card.wantsLayer = true
+            card.layer?.cornerRadius = 12
+            card.layer?.backgroundColor = NSColor(white: 0, alpha: 0.7).cgColor
+            card.isHidden = true
+            card.translatesAutoresizingMaskIntoConstraints = false
+            title.textColor = .white
+            title.font = .boldSystemFont(ofSize: 15)
+            title.alignment = .center
+            title.translatesAutoresizingMaskIntoConstraints = false
+        }
+        for (b, act) in [(slowSwapBtn, #selector(slowSwapTapped)), (slowKeepBtn, #selector(slowKeepTapped)), (altSwapBtn, #selector(altSwapTapped)), (altKeepBtn, #selector(altKeepTapped))] {
             b.bezelStyle = .rounded
             b.isBordered = false
             b.wantsLayer = true
@@ -506,6 +515,10 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         slowCard.addSubview(slowSwapBtn)
         slowCard.addSubview(slowKeepBtn)
         root.addSubview(slowCard)
+        altCard.addSubview(altTitle)
+        altCard.addSubview(altSwapBtn)
+        altCard.addSubview(altKeepBtn)
+        root.addSubview(altCard)
 
         tuneLabel.stringValue = Textos.t("  Legendas acertadas  ")
         tuneLabel.textColor = NSColor(white: 1, alpha: 0.75)
@@ -664,6 +677,20 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             slowKeepBtn.bottomAnchor.constraint(equalTo: slowCard.bottomAnchor, constant: -14),
             slowKeepBtn.widthAnchor.constraint(equalToConstant: 120),
             slowKeepBtn.heightAnchor.constraint(equalToConstant: 32),
+            altCard.centerXAnchor.constraint(equalTo: root.centerXAnchor),
+            altCard.topAnchor.constraint(equalTo: root.topAnchor, constant: 130),
+            altCard.widthAnchor.constraint(equalToConstant: 380),
+            altCard.heightAnchor.constraint(equalToConstant: 96),
+            altTitle.topAnchor.constraint(equalTo: altCard.topAnchor, constant: 12),
+            altTitle.centerXAnchor.constraint(equalTo: altCard.centerXAnchor),
+            altSwapBtn.leadingAnchor.constraint(equalTo: altCard.leadingAnchor, constant: 14),
+            altSwapBtn.bottomAnchor.constraint(equalTo: altCard.bottomAnchor, constant: -14),
+            altSwapBtn.widthAnchor.constraint(equalToConstant: 190),
+            altSwapBtn.heightAnchor.constraint(equalToConstant: 32),
+            altKeepBtn.trailingAnchor.constraint(equalTo: altCard.trailingAnchor, constant: -14),
+            altKeepBtn.bottomAnchor.constraint(equalTo: altCard.bottomAnchor, constant: -14),
+            altKeepBtn.widthAnchor.constraint(equalToConstant: 140),
+            altKeepBtn.heightAnchor.constraint(equalToConstant: 32),
             tuneLabel.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -28),
             tuneLabel.topAnchor.constraint(equalTo: root.topAnchor, constant: 54),
 
@@ -890,6 +917,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
             },
             switchTo: { [weak self] c in self?.switchToCand(c) ?? false },
             applyPieces: { [weak self] c, sg in self?.applyPieces(c, sg) },
+            offerAlt: { [weak self] name, yes in self?.askAltSub(name, yes) },
             lostFrames: { [weak self] in self?.lostVideoFrames() ?? -1 },
             debug: { [weak self] in
                 guard let s = self else { return "" }
@@ -1189,6 +1217,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         if !noticeLabel.isHidden && Date() > noticeUntil { noticeLabel.isHidden = true }
         if !otherSourceBtn.isHidden && Date() > otherSourceUntil { otherSourceBtn.isHidden = true }
         if !slowCard.isHidden && Date() > slowUntil { hideSlowCard(why: "ignorado") }
+        altStep()
         hideTuned(force: false)
 
         setPlayIcon(player.isPlaying)
@@ -4743,6 +4772,31 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         log("FONTE_LENTA paragens=\(stallCount) parado_s=\(Int(Double(stallTicks) * 0.4)) video=\(Int(tv.width))x\(Int(tv.height)) trocou=sim (" + SlowSource.reportText(slowReq != nil ? slowChoice : nil, curHeight: EpisodeFlow.height(flow.cur)) + ")")
         if let r = slowReq { flowAdvance(r) } else { flowAdvance(.picker(id: metaId)) }
     }
+
+    // ---------- «Há outra legenda que bate certo» ----------
+    private func askAltSub(_ name: String?, _ yes: @escaping () -> Void) {
+        altCard.isHidden = true
+        altYes = name == nil ? nil : yes
+        if let n = name { altPendingUntil = Date().addingTimeInterval(300); log("LEGENDA_CERTA pergunta se troca para " + n); altStep() }
+    }
+
+    /** aparece quando não há outro cartão nem o filme está a carregar, e some sozinho ao fim do mesmo tempo que o da fonte lenta */
+    private func altStep() {
+        guard altYes != nil else { return }
+        let free = !finished && !advancing && !switchingSource && slowCard.isHidden && nextCard.isHidden
+        if !altCard.isHidden {
+            if Date() > altUntil { altClose("ignorado") } else if !free { altCard.isHidden = true }
+        } else if Date() > altPendingUntil { altClose("sem ocasião para perguntar") } else if free && player.state != .buffering {
+            altCard.isHidden = false
+            altUntil = Date().addingTimeInterval(SlowSource.showSeconds)
+        }
+    }
+
+    private func altClose(_ why: String) { altCard.isHidden = true; altYes = nil; log("LEGENDA_CERTA " + why) }
+
+    @objc private func altKeepTapped() { altClose("manter esta") }
+
+    @objc private func altSwapTapped() { let yes = altYes; altClose("trocar"); yes?() }
 
     @objc private func otherSourceTapped() {
         otherSourceBtn.isHidden = true

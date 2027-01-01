@@ -1000,6 +1000,16 @@ public class PlayerActivity extends Activity {
             });
             if (!offline) ui.postDelayed(slowTick, 1000);
         }
+        altCard = new SlowCard(this, tv, "Há outra legenda que bate certo", "Manter esta", "Trocar de legenda");
+        {
+            FrameLayout.LayoutParams alc = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+            alc.topMargin = tv ? tvSafeY() + dp(40) : dp(60); alc.rightMargin = tv ? tvSafeX() : dp(14);
+            root.addView(altCard, alc);
+            altCard.setListener(new SlowCard.Listener() {
+                @Override public void onSwap() { Runnable yes = altYes; altClose("trocar"); if (yes != null) yes.run(); }
+                @Override public void onKeep() { altClose("manter esta"); }
+            });
+        }
         skipIntro = new SkipIntroButton(this, tv);
         {
             FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
@@ -2020,6 +2030,45 @@ public class PlayerActivity extends Activity {
 
     // ---------- «Esta fonte está lenta» (a lógica pura está em SlowSource) ----------
     private SlowCard slowCard;
+    // «Há outra legenda que bate certo»: a pergunta do motor quando já há um ajuste à mão
+    private SlowCard altCard;
+    private Runnable altYes;
+    private long altHideAt, altPendingUntil;
+
+    private void askAltSub(String name, Runnable yes) {
+        ui.removeCallbacks(altTick);
+        if (altCard == null) return;
+        altCard.hide();
+        altYes = name == null ? null : yes;
+        if (altYes == null) return;
+        altPendingUntil = SystemClock.uptimeMillis() + 300_000;
+        glog("LEGENDA_CERTA pergunta se troca para " + name);
+        ui.post(altTick);
+    }
+
+    /** aparece quando não há outro cartão nem painel à vista, e some sozinho ao fim do mesmo tempo que o da fonte lenta */
+    private final Runnable altTick = new Runnable() {
+        @Override public void run() {
+            if (altYes == null) return;
+            if (destroyed || handedOff || ended) { altClose("o filme fechou"); return; }
+            long now = SystemClock.uptimeMillis();
+            boolean free = !subPanelOpen && !slowCard.isUp() && (flow == null || !flow.cardShown());
+            if (altCard.isUp()) {
+                if (now >= altHideAt) { altClose("ignorado"); return; }
+                if (!free) altCard.hide();
+            } else if (now >= altPendingUntil) { altClose("sem ocasião para perguntar"); return; }
+            else if (free && !buffering) { altCard.show(); altHideAt = now + SlowSource.SHOW_MS; }
+            ui.postDelayed(this, 500);
+        }
+    };
+
+    private void altClose(String why) {
+        ui.removeCallbacks(altTick);
+        altCard.hide();
+        altYes = null;
+        glog("LEGENDA_CERTA " + why);
+    }
+
     private final SlowSource.Detector slowDet = new SlowSource.Detector();
     private long slowGraceUntil = 0, bufSinceMs = 0, slowHideAt = 0;
     private SlowSource.Choice slowPick;
@@ -2816,6 +2865,10 @@ public class PlayerActivity extends Activity {
         if (slowCard != null && slowCard.isUp()) {
             if (k == android.view.KeyEvent.KEYCODE_BACK && down && e.getRepeatCount() == 0) panelBackEat = true;
             if (slowCard.onKey(k, down, e.getRepeatCount())) return true;
+        }
+        if (altCard != null && altCard.isUp()) {
+            if (k == android.view.KeyEvent.KEYCODE_BACK && down && e.getRepeatCount() == 0) panelBackEat = true;
+            if (altCard.onKey(k, down, e.getRepeatCount())) return true;
         }
         // «Saltar abertura» à vista na TV, sem os controlos: o OK salta
         if (tv && skipIntro != null && skipIntro.isUp() && !controlsShown && (k == android.view.KeyEvent.KEYCODE_DPAD_CENTER || k == android.view.KeyEvent.KEYCODE_ENTER || k == android.view.KeyEvent.KEYCODE_NUMPAD_ENTER)) {
@@ -4385,6 +4438,7 @@ public class PlayerActivity extends Activity {
         @Override public boolean playing() { return player != null && player.isPlaying() && !buffering(); }
         @Override public boolean paused() { return player == null || !player.isPlaying(); }
         @Override public void corrected() { ui.post(PlayerActivity.this::showAcertadas); }
+        @Override public void offerAlt(String name, Runnable yes) { ui.post(() -> askAltSub(name, yes)); }
         @Override public long timeMs() { return player == null ? 0 : player.getTime(); }
         @Override public long durationMs() { return player == null ? 0 : player.getLength(); }
         @Override public String url() { return url; }

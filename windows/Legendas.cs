@@ -74,6 +74,7 @@ namespace FramePlay
                 case "juntar": Juntar(o.Str("nome"), o.Str("ficheiro"), o.TryGetValue("pedida", out var ped) && Equals(ped, true)); break;
                 case "traduzida": { var _ = GuardarNaConta(o.Str("ficheiro"), o.Str("lingua"), o.Str("id")); } break;
                 case "atraso": PorAtraso(o.Num("ms")); break;
+                case "oferta": AltOffer(o.Str("t")); break;
                 case "usar": if (i < doMotor) Pick("x:" + i, false); break;
                 case "texto": if (cueIndex == i) { var _ = LoadSub(i); } break;
                 case "acertadas": Notice("Legendas acertadas ✓", 2500); break;
