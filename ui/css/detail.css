@@ -579,3 +579,4 @@ html[data-fp-trailer] body { overflow: hidden; }
 /* os atores do Elenco são botões: tocar abre a pesquisa pelo nome */
 .fp-dp-person, .fp-dm-person { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .fp-dp-person:focus-visible, .fp-dm-person:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 12px; }
+@media (max-width: 380px) { .fp-dp-tabs { gap: 15px; } }   /* S25 (360 px): os quatro separadores cabem; «Elenco» ficava cortado */

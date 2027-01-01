@@ -90,3 +90,4 @@ html[data-fp-sub] .fp-top .fp-logo { min-width: 0; }
 .fp-set ul.fp-df-news { list-style: none; margin: 8px 4px 0; padding: 0; }
 .fp-df-news li { position: relative; padding-left: 18px; }
 .fp-df-news li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 3px; background: #F2434D; }
+@media (max-width: 380px) { .fp-set-account .fp-menu-mail { font-size: 12px; letter-spacing: -.01em; } }   /* S25 (360 px): menos moradas partidas em duas linhas */

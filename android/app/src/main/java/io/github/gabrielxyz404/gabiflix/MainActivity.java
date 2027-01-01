@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         insetTopCss = insetEstimadoCss();
         insetBottomCss = insetBaixoEstimadoCss();   // palpite até o sistema dar o valor real (primeiro layout): a página nunca começa com 0 nem com um valor muito errado
         // telemóvel (a TV já saiu acima): pede a taxa de atualização mais alta do ecrã (120 Hz); sem isto muitos aparelhos deixam a app a 60 Hz
-        android.util.Log.i("GFUpdate", "taxa do ecrã: " + requestHighestRefreshRate());
+        CrashReporter.crumb("taxa do ecrã: " + requestHighestRefreshRate());   // vai nos relatórios: diz o que o S25, o S26 Ultra e o A9+ aceitaram mesmo
 
         root = new FrameLayout(this);
         root.setOnApplyWindowInsetsListener((v, ins) -> { lerInsets(ins); return ins; });
@@ -621,7 +621,9 @@ public class MainActivity extends Activity {
             int estavel = Math.max(0, ins.getStableInsetBottom());
             int sistema = Math.max(0, ins.getSystemWindowInsetBottom());
             int teclado = sistema > estavel ? sistema : 0;
-            if (root != null && root.getPaddingBottom() != teclado) root.setPadding(0, 0, 0, teclado);
+            // telemóvel deitado com a barra de 3 botões: ela fica de lado e tapava a ponta da página (com gestos são 0)
+            int esq = Math.max(0, ins.getStableInsetLeft()), dir = Math.max(0, ins.getStableInsetRight());
+            if (root != null && (root.getPaddingBottom() != teclado || root.getPaddingLeft() != esq || root.getPaddingRight() != dir)) root.setPadding(esq, 0, dir, teclado);
             float dens = getResources().getDisplayMetrics().density;
             float css = arredondar(top / dens);
             float baixo = teclado > 0 ? 0f : arredondar(estavel / dens);
@@ -781,12 +783,12 @@ public class MainActivity extends Activity {
             int[] ids = new int[sup.length], ws = new int[sup.length], hs = new int[sup.length];
             float[] hz = new float[sup.length];
             for (int i = 0; i < sup.length; i++) { ids[i] = sup[i].getModeId(); ws[i] = sup[i].getPhysicalWidth(); hs[i] = sup[i].getPhysicalHeight(); hz[i] = sup[i].getRefreshRate(); }
-            int id = pickHighestModeId(cur.getPhysicalWidth(), cur.getPhysicalHeight(), cur.getRefreshRate(), ids, ws, hs, hz);
-            if (id < 0) return "já no máximo (" + cur.getRefreshRate() + " Hz)";
+            int id = pickHighestModeId(cur.getPhysicalWidth(), cur.getPhysicalHeight(), ids, ws, hs, hz);
+            if (id < 0) return "ecrã com uma só taxa (" + cur.getRefreshRate() + " Hz)";
             android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.preferredDisplayModeId = id;
             getWindow().setAttributes(lp);
-            return "pedido o modo " + id + " (eram " + cur.getRefreshRate() + " Hz)";
+            return "pedido o modo " + id + " de " + sup.length + " (estava a " + cur.getRefreshRate() + " Hz, " + cur.getPhysicalWidth() + "x" + cur.getPhysicalHeight() + ")";
         } catch (Throwable t) {
             return "falhou: " + t;
         }
@@ -794,16 +796,18 @@ public class MainActivity extends Activity {
 
     /**
      * O id do modo com a taxa mais alta à MESMA resolução do atual (trocar a resolução mudaria o tamanho da interface); no empate de taxa o menor id.
-     * -1 quando não há nenhum com pelo menos 1 Hz a mais do que o atual. Lógica pura (testada na JVM, MainActivityRefreshTest).
+     * Também quando o ecrã já está nessa taxa: nos ecrãs que a mudam sozinhos (1 a 120 Hz, S25 Ultra e S26 Ultra) a de agora é só a deste instante, e sem pedido
+     * o sistema pode baixá-la com a app aberta. -1 quando o ecrã não tem outra taxa pelo menos 1 Hz mais lenta (não há nada a pedir). Lógica pura (MainActivityRefreshTest).
      */
-    static int pickHighestModeId(int curW, int curH, float curHz, int[] ids, int[] ws, int[] hs, float[] hz) {
+    static int pickHighestModeId(int curW, int curH, int[] ids, int[] ws, int[] hs, float[] hz) {
         int best = -1;
-        float bestHz = 0f;
+        float bestHz = 0f, minHz = Float.MAX_VALUE;
         for (int i = 0; i < ids.length; i++) {
             if (ws[i] != curW || hs[i] != curH || hz[i] <= 0f) continue;
+            minHz = Math.min(minHz, hz[i]);
             if (best < 0 || hz[i] > bestHz + 0.01f || (Math.abs(hz[i] - bestHz) <= 0.01f && ids[i] < best)) { best = ids[i]; bestHz = hz[i]; }
         }
-        return best >= 0 && bestHz >= curHz + 1f ? best : -1;
+        return best >= 0 && bestHz >= minHz + 1f ? best : -1;
     }
 
     /** TV: Fire TV, Android TV ou qualquer aparelho em modo televisão */

@@ -198,7 +198,8 @@
         t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A='; })();
     var JW = /^(https:\/\/images\.justwatch\.com\/(poster|backdrop)\/\d+\/s\d+\/img)$/;
     /* Um cartaz de lista chega a 425 pontos num telemóvel e o de origem tem 332 (via-se esticado): aí pede-se o de 592. Nos outros ecrãs 332 chega. Quem poupa dados fica com o de sempre. */
-    var MAIOR = window.innerWidth <= 700 && (window.devicePixelRatio || 1) >= 2 && !(navigator.connection && navigator.connection.saveData);
+    // no PC só num ecrã 4K (com a ampliação do Windows uma capa chega a 440 pontos)
+    var MAIOR = (window.innerWidth <= 700 && (window.devicePixelRatio || 1) >= 2 || FP.win && window.screen.width * (window.devicePixelRatio || 1) >= 3000) && !(navigator.connection && navigator.connection.saveData);
     // rapida: o mesmo formato leve, mas no tamanho de origem (332), que o servidor quase sempre já tem pronto; ver FP.nitida
     FP.leve = function (u, rapida) {
         if (MAIOR && !rapida && typeof u === 'string') u = u.replace(/^(https:\/\/images\.justwatch\.com\/poster\/\d+\/)s332(\/img)$/, '$1s592$2').replace(/^(https:\/\/images\.metahub\.space\/poster\/)small\//, '$1medium/');

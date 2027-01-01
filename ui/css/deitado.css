@@ -1,0 +1,27 @@
+/* Telemóvel deitado (S25: 780 x 360; S25 Ultra e S26 Ultra: 891 x 412). A largura passa dos 701 px e a página usa o desenho largo do tablet, feito para 600 px de altura ou mais:
+   aqui só se acerta o que não cabia. Carregado com media="(min-width: 701px) and (max-height: 480px)" em index.html: nem o telemóvel ao alto, nem o tablet, nem o computador o usam. */
+
+/* Início: o primeiro ecrã é a janela (a fila dos serviços ficava abaixo do fim) e a foto volta a ver-se (o escurecer era para um destaque de 900 px) */
+.fp-ini-first { height: max(330px, calc(100 * var(--vh))); }
+html[data-fp-ini="mac"] .fp-ini-first .fp-ini-slide::after { background: linear-gradient(0deg, rgba(var(--fp-bg-rgb), 1) 0, rgba(var(--fp-bg-rgb), 0.9) 64px, rgba(var(--fp-bg-rgb), 0.62) 50%, rgba(var(--fp-bg-rgb), 0.1) 100%); }
+html[data-fp-ini="mac"] .fp-ini-first .fp-ini-title { font-size: 34px; }
+
+/* página de um serviço: os botões do destaque cabem e a primeira fila espreita */
+html[data-fp-route="servico"][data-fp-svc] .fp-svcpage .fp-hero { height: max(300px, calc(90 * var(--vh))); }
+
+/* ficha: título, dados e «Ver» no primeiro ecrã */
+.fp-dp { --dp-h: max(330px, calc(100 * var(--dvh))); }
+.fp-dp-hero::after { height: 84%; }
+.fp-dp-block { margin-top: -232px; }
+.fp-dp .fp-dp-play { align-self: center; width: min(420px, 100%); }
+.fp-dp .fp-dp-actions { align-self: center; width: min(420px, 100%); }
+
+/* Addons: os três números em coluna (os nomes ficavam partidos letra a letra) e menos espaço vazio em cima */
+.fp-ap { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 18px; padding-top: calc(70px + var(--safe-area-inset-top, 0px)); }
+.fp-ap-stats { gap: 8px; }
+.fp-ap-stat { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 16px; }
+.fp-ap-stat > svg, .fp-ap-stat > i { display: none; }
+.fp-ap-stat b { font-size: 22px; }
+.fp-ap-sl { flex: none; font-size: 12px; line-height: 1.25; }
+.fp-ap-grid { grid-template-columns: minmax(0, 1fr); }
+.fp-ap-rail { position: static; }

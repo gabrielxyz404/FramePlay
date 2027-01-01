@@ -11,17 +11,18 @@ public class MainActivityRefreshTest {
     static final float[] HZ = {60f, 90f, 120f, 120f, 120f};
 
     @Test public void picksTopRateSameResolutionLowestIdOnTie() {
-        assertEquals(3, MainActivity.pickHighestModeId(1080, 2400, 60f, IDS, WS, HS, HZ));   // nunca o 5 (outra resolução)
+        assertEquals(3, MainActivity.pickHighestModeId(1080, 2400, IDS, WS, HS, HZ));   // nunca o 5 (outra resolução)
     }
 
-    @Test public void alreadyTopOrNothingBetterGivesMinusOne() {
-        assertEquals(-1, MainActivity.pickHighestModeId(1080, 2400, 120f, IDS, WS, HS, HZ));
-        assertEquals(-1, MainActivity.pickHighestModeId(1080, 2400, 60f, new int[] {1}, new int[] {1080}, new int[] {2400}, new float[] {60f}));
-        assertEquals(-1, MainActivity.pickHighestModeId(1080, 1920, 60f, new int[] {1, 2}, new int[] {1080, 1080}, new int[] {1920, 1920}, new float[] {60f, 59.94f}));   // menos de 1 Hz não vale a troca
-        assertEquals(-1, MainActivity.pickHighestModeId(720, 1600, 60f, IDS, WS, HS, HZ));   // nenhum modo com a resolução atual
+    @Test public void asksEvenAtTopButNotWithASingleRate() {
+        assertEquals(5, MainActivity.pickHighestModeId(1440, 3200, new int[] {5, 6}, new int[] {1440, 1440}, new int[] {3200, 3200}, new float[] {120f, 60f}));   // já a 120 Hz: pede na mesma, para o sistema não baixar
+        assertEquals(-1, MainActivity.pickHighestModeId(1440, 3200, IDS, WS, HS, HZ));
+        assertEquals(-1, MainActivity.pickHighestModeId(1080, 2400, new int[] {1}, new int[] {1080}, new int[] {2400}, new float[] {60f}));
+        assertEquals(-1, MainActivity.pickHighestModeId(1080, 1920, new int[] {1, 2}, new int[] {1080, 1080}, new int[] {1920, 1920}, new float[] {60f, 59.94f}));   // menos de 1 Hz não vale a troca
+        assertEquals(-1, MainActivity.pickHighestModeId(720, 1600, IDS, WS, HS, HZ));   // nenhum modo com a resolução atual
     }
 
     @Test public void ninetyWhenThatIsTheMax() {
-        assertEquals(2, MainActivity.pickHighestModeId(1080, 2400, 60f, new int[] {1, 2}, new int[] {1080, 1080}, new int[] {2400, 2400}, new float[] {60f, 90f}));
+        assertEquals(2, MainActivity.pickHighestModeId(1080, 2400, new int[] {1, 2}, new int[] {1080, 1080}, new int[] {2400, 2400}, new float[] {60f, 90f}));
     }
 }

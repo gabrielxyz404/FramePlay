@@ -55,6 +55,7 @@
     "pesquisa-pares": ["ui/js/pesquisa-regra.js", "tools/pesquisa-test/*", "tools/ui-propria-test/pesquisa_pares.py", "ui/js/v-search.js", "ui/css/search.css"],
     "pesquisa-tmdb": ["ui/js/pesquisa-regra.js", "tools/pesquisa-test/*", "tools/ui-propria-test/pesquisa_tmdb.py", "ui/js/v-search.js", "ui/css/search.css"],
     "maistarde-nova": ["tools/ui-propria-test/maistarde_nova.py", "@maistarde", "ui/js/v-search.js"],
+    "telemoveis": ["tools/ui-propria-test/telemoveis.py", "ui/css/deitado.css", "ui/css/addons.css", "ui/css/mac.css", "@ficha", "@servico", "@inicio"],
     "tablet": ["tools/ui-propria-test/tablet.py", "@ficha", "@servico", "@inicio", "@maistarde", "ui/css/mac.css", "ui/js/shell.js", "ui/js/menu-v.js", "ui/js/v-search.js", "ui/js/v-settings.js", "ui/css/search.css", "ui/css/settings.css", "android/app/src/main/AndroidManifest.xml"],
     "addons": ["tools/ui-propria-test/addons_painel.py", "ui/js/v-addons.js", "ui/css/addons.css"],
     "contas-login": ["tools/ui-propria-test/contas_login.py", "tools/ui-propria-test/mocks.py", "ui/js/api.js", "ui/js/v-login.js", "ui/css/login.css"],
