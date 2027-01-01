@@ -1,0 +1,80 @@
+1798794074.028184 interface: escala 0.70 janela=1024x684 título="Filme de teste  ·  T1 E3"
+1798794074.029434 perfil=- legendas=- áudio=-
+1798794074.029653 língua das legendas: pt (omissão)
+1798794074.0315108 buffer_ms=1500 prefetch_mb=64 (normal)
+1798794074.0317569 arranque: play()
+1798794074.035536 FramePlay 0.0.16 (build 16)
+1798794074.0358272 AUDIOSYNC pronto (sem limite de dados; automático=true, começa no primeiro quadro (pré-captura de uma janela; sem espera de 25 s); resultado confiante vale 30 dias e não se reverifica; sem confiança: nova tentativa em 45 s e outra em 600 s; salto grande = 600 s)
+1798794074.068067 hash não calculado: fim do arquivo: servidor sem suporte a Range; arquivo=lenta.mkv
+1798794074.068233 Vídeo não identificado (sem hash: fim do arquivo: servidor sem suporte a Range)
+1798794074.068406 candidatas para baixar: 0 (do site: 0)
+1798794074.0690598 legendas PT válidas: 0 de 0; referências baixadas: 0
+1798794074.069838 alinhamento com 0 referência(s):
+  sem referência (nem outro idioma, nem PT do hash) e menos de 2 PT para comparar: ranking antigo
+  alinhadas: 0
+1798794074.438518 pré-arranque: duração do ficheiro pelo cabeçalho 240 s; espera extra 368 ms (sonda 408 ms desde o início, 131072 bytes)
+1798794074.441917 tradução no aparelho: arrancou; inglesas do addon: 0
+1798794074.443346 ANALISE: traducao_aparelho arrancou (só no registo)
+1798794074.507232 estado=2 tempo=0 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794074.508369 sono: asserção de ecrã acordado ligada (id 33219)
+1798794074.5085359 tela: Normal 1024:684 recorte=nenhum barras=0.000/0.000/0.000/0.000 vlc=nenhum
+1798794074.906332 estado=5 tempo=251 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794074.906661 primeiro quadro: tempo=251 ms
+1798794074.9068599 volume ao começar: 100
+1798794074.906993 áudio lembrado: a língua não existe neste arquivo (ou nada lembrado): fica o do VLC
+1798794075.0700068 AUDIOSYNC estado: st=- executando=false faixa=-1 atraso=0 tempo=556
+1798794075.2769141 estado=5 tempo=811 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794075.634684 estado=5 tempo=1099 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794076.075386 estado=5 tempo=1370 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794076.482331 estado=5 tempo=1904 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794076.482666 legenda PT embutida: não há
+1798794076.4830232 atraso da legenda ativa (nenhuma): 0 ms
+1798794076.558559 4K real: imagem 1280x720
+1798794076.603586 tradução no aparelho: sem inglesa embutida (o arquivo não tem faixas de legenda)
+1798794076.6045132 tradução no aparelho: fim: sem_fonte_en (nenhuma legenda inglesa utilizável (embutida: o arquivo não tem faixas de legenda; addon: 0))
+1798794076.6065168 ANALISE (teste: não enviada)
+FramePlay 0.0.16 (build 16) | ANALISE | processo main
+Aparelho: Mac | macOS 15.8.3 | arm64
+origem=traducao_aparelho tentativa=1
+resultado=sem_fonte_en
+motivo=
+escala=1.000000 deslocamento_ms=0 z=0.0
+legenda=traducao fps_dica=
+lingua=pt
+perfil=- audio=-
+fluxo=local(http) duracao_s=240
+
+tradutor=Apple Translation (framework do macOS, pt-BR) estado_idioma=
+fonte_en=embutida hash_ficheiro=false cache=false
+falas=0 traduzidas=0 musica=0
+tempo_total_s=2.2 tempo_traduzir_s=0.0 ler_inglesa_s=2.2
+ram_pico_mb=0 (so este processo; a tradução corre no serviço do sistema)
+problema=nenhuma legenda inglesa utilizável (embutida: o arquivo não tem faixas de legenda; addon: 0)
+
+1798794076.8603659 estado=5 tempo=2155 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794077.272091 estado=5 tempo=2686 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794077.67723 estado=5 tempo=2950 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794078.083997 estado=5 tempo=3499 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794078.47313 estado=5 tempo=3788 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794078.8845382 estado=5 tempo=4395 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794079.279371 estado=5 tempo=4666 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794079.656835 estado=5 tempo=5187 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794080.064347 estado=5 tempo=5534 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794080.480727 estado=5 tempo=5800 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794080.855763 estado=5 tempo=6385 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794081.264571 estado=5 tempo=6680 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794081.6421661 estado=5 tempo=6962 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794082.0703058 estado=5 tempo=7542 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794082.441263 estado=5 tempo=7851 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794082.897447 estado=5 tempo=8181 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794083.2750158 estado=5 tempo=8748 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794083.671122 estado=5 tempo=9049 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794084.076052 estado=5 tempo=9602 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794084.079463 comando de teste: alt
+1798794084.0798512 LEGENDA_CERTA pergunta se troca para Legenda de teste
+1798794084.4393392 estado=5 tempo=9897 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794084.4402828 LEGENDA_CERTA à vista em 322,458 janela=true
+1798794084.8593779 estado=5 tempo=10165 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794085.272562 estado=5 tempo=10685 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794085.6764488 estado=5 tempo=11187 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
+1798794086.064496 estado=5 tempo=11456 duração=240021 tocando=true legendas=0/0 faixasLeg=[] audio=["Disable", "Track 1"]
