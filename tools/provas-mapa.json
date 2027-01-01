@@ -59,6 +59,7 @@
     "addons": ["tools/ui-propria-test/addons_painel.py", "ui/js/v-addons.js", "ui/css/addons.css"],
     "contas-login": ["tools/ui-propria-test/contas_login.py", "tools/ui-propria-test/mocks.py", "ui/js/api.js", "ui/js/v-login.js", "ui/css/login.css"],
     "convidado": ["tools/ui-propria-test/convidado.py", "cloudflare/contas/*", "ui/js/api.js", "ui/js/v-login.js", "ui/js/v-settings.js", "ui/js/perfis.js"],
+    "senha-sessoes": ["tools/ui-propria-test/senha_sessoes.py", "cloudflare/contas/*", "ui/js/api.js", "ui/js/v-settings.js", "ui/css/perfis.css"],
     "convites": ["tools/ui-propria-test/convites.py", "tools/ui-propria-test/mocks.py", "ui/js/api.js", "ui/js/v-login.js", "ui/css/login.css", "ui/js/v-settings.js", "ui/js/perfis.js", "ui/css/perfis.css", "ui/js/i18n/*"],
     "limpar": ["tools/ui-propria-test/limpar_stremio.py", "ui/js/v-*.js", "ui/css/*.css", "ui/js/similar.js", "ui/js/pessoas.js", "ui/js/trailer.js", "ui/js/logos.js"],
     "raiz": ["tools/ui-propria-test/raiz_leve.py", "index.html", "service-worker.js", "manifest.json"],
