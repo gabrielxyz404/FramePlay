@@ -1,0 +1,2025 @@
+﻿2027-01-01 08:22:30.576   Log opened. (Time zone: UTC+00:00)
+2027-01-01 08:22:30.576   Setup version: Inno Setup version 6.7.1
+2027-01-01 08:22:30.576   Original Setup EXE: D:\a\FramePlay\FramePlay\inst\FramePlay-Setup.exe
+2027-01-01 08:22:30.576   Setup command line: /SL5="$301F6,74882549,874496,D:\a\FramePlay\FramePlay\inst\FramePlay-Setup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=D:\a\FramePlay\FramePlay\out\instalador.log
+2027-01-01 08:22:30.576   Windows version: 10.0.26100
+2027-01-01 08:22:30.576   Windows architecture: x64 (64-bit)
+2027-01-01 08:22:30.576   Machine types supported by system: x86 x64
+2027-01-01 08:22:30.576   User privileges: Administrative
+2027-01-01 08:22:30.582   Administrative install mode: No
+2027-01-01 08:22:30.582   Install mode root key: HKEY_CURRENT_USER
+2027-01-01 08:22:30.582   64-bit install mode: Yes
+2027-01-01 08:22:30.584   RedirectionGuard status for current process: Enabled in enforcing mode
+2027-01-01 08:22:30.586   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-X1JZQ7EFJU.tmp
+2027-01-01 08:22:31.066   Found 345 files to register with RestartManager.
+2027-01-01 08:22:31.066   Calling RestartManager's RmGetList.
+2027-01-01 08:22:31.085   RmGetList finished successfully.
+2027-01-01 08:22:31.085   RestartManager found no applications using one of our files.
+2027-01-01 08:22:31.098   Starting the installation process.
+2027-01-01 08:22:31.100   Creating directory: C:\Users\runneradmin\AppData\Local\Programs
+2027-01-01 08:22:31.102   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay
+2027-01-01 08:22:31.102   Directory for uninstall files: C:\Users\runneradmin\AppData\Local\Programs\FramePlay
+2027-01-01 08:22:31.102   Creating new uninstall log: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\unins000.dat
+2027-01-01 08:22:31.175   -- File entry --
+2027-01-01 08:22:31.175   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\unins000.exe
+2027-01-01 08:22:31.175   Non-default bitness: 32-bit
+2027-01-01 08:22:31.262   Time stamp of our file: 2027-01-01 08:22:30.261
+2027-01-01 08:22:31.262   Installing the file.
+2027-01-01 08:22:31.275   Successfully installed the file.
+2027-01-01 08:22:31.276   -- File entry --
+2027-01-01 08:22:31.276   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\FramePlay.exe
+2027-01-01 08:22:31.276   Time stamp of our file: 2027-01-01 08:18:54.000
+2027-01-01 08:22:31.277   Installing the file.
+2027-01-01 08:22:31.290   Successfully installed the file.
+2027-01-01 08:22:31.290   -- File entry --
+2027-01-01 08:22:31.290   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\FramePlay.exe.config
+2027-01-01 08:22:31.290   Time stamp of our file: 2027-01-01 08:17:36.000
+2027-01-01 08:22:31.290   Installing the file.
+2027-01-01 08:22:31.294   Successfully installed the file.
+2027-01-01 08:22:31.294   -- File entry --
+2027-01-01 08:22:31.294   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\LibVLCSharp.dll
+2027-01-01 08:22:31.296   Time stamp of our file: 2026-10-13 16:03:14.000
+2027-01-01 08:22:31.296   Installing the file.
+2027-01-01 08:22:31.302   Successfully installed the file.
+2027-01-01 08:22:31.304   -- File entry --
+2027-01-01 08:22:31.304   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\LICENCA.txt
+2027-01-01 08:22:31.304   Time stamp of our file: 2027-01-01 08:16:30.000
+2027-01-01 08:22:31.304   Installing the file.
+2027-01-01 08:22:31.304   Successfully installed the file.
+2027-01-01 08:22:31.304   -- File entry --
+2027-01-01 08:22:31.306   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\Microsoft.Web.WebView2.Core.dll
+2027-01-01 08:22:31.306   Time stamp of our file: 2026-12-07 19:13:36.000
+2027-01-01 08:22:31.306   Installing the file.
+2027-01-01 08:22:31.320   Successfully installed the file.
+2027-01-01 08:22:31.320   -- File entry --
+2027-01-01 08:22:31.320   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\Microsoft.Web.WebView2.WinForms.dll
+2027-01-01 08:22:31.320   Time stamp of our file: 2026-12-07 19:15:46.000
+2027-01-01 08:22:31.320   Installing the file.
+2027-01-01 08:22:31.322   Successfully installed the file.
+2027-01-01 08:22:31.322   -- File entry --
+2027-01-01 08:22:31.322   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\Microsoft.Web.WebView2.Wpf.dll
+2027-01-01 08:22:31.322   Time stamp of our file: 2026-12-07 19:13:36.000
+2027-01-01 08:22:31.322   Installing the file.
+2027-01-01 08:22:31.325   Successfully installed the file.
+2027-01-01 08:22:31.325   -- File entry --
+2027-01-01 08:22:31.325   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\System.Buffers.dll
+2027-01-01 08:22:31.327   Time stamp of our file: 2024-11-12 21:47:04.000
+2027-01-01 08:22:31.327   Installing the file.
+2027-01-01 08:22:31.328   Successfully installed the file.
+2027-01-01 08:22:31.329   -- File entry --
+2027-01-01 08:22:31.329   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\System.Memory.dll
+2027-01-01 08:22:31.329   Time stamp of our file: 2024-11-12 21:47:36.000
+2027-01-01 08:22:31.329   Installing the file.
+2027-01-01 08:22:31.338   Successfully installed the file.
+2027-01-01 08:22:31.338   -- File entry --
+2027-01-01 08:22:31.338   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\System.Numerics.Vectors.dll
+2027-01-01 08:22:31.338   Time stamp of our file: 2024-11-12 21:47:26.000
+2027-01-01 08:22:31.338   Installing the file.
+2027-01-01 08:22:31.341   Successfully installed the file.
+2027-01-01 08:22:31.341   -- File entry --
+2027-01-01 08:22:31.341   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\System.Runtime.CompilerServices.Unsafe.dll
+2027-01-01 08:22:31.341   Time stamp of our file: 2024-11-12 21:47:32.000
+2027-01-01 08:22:31.341   Installing the file.
+2027-01-01 08:22:31.343   Successfully installed the file.
+2027-01-01 08:22:31.343   -- File entry --
+2027-01-01 08:22:31.343   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\WebView2Loader.dll
+2027-01-01 08:22:31.343   Time stamp of our file: 2026-12-07 19:14:00.000
+2027-01-01 08:22:31.343   Installing the file.
+2027-01-01 08:22:31.349   Successfully installed the file.
+2027-01-01 08:22:31.349   -- File entry --
+2027-01-01 08:22:31.351   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\libvlc.dll
+2027-01-01 08:22:31.351   Time stamp of our file: 2026-09-23 21:32:08.000
+2027-01-01 08:22:31.351   Installing the file.
+2027-01-01 08:22:31.351   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc
+2027-01-01 08:22:31.351   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64
+2027-01-01 08:22:31.359   Successfully installed the file.
+2027-01-01 08:22:31.359   -- File entry --
+2027-01-01 08:22:31.359   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\libvlccore.dll
+2027-01-01 08:22:31.359   Time stamp of our file: 2026-09-23 21:32:10.000
+2027-01-01 08:22:31.359   Installing the file.
+2027-01-01 08:22:31.464   Successfully installed the file.
+2027-01-01 08:22:31.466   -- File entry --
+2027-01-01 08:22:31.466   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libaccess_concat_plugin.dll
+2027-01-01 08:22:31.466   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:31.466   Installing the file.
+2027-01-01 08:22:31.466   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins
+2027-01-01 08:22:31.466   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access
+2027-01-01 08:22:31.468   Successfully installed the file.
+2027-01-01 08:22:31.468   -- File entry --
+2027-01-01 08:22:31.468   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libaccess_imem_plugin.dll
+2027-01-01 08:22:31.470   Time stamp of our file: 2026-09-23 21:32:54.000
+2027-01-01 08:22:31.470   Installing the file.
+2027-01-01 08:22:31.472   Successfully installed the file.
+2027-01-01 08:22:31.472   -- File entry --
+2027-01-01 08:22:31.473   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libaccess_mms_plugin.dll
+2027-01-01 08:22:31.473   Time stamp of our file: 2026-09-23 21:32:54.000
+2027-01-01 08:22:31.473   Installing the file.
+2027-01-01 08:22:31.479   Successfully installed the file.
+2027-01-01 08:22:31.479   -- File entry --
+2027-01-01 08:22:31.479   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libaccess_srt_plugin.dll
+2027-01-01 08:22:31.479   Time stamp of our file: 2026-09-23 21:32:54.000
+2027-01-01 08:22:31.479   Installing the file.
+2027-01-01 08:22:31.612   Successfully installed the file.
+2027-01-01 08:22:31.612   -- File entry --
+2027-01-01 08:22:31.612   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libaccess_wasapi_plugin.dll
+2027-01-01 08:22:31.612   Time stamp of our file: 2026-09-23 21:33:02.000
+2027-01-01 08:22:31.612   Installing the file.
+2027-01-01 08:22:31.615   Successfully installed the file.
+2027-01-01 08:22:31.615   -- File entry --
+2027-01-01 08:22:31.615   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libattachment_plugin.dll
+2027-01-01 08:22:31.617   Time stamp of our file: 2026-09-23 21:32:54.000
+2027-01-01 08:22:31.617   Installing the file.
+2027-01-01 08:22:31.617   Successfully installed the file.
+2027-01-01 08:22:31.619   -- File entry --
+2027-01-01 08:22:31.619   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libbluray-awt-j2se-1.4.1.jar
+2027-01-01 08:22:31.619   Time stamp of our file: 2026-09-23 21:33:02.000
+2027-01-01 08:22:31.619   Installing the file.
+2027-01-01 08:22:31.625   Successfully installed the file.
+2027-01-01 08:22:31.625   -- File entry --
+2027-01-01 08:22:31.625   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libbluray-j2se-1.4.1.jar
+2027-01-01 08:22:31.625   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:31.625   Installing the file.
+2027-01-01 08:22:31.670   Successfully installed the file.
+2027-01-01 08:22:31.670   -- File entry --
+2027-01-01 08:22:31.671   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libdcp_plugin.dll
+2027-01-01 08:22:31.671   Time stamp of our file: 2026-09-23 21:32:56.000
+2027-01-01 08:22:31.671   Installing the file.
+2027-01-01 08:22:31.723   Successfully installed the file.
+2027-01-01 08:22:31.723   -- File entry --
+2027-01-01 08:22:31.723   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libfilesystem_plugin.dll
+2027-01-01 08:22:31.723   Time stamp of our file: 2026-09-23 21:33:02.000
+2027-01-01 08:22:31.723   Installing the file.
+2027-01-01 08:22:31.727   Successfully installed the file.
+2027-01-01 08:22:31.727   -- File entry --
+2027-01-01 08:22:31.727   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libftp_plugin.dll
+2027-01-01 08:22:31.727   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.727   Installing the file.
+2027-01-01 08:22:31.729   Successfully installed the file.
+2027-01-01 08:22:31.731   -- File entry --
+2027-01-01 08:22:31.731   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libhttps_plugin.dll
+2027-01-01 08:22:31.731   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.731   Installing the file.
+2027-01-01 08:22:31.735   Successfully installed the file.
+2027-01-01 08:22:31.735   -- File entry --
+2027-01-01 08:22:31.735   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libhttp_plugin.dll
+2027-01-01 08:22:31.735   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.735   Installing the file.
+2027-01-01 08:22:31.739   Successfully installed the file.
+2027-01-01 08:22:31.739   -- File entry --
+2027-01-01 08:22:31.739   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libidummy_plugin.dll
+2027-01-01 08:22:31.739   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.739   Installing the file.
+2027-01-01 08:22:31.745   Successfully installed the file.
+2027-01-01 08:22:31.745   -- File entry --
+2027-01-01 08:22:31.745   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libimem_plugin.dll
+2027-01-01 08:22:31.745   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.745   Installing the file.
+2027-01-01 08:22:31.745   Successfully installed the file.
+2027-01-01 08:22:31.745   -- File entry --
+2027-01-01 08:22:31.747   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\liblibbluray_plugin.dll
+2027-01-01 08:22:31.747   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.747   Installing the file.
+2027-01-01 08:22:31.795   Successfully installed the file.
+2027-01-01 08:22:31.795   -- File entry --
+2027-01-01 08:22:31.795   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\liblive555_plugin.dll
+2027-01-01 08:22:31.795   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.795   Installing the file.
+2027-01-01 08:22:31.815   Successfully installed the file.
+2027-01-01 08:22:31.815   -- File entry --
+2027-01-01 08:22:31.815   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libnfs_plugin.dll
+2027-01-01 08:22:31.815   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.815   Installing the file.
+2027-01-01 08:22:31.822   Successfully installed the file.
+2027-01-01 08:22:31.822   -- File entry --
+2027-01-01 08:22:31.822   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\librist_plugin.dll
+2027-01-01 08:22:31.822   Time stamp of our file: 2026-09-23 21:32:58.000
+2027-01-01 08:22:31.822   Installing the file.
+2027-01-01 08:22:31.915   Successfully installed the file.
+2027-01-01 08:22:31.915   -- File entry --
+2027-01-01 08:22:31.915   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\librtp_plugin.dll
+2027-01-01 08:22:31.915   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.915   Installing the file.
+2027-01-01 08:22:31.931   Successfully installed the file.
+2027-01-01 08:22:31.931   -- File entry --
+2027-01-01 08:22:31.931   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libsatip_plugin.dll
+2027-01-01 08:22:31.931   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.931   Installing the file.
+2027-01-01 08:22:31.934   Successfully installed the file.
+2027-01-01 08:22:31.934   -- File entry --
+2027-01-01 08:22:31.934   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libscreen_plugin.dll
+2027-01-01 08:22:31.935   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.935   Installing the file.
+2027-01-01 08:22:31.936   Successfully installed the file.
+2027-01-01 08:22:31.936   -- File entry --
+2027-01-01 08:22:31.937   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libsdp_plugin.dll
+2027-01-01 08:22:31.937   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.937   Installing the file.
+2027-01-01 08:22:31.938   Successfully installed the file.
+2027-01-01 08:22:31.939   -- File entry --
+2027-01-01 08:22:31.939   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libsftp_plugin.dll
+2027-01-01 08:22:31.939   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.939   Installing the file.
+2027-01-01 08:22:31.959   Successfully installed the file.
+2027-01-01 08:22:31.959   -- File entry --
+2027-01-01 08:22:31.959   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libshm_plugin.dll
+2027-01-01 08:22:31.959   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.959   Installing the file.
+2027-01-01 08:22:31.963   Successfully installed the file.
+2027-01-01 08:22:31.963   -- File entry --
+2027-01-01 08:22:31.963   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libsmb_plugin.dll
+2027-01-01 08:22:31.963   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.963   Installing the file.
+2027-01-01 08:22:31.965   Successfully installed the file.
+2027-01-01 08:22:31.965   -- File entry --
+2027-01-01 08:22:31.965   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libtcp_plugin.dll
+2027-01-01 08:22:31.965   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.965   Installing the file.
+2027-01-01 08:22:31.967   Successfully installed the file.
+2027-01-01 08:22:31.967   -- File entry --
+2027-01-01 08:22:31.967   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libtimecode_plugin.dll
+2027-01-01 08:22:31.967   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.967   Installing the file.
+2027-01-01 08:22:31.971   Successfully installed the file.
+2027-01-01 08:22:31.971   -- File entry --
+2027-01-01 08:22:31.971   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libudp_plugin.dll
+2027-01-01 08:22:31.971   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.971   Installing the file.
+2027-01-01 08:22:31.973   Successfully installed the file.
+2027-01-01 08:22:31.973   -- File entry --
+2027-01-01 08:22:31.973   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access\libvdr_plugin.dll
+2027-01-01 08:22:31.973   Time stamp of our file: 2026-09-23 21:33:00.000
+2027-01-01 08:22:31.973   Installing the file.
+2027-01-01 08:22:31.975   Successfully installed the file.
+2027-01-01 08:22:31.977   -- File entry --
+2027-01-01 08:22:31.977   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access_output\libaccess_output_file_plugin.dll
+2027-01-01 08:22:31.977   Time stamp of our file: 2026-09-23 21:33:02.000
+2027-01-01 08:22:31.977   Installing the file.
+2027-01-01 08:22:31.977   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\access_output
+2027-01-01 08:22:31.979   Successfully installed the file.
+2027-01-01 08:22:31.979   -- File entry --
+2027-01-01 08:22:31.979   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libaudiobargraph_a_plugin.dll
+2027-01-01 08:22:31.979   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.979   Installing the file.
+2027-01-01 08:22:31.979   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter
+2027-01-01 08:22:31.981   Successfully installed the file.
+2027-01-01 08:22:31.981   -- File entry --
+2027-01-01 08:22:31.981   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libaudio_format_plugin.dll
+2027-01-01 08:22:31.981   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:31.981   Installing the file.
+2027-01-01 08:22:31.983   Successfully installed the file.
+2027-01-01 08:22:31.985   -- File entry --
+2027-01-01 08:22:31.985   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libchorus_flanger_plugin.dll
+2027-01-01 08:22:31.985   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.985   Installing the file.
+2027-01-01 08:22:31.989   Successfully installed the file.
+2027-01-01 08:22:31.989   -- File entry --
+2027-01-01 08:22:31.989   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libcompressor_plugin.dll
+2027-01-01 08:22:31.989   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.989   Installing the file.
+2027-01-01 08:22:31.991   Successfully installed the file.
+2027-01-01 08:22:31.991   -- File entry --
+2027-01-01 08:22:31.991   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libdolby_surround_decoder_plugin.dll
+2027-01-01 08:22:31.991   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.991   Installing the file.
+2027-01-01 08:22:31.993   Successfully installed the file.
+2027-01-01 08:22:31.993   -- File entry --
+2027-01-01 08:22:31.993   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libequalizer_plugin.dll
+2027-01-01 08:22:31.993   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.993   Installing the file.
+2027-01-01 08:22:31.995   Successfully installed the file.
+2027-01-01 08:22:31.995   -- File entry --
+2027-01-01 08:22:31.995   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libgain_plugin.dll
+2027-01-01 08:22:31.997   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.997   Installing the file.
+2027-01-01 08:22:31.997   Successfully installed the file.
+2027-01-01 08:22:31.997   -- File entry --
+2027-01-01 08:22:31.999   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libheadphone_channel_mixer_plugin.dll
+2027-01-01 08:22:31.999   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:31.999   Installing the file.
+2027-01-01 08:22:31.999   Successfully installed the file.
+2027-01-01 08:22:31.999   -- File entry --
+2027-01-01 08:22:32.001   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libkaraoke_plugin.dll
+2027-01-01 08:22:32.001   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.001   Installing the file.
+2027-01-01 08:22:32.001   Successfully installed the file.
+2027-01-01 08:22:32.001   -- File entry --
+2027-01-01 08:22:32.001   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libnormvol_plugin.dll
+2027-01-01 08:22:32.001   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.001   Installing the file.
+2027-01-01 08:22:32.003   Successfully installed the file.
+2027-01-01 08:22:32.003   -- File entry --
+2027-01-01 08:22:32.005   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libparam_eq_plugin.dll
+2027-01-01 08:22:32.005   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.005   Installing the file.
+2027-01-01 08:22:32.006   Successfully installed the file.
+2027-01-01 08:22:32.006   -- File entry --
+2027-01-01 08:22:32.006   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libremap_plugin.dll
+2027-01-01 08:22:32.006   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.006   Installing the file.
+2027-01-01 08:22:32.008   Successfully installed the file.
+2027-01-01 08:22:32.008   -- File entry --
+2027-01-01 08:22:32.008   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libscaletempo_pitch_plugin.dll
+2027-01-01 08:22:32.008   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.008   Installing the file.
+2027-01-01 08:22:32.010   Successfully installed the file.
+2027-01-01 08:22:32.010   -- File entry --
+2027-01-01 08:22:32.010   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libscaletempo_plugin.dll
+2027-01-01 08:22:32.010   Time stamp of our file: 2026-09-23 21:32:12.000
+2027-01-01 08:22:32.010   Installing the file.
+2027-01-01 08:22:32.016   Successfully installed the file.
+2027-01-01 08:22:32.016   -- File entry --
+2027-01-01 08:22:32.016   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libsimple_channel_mixer_plugin.dll
+2027-01-01 08:22:32.016   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.016   Installing the file.
+2027-01-01 08:22:32.018   Successfully installed the file.
+2027-01-01 08:22:32.018   -- File entry --
+2027-01-01 08:22:32.018   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libspatialaudio_plugin.dll
+2027-01-01 08:22:32.018   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.018   Installing the file.
+2027-01-01 08:22:32.046   Successfully installed the file.
+2027-01-01 08:22:32.046   -- File entry --
+2027-01-01 08:22:32.046   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libspatializer_plugin.dll
+2027-01-01 08:22:32.046   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.046   Installing the file.
+2027-01-01 08:22:32.052   Successfully installed the file.
+2027-01-01 08:22:32.052   -- File entry --
+2027-01-01 08:22:32.052   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libspeex_resampler_plugin.dll
+2027-01-01 08:22:32.052   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.052   Installing the file.
+2027-01-01 08:22:32.054   Successfully installed the file.
+2027-01-01 08:22:32.054   -- File entry --
+2027-01-01 08:22:32.054   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libstereo_widen_plugin.dll
+2027-01-01 08:22:32.054   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.054   Installing the file.
+2027-01-01 08:22:32.056   Successfully installed the file.
+2027-01-01 08:22:32.056   -- File entry --
+2027-01-01 08:22:32.056   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libtospdif_plugin.dll
+2027-01-01 08:22:32.056   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.056   Installing the file.
+2027-01-01 08:22:32.060   Successfully installed the file.
+2027-01-01 08:22:32.060   -- File entry --
+2027-01-01 08:22:32.061   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libtrivial_channel_mixer_plugin.dll
+2027-01-01 08:22:32.061   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.061   Installing the file.
+2027-01-01 08:22:32.062   Successfully installed the file.
+2027-01-01 08:22:32.062   -- File entry --
+2027-01-01 08:22:32.063   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_filter\libugly_resampler_plugin.dll
+2027-01-01 08:22:32.063   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.063   Installing the file.
+2027-01-01 08:22:32.065   Successfully installed the file.
+2027-01-01 08:22:32.065   -- File entry --
+2027-01-01 08:22:32.065   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_mixer\libfloat_mixer_plugin.dll
+2027-01-01 08:22:32.065   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.065   Installing the file.
+2027-01-01 08:22:32.065   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_mixer
+2027-01-01 08:22:32.069   Successfully installed the file.
+2027-01-01 08:22:32.069   -- File entry --
+2027-01-01 08:22:32.069   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_mixer\libinteger_mixer_plugin.dll
+2027-01-01 08:22:32.069   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.069   Installing the file.
+2027-01-01 08:22:32.070   Successfully installed the file.
+2027-01-01 08:22:32.070   -- File entry --
+2027-01-01 08:22:32.072   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libadummy_plugin.dll
+2027-01-01 08:22:32.072   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.072   Installing the file.
+2027-01-01 08:22:32.072   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output
+2027-01-01 08:22:32.074   Successfully installed the file.
+2027-01-01 08:22:32.074   -- File entry --
+2027-01-01 08:22:32.074   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libafile_plugin.dll
+2027-01-01 08:22:32.074   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.074   Installing the file.
+2027-01-01 08:22:32.076   Successfully installed the file.
+2027-01-01 08:22:32.076   -- File entry --
+2027-01-01 08:22:32.076   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libamem_plugin.dll
+2027-01-01 08:22:32.076   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.076   Installing the file.
+2027-01-01 08:22:32.080   Successfully installed the file.
+2027-01-01 08:22:32.080   -- File entry --
+2027-01-01 08:22:32.080   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libdirectsound_plugin.dll
+2027-01-01 08:22:32.080   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.080   Installing the file.
+2027-01-01 08:22:32.082   Successfully installed the file.
+2027-01-01 08:22:32.082   -- File entry --
+2027-01-01 08:22:32.082   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libmmdevice_plugin.dll
+2027-01-01 08:22:32.082   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.082   Installing the file.
+2027-01-01 08:22:32.086   Successfully installed the file.
+2027-01-01 08:22:32.086   -- File entry --
+2027-01-01 08:22:32.086   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libwasapi_plugin.dll
+2027-01-01 08:22:32.086   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.086   Installing the file.
+2027-01-01 08:22:32.088   Successfully installed the file.
+2027-01-01 08:22:32.088   -- File entry --
+2027-01-01 08:22:32.088   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\audio_output\libwaveout_plugin.dll
+2027-01-01 08:22:32.088   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.088   Installing the file.
+2027-01-01 08:22:32.091   Successfully installed the file.
+2027-01-01 08:22:32.091   -- File entry --
+2027-01-01 08:22:32.091   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libadpcm_plugin.dll
+2027-01-01 08:22:32.091   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.091   Installing the file.
+2027-01-01 08:22:32.091   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec
+2027-01-01 08:22:32.094   Successfully installed the file.
+2027-01-01 08:22:32.094   -- File entry --
+2027-01-01 08:22:32.094   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libaes3_plugin.dll
+2027-01-01 08:22:32.094   Time stamp of our file: 2026-09-23 21:32:14.000
+2027-01-01 08:22:32.094   Installing the file.
+2027-01-01 08:22:32.096   Successfully installed the file.
+2027-01-01 08:22:32.096   -- File entry --
+2027-01-01 08:22:32.097   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libaom_plugin.dll
+2027-01-01 08:22:32.097   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.097   Installing the file.
+2027-01-01 08:22:32.149   Successfully installed the file.
+2027-01-01 08:22:32.149   -- File entry --
+2027-01-01 08:22:32.149   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libaraw_plugin.dll
+2027-01-01 08:22:32.149   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.149   Installing the file.
+2027-01-01 08:22:32.246   Successfully installed the file.
+2027-01-01 08:22:32.246   -- File entry --
+2027-01-01 08:22:32.246   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libavcodec_plugin.dll
+2027-01-01 08:22:32.246   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.246   Installing the file.
+2027-01-01 08:22:32.830   Successfully installed the file.
+2027-01-01 08:22:32.830   -- File entry --
+2027-01-01 08:22:32.830   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libcc_plugin.dll
+2027-01-01 08:22:32.830   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.830   Installing the file.
+2027-01-01 08:22:32.834   Successfully installed the file.
+2027-01-01 08:22:32.834   -- File entry --
+2027-01-01 08:22:32.834   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libcdg_plugin.dll
+2027-01-01 08:22:32.834   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.834   Installing the file.
+2027-01-01 08:22:32.836   Successfully installed the file.
+2027-01-01 08:22:32.836   -- File entry --
+2027-01-01 08:22:32.836   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libcrystalhd_plugin.dll
+2027-01-01 08:22:32.836   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.836   Installing the file.
+2027-01-01 08:22:32.840   Successfully installed the file.
+2027-01-01 08:22:32.840   -- File entry --
+2027-01-01 08:22:32.840   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libcvdsub_plugin.dll
+2027-01-01 08:22:32.840   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:32.840   Installing the file.
+2027-01-01 08:22:32.842   Successfully installed the file.
+2027-01-01 08:22:32.842   -- File entry --
+2027-01-01 08:22:32.842   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libd3d11va_plugin.dll
+2027-01-01 08:22:32.842   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.842   Installing the file.
+2027-01-01 08:22:32.854   Successfully installed the file.
+2027-01-01 08:22:32.854   -- File entry --
+2027-01-01 08:22:32.854   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libdav1d_plugin.dll
+2027-01-01 08:22:32.854   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.854   Installing the file.
+2027-01-01 08:22:32.907   Successfully installed the file.
+2027-01-01 08:22:32.907   -- File entry --
+2027-01-01 08:22:32.907   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libddummy_plugin.dll
+2027-01-01 08:22:32.909   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.909   Installing the file.
+2027-01-01 08:22:32.911   Successfully installed the file.
+2027-01-01 08:22:32.911   -- File entry --
+2027-01-01 08:22:32.911   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libdmo_plugin.dll
+2027-01-01 08:22:32.911   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.911   Installing the file.
+2027-01-01 08:22:32.913   Successfully installed the file.
+2027-01-01 08:22:32.913   -- File entry --
+2027-01-01 08:22:32.913   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libdxva2_plugin.dll
+2027-01-01 08:22:32.913   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.913   Installing the file.
+2027-01-01 08:22:32.921   Successfully installed the file.
+2027-01-01 08:22:32.921   -- File entry --
+2027-01-01 08:22:32.921   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libedummy_plugin.dll
+2027-01-01 08:22:32.921   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.921   Installing the file.
+2027-01-01 08:22:32.923   Successfully installed the file.
+2027-01-01 08:22:32.923   -- File entry --
+2027-01-01 08:22:32.923   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libflac_plugin.dll
+2027-01-01 08:22:32.924   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.924   Installing the file.
+2027-01-01 08:22:32.933   Successfully installed the file.
+2027-01-01 08:22:32.933   -- File entry --
+2027-01-01 08:22:32.933   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libfluidsynth_plugin.dll
+2027-01-01 08:22:32.933   Time stamp of our file: 2026-09-23 21:32:18.000
+2027-01-01 08:22:32.933   Installing the file.
+2027-01-01 08:22:32.944   Successfully installed the file.
+2027-01-01 08:22:32.944   -- File entry --
+2027-01-01 08:22:32.944   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libg711_plugin.dll
+2027-01-01 08:22:32.944   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:32.944   Installing the file.
+2027-01-01 08:22:32.949   Successfully installed the file.
+2027-01-01 08:22:32.949   -- File entry --
+2027-01-01 08:22:32.949   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libjpeg_plugin.dll
+2027-01-01 08:22:32.949   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:32.949   Installing the file.
+2027-01-01 08:22:32.958   Successfully installed the file.
+2027-01-01 08:22:32.958   -- File entry --
+2027-01-01 08:22:32.958   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libkate_plugin.dll
+2027-01-01 08:22:32.958   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:32.958   Installing the file.
+2027-01-01 08:22:32.962   Successfully installed the file.
+2027-01-01 08:22:32.964   -- File entry --
+2027-01-01 08:22:32.964   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\liblibass_plugin.dll
+2027-01-01 08:22:32.964   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:32.964   Installing the file.
+2027-01-01 08:22:33.085   Successfully installed the file.
+2027-01-01 08:22:33.085   -- File entry --
+2027-01-01 08:22:33.085   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\liblpcm_plugin.dll
+2027-01-01 08:22:33.085   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:33.085   Installing the file.
+2027-01-01 08:22:33.087   Successfully installed the file.
+2027-01-01 08:22:33.087   -- File entry --
+2027-01-01 08:22:33.087   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libmft_plugin.dll
+2027-01-01 08:22:33.087   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:33.087   Installing the file.
+2027-01-01 08:22:33.091   Successfully installed the file.
+2027-01-01 08:22:33.091   -- File entry --
+2027-01-01 08:22:33.091   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libmpg123_plugin.dll
+2027-01-01 08:22:33.091   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:33.091   Installing the file.
+2027-01-01 08:22:33.103   Successfully installed the file.
+2027-01-01 08:22:33.103   -- File entry --
+2027-01-01 08:22:33.103   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\liboggspots_plugin.dll
+2027-01-01 08:22:33.103   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.103   Installing the file.
+2027-01-01 08:22:33.105   Successfully installed the file.
+2027-01-01 08:22:33.105   -- File entry --
+2027-01-01 08:22:33.105   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libopus_plugin.dll
+2027-01-01 08:22:33.105   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:33.105   Installing the file.
+2027-01-01 08:22:33.125   Successfully installed the file.
+2027-01-01 08:22:33.125   -- File entry --
+2027-01-01 08:22:33.125   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libpng_plugin.dll
+2027-01-01 08:22:33.125   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.125   Installing the file.
+2027-01-01 08:22:33.135   Successfully installed the file.
+2027-01-01 08:22:33.135   -- File entry --
+2027-01-01 08:22:33.135   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libqsv_plugin.dll
+2027-01-01 08:22:33.135   Time stamp of our file: 2026-09-23 21:32:20.000
+2027-01-01 08:22:33.135   Installing the file.
+2027-01-01 08:22:33.162   Successfully installed the file.
+2027-01-01 08:22:33.162   -- File entry --
+2027-01-01 08:22:33.162   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\librawvideo_plugin.dll
+2027-01-01 08:22:33.162   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.162   Installing the file.
+2027-01-01 08:22:33.164   Successfully installed the file.
+2027-01-01 08:22:33.164   -- File entry --
+2027-01-01 08:22:33.164   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\librtpvideo_plugin.dll
+2027-01-01 08:22:33.164   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.164   Installing the file.
+2027-01-01 08:22:33.166   Successfully installed the file.
+2027-01-01 08:22:33.166   -- File entry --
+2027-01-01 08:22:33.166   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libscte18_plugin.dll
+2027-01-01 08:22:33.166   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.166   Installing the file.
+2027-01-01 08:22:33.168   Successfully installed the file.
+2027-01-01 08:22:33.168   -- File entry --
+2027-01-01 08:22:33.168   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libscte27_plugin.dll
+2027-01-01 08:22:33.168   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.168   Installing the file.
+2027-01-01 08:22:33.170   Successfully installed the file.
+2027-01-01 08:22:33.170   -- File entry --
+2027-01-01 08:22:33.172   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libspdif_plugin.dll
+2027-01-01 08:22:33.172   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.172   Installing the file.
+2027-01-01 08:22:33.174   Successfully installed the file.
+2027-01-01 08:22:33.174   -- File entry --
+2027-01-01 08:22:33.174   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libspeex_plugin.dll
+2027-01-01 08:22:33.174   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.174   Installing the file.
+2027-01-01 08:22:33.181   Successfully installed the file.
+2027-01-01 08:22:33.181   -- File entry --
+2027-01-01 08:22:33.181   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libspudec_plugin.dll
+2027-01-01 08:22:33.181   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.181   Installing the file.
+2027-01-01 08:22:33.185   Successfully installed the file.
+2027-01-01 08:22:33.185   -- File entry --
+2027-01-01 08:22:33.185   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libstl_plugin.dll
+2027-01-01 08:22:33.186   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.186   Installing the file.
+2027-01-01 08:22:33.188   Successfully installed the file.
+2027-01-01 08:22:33.188   -- File entry --
+2027-01-01 08:22:33.188   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libsubsdec_plugin.dll
+2027-01-01 08:22:33.188   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.188   Installing the file.
+2027-01-01 08:22:33.191   Successfully installed the file.
+2027-01-01 08:22:33.191   -- File entry --
+2027-01-01 08:22:33.191   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libsubstx3g_plugin.dll
+2027-01-01 08:22:33.191   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.191   Installing the file.
+2027-01-01 08:22:33.193   Successfully installed the file.
+2027-01-01 08:22:33.193   -- File entry --
+2027-01-01 08:22:33.193   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libsubsusf_plugin.dll
+2027-01-01 08:22:33.193   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.193   Installing the file.
+2027-01-01 08:22:33.198   Successfully installed the file.
+2027-01-01 08:22:33.198   -- File entry --
+2027-01-01 08:22:33.198   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libsvcdsub_plugin.dll
+2027-01-01 08:22:33.198   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.198   Installing the file.
+2027-01-01 08:22:33.200   Successfully installed the file.
+2027-01-01 08:22:33.200   -- File entry --
+2027-01-01 08:22:33.200   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libtextst_plugin.dll
+2027-01-01 08:22:33.200   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.200   Installing the file.
+2027-01-01 08:22:33.202   Successfully installed the file.
+2027-01-01 08:22:33.202   -- File entry --
+2027-01-01 08:22:33.202   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libtheora_plugin.dll
+2027-01-01 08:22:33.202   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.202   Installing the file.
+2027-01-01 08:22:33.216   Successfully installed the file.
+2027-01-01 08:22:33.216   -- File entry --
+2027-01-01 08:22:33.216   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libttml_plugin.dll
+2027-01-01 08:22:33.216   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.216   Installing the file.
+2027-01-01 08:22:33.222   Successfully installed the file.
+2027-01-01 08:22:33.222   -- File entry --
+2027-01-01 08:22:33.222   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libtwolame_plugin.dll
+2027-01-01 08:22:33.222   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.222   Installing the file.
+2027-01-01 08:22:33.228   Successfully installed the file.
+2027-01-01 08:22:33.228   -- File entry --
+2027-01-01 08:22:33.228   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libuleaddvaudio_plugin.dll
+2027-01-01 08:22:33.228   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.228   Installing the file.
+2027-01-01 08:22:33.230   Successfully installed the file.
+2027-01-01 08:22:33.230   -- File entry --
+2027-01-01 08:22:33.230   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libvorbis_plugin.dll
+2027-01-01 08:22:33.230   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.230   Installing the file.
+2027-01-01 08:22:33.248   Successfully installed the file.
+2027-01-01 08:22:33.248   -- File entry --
+2027-01-01 08:22:33.248   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libvpx_plugin.dll
+2027-01-01 08:22:33.248   Time stamp of our file: 2026-09-23 21:32:22.000
+2027-01-01 08:22:33.248   Installing the file.
+2027-01-01 08:22:33.250   Successfully installed the file.
+2027-01-01 08:22:33.250   -- File entry --
+2027-01-01 08:22:33.250   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libwebvtt_plugin.dll
+2027-01-01 08:22:33.250   Time stamp of our file: 2026-09-23 21:32:24.000
+2027-01-01 08:22:33.250   Installing the file.
+2027-01-01 08:22:33.256   Successfully installed the file.
+2027-01-01 08:22:33.256   -- File entry --
+2027-01-01 08:22:33.256   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\codec\libzvbi_plugin.dll
+2027-01-01 08:22:33.256   Time stamp of our file: 2026-09-23 21:32:26.000
+2027-01-01 08:22:33.256   Installing the file.
+2027-01-01 08:22:33.282   Successfully installed the file.
+2027-01-01 08:22:33.282   -- File entry --
+2027-01-01 08:22:33.284   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\d3d11\libdirect3d11_filters_plugin.dll
+2027-01-01 08:22:33.284   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.284   Installing the file.
+2027-01-01 08:22:33.284   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\d3d11
+2027-01-01 08:22:33.290   Successfully installed the file.
+2027-01-01 08:22:33.290   -- File entry --
+2027-01-01 08:22:33.290   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\d3d9\libdirect3d9_filters_plugin.dll
+2027-01-01 08:22:33.290   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.290   Installing the file.
+2027-01-01 08:22:33.290   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\d3d9
+2027-01-01 08:22:33.294   Successfully installed the file.
+2027-01-01 08:22:33.294   -- File entry --
+2027-01-01 08:22:33.294   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libadaptive_plugin.dll
+2027-01-01 08:22:33.294   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.294   Installing the file.
+2027-01-01 08:22:33.294   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux
+2027-01-01 08:22:33.363   Successfully installed the file.
+2027-01-01 08:22:33.363   -- File entry --
+2027-01-01 08:22:33.363   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libaiff_plugin.dll
+2027-01-01 08:22:33.363   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.363   Installing the file.
+2027-01-01 08:22:33.365   Successfully installed the file.
+2027-01-01 08:22:33.365   -- File entry --
+2027-01-01 08:22:33.365   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libasf_plugin.dll
+2027-01-01 08:22:33.365   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.365   Installing the file.
+2027-01-01 08:22:33.371   Successfully installed the file.
+2027-01-01 08:22:33.371   -- File entry --
+2027-01-01 08:22:33.371   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libau_plugin.dll
+2027-01-01 08:22:33.371   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.371   Installing the file.
+2027-01-01 08:22:33.373   Successfully installed the file.
+2027-01-01 08:22:33.373   -- File entry --
+2027-01-01 08:22:33.373   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libavi_plugin.dll
+2027-01-01 08:22:33.375   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.375   Installing the file.
+2027-01-01 08:22:33.380   Successfully installed the file.
+2027-01-01 08:22:33.380   -- File entry --
+2027-01-01 08:22:33.380   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libcaf_plugin.dll
+2027-01-01 08:22:33.380   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.380   Installing the file.
+2027-01-01 08:22:33.382   Successfully installed the file.
+2027-01-01 08:22:33.382   -- File entry --
+2027-01-01 08:22:33.382   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdemuxdump_plugin.dll
+2027-01-01 08:22:33.382   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.382   Installing the file.
+2027-01-01 08:22:33.387   Successfully installed the file.
+2027-01-01 08:22:33.387   -- File entry --
+2027-01-01 08:22:33.387   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdemux_cdg_plugin.dll
+2027-01-01 08:22:33.387   Time stamp of our file: 2026-09-23 21:32:28.000
+2027-01-01 08:22:33.387   Installing the file.
+2027-01-01 08:22:33.389   Successfully installed the file.
+2027-01-01 08:22:33.389   -- File entry --
+2027-01-01 08:22:33.389   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdemux_chromecast_plugin.dll
+2027-01-01 08:22:33.389   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.389   Installing the file.
+2027-01-01 08:22:33.393   Successfully installed the file.
+2027-01-01 08:22:33.393   -- File entry --
+2027-01-01 08:22:33.393   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdemux_stl_plugin.dll
+2027-01-01 08:22:33.393   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.393   Installing the file.
+2027-01-01 08:22:33.395   Successfully installed the file.
+2027-01-01 08:22:33.395   -- File entry --
+2027-01-01 08:22:33.395   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdiracsys_plugin.dll
+2027-01-01 08:22:33.395   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.395   Installing the file.
+2027-01-01 08:22:33.397   Successfully installed the file.
+2027-01-01 08:22:33.397   -- File entry --
+2027-01-01 08:22:33.397   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdirectory_demux_plugin.dll
+2027-01-01 08:22:33.397   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.397   Installing the file.
+2027-01-01 08:22:33.399   Successfully installed the file.
+2027-01-01 08:22:33.399   -- File entry --
+2027-01-01 08:22:33.399   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libdmxmus_plugin.dll
+2027-01-01 08:22:33.399   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.399   Installing the file.
+2027-01-01 08:22:33.400   Successfully installed the file.
+2027-01-01 08:22:33.400   -- File entry --
+2027-01-01 08:22:33.402   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libes_plugin.dll
+2027-01-01 08:22:33.402   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.402   Installing the file.
+2027-01-01 08:22:33.404   Successfully installed the file.
+2027-01-01 08:22:33.404   -- File entry --
+2027-01-01 08:22:33.404   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libflacsys_plugin.dll
+2027-01-01 08:22:33.404   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.404   Installing the file.
+2027-01-01 08:22:33.408   Successfully installed the file.
+2027-01-01 08:22:33.408   -- File entry --
+2027-01-01 08:22:33.408   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libgme_plugin.dll
+2027-01-01 08:22:33.408   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.408   Installing the file.
+2027-01-01 08:22:33.432   Successfully installed the file.
+2027-01-01 08:22:33.432   -- File entry --
+2027-01-01 08:22:33.432   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libh26x_plugin.dll
+2027-01-01 08:22:33.434   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.434   Installing the file.
+2027-01-01 08:22:33.439   Successfully installed the file.
+2027-01-01 08:22:33.439   -- File entry --
+2027-01-01 08:22:33.439   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libimage_plugin.dll
+2027-01-01 08:22:33.439   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.439   Installing the file.
+2027-01-01 08:22:33.441   Successfully installed the file.
+2027-01-01 08:22:33.441   -- File entry --
+2027-01-01 08:22:33.441   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libmjpeg_plugin.dll
+2027-01-01 08:22:33.441   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.441   Installing the file.
+2027-01-01 08:22:33.443   Successfully installed the file.
+2027-01-01 08:22:33.443   -- File entry --
+2027-01-01 08:22:33.443   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libmkv_plugin.dll
+2027-01-01 08:22:33.443   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.443   Installing the file.
+2027-01-01 08:22:33.480   Successfully installed the file.
+2027-01-01 08:22:33.480   -- File entry --
+2027-01-01 08:22:33.480   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libmod_plugin.dll
+2027-01-01 08:22:33.480   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.480   Installing the file.
+2027-01-01 08:22:33.495   Successfully installed the file.
+2027-01-01 08:22:33.495   -- File entry --
+2027-01-01 08:22:33.495   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libmp4_plugin.dll
+2027-01-01 08:22:33.495   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.495   Installing the file.
+2027-01-01 08:22:33.504   Successfully installed the file.
+2027-01-01 08:22:33.504   -- File entry --
+2027-01-01 08:22:33.504   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libmpgv_plugin.dll
+2027-01-01 08:22:33.505   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.505   Installing the file.
+2027-01-01 08:22:33.506   Successfully installed the file.
+2027-01-01 08:22:33.506   -- File entry --
+2027-01-01 08:22:33.506   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libnoseek_plugin.dll
+2027-01-01 08:22:33.506   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.506   Installing the file.
+2027-01-01 08:22:33.508   Successfully installed the file.
+2027-01-01 08:22:33.508   -- File entry --
+2027-01-01 08:22:33.508   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libnsc_plugin.dll
+2027-01-01 08:22:33.508   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.508   Installing the file.
+2027-01-01 08:22:33.511   Successfully installed the file.
+2027-01-01 08:22:33.511   -- File entry --
+2027-01-01 08:22:33.511   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libnsv_plugin.dll
+2027-01-01 08:22:33.511   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.511   Installing the file.
+2027-01-01 08:22:33.515   Successfully installed the file.
+2027-01-01 08:22:33.515   -- File entry --
+2027-01-01 08:22:33.515   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libnuv_plugin.dll
+2027-01-01 08:22:33.515   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.515   Installing the file.
+2027-01-01 08:22:33.517   Successfully installed the file.
+2027-01-01 08:22:33.517   -- File entry --
+2027-01-01 08:22:33.517   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libogg_plugin.dll
+2027-01-01 08:22:33.517   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.517   Installing the file.
+2027-01-01 08:22:33.529   Successfully installed the file.
+2027-01-01 08:22:33.529   -- File entry --
+2027-01-01 08:22:33.529   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libplaylist_plugin.dll
+2027-01-01 08:22:33.531   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.531   Installing the file.
+2027-01-01 08:22:33.535   Successfully installed the file.
+2027-01-01 08:22:33.535   -- File entry --
+2027-01-01 08:22:33.535   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libps_plugin.dll
+2027-01-01 08:22:33.535   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.535   Installing the file.
+2027-01-01 08:22:33.539   Successfully installed the file.
+2027-01-01 08:22:33.539   -- File entry --
+2027-01-01 08:22:33.539   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libpva_plugin.dll
+2027-01-01 08:22:33.539   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.539   Installing the file.
+2027-01-01 08:22:33.541   Successfully installed the file.
+2027-01-01 08:22:33.541   -- File entry --
+2027-01-01 08:22:33.541   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\librawaud_plugin.dll
+2027-01-01 08:22:33.541   Time stamp of our file: 2026-09-23 21:32:30.000
+2027-01-01 08:22:33.541   Installing the file.
+2027-01-01 08:22:33.543   Successfully installed the file.
+2027-01-01 08:22:33.543   -- File entry --
+2027-01-01 08:22:33.543   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\librawdv_plugin.dll
+2027-01-01 08:22:33.543   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.543   Installing the file.
+2027-01-01 08:22:33.546   Successfully installed the file.
+2027-01-01 08:22:33.546   -- File entry --
+2027-01-01 08:22:33.546   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\librawvid_plugin.dll
+2027-01-01 08:22:33.546   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.546   Installing the file.
+2027-01-01 08:22:33.550   Successfully installed the file.
+2027-01-01 08:22:33.550   -- File entry --
+2027-01-01 08:22:33.550   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libsmf_plugin.dll
+2027-01-01 08:22:33.550   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.550   Installing the file.
+2027-01-01 08:22:33.556   Successfully installed the file.
+2027-01-01 08:22:33.556   -- File entry --
+2027-01-01 08:22:33.556   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libsubtitle_plugin.dll
+2027-01-01 08:22:33.556   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.556   Installing the file.
+2027-01-01 08:22:33.561   Successfully installed the file.
+2027-01-01 08:22:33.561   -- File entry --
+2027-01-01 08:22:33.561   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libts_plugin.dll
+2027-01-01 08:22:33.561   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.561   Installing the file.
+2027-01-01 08:22:33.581   Successfully installed the file.
+2027-01-01 08:22:33.581   -- File entry --
+2027-01-01 08:22:33.581   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libtta_plugin.dll
+2027-01-01 08:22:33.581   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.581   Installing the file.
+2027-01-01 08:22:33.583   Successfully installed the file.
+2027-01-01 08:22:33.583   -- File entry --
+2027-01-01 08:22:33.583   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libty_plugin.dll
+2027-01-01 08:22:33.583   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.583   Installing the file.
+2027-01-01 08:22:33.587   Successfully installed the file.
+2027-01-01 08:22:33.587   -- File entry --
+2027-01-01 08:22:33.587   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libvc1_plugin.dll
+2027-01-01 08:22:33.587   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.587   Installing the file.
+2027-01-01 08:22:33.589   Successfully installed the file.
+2027-01-01 08:22:33.589   -- File entry --
+2027-01-01 08:22:33.589   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libvobsub_plugin.dll
+2027-01-01 08:22:33.589   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.589   Installing the file.
+2027-01-01 08:22:33.592   Successfully installed the file.
+2027-01-01 08:22:33.593   -- File entry --
+2027-01-01 08:22:33.593   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libvoc_plugin.dll
+2027-01-01 08:22:33.593   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.593   Installing the file.
+2027-01-01 08:22:33.595   Successfully installed the file.
+2027-01-01 08:22:33.595   -- File entry --
+2027-01-01 08:22:33.595   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libwav_plugin.dll
+2027-01-01 08:22:33.595   Time stamp of our file: 2026-09-23 21:32:32.000
+2027-01-01 08:22:33.595   Installing the file.
+2027-01-01 08:22:33.599   Successfully installed the file.
+2027-01-01 08:22:33.599   -- File entry --
+2027-01-01 08:22:33.599   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\demux\libxa_plugin.dll
+2027-01-01 08:22:33.599   Time stamp of our file: 2026-09-23 21:32:34.000
+2027-01-01 08:22:33.599   Installing the file.
+2027-01-01 08:22:33.601   Successfully installed the file.
+2027-01-01 08:22:33.601   -- File entry --
+2027-01-01 08:22:33.601   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\keystore\libfile_keystore_plugin.dll
+2027-01-01 08:22:33.601   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.601   Installing the file.
+2027-01-01 08:22:33.601   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\keystore
+2027-01-01 08:22:33.604   Successfully installed the file.
+2027-01-01 08:22:33.604   -- File entry --
+2027-01-01 08:22:33.604   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\keystore\libmemory_keystore_plugin.dll
+2027-01-01 08:22:33.604   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.604   Installing the file.
+2027-01-01 08:22:33.606   Successfully installed the file.
+2027-01-01 08:22:33.606   -- File entry --
+2027-01-01 08:22:33.606   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\logger\libconsole_logger_plugin.dll
+2027-01-01 08:22:33.606   Time stamp of our file: 2026-09-23 21:33:08.000
+2027-01-01 08:22:33.606   Installing the file.
+2027-01-01 08:22:33.606   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\logger
+2027-01-01 08:22:33.608   Successfully installed the file.
+2027-01-01 08:22:33.608   -- File entry --
+2027-01-01 08:22:33.608   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\meta_engine\libfolder_plugin.dll
+2027-01-01 08:22:33.608   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.608   Installing the file.
+2027-01-01 08:22:33.608   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\meta_engine
+2027-01-01 08:22:33.611   Successfully installed the file.
+2027-01-01 08:22:33.611   -- File entry --
+2027-01-01 08:22:33.612   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\meta_engine\libtaglib_plugin.dll
+2027-01-01 08:22:33.612   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.612   Installing the file.
+2027-01-01 08:22:33.644   Successfully installed the file.
+2027-01-01 08:22:33.644   -- File entry --
+2027-01-01 08:22:33.644   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc\libaddonsfsstorage_plugin.dll
+2027-01-01 08:22:33.644   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.644   Installing the file.
+2027-01-01 08:22:33.644   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc
+2027-01-01 08:22:33.648   Successfully installed the file.
+2027-01-01 08:22:33.648   -- File entry --
+2027-01-01 08:22:33.648   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc\libaddonsvorepository_plugin.dll
+2027-01-01 08:22:33.648   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.648   Installing the file.
+2027-01-01 08:22:33.652   Successfully installed the file.
+2027-01-01 08:22:33.652   -- File entry --
+2027-01-01 08:22:33.652   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc\libfingerprinter_plugin.dll
+2027-01-01 08:22:33.652   Time stamp of our file: 2026-09-23 21:32:36.000
+2027-01-01 08:22:33.652   Installing the file.
+2027-01-01 08:22:33.655   Successfully installed the file.
+2027-01-01 08:22:33.655   -- File entry --
+2027-01-01 08:22:33.655   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc\libgnutls_plugin.dll
+2027-01-01 08:22:33.657   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.657   Installing the file.
+2027-01-01 08:22:33.749   Successfully installed the file.
+2027-01-01 08:22:33.750   -- File entry --
+2027-01-01 08:22:33.750   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\misc\libxml_plugin.dll
+2027-01-01 08:22:33.750   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.750   Installing the file.
+2027-01-01 08:22:33.768   Successfully installed the file.
+2027-01-01 08:22:33.768   -- File entry --
+2027-01-01 08:22:33.768   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\mux\libmux_wav_plugin.dll
+2027-01-01 08:22:33.768   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.768   Installing the file.
+2027-01-01 08:22:33.768   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\mux
+2027-01-01 08:22:33.876   Successfully installed the file.
+2027-01-01 08:22:33.876   -- File entry --
+2027-01-01 08:22:33.876   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_av1_plugin.dll
+2027-01-01 08:22:33.876   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.876   Installing the file.
+2027-01-01 08:22:33.876   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer
+2027-01-01 08:22:33.878   Successfully installed the file.
+2027-01-01 08:22:33.880   -- File entry --
+2027-01-01 08:22:33.880   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_copy_plugin.dll
+2027-01-01 08:22:33.880   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.880   Installing the file.
+2027-01-01 08:22:33.882   Successfully installed the file.
+2027-01-01 08:22:33.882   -- File entry --
+2027-01-01 08:22:33.882   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_dirac_plugin.dll
+2027-01-01 08:22:33.882   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.882   Installing the file.
+2027-01-01 08:22:33.886   Successfully installed the file.
+2027-01-01 08:22:33.886   -- File entry --
+2027-01-01 08:22:33.886   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_dts_plugin.dll
+2027-01-01 08:22:33.886   Time stamp of our file: 2026-09-23 21:32:38.000
+2027-01-01 08:22:33.886   Installing the file.
+2027-01-01 08:22:33.888   Successfully installed the file.
+2027-01-01 08:22:33.888   -- File entry --
+2027-01-01 08:22:33.888   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_flac_plugin.dll
+2027-01-01 08:22:33.888   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.888   Installing the file.
+2027-01-01 08:22:33.892   Successfully installed the file.
+2027-01-01 08:22:33.892   -- File entry --
+2027-01-01 08:22:33.892   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_h264_plugin.dll
+2027-01-01 08:22:33.892   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.892   Installing the file.
+2027-01-01 08:22:33.898   Successfully installed the file.
+2027-01-01 08:22:33.898   -- File entry --
+2027-01-01 08:22:33.898   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_hevc_plugin.dll
+2027-01-01 08:22:33.898   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.898   Installing the file.
+2027-01-01 08:22:33.902   Successfully installed the file.
+2027-01-01 08:22:33.902   -- File entry --
+2027-01-01 08:22:33.904   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_mlp_plugin.dll
+2027-01-01 08:22:33.904   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.904   Installing the file.
+2027-01-01 08:22:33.906   Successfully installed the file.
+2027-01-01 08:22:33.906   -- File entry --
+2027-01-01 08:22:33.906   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_mpeg4audio_plugin.dll
+2027-01-01 08:22:33.906   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.906   Installing the file.
+2027-01-01 08:22:33.908   Successfully installed the file.
+2027-01-01 08:22:33.908   -- File entry --
+2027-01-01 08:22:33.910   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_mpeg4video_plugin.dll
+2027-01-01 08:22:33.910   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.910   Installing the file.
+2027-01-01 08:22:33.912   Successfully installed the file.
+2027-01-01 08:22:33.912   -- File entry --
+2027-01-01 08:22:33.912   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_mpegaudio_plugin.dll
+2027-01-01 08:22:33.912   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.912   Installing the file.
+2027-01-01 08:22:33.917   Successfully installed the file.
+2027-01-01 08:22:33.917   -- File entry --
+2027-01-01 08:22:33.917   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_mpegvideo_plugin.dll
+2027-01-01 08:22:33.918   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.918   Installing the file.
+2027-01-01 08:22:33.920   Successfully installed the file.
+2027-01-01 08:22:33.920   -- File entry --
+2027-01-01 08:22:33.920   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\packetizer\libpacketizer_vc1_plugin.dll
+2027-01-01 08:22:33.920   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.920   Installing the file.
+2027-01-01 08:22:33.922   Successfully installed the file.
+2027-01-01 08:22:33.922   -- File entry --
+2027-01-01 08:22:33.922   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\libaudiobargraph_v_plugin.dll
+2027-01-01 08:22:33.922   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.922   Installing the file.
+2027-01-01 08:22:33.922   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu
+2027-01-01 08:22:33.926   Successfully installed the file.
+2027-01-01 08:22:33.926   -- File entry --
+2027-01-01 08:22:33.926   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\liblogo_plugin.dll
+2027-01-01 08:22:33.926   Time stamp of our file: 2026-09-23 21:32:40.000
+2027-01-01 08:22:33.926   Installing the file.
+2027-01-01 08:22:33.928   Successfully installed the file.
+2027-01-01 08:22:33.928   -- File entry --
+2027-01-01 08:22:33.928   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\libmarq_plugin.dll
+2027-01-01 08:22:33.928   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.928   Installing the file.
+2027-01-01 08:22:33.932   Successfully installed the file.
+2027-01-01 08:22:33.932   -- File entry --
+2027-01-01 08:22:33.932   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\libmosaic_plugin.dll
+2027-01-01 08:22:33.932   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.932   Installing the file.
+2027-01-01 08:22:33.934   Successfully installed the file.
+2027-01-01 08:22:33.934   -- File entry --
+2027-01-01 08:22:33.934   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\libremoteosd_plugin.dll
+2027-01-01 08:22:33.934   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.934   Installing the file.
+2027-01-01 08:22:33.962   Successfully installed the file.
+2027-01-01 08:22:33.962   -- File entry --
+2027-01-01 08:22:33.962   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\librss_plugin.dll
+2027-01-01 08:22:33.962   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.962   Installing the file.
+2027-01-01 08:22:33.966   Successfully installed the file.
+2027-01-01 08:22:33.966   -- File entry --
+2027-01-01 08:22:33.966   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\spu\libsubsdelay_plugin.dll
+2027-01-01 08:22:33.966   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.966   Installing the file.
+2027-01-01 08:22:33.968   Successfully installed the file.
+2027-01-01 08:22:33.968   -- File entry --
+2027-01-01 08:22:33.968   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_extractor\libarchive_plugin.dll
+2027-01-01 08:22:33.968   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.968   Installing the file.
+2027-01-01 08:22:33.968   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_extractor
+2027-01-01 08:22:33.985   Successfully installed the file.
+2027-01-01 08:22:33.985   -- File entry --
+2027-01-01 08:22:33.985   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libadf_plugin.dll
+2027-01-01 08:22:33.985   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.985   Installing the file.
+2027-01-01 08:22:33.985   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter
+2027-01-01 08:22:33.987   Successfully installed the file.
+2027-01-01 08:22:33.987   -- File entry --
+2027-01-01 08:22:33.987   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libaribcam_plugin.dll
+2027-01-01 08:22:33.987   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.987   Installing the file.
+2027-01-01 08:22:33.991   Successfully installed the file.
+2027-01-01 08:22:33.991   -- File entry --
+2027-01-01 08:22:33.991   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libcache_block_plugin.dll
+2027-01-01 08:22:33.991   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.991   Installing the file.
+2027-01-01 08:22:33.995   Successfully installed the file.
+2027-01-01 08:22:33.995   -- File entry --
+2027-01-01 08:22:33.995   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libcache_read_plugin.dll
+2027-01-01 08:22:33.995   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.995   Installing the file.
+2027-01-01 08:22:33.997   Successfully installed the file.
+2027-01-01 08:22:33.997   -- File entry --
+2027-01-01 08:22:33.997   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libhds_plugin.dll
+2027-01-01 08:22:33.997   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.997   Installing the file.
+2027-01-01 08:22:33.999   Successfully installed the file.
+2027-01-01 08:22:33.999   -- File entry --
+2027-01-01 08:22:33.999   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libinflate_plugin.dll
+2027-01-01 08:22:33.999   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:33.999   Installing the file.
+2027-01-01 08:22:34.001   Successfully installed the file.
+2027-01-01 08:22:34.001   -- File entry --
+2027-01-01 08:22:34.003   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libprefetch_plugin.dll
+2027-01-01 08:22:34.003   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:34.003   Installing the file.
+2027-01-01 08:22:34.005   Successfully installed the file.
+2027-01-01 08:22:34.005   -- File entry --
+2027-01-01 08:22:34.005   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\librecord_plugin.dll
+2027-01-01 08:22:34.005   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:34.005   Installing the file.
+2027-01-01 08:22:34.005   Successfully installed the file.
+2027-01-01 08:22:34.005   -- File entry --
+2027-01-01 08:22:34.007   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_filter\libskiptags_plugin.dll
+2027-01-01 08:22:34.007   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:34.007   Installing the file.
+2027-01-01 08:22:34.007   Successfully installed the file.
+2027-01-01 08:22:34.009   -- File entry --
+2027-01-01 08:22:34.009   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_out\libstream_out_standard_plugin.dll
+2027-01-01 08:22:34.009   Time stamp of our file: 2026-09-23 21:33:10.000
+2027-01-01 08:22:34.009   Installing the file.
+2027-01-01 08:22:34.009   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_out
+2027-01-01 08:22:34.011   Successfully installed the file.
+2027-01-01 08:22:34.011   -- File entry --
+2027-01-01 08:22:34.011   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\stream_out\libstream_out_transcode_plugin.dll
+2027-01-01 08:22:34.011   Time stamp of our file: 2026-09-23 21:33:12.000
+2027-01-01 08:22:34.011   Installing the file.
+2027-01-01 08:22:34.013   Successfully installed the file.
+2027-01-01 08:22:34.013   -- File entry --
+2027-01-01 08:22:34.013   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\text_renderer\libfreetype_plugin.dll
+2027-01-01 08:22:34.015   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.015   Installing the file.
+2027-01-01 08:22:34.015   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\text_renderer
+2027-01-01 08:22:34.112   Successfully installed the file.
+2027-01-01 08:22:34.112   -- File entry --
+2027-01-01 08:22:34.112   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\text_renderer\libsapi_plugin.dll
+2027-01-01 08:22:34.112   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.112   Installing the file.
+2027-01-01 08:22:34.114   Successfully installed the file.
+2027-01-01 08:22:34.114   -- File entry --
+2027-01-01 08:22:34.114   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\text_renderer\libtdummy_plugin.dll
+2027-01-01 08:22:34.114   Time stamp of our file: 2026-09-23 21:32:42.000
+2027-01-01 08:22:34.114   Installing the file.
+2027-01-01 08:22:34.118   Successfully installed the file.
+2027-01-01 08:22:34.118   -- File entry --
+2027-01-01 08:22:34.118   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libchain_plugin.dll
+2027-01-01 08:22:34.118   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.118   Installing the file.
+2027-01-01 08:22:34.118   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma
+2027-01-01 08:22:34.122   Successfully installed the file.
+2027-01-01 08:22:34.122   -- File entry --
+2027-01-01 08:22:34.122   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libgrey_yuv_plugin.dll
+2027-01-01 08:22:34.122   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.122   Installing the file.
+2027-01-01 08:22:34.124   Successfully installed the file.
+2027-01-01 08:22:34.124   -- File entry --
+2027-01-01 08:22:34.124   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_10_p010_plugin.dll
+2027-01-01 08:22:34.124   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.124   Installing the file.
+2027-01-01 08:22:34.128   Successfully installed the file.
+2027-01-01 08:22:34.128   -- File entry --
+2027-01-01 08:22:34.130   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_nv12_plugin.dll
+2027-01-01 08:22:34.130   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.130   Installing the file.
+2027-01-01 08:22:34.132   Successfully installed the file.
+2027-01-01 08:22:34.132   -- File entry --
+2027-01-01 08:22:34.132   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_rgb_mmx_plugin.dll
+2027-01-01 08:22:34.132   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.132   Installing the file.
+2027-01-01 08:22:34.134   Successfully installed the file.
+2027-01-01 08:22:34.134   -- File entry --
+2027-01-01 08:22:34.134   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_rgb_plugin.dll
+2027-01-01 08:22:34.134   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.134   Installing the file.
+2027-01-01 08:22:34.138   Successfully installed the file.
+2027-01-01 08:22:34.138   -- File entry --
+2027-01-01 08:22:34.138   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_rgb_sse2_plugin.dll
+2027-01-01 08:22:34.138   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.138   Installing the file.
+2027-01-01 08:22:34.140   Successfully installed the file.
+2027-01-01 08:22:34.140   -- File entry --
+2027-01-01 08:22:34.140   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_yuy2_mmx_plugin.dll
+2027-01-01 08:22:34.140   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.140   Installing the file.
+2027-01-01 08:22:34.144   Successfully installed the file.
+2027-01-01 08:22:34.144   -- File entry --
+2027-01-01 08:22:34.144   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_yuy2_plugin.dll
+2027-01-01 08:22:34.144   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.144   Installing the file.
+2027-01-01 08:22:34.146   Successfully installed the file.
+2027-01-01 08:22:34.146   -- File entry --
+2027-01-01 08:22:34.146   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi420_yuy2_sse2_plugin.dll
+2027-01-01 08:22:34.146   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.146   Installing the file.
+2027-01-01 08:22:34.148   Successfully installed the file.
+2027-01-01 08:22:34.148   -- File entry --
+2027-01-01 08:22:34.148   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi422_i420_plugin.dll
+2027-01-01 08:22:34.148   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.148   Installing the file.
+2027-01-01 08:22:34.150   Successfully installed the file.
+2027-01-01 08:22:34.150   -- File entry --
+2027-01-01 08:22:34.150   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi422_yuy2_mmx_plugin.dll
+2027-01-01 08:22:34.150   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.150   Installing the file.
+2027-01-01 08:22:34.152   Successfully installed the file.
+2027-01-01 08:22:34.152   -- File entry --
+2027-01-01 08:22:34.152   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi422_yuy2_plugin.dll
+2027-01-01 08:22:34.152   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.152   Installing the file.
+2027-01-01 08:22:34.154   Successfully installed the file.
+2027-01-01 08:22:34.154   -- File entry --
+2027-01-01 08:22:34.154   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libi422_yuy2_sse2_plugin.dll
+2027-01-01 08:22:34.154   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.154   Installing the file.
+2027-01-01 08:22:34.156   Successfully installed the file.
+2027-01-01 08:22:34.156   -- File entry --
+2027-01-01 08:22:34.156   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\librv32_plugin.dll
+2027-01-01 08:22:34.158   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.158   Installing the file.
+2027-01-01 08:22:34.158   Successfully installed the file.
+2027-01-01 08:22:34.158   -- File entry --
+2027-01-01 08:22:34.158   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libswscale_plugin.dll
+2027-01-01 08:22:34.159   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.159   Installing the file.
+2027-01-01 08:22:34.205   Successfully installed the file.
+2027-01-01 08:22:34.205   -- File entry --
+2027-01-01 08:22:34.205   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libyuvp_plugin.dll
+2027-01-01 08:22:34.205   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.205   Installing the file.
+2027-01-01 08:22:34.209   Successfully installed the file.
+2027-01-01 08:22:34.209   -- File entry --
+2027-01-01 08:22:34.209   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libyuy2_i420_plugin.dll
+2027-01-01 08:22:34.209   Time stamp of our file: 2026-09-23 21:32:44.000
+2027-01-01 08:22:34.209   Installing the file.
+2027-01-01 08:22:34.211   Successfully installed the file.
+2027-01-01 08:22:34.211   -- File entry --
+2027-01-01 08:22:34.213   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_chroma\libyuy2_i422_plugin.dll
+2027-01-01 08:22:34.213   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.213   Installing the file.
+2027-01-01 08:22:34.215   Successfully installed the file.
+2027-01-01 08:22:34.215   -- File entry --
+2027-01-01 08:22:34.215   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libadjust_plugin.dll
+2027-01-01 08:22:34.215   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.215   Installing the file.
+2027-01-01 08:22:34.215   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter
+2027-01-01 08:22:34.219   Successfully installed the file.
+2027-01-01 08:22:34.219   -- File entry --
+2027-01-01 08:22:34.219   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libalphamask_plugin.dll
+2027-01-01 08:22:34.219   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.219   Installing the file.
+2027-01-01 08:22:34.221   Successfully installed the file.
+2027-01-01 08:22:34.221   -- File entry --
+2027-01-01 08:22:34.221   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libanaglyph_plugin.dll
+2027-01-01 08:22:34.221   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.221   Installing the file.
+2027-01-01 08:22:34.225   Successfully installed the file.
+2027-01-01 08:22:34.225   -- File entry --
+2027-01-01 08:22:34.225   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libantiflicker_plugin.dll
+2027-01-01 08:22:34.225   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.225   Installing the file.
+2027-01-01 08:22:34.227   Successfully installed the file.
+2027-01-01 08:22:34.227   -- File entry --
+2027-01-01 08:22:34.227   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libball_plugin.dll
+2027-01-01 08:22:34.227   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.227   Installing the file.
+2027-01-01 08:22:34.229   Successfully installed the file.
+2027-01-01 08:22:34.229   -- File entry --
+2027-01-01 08:22:34.229   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libblendbench_plugin.dll
+2027-01-01 08:22:34.229   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.229   Installing the file.
+2027-01-01 08:22:34.235   Successfully installed the file.
+2027-01-01 08:22:34.235   -- File entry --
+2027-01-01 08:22:34.235   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libblend_plugin.dll
+2027-01-01 08:22:34.235   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.235   Installing the file.
+2027-01-01 08:22:34.239   Successfully installed the file.
+2027-01-01 08:22:34.239   -- File entry --
+2027-01-01 08:22:34.239   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libbluescreen_plugin.dll
+2027-01-01 08:22:34.241   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.241   Installing the file.
+2027-01-01 08:22:34.243   Successfully installed the file.
+2027-01-01 08:22:34.243   -- File entry --
+2027-01-01 08:22:34.243   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libcanvas_plugin.dll
+2027-01-01 08:22:34.243   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.243   Installing the file.
+2027-01-01 08:22:34.245   Successfully installed the file.
+2027-01-01 08:22:34.245   -- File entry --
+2027-01-01 08:22:34.245   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libcolorthres_plugin.dll
+2027-01-01 08:22:34.245   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.245   Installing the file.
+2027-01-01 08:22:34.247   Successfully installed the file.
+2027-01-01 08:22:34.247   -- File entry --
+2027-01-01 08:22:34.247   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libcroppadd_plugin.dll
+2027-01-01 08:22:34.247   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.247   Installing the file.
+2027-01-01 08:22:34.249   Successfully installed the file.
+2027-01-01 08:22:34.249   -- File entry --
+2027-01-01 08:22:34.249   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libdeinterlace_plugin.dll
+2027-01-01 08:22:34.249   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.249   Installing the file.
+2027-01-01 08:22:34.253   Successfully installed the file.
+2027-01-01 08:22:34.253   -- File entry --
+2027-01-01 08:22:34.253   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libedgedetection_plugin.dll
+2027-01-01 08:22:34.253   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.253   Installing the file.
+2027-01-01 08:22:34.255   Successfully installed the file.
+2027-01-01 08:22:34.255   -- File entry --
+2027-01-01 08:22:34.255   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\liberase_plugin.dll
+2027-01-01 08:22:34.257   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.257   Installing the file.
+2027-01-01 08:22:34.257   Successfully installed the file.
+2027-01-01 08:22:34.257   -- File entry --
+2027-01-01 08:22:34.259   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libextract_plugin.dll
+2027-01-01 08:22:34.259   Time stamp of our file: 2026-09-23 21:32:46.000
+2027-01-01 08:22:34.259   Installing the file.
+2027-01-01 08:22:34.261   Successfully installed the file.
+2027-01-01 08:22:34.261   -- File entry --
+2027-01-01 08:22:34.261   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libfps_plugin.dll
+2027-01-01 08:22:34.261   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.261   Installing the file.
+2027-01-01 08:22:34.263   Successfully installed the file.
+2027-01-01 08:22:34.263   -- File entry --
+2027-01-01 08:22:34.263   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libfreeze_plugin.dll
+2027-01-01 08:22:34.263   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.263   Installing the file.
+2027-01-01 08:22:34.267   Successfully installed the file.
+2027-01-01 08:22:34.267   -- File entry --
+2027-01-01 08:22:34.267   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libgaussianblur_plugin.dll
+2027-01-01 08:22:34.267   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.267   Installing the file.
+2027-01-01 08:22:34.269   Successfully installed the file.
+2027-01-01 08:22:34.269   -- File entry --
+2027-01-01 08:22:34.269   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libgradfun_plugin.dll
+2027-01-01 08:22:34.269   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.269   Installing the file.
+2027-01-01 08:22:34.270   Successfully installed the file.
+2027-01-01 08:22:34.270   -- File entry --
+2027-01-01 08:22:34.270   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libgradient_plugin.dll
+2027-01-01 08:22:34.272   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.272   Installing the file.
+2027-01-01 08:22:34.274   Successfully installed the file.
+2027-01-01 08:22:34.274   -- File entry --
+2027-01-01 08:22:34.274   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libgrain_plugin.dll
+2027-01-01 08:22:34.274   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.274   Installing the file.
+2027-01-01 08:22:34.276   Successfully installed the file.
+2027-01-01 08:22:34.276   -- File entry --
+2027-01-01 08:22:34.276   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libhqdn3d_plugin.dll
+2027-01-01 08:22:34.276   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.276   Installing the file.
+2027-01-01 08:22:34.278   Successfully installed the file.
+2027-01-01 08:22:34.278   -- File entry --
+2027-01-01 08:22:34.278   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libinvert_plugin.dll
+2027-01-01 08:22:34.278   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.278   Installing the file.
+2027-01-01 08:22:34.280   Successfully installed the file.
+2027-01-01 08:22:34.280   -- File entry --
+2027-01-01 08:22:34.280   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libmagnify_plugin.dll
+2027-01-01 08:22:34.280   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.280   Installing the file.
+2027-01-01 08:22:34.283   Successfully installed the file.
+2027-01-01 08:22:34.283   -- File entry --
+2027-01-01 08:22:34.283   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libmirror_plugin.dll
+2027-01-01 08:22:34.283   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.285   Installing the file.
+2027-01-01 08:22:34.288   Successfully installed the file.
+2027-01-01 08:22:34.288   -- File entry --
+2027-01-01 08:22:34.288   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libmotionblur_plugin.dll
+2027-01-01 08:22:34.288   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.288   Installing the file.
+2027-01-01 08:22:34.290   Successfully installed the file.
+2027-01-01 08:22:34.290   -- File entry --
+2027-01-01 08:22:34.290   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libmotiondetect_plugin.dll
+2027-01-01 08:22:34.290   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.290   Installing the file.
+2027-01-01 08:22:34.292   Successfully installed the file.
+2027-01-01 08:22:34.292   -- File entry --
+2027-01-01 08:22:34.292   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\liboldmovie_plugin.dll
+2027-01-01 08:22:34.292   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.292   Installing the file.
+2027-01-01 08:22:34.294   Successfully installed the file.
+2027-01-01 08:22:34.294   -- File entry --
+2027-01-01 08:22:34.294   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libposterize_plugin.dll
+2027-01-01 08:22:34.294   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.294   Installing the file.
+2027-01-01 08:22:34.296   Successfully installed the file.
+2027-01-01 08:22:34.296   -- File entry --
+2027-01-01 08:22:34.296   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libpsychedelic_plugin.dll
+2027-01-01 08:22:34.296   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.296   Installing the file.
+2027-01-01 08:22:34.298   Successfully installed the file.
+2027-01-01 08:22:34.298   -- File entry --
+2027-01-01 08:22:34.298   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libpuzzle_plugin.dll
+2027-01-01 08:22:34.298   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.298   Installing the file.
+2027-01-01 08:22:34.303   Successfully installed the file.
+2027-01-01 08:22:34.303   -- File entry --
+2027-01-01 08:22:34.303   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libripple_plugin.dll
+2027-01-01 08:22:34.303   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.303   Installing the file.
+2027-01-01 08:22:34.305   Successfully installed the file.
+2027-01-01 08:22:34.305   -- File entry --
+2027-01-01 08:22:34.305   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libscale_plugin.dll
+2027-01-01 08:22:34.305   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.305   Installing the file.
+2027-01-01 08:22:34.307   Successfully installed the file.
+2027-01-01 08:22:34.307   -- File entry --
+2027-01-01 08:22:34.307   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libscene_plugin.dll
+2027-01-01 08:22:34.307   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.307   Installing the file.
+2027-01-01 08:22:34.311   Successfully installed the file.
+2027-01-01 08:22:34.311   -- File entry --
+2027-01-01 08:22:34.311   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libsepia_plugin.dll
+2027-01-01 08:22:34.312   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.312   Installing the file.
+2027-01-01 08:22:34.313   Successfully installed the file.
+2027-01-01 08:22:34.313   -- File entry --
+2027-01-01 08:22:34.313   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libsharpen_plugin.dll
+2027-01-01 08:22:34.314   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.314   Installing the file.
+2027-01-01 08:22:34.315   Successfully installed the file.
+2027-01-01 08:22:34.315   -- File entry --
+2027-01-01 08:22:34.315   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libtransform_plugin.dll
+2027-01-01 08:22:34.315   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.315   Installing the file.
+2027-01-01 08:22:34.318   Successfully installed the file.
+2027-01-01 08:22:34.318   -- File entry --
+2027-01-01 08:22:34.318   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libvhs_plugin.dll
+2027-01-01 08:22:34.318   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.318   Installing the file.
+2027-01-01 08:22:34.320   Successfully installed the file.
+2027-01-01 08:22:34.320   -- File entry --
+2027-01-01 08:22:34.321   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_filter\libwave_plugin.dll
+2027-01-01 08:22:34.321   Time stamp of our file: 2026-09-23 21:32:48.000
+2027-01-01 08:22:34.321   Installing the file.
+2027-01-01 08:22:34.322   Successfully installed the file.
+2027-01-01 08:22:34.322   -- File entry --
+2027-01-01 08:22:34.323   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libcaca_plugin.dll
+2027-01-01 08:22:34.323   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.323   Installing the file.
+2027-01-01 08:22:34.323   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output
+2027-01-01 08:22:34.344   Successfully installed the file.
+2027-01-01 08:22:34.344   -- File entry --
+2027-01-01 08:22:34.344   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libdirect3d11_plugin.dll
+2027-01-01 08:22:34.344   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.344   Installing the file.
+2027-01-01 08:22:34.356   Successfully installed the file.
+2027-01-01 08:22:34.356   -- File entry --
+2027-01-01 08:22:34.356   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libdirect3d9_plugin.dll
+2027-01-01 08:22:34.356   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.356   Installing the file.
+2027-01-01 08:22:34.365   Successfully installed the file.
+2027-01-01 08:22:34.365   -- File entry --
+2027-01-01 08:22:34.365   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libdirectdraw_plugin.dll
+2027-01-01 08:22:34.366   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.366   Installing the file.
+2027-01-01 08:22:34.374   Successfully installed the file.
+2027-01-01 08:22:34.374   -- File entry --
+2027-01-01 08:22:34.374   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libdrawable_plugin.dll
+2027-01-01 08:22:34.374   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.374   Installing the file.
+2027-01-01 08:22:34.376   Successfully installed the file.
+2027-01-01 08:22:34.376   -- File entry --
+2027-01-01 08:22:34.376   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libflaschen_plugin.dll
+2027-01-01 08:22:34.376   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.376   Installing the file.
+2027-01-01 08:22:34.380   Successfully installed the file.
+2027-01-01 08:22:34.380   -- File entry --
+2027-01-01 08:22:34.380   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libglinterop_dxva2_plugin.dll
+2027-01-01 08:22:34.380   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.380   Installing the file.
+2027-01-01 08:22:34.381   Successfully installed the file.
+2027-01-01 08:22:34.383   -- File entry --
+2027-01-01 08:22:34.383   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libglwin32_plugin.dll
+2027-01-01 08:22:34.383   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.383   Installing the file.
+2027-01-01 08:22:34.393   Successfully installed the file.
+2027-01-01 08:22:34.393   -- File entry --
+2027-01-01 08:22:34.393   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libgl_plugin.dll
+2027-01-01 08:22:34.393   Time stamp of our file: 2026-09-23 21:32:50.000
+2027-01-01 08:22:34.393   Installing the file.
+2027-01-01 08:22:34.399   Successfully installed the file.
+2027-01-01 08:22:34.399   -- File entry --
+2027-01-01 08:22:34.399   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libvdummy_plugin.dll
+2027-01-01 08:22:34.399   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.399   Installing the file.
+2027-01-01 08:22:34.401   Successfully installed the file.
+2027-01-01 08:22:34.401   -- File entry --
+2027-01-01 08:22:34.401   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libvmem_plugin.dll
+2027-01-01 08:22:34.401   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.401   Installing the file.
+2027-01-01 08:22:34.403   Successfully installed the file.
+2027-01-01 08:22:34.403   -- File entry --
+2027-01-01 08:22:34.403   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libwgl_plugin.dll
+2027-01-01 08:22:34.403   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.403   Installing the file.
+2027-01-01 08:22:34.407   Successfully installed the file.
+2027-01-01 08:22:34.407   -- File entry --
+2027-01-01 08:22:34.407   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libwingdi_plugin.dll
+2027-01-01 08:22:34.407   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.407   Installing the file.
+2027-01-01 08:22:34.413   Successfully installed the file.
+2027-01-01 08:22:34.413   -- File entry --
+2027-01-01 08:22:34.413   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libwinhibit_plugin.dll
+2027-01-01 08:22:34.413   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.413   Installing the file.
+2027-01-01 08:22:34.416   Successfully installed the file.
+2027-01-01 08:22:34.416   -- File entry --
+2027-01-01 08:22:34.416   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\libvlc\win-x64\plugins\video_output\libyuv_plugin.dll
+2027-01-01 08:22:34.416   Time stamp of our file: 2026-09-23 21:32:52.000
+2027-01-01 08:22:34.417   Installing the file.
+2027-01-01 08:22:34.418   Successfully installed the file.
+2027-01-01 08:22:34.418   -- File entry --
+2027-01-01 08:22:34.419   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\gfbergamot.dll
+2027-01-01 08:22:34.419   Time stamp of our file: 2027-01-01 08:17:16.000
+2027-01-01 08:22:34.419   Installing the file.
+2027-01-01 08:22:34.419   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor
+2027-01-01 08:22:34.623   Successfully installed the file.
+2027-01-01 08:22:34.625   -- File entry --
+2027-01-01 08:22:34.625   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\motor.jar
+2027-01-01 08:22:34.625   Time stamp of our file: 2027-01-01 08:17:46.000
+2027-01-01 08:22:34.625   Installing the file.
+2027-01-01 08:22:34.657   Successfully installed the file.
+2027-01-01 08:22:34.657   -- File entry --
+2027-01-01 08:22:34.657   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\silero_v5_16k.bin
+2027-01-01 08:22:34.657   Time stamp of our file: 2027-01-01 08:16:30.000
+2027-01-01 08:22:34.657   Installing the file.
+2027-01-01 08:22:34.722   Successfully installed the file.
+2027-01-01 08:22:34.722   -- File entry --
+2027-01-01 08:22:34.722   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\release
+2027-01-01 08:22:34.722   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.722   Installing the file.
+2027-01-01 08:22:34.722   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre
+2027-01-01 08:22:34.722   Successfully installed the file.
+2027-01-01 08:22:34.722   -- File entry --
+2027-01-01 08:22:34.724   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-console-l1-1-0.dll
+2027-01-01 08:22:34.724   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.724   Installing the file.
+2027-01-01 08:22:34.724   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin
+2027-01-01 08:22:34.726   Successfully installed the file.
+2027-01-01 08:22:34.726   -- File entry --
+2027-01-01 08:22:34.726   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-console-l1-2-0.dll
+2027-01-01 08:22:34.726   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.726   Installing the file.
+2027-01-01 08:22:34.726   Successfully installed the file.
+2027-01-01 08:22:34.726   -- File entry --
+2027-01-01 08:22:34.728   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-datetime-l1-1-0.dll
+2027-01-01 08:22:34.728   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.728   Installing the file.
+2027-01-01 08:22:34.730   Successfully installed the file.
+2027-01-01 08:22:34.730   -- File entry --
+2027-01-01 08:22:34.730   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-debug-l1-1-0.dll
+2027-01-01 08:22:34.730   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.730   Installing the file.
+2027-01-01 08:22:34.732   Successfully installed the file.
+2027-01-01 08:22:34.732   -- File entry --
+2027-01-01 08:22:34.732   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-errorhandling-l1-1-0.dll
+2027-01-01 08:22:34.732   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.732   Installing the file.
+2027-01-01 08:22:34.734   Successfully installed the file.
+2027-01-01 08:22:34.734   -- File entry --
+2027-01-01 08:22:34.734   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-fibers-l1-1-0.dll
+2027-01-01 08:22:34.734   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.734   Installing the file.
+2027-01-01 08:22:34.736   Successfully installed the file.
+2027-01-01 08:22:34.736   -- File entry --
+2027-01-01 08:22:34.736   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-file-l1-1-0.dll
+2027-01-01 08:22:34.736   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.736   Installing the file.
+2027-01-01 08:22:34.738   Successfully installed the file.
+2027-01-01 08:22:34.738   -- File entry --
+2027-01-01 08:22:34.738   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-file-l1-2-0.dll
+2027-01-01 08:22:34.738   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.738   Installing the file.
+2027-01-01 08:22:34.738   Successfully installed the file.
+2027-01-01 08:22:34.738   -- File entry --
+2027-01-01 08:22:34.740   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-file-l2-1-0.dll
+2027-01-01 08:22:34.740   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.740   Installing the file.
+2027-01-01 08:22:34.740   Successfully installed the file.
+2027-01-01 08:22:34.740   -- File entry --
+2027-01-01 08:22:34.740   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-handle-l1-1-0.dll
+2027-01-01 08:22:34.740   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.740   Installing the file.
+2027-01-01 08:22:34.742   Successfully installed the file.
+2027-01-01 08:22:34.742   -- File entry --
+2027-01-01 08:22:34.742   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-heap-l1-1-0.dll
+2027-01-01 08:22:34.742   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.742   Installing the file.
+2027-01-01 08:22:34.744   Successfully installed the file.
+2027-01-01 08:22:34.744   -- File entry --
+2027-01-01 08:22:34.744   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-interlocked-l1-1-0.dll
+2027-01-01 08:22:34.745   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.745   Installing the file.
+2027-01-01 08:22:34.746   Successfully installed the file.
+2027-01-01 08:22:34.746   -- File entry --
+2027-01-01 08:22:34.746   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-libraryloader-l1-1-0.dll
+2027-01-01 08:22:34.746   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.746   Installing the file.
+2027-01-01 08:22:34.748   Successfully installed the file.
+2027-01-01 08:22:34.748   -- File entry --
+2027-01-01 08:22:34.748   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-localization-l1-2-0.dll
+2027-01-01 08:22:34.748   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.748   Installing the file.
+2027-01-01 08:22:34.749   Successfully installed the file.
+2027-01-01 08:22:34.749   -- File entry --
+2027-01-01 08:22:34.749   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-memory-l1-1-0.dll
+2027-01-01 08:22:34.750   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.750   Installing the file.
+2027-01-01 08:22:34.750   Successfully installed the file.
+2027-01-01 08:22:34.750   -- File entry --
+2027-01-01 08:22:34.750   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-namedpipe-l1-1-0.dll
+2027-01-01 08:22:34.750   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.750   Installing the file.
+2027-01-01 08:22:34.754   Successfully installed the file.
+2027-01-01 08:22:34.754   -- File entry --
+2027-01-01 08:22:34.754   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-processenvironment-l1-1-0.dll
+2027-01-01 08:22:34.754   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.754   Installing the file.
+2027-01-01 08:22:34.756   Successfully installed the file.
+2027-01-01 08:22:34.756   -- File entry --
+2027-01-01 08:22:34.756   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-processthreads-l1-1-0.dll
+2027-01-01 08:22:34.756   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.756   Installing the file.
+2027-01-01 08:22:34.756   Successfully installed the file.
+2027-01-01 08:22:34.758   -- File entry --
+2027-01-01 08:22:34.758   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-processthreads-l1-1-1.dll
+2027-01-01 08:22:34.758   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.758   Installing the file.
+2027-01-01 08:22:34.758   Successfully installed the file.
+2027-01-01 08:22:34.758   -- File entry --
+2027-01-01 08:22:34.758   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-profile-l1-1-0.dll
+2027-01-01 08:22:34.758   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.758   Installing the file.
+2027-01-01 08:22:34.760   Successfully installed the file.
+2027-01-01 08:22:34.760   -- File entry --
+2027-01-01 08:22:34.760   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-rtlsupport-l1-1-0.dll
+2027-01-01 08:22:34.762   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.762   Installing the file.
+2027-01-01 08:22:34.762   Successfully installed the file.
+2027-01-01 08:22:34.762   -- File entry --
+2027-01-01 08:22:34.762   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-string-l1-1-0.dll
+2027-01-01 08:22:34.762   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.762   Installing the file.
+2027-01-01 08:22:34.764   Successfully installed the file.
+2027-01-01 08:22:34.764   -- File entry --
+2027-01-01 08:22:34.764   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-synch-l1-1-0.dll
+2027-01-01 08:22:34.764   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.764   Installing the file.
+2027-01-01 08:22:34.766   Successfully installed the file.
+2027-01-01 08:22:34.766   -- File entry --
+2027-01-01 08:22:34.766   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-synch-l1-2-0.dll
+2027-01-01 08:22:34.766   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.766   Installing the file.
+2027-01-01 08:22:34.768   Successfully installed the file.
+2027-01-01 08:22:34.768   -- File entry --
+2027-01-01 08:22:34.768   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-sysinfo-l1-1-0.dll
+2027-01-01 08:22:34.768   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.768   Installing the file.
+2027-01-01 08:22:34.768   Successfully installed the file.
+2027-01-01 08:22:34.768   -- File entry --
+2027-01-01 08:22:34.768   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-timezone-l1-1-0.dll
+2027-01-01 08:22:34.768   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.770   Installing the file.
+2027-01-01 08:22:34.770   Successfully installed the file.
+2027-01-01 08:22:34.770   -- File entry --
+2027-01-01 08:22:34.770   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-core-util-l1-1-0.dll
+2027-01-01 08:22:34.770   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.770   Installing the file.
+2027-01-01 08:22:34.772   Successfully installed the file.
+2027-01-01 08:22:34.772   -- File entry --
+2027-01-01 08:22:34.772   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-conio-l1-1-0.dll
+2027-01-01 08:22:34.772   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.772   Installing the file.
+2027-01-01 08:22:34.776   Successfully installed the file.
+2027-01-01 08:22:34.776   -- File entry --
+2027-01-01 08:22:34.777   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-convert-l1-1-0.dll
+2027-01-01 08:22:34.777   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.777   Installing the file.
+2027-01-01 08:22:34.777   Successfully installed the file.
+2027-01-01 08:22:34.777   -- File entry --
+2027-01-01 08:22:34.777   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-environment-l1-1-0.dll
+2027-01-01 08:22:34.777   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.777   Installing the file.
+2027-01-01 08:22:34.779   Successfully installed the file.
+2027-01-01 08:22:34.779   -- File entry --
+2027-01-01 08:22:34.779   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-filesystem-l1-1-0.dll
+2027-01-01 08:22:34.779   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.779   Installing the file.
+2027-01-01 08:22:34.781   Successfully installed the file.
+2027-01-01 08:22:34.781   -- File entry --
+2027-01-01 08:22:34.781   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-heap-l1-1-0.dll
+2027-01-01 08:22:34.781   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.781   Installing the file.
+2027-01-01 08:22:34.786   Successfully installed the file.
+2027-01-01 08:22:34.786   -- File entry --
+2027-01-01 08:22:34.786   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-locale-l1-1-0.dll
+2027-01-01 08:22:34.786   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.786   Installing the file.
+2027-01-01 08:22:34.788   Successfully installed the file.
+2027-01-01 08:22:34.788   -- File entry --
+2027-01-01 08:22:34.788   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-math-l1-1-0.dll
+2027-01-01 08:22:34.788   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.788   Installing the file.
+2027-01-01 08:22:34.790   Successfully installed the file.
+2027-01-01 08:22:34.790   -- File entry --
+2027-01-01 08:22:34.790   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-multibyte-l1-1-0.dll
+2027-01-01 08:22:34.790   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.790   Installing the file.
+2027-01-01 08:22:34.793   Successfully installed the file.
+2027-01-01 08:22:34.793   -- File entry --
+2027-01-01 08:22:34.793   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-private-l1-1-0.dll
+2027-01-01 08:22:34.793   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.793   Installing the file.
+2027-01-01 08:22:34.797   Successfully installed the file.
+2027-01-01 08:22:34.797   -- File entry --
+2027-01-01 08:22:34.797   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-process-l1-1-0.dll
+2027-01-01 08:22:34.797   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.797   Installing the file.
+2027-01-01 08:22:34.797   Successfully installed the file.
+2027-01-01 08:22:34.797   -- File entry --
+2027-01-01 08:22:34.797   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-runtime-l1-1-0.dll
+2027-01-01 08:22:34.799   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.799   Installing the file.
+2027-01-01 08:22:34.799   Successfully installed the file.
+2027-01-01 08:22:34.799   -- File entry --
+2027-01-01 08:22:34.799   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-stdio-l1-1-0.dll
+2027-01-01 08:22:34.799   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.799   Installing the file.
+2027-01-01 08:22:34.801   Successfully installed the file.
+2027-01-01 08:22:34.801   -- File entry --
+2027-01-01 08:22:34.801   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-string-l1-1-0.dll
+2027-01-01 08:22:34.801   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.801   Installing the file.
+2027-01-01 08:22:34.803   Successfully installed the file.
+2027-01-01 08:22:34.803   -- File entry --
+2027-01-01 08:22:34.803   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-time-l1-1-0.dll
+2027-01-01 08:22:34.803   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.803   Installing the file.
+2027-01-01 08:22:34.809   Successfully installed the file.
+2027-01-01 08:22:34.809   -- File entry --
+2027-01-01 08:22:34.809   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\api-ms-win-crt-utility-l1-1-0.dll
+2027-01-01 08:22:34.809   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.809   Installing the file.
+2027-01-01 08:22:34.811   Successfully installed the file.
+2027-01-01 08:22:34.811   -- File entry --
+2027-01-01 08:22:34.811   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\java.dll
+2027-01-01 08:22:34.811   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.811   Installing the file.
+2027-01-01 08:22:34.816   Successfully installed the file.
+2027-01-01 08:22:34.816   -- File entry --
+2027-01-01 08:22:34.816   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\java.exe
+2027-01-01 08:22:34.816   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.816   Installing the file.
+2027-01-01 08:22:34.819   Successfully installed the file.
+2027-01-01 08:22:34.819   -- File entry --
+2027-01-01 08:22:34.819   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\javaw.exe
+2027-01-01 08:22:34.819   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.819   Installing the file.
+2027-01-01 08:22:34.820   Successfully installed the file.
+2027-01-01 08:22:34.820   -- File entry --
+2027-01-01 08:22:34.821   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\jimage.dll
+2027-01-01 08:22:34.821   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.821   Installing the file.
+2027-01-01 08:22:34.822   Successfully installed the file.
+2027-01-01 08:22:34.822   -- File entry --
+2027-01-01 08:22:34.823   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\jli.dll
+2027-01-01 08:22:34.823   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.823   Installing the file.
+2027-01-01 08:22:34.827   Successfully installed the file.
+2027-01-01 08:22:34.827   -- File entry --
+2027-01-01 08:22:34.827   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\keytool.exe
+2027-01-01 08:22:34.827   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.827   Installing the file.
+2027-01-01 08:22:34.829   Successfully installed the file.
+2027-01-01 08:22:34.829   -- File entry --
+2027-01-01 08:22:34.829   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\msvcp140.dll
+2027-01-01 08:22:34.829   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.829   Installing the file.
+2027-01-01 08:22:34.843   Successfully installed the file.
+2027-01-01 08:22:34.843   -- File entry --
+2027-01-01 08:22:34.843   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\net.dll
+2027-01-01 08:22:34.843   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.843   Installing the file.
+2027-01-01 08:22:34.847   Successfully installed the file.
+2027-01-01 08:22:34.847   -- File entry --
+2027-01-01 08:22:34.847   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\nio.dll
+2027-01-01 08:22:34.847   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.847   Installing the file.
+2027-01-01 08:22:34.849   Successfully installed the file.
+2027-01-01 08:22:34.849   -- File entry --
+2027-01-01 08:22:34.849   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\syslookup.dll
+2027-01-01 08:22:34.849   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.849   Installing the file.
+2027-01-01 08:22:34.851   Successfully installed the file.
+2027-01-01 08:22:34.851   -- File entry --
+2027-01-01 08:22:34.851   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\ucrtbase.dll
+2027-01-01 08:22:34.851   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.851   Installing the file.
+2027-01-01 08:22:34.887   Successfully installed the file.
+2027-01-01 08:22:34.887   -- File entry --
+2027-01-01 08:22:34.887   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\vcruntime140.dll
+2027-01-01 08:22:34.887   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.887   Installing the file.
+2027-01-01 08:22:34.890   Successfully installed the file.
+2027-01-01 08:22:34.890   -- File entry --
+2027-01-01 08:22:34.890   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\vcruntime140_1.dll
+2027-01-01 08:22:34.890   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.890   Installing the file.
+2027-01-01 08:22:34.892   Successfully installed the file.
+2027-01-01 08:22:34.892   -- File entry --
+2027-01-01 08:22:34.892   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\verify.dll
+2027-01-01 08:22:34.892   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.892   Installing the file.
+2027-01-01 08:22:34.898   Successfully installed the file.
+2027-01-01 08:22:34.898   -- File entry --
+2027-01-01 08:22:34.898   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\zip.dll
+2027-01-01 08:22:34.898   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.898   Installing the file.
+2027-01-01 08:22:34.900   Successfully installed the file.
+2027-01-01 08:22:34.900   -- File entry --
+2027-01-01 08:22:34.900   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\server\jvm.dll
+2027-01-01 08:22:34.900   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:34.900   Installing the file.
+2027-01-01 08:22:34.900   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\bin\server
+2027-01-01 08:22:35.270   Successfully installed the file.
+2027-01-01 08:22:35.270   -- File entry --
+2027-01-01 08:22:35.272   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\net.properties
+2027-01-01 08:22:35.272   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.272   Installing the file.
+2027-01-01 08:22:35.272   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf
+2027-01-01 08:22:35.272   Successfully installed the file.
+2027-01-01 08:22:35.274   -- File entry --
+2027-01-01 08:22:35.274   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\java.policy
+2027-01-01 08:22:35.274   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.274   Installing the file.
+2027-01-01 08:22:35.274   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security
+2027-01-01 08:22:35.274   Successfully installed the file.
+2027-01-01 08:22:35.274   -- File entry --
+2027-01-01 08:22:35.274   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\java.security
+2027-01-01 08:22:35.274   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.274   Installing the file.
+2027-01-01 08:22:35.278   Successfully installed the file.
+2027-01-01 08:22:35.278   -- File entry --
+2027-01-01 08:22:35.278   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\README.txt
+2027-01-01 08:22:35.278   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.278   Installing the file.
+2027-01-01 08:22:35.278   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy
+2027-01-01 08:22:35.281   Successfully installed the file.
+2027-01-01 08:22:35.281   -- File entry --
+2027-01-01 08:22:35.281   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\limited\default_local.policy
+2027-01-01 08:22:35.281   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.281   Installing the file.
+2027-01-01 08:22:35.281   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\limited
+2027-01-01 08:22:35.283   Successfully installed the file.
+2027-01-01 08:22:35.283   -- File entry --
+2027-01-01 08:22:35.283   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\limited\default_US_export.policy
+2027-01-01 08:22:35.283   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.283   Installing the file.
+2027-01-01 08:22:35.283   Successfully installed the file.
+2027-01-01 08:22:35.283   -- File entry --
+2027-01-01 08:22:35.283   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\limited\exempt_local.policy
+2027-01-01 08:22:35.284   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.284   Installing the file.
+2027-01-01 08:22:35.286   Successfully installed the file.
+2027-01-01 08:22:35.286   -- File entry --
+2027-01-01 08:22:35.286   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\unlimited\default_local.policy
+2027-01-01 08:22:35.286   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.286   Installing the file.
+2027-01-01 08:22:35.286   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\unlimited
+2027-01-01 08:22:35.288   Successfully installed the file.
+2027-01-01 08:22:35.288   -- File entry --
+2027-01-01 08:22:35.288   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\conf\security\policy\unlimited\default_US_export.policy
+2027-01-01 08:22:35.288   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.288   Installing the file.
+2027-01-01 08:22:35.288   Successfully installed the file.
+2027-01-01 08:22:35.288   -- File entry --
+2027-01-01 08:22:35.288   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\ADDITIONAL_LICENSE_INFO
+2027-01-01 08:22:35.288   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.288   Installing the file.
+2027-01-01 08:22:35.288   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal
+2027-01-01 08:22:35.290   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base
+2027-01-01 08:22:35.290   Successfully installed the file.
+2027-01-01 08:22:35.290   -- File entry --
+2027-01-01 08:22:35.290   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\aes.md
+2027-01-01 08:22:35.290   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.290   Installing the file.
+2027-01-01 08:22:35.292   Successfully installed the file.
+2027-01-01 08:22:35.292   -- File entry --
+2027-01-01 08:22:35.292   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\asm.md
+2027-01-01 08:22:35.292   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.292   Installing the file.
+2027-01-01 08:22:35.292   Successfully installed the file.
+2027-01-01 08:22:35.292   -- File entry --
+2027-01-01 08:22:35.292   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\ASSEMBLY_EXCEPTION
+2027-01-01 08:22:35.292   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.292   Installing the file.
+2027-01-01 08:22:35.296   Successfully installed the file.
+2027-01-01 08:22:35.296   -- File entry --
+2027-01-01 08:22:35.296   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\c-libutl.md
+2027-01-01 08:22:35.296   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.296   Installing the file.
+2027-01-01 08:22:35.296   Successfully installed the file.
+2027-01-01 08:22:35.296   -- File entry --
+2027-01-01 08:22:35.296   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\cldr.md
+2027-01-01 08:22:35.296   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.296   Installing the file.
+2027-01-01 08:22:35.298   Successfully installed the file.
+2027-01-01 08:22:35.298   -- File entry --
+2027-01-01 08:22:35.298   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\icu.md
+2027-01-01 08:22:35.298   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.298   Installing the file.
+2027-01-01 08:22:35.300   Successfully installed the file.
+2027-01-01 08:22:35.300   -- File entry --
+2027-01-01 08:22:35.300   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\LICENSE
+2027-01-01 08:22:35.300   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.300   Installing the file.
+2027-01-01 08:22:35.300   Successfully installed the file.
+2027-01-01 08:22:35.302   -- File entry --
+2027-01-01 08:22:35.302   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\public_suffix.md
+2027-01-01 08:22:35.302   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.302   Installing the file.
+2027-01-01 08:22:35.302   Successfully installed the file.
+2027-01-01 08:22:35.302   -- File entry --
+2027-01-01 08:22:35.302   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\siphash.md
+2027-01-01 08:22:35.304   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.304   Installing the file.
+2027-01-01 08:22:35.304   Successfully installed the file.
+2027-01-01 08:22:35.304   -- File entry --
+2027-01-01 08:22:35.304   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\unicode.md
+2027-01-01 08:22:35.304   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.304   Installing the file.
+2027-01-01 08:22:35.306   Successfully installed the file.
+2027-01-01 08:22:35.306   -- File entry --
+2027-01-01 08:22:35.306   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\wepoll.md
+2027-01-01 08:22:35.306   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.306   Installing the file.
+2027-01-01 08:22:35.306   Successfully installed the file.
+2027-01-01 08:22:35.306   -- File entry --
+2027-01-01 08:22:35.306   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\java.base\zlib.md
+2027-01-01 08:22:35.306   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.306   Installing the file.
+2027-01-01 08:22:35.308   Successfully installed the file.
+2027-01-01 08:22:35.308   -- File entry --
+2027-01-01 08:22:35.308   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\jdk.crypto.ec\ADDITIONAL_LICENSE_INFO
+2027-01-01 08:22:35.308   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.308   Installing the file.
+2027-01-01 08:22:35.308   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\jdk.crypto.ec
+2027-01-01 08:22:35.308   Successfully installed the file.
+2027-01-01 08:22:35.308   -- File entry --
+2027-01-01 08:22:35.308   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\jdk.crypto.ec\ASSEMBLY_EXCEPTION
+2027-01-01 08:22:35.310   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.310   Installing the file.
+2027-01-01 08:22:35.310   Successfully installed the file.
+2027-01-01 08:22:35.310   -- File entry --
+2027-01-01 08:22:35.310   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\legal\jdk.crypto.ec\LICENSE
+2027-01-01 08:22:35.310   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.310   Installing the file.
+2027-01-01 08:22:35.314   Successfully installed the file.
+2027-01-01 08:22:35.314   -- File entry --
+2027-01-01 08:22:35.314   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\classlist
+2027-01-01 08:22:35.314   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.314   Installing the file.
+2027-01-01 08:22:35.314   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib
+2027-01-01 08:22:35.316   Successfully installed the file.
+2027-01-01 08:22:35.316   -- File entry --
+2027-01-01 08:22:35.316   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\jrt-fs.jar
+2027-01-01 08:22:35.316   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.316   Installing the file.
+2027-01-01 08:22:35.324   Successfully installed the file.
+2027-01-01 08:22:35.324   -- File entry --
+2027-01-01 08:22:35.324   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\jvm.cfg
+2027-01-01 08:22:35.324   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.324   Installing the file.
+2027-01-01 08:22:35.328   Successfully installed the file.
+2027-01-01 08:22:35.328   -- File entry --
+2027-01-01 08:22:35.328   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\jvm.lib
+2027-01-01 08:22:35.330   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.330   Installing the file.
+2027-01-01 08:22:35.348   Successfully installed the file.
+2027-01-01 08:22:35.348   -- File entry --
+2027-01-01 08:22:35.348   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\modules
+2027-01-01 08:22:35.348   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.348   Installing the file.
+2027-01-01 08:22:35.908   Successfully installed the file.
+2027-01-01 08:22:35.910   -- File entry --
+2027-01-01 08:22:35.910   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\tzdb.dat
+2027-01-01 08:22:35.910   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.910   Installing the file.
+2027-01-01 08:22:35.914   Successfully installed the file.
+2027-01-01 08:22:35.914   -- File entry --
+2027-01-01 08:22:35.914   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\tzmappings
+2027-01-01 08:22:35.914   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.914   Installing the file.
+2027-01-01 08:22:35.916   Successfully installed the file.
+2027-01-01 08:22:35.916   -- File entry --
+2027-01-01 08:22:35.916   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\security\blocked.certs
+2027-01-01 08:22:35.916   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.916   Installing the file.
+2027-01-01 08:22:35.916   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\security
+2027-01-01 08:22:35.918   Successfully installed the file.
+2027-01-01 08:22:35.918   -- File entry --
+2027-01-01 08:22:35.918   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\security\cacerts
+2027-01-01 08:22:35.918   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.918   Installing the file.
+2027-01-01 08:22:35.928   Successfully installed the file.
+2027-01-01 08:22:35.928   -- File entry --
+2027-01-01 08:22:35.928   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\security\default.policy
+2027-01-01 08:22:35.928   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.928   Installing the file.
+2027-01-01 08:22:35.930   Successfully installed the file.
+2027-01-01 08:22:35.930   -- File entry --
+2027-01-01 08:22:35.930   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\FramePlay\motor\jre\lib\security\public_suffix_list.dat
+2027-01-01 08:22:35.930   Time stamp of our file: 2027-01-01 08:18:58.000
+2027-01-01 08:22:35.930   Installing the file.
+2027-01-01 08:22:35.938   Successfully installed the file.
+2027-01-01 08:22:35.940   -- Icon entry --
+2027-01-01 08:22:35.940   Dest filename: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\FramePlay.lnk
+2027-01-01 08:22:35.940   Creating the icon.
+2027-01-01 08:22:36.311   Successfully created the icon.
+2027-01-01 08:22:36.317   -- Icon entry --
+2027-01-01 08:22:36.317   Dest filename: C:\Users\runneradmin\Desktop\FramePlay.lnk
+2027-01-01 08:22:36.317   Creating the icon.
+2027-01-01 08:22:36.323   Successfully created the icon.
+2027-01-01 08:22:36.333   Saving uninstall information.
+2027-01-01 08:22:36.333   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6E0B7C3A-5F61-4C5E-9C0B-6D1F2A7E9B41}_is1
+2027-01-01 08:22:36.333   Writing uninstall key values.
+2027-01-01 08:22:36.333   Detected previous administrative 64-bit install? No
+2027-01-01 08:22:36.333   Detected previous administrative 32-bit install? No
+2027-01-01 08:22:36.353   Installation process succeeded.
+2027-01-01 08:22:36.353   Need to restart Windows? No
+2027-01-01 08:22:36.357   Deinitializing Setup.
+2027-01-01 08:22:36.363   Log closed.
