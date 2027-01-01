@@ -7,6 +7,9 @@ on:
       out_branch:
         description: branch onde as fotos são publicadas
         default: android-revisao-out
+      secao:
+        description: só esta secção do run.sh (ex. 6r); vazio = todas
+        default: ''
   push:
     branches: [android-revisao-run, buffer-4k, 'android-subs-run-**']
 
@@ -18,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
-      SO_SECAO: ${{ startsWith(github.ref_name, 'android-subs-run-so-outro') && '8a-2' || startsWith(github.ref_name, 'android-subs-run-so-buffer') && '6q' || '' }}
+      SO_SECAO: ${{ inputs.secao || startsWith(github.ref_name, 'android-subs-run-so-outro') && '8a-2' || startsWith(github.ref_name, 'android-subs-run-so-buffer') && '6q' || '' }}
     strategy:
       fail-fast: false
       matrix:

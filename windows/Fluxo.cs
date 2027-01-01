@@ -136,6 +136,7 @@ namespace FramePlay
             lastSeen = t;
             if (slow.Tick(Seconds, stalled, userPaused || resume.Active || seeker.HoldsUi(Now))) { var _ = OfferSwap(); }
             if (slowUntil > 0 && Now > slowUntil) { slowUntil = 0; Post(new { type = "card", id = "slow" }); }
+            AltTick();
         }
 
         bool noticeChecked, noticePending;
@@ -428,9 +429,44 @@ namespace FramePlay
             Close();
         }
 
+        // «Há outra legenda que bate certo»: a pergunta do motor quando já há um ajuste à mão
+        long altPending, altUntil;
+
+        void AltOffer(string name)
+        {
+            if (altUntil > 0) Post(new { type = "card", id = "alt" });
+            altUntil = 0;
+            altPending = name.Length > 0 ? Now + 300000 : 0;
+            if (name.Length > 0) Data.Log("LEGENDA_CERTA pergunta se troca para " + name);
+        }
+
+        /// aparece quando não há outro cartão, e some sozinho ao fim de 12 s
+        void AltTick()
+        {
+            var free = slowUntil == 0 && countdownMs < 0;
+            if (altUntil > 0 && (Now > altUntil || !free))
+            {
+                if (Now > altUntil) { altPending = 0; Data.Log("LEGENDA_CERTA ignorado"); }
+                altUntil = 0;
+                Post(new { type = "card", id = "alt" });
+            }
+            else if (altUntil == 0 && altPending > Now && free)
+            {
+                altUntil = Now + 12000;
+                Post(new { type = "card", id = "alt", head = Textos.T("Há outra legenda que bate certo"), text = "", a = Textos.T("Manter esta"), b = Textos.T("Trocar de legenda") });
+            }
+        }
+
         void Card(string id, string button)
         {
             Post(new { type = "card", id });
+            if (id == "alt")
+            {
+                altUntil = altPending = 0;
+                Data.Log("LEGENDA_CERTA " + (button == "b" ? "trocar" : "manter esta"));
+                if (button == "b") motor?.Enviar(new { c = "trocar" });
+                return;
+            }
             if (id == "next")
             {
                 if (button == "b") Advance();
