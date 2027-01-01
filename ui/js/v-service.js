@@ -148,7 +148,9 @@
     function marvelTimeline() {
         if (!yearsP) yearsP = Promise.all([FP.json(FP.DATA + 'marvel-anos.json?v=' + FP.dataVer), loadCatalog({ file: 'disney-marvel' }), loadCatalog({ file: 'disney-marvel-cronologia' }).catch(function () { return []; })]).then(function (r) {
             var byId = {}, byName = {};
-            r[2].concat(r[1]).forEach(function (m) { if (!byId[m.id]) byId[m.id] = m; var k = ynorm(m._orig); if (k && !byName[k]) byName[k] = m; });
+            // título da cronologia que saiu do Disney+: vem do Wikidata em inglês, com o cartaz geral; se o catálogo da marca o tem, usa o nome e as imagens de lá
+            var cat = {}; r[1].forEach(function (m) { cat[m.id] = m; });
+            r[2].map(function (m) { var c = !m._year && cat[m.id]; return c ? Object.assign({}, c, { order: m.order }) : m; }).concat(r[1]).forEach(function (m) { if (!byId[m.id]) byId[m.id] = m; var k = ynorm(m._orig); if (k && !byName[k]) byName[k] = m; });
             var out = [];
             ((r[0] && r[0].anos) || []).forEach(function (a) { var m = (a[2] && byId[a[2]]) || byName[ynorm(a[0])]; if (m) out.push(Object.assign({}, m, (m._year || m.releaseInfo) ? { _anoH: String(m._year || m.releaseInfo).slice(0, 4) } : {})); });
             return out;
