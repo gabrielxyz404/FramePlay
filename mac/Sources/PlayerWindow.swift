@@ -1217,7 +1217,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
         if !noticeLabel.isHidden && Date() > noticeUntil { noticeLabel.isHidden = true }
         if !otherSourceBtn.isHidden && Date() > otherSourceUntil { otherSourceBtn.isHidden = true }
         if !slowCard.isHidden && Date() > slowUntil { hideSlowCard(why: "ignorado") }
-        altStep()
+        altStep(playing: state == .playing)
         hideTuned(force: false)
 
         setPlayIcon(player.isPlaying)
@@ -4779,16 +4779,16 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate {
     private func askAltSub(_ name: String?, _ yes: @escaping () -> Void) {
         altCard.isHidden = true
         altYes = name == nil ? nil : yes
-        if let n = name { altPendingUntil = Date().addingTimeInterval(300); log("LEGENDA_CERTA pergunta se troca para " + n); altStep() }
+        if let n = name { altPendingUntil = Date().addingTimeInterval(300); log("LEGENDA_CERTA pergunta se troca para " + n) }
     }
 
     /** aparece quando não há outro cartão nem o filme está a carregar, e some sozinho ao fim do mesmo tempo que o da fonte lenta */
-    private func altStep() {
+    private func altStep(playing: Bool) {
         guard altYes != nil else { return }
         let free = !finished && !advancing && !switchingSource && slowCard.isHidden && nextCard.isHidden
         if !altCard.isHidden {
             if Date() > altUntil { altClose("ignorado") } else if !free { altCard.isHidden = true }
-        } else if Date() > altPendingUntil { altClose("sem ocasião para perguntar") } else if free && player.state != .buffering {
+        } else if Date() > altPendingUntil { altClose("sem ocasião para perguntar") } else if free && playing {   // não player.state: o VLCKit fica em «buffering» com o filme a andar (ver tick)
             altCard.isHidden = false
             altUntil = Date().addingTimeInterval(SlowSource.showSeconds)
             log("LEGENDA_CERTA à vista em \(Int(altCard.frame.minX)),\(Int(altCard.frame.minY)) janela=\(window?.isVisible ?? false)")
