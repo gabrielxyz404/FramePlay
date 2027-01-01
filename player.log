@@ -1,0 +1,141 @@
+1798814685.121025 interface: escala 0.70 janela=1024x684 título=""
+1798814685.122299 perfil=- legendas=- áudio=-
+1798814685.12238 língua das legendas: pt (omissão)
+1798814685.125617 buffer_ms=1500 prefetch_mb=64 (normal)
+1798814685.125945 arranque: play()
+1798814685.127482 FramePlay 2.6 (build 120)
+1798814685.127658 AUDIOSYNC pronto (sem limite de dados; automático=true, começa no primeiro quadro (pré-captura de uma janela; sem espera de 25 s); resultado confiante vale 30 dias e não se reverifica; sem confiança: nova tentativa em 45 s e outra em 600 s; salto grande = 600 s)
+1798814685.2702022 hash=e7a5f280022c7a5e tamanho=957162 arquivo=Big_Buck_Bunny_360_10s_1MB.mkv
+1798814685.601169 estado=2 tempo=0 duração=10000 tocando=true legendas=0/0 faixasLeg=[] audio=[]
+1798814685.60226 sono: asserção de ecrã acordado ligada (id 33120)
+1798814685.602468 tela: Normal 1024:684 recorte=nenhum barras=0.000/0.000/0.000/0.000 vlc=nenhum
+1798814685.981534 Hash calculado, sem correspondência no OpenSubtitles; addon: 244 itens, PT=5, referências=0, hash igual=0
+1798814685.981676 candidatas para baixar: 5 (do site: 0)
+1798814685.999572 estado=6 tempo=0 duração=10000 tocando=false legendas=0/0 faixasLeg=[] audio=[]
+1798814686.0000072 sono: asserção de ecrã acordado solta
+1798814686.2015429 AUDIOSYNC estado: st=- executando=false faixa=-1 atraso=0 tempo=0
+1798814686.399878 estado=6 tempo=0 duração=10000 tocando=false legendas=0/0 faixasLeg=[] audio=[]
+1798814686.7663422 estado=6 tempo=0 duração=10000 tocando=false legendas=0/0 faixasLeg=[] audio=[]
+1798814687.144744 sem referência embutida: o arquivo não é MKV (só MKV/WebM tem a legenda lida)
+1798814687.144927 legendas PT válidas: 5 de 5; referências baixadas: 0
+1798814687.153088 alinhamento com 0 referência(s):
+  sem referência: consenso entre 5 PT, grupos [1, 2, 1, 1]
+  alinhadas: 0
+1798814687.153214 pré-arranque: duração do ficheiro pelo cabeçalho 10 s; espera extra 0 ms (sonda 2030 ms desde o início, 131072 bytes)
+1798814687.158464 tradução no aparelho: arrancou; inglesas do addon: 3
+1798814687.1597939 ANALISE: traducao_aparelho arrancou (só no registo)
+1798814687.159976 tradução no aparelho: não é preciso (há legenda PT)
+1798814687.161294 ANALISE (teste: não enviada)
+FramePlay 2.6 (build 120) | ANALISE | processo main
+Aparelho: Mac | macOS 15.8.3 | arm64
+origem=traducao_aparelho tentativa=1
+resultado=nao_precisa
+motivo=
+escala=1.000000 deslocamento_ms=0 z=0.0
+legenda=traducao fps_dica=
+lingua=pt
+perfil=- audio=-
+fluxo=https duracao_s=10
+
+tradutor=Apple Translation (framework do macOS, pt-BR) estado_idioma=
+fonte_en=embutida hash_ficheiro=false cache=false
+falas=0 traduzidas=0 musica=0
+tempo_total_s=0.0 tempo_traduzir_s=0.0 ler_inglesa_s=0.0
+ram_pico_mb=0 (so este processo; a tradução corre no serviço do sistema)
+problema=há legenda PT
+
+1798814687.201476 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814687.600607 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814687.999456 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814688.3997998 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814688.767129 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814689.200457 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814689.60109 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814690.001196 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814690.333142 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814690.7591271 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814691.200032 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814691.6003509 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814692.001301 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814692.399387 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814692.766051 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814693.1997252 FONTE_LENTA ainda não abriu ao fim de 8 s: procura outra
+1798814693.2002091 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814693.601208 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814693.9997559 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814694.40093 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814694.749696 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814695.199547 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814695.599829 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814696.001188 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814696.399822 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814696.76642 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814697.200889 FONTE_LENTA não abriu ao fim de 12 s trocou=nao (aviso)
+1798814697.201482 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814697.5998669 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814697.9995608 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814698.400144 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814698.766481 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814699.199429 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814699.599646 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814700.001291 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814700.40101 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814700.767235 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814701.20014 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814701.5995579 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814702.000906 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814702.402262 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814702.7667022 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814703.199394 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814703.601944 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814704.000572 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814704.3999062 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814704.75842 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814705.1997662 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814705.5995898 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814705.999967 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814706.2007651 AUDIOSYNC estado: st=- executando=false faixa=-1 atraso=0 tempo=0
+1798814706.399755 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814706.7661471 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814707.199434 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814707.599709 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814707.999401 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814708.400255 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814708.7686381 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814709.199452 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814709.599465 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814710.00066 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814710.3993912 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814710.758461 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814711.201285 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814711.599463 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814712.0017571 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814712.401139 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814712.7609901 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814713.200367 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814713.599406 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814713.999393 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814714.399595 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814714.766484 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814715.1995811 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814715.601135 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814716.00006 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814716.399545 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814716.758215 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814717.200412 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814717.5993838 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814717.99938 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814718.40066 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814718.766149 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814719.199648 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814719.599772 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814720.0012069 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814720.400187 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814720.753928 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814721.2002258 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814721.600082 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814722.001106 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814722.399465 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814722.759006 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814723.201334 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
+1798814723.60121 estado=6 tempo=0 duração=10000 tocando=false legendas=0/5 faixasLeg=[] audio=[]
