@@ -764,7 +764,8 @@
             if (src && (!wImg || wSrc !== src)) {   // a mesma imagem entre redesenhos: não pisca
                 if (wImg) wImg.remove();
                 wSrc = src; var im = wImg = el('img', 'fp-dm-img'); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
-                im.onload = function () { im.classList.add('is-ready'); }; im.onerror = function () { im.remove(); }; im.src = FP.leve(src);
+                im.onload = function () { im.classList.add('is-ready'); }; im.src = FP.leve(FP.grande(src));
+                var de = im.getAttribute('src'); im.onerror = function () { if (de !== FP.leve(src) && im.getAttribute('src') === de) im.src = FP.leve(src); else im.remove(); };
                 bgLayer.insertBefore(im, bgLayer.firstChild);
             }
         }
