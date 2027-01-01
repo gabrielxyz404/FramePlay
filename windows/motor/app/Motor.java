@@ -78,6 +78,7 @@ public final class Motor {
             case "usar": s.usar(o.optInt("i"), false); break;
             case "atraso": s.atrasoManual(o.optInt("ms")); break;
             case "sincronizar": s.sincronizar(); break;
+            case "trocar": s.trocar(); break;
             case "url": if (o.optString("url").startsWith("http")) s.url = o.optString("url"); break;
             case "traduzir": s.traduzir(); break;
             case "fontes": s.fontes(o); break;
@@ -474,6 +475,10 @@ public final class Motor {
         @Override public boolean buffering() { return carregando; }
         @Override public boolean paused() { return pausado; }
         @Override public void corrected() { enviar("m", "acertadas"); }
+        private Runnable trocar;
+        /** o leitor pergunta (cartão «alt») e responde com «trocar»; sem nome, tira a pergunta */
+        @Override public void offerAlt(String nome, Runnable sim) { trocar = nome == null ? null : sim; enviar("m", "oferta", "t", nome == null ? "" : nome); }
+        void trocar() { Runnable r = trocar; trocar = null; if (r != null) r.run(); }
         /** o estado chega a cada meio segundo: entre dois, o relógio */
         @Override public long timeMs() { return playing() ? t + Math.min(700, SystemClock.uptimeMillis() - tEm) : t; }
         @Override public long durationMs() { return dur; }

@@ -55,6 +55,8 @@ struct AudioSyncHost {
     var switchTo: (SubtitleSync.Cand) -> Bool
     /** reescreve os tempos da legenda por partes (cortes) e redesenha */
     var applyPieces: (SubtitleSync.Cand, [AudioSegment]) -> Void
+    /** o áudio confirmou OUTRA legenda, mas a pessoa já mexeu no atraso desta: o leitor pergunta se quer trocar (o nome dela e o que fazer se disser que sim); nil = já não se aplica */
+    var offerAlt: (String?, @escaping () -> Void) -> Void
     /** quadros de vídeo perdidos até agora (diagnóstico; -1 se não sabe) */
     var lostFrames: () -> Int
     var debug: () -> String
@@ -89,6 +91,8 @@ final class AudioSyncAuto {
         /** análises que terminaram sem confiança (recusada, erro): no máximo 2 */
         var attempts = 0
         var retryPending = false, retryFromRefusal = false
+        /** já se perguntou se queria trocar esta legenda por outra confirmada (uma vez por filme) */
+        var altAsked = false
         /** ms desde o primeiro quadro até a análise começar (a "espera" de produção) */
         var startedAfterMs = -1
         var retryAt = 0, keySince = 0
@@ -128,22 +132,27 @@ final class AudioSyncAuto {
     var audioTrackId: Int { get { core.audioTrackId } set { core.audioTrackId = newValue } }
     /// o leitor mede se a ligação aguenta o filme E a escuta (que lê o mesmo ficheiro outra vez); nil = não se mede
     var spare: ((@escaping (Bool) -> Void) -> Void)?
+    private var roomTries = 0
     private var room = 0, roomAt = 0   // 0 = por medir, 1 = a medir, 2 = há folga
-    /// primeiro o filme: a escuta só começa com ele a andar há 12 s (para encher o que lê à frente) e se sobrar ligação; sem folga volta a medir daí a 3 min
+    /// primeiro o filme: a escuta só começa com ele a andar há 12 s (para encher o que lê à frente) e se sobrar ligação; sem folga volta a medir daí a 45 s, 90 s e depois de 3 em 3 min
     func hasRoom() -> Bool {
         guard let ask = spare else { return true }
         let now = AudioSyncAuto.now()
         if room == 0, now >= roomAt, sincePlayMs() >= 12_000, !stalled {
             room = 1
+            roomTries += 1
             ask { [weak self] ok in
                 guard let self = self else { return }
                 self.room = ok ? 2 : 0
-                self.roomAt = AudioSyncAuto.now() + 180_000
-                if !ok { self.log("a ligação mal chega para o filme: a escuta espera 3 min") }
+                let wait = AudioSyncAuto.roomWaitMs(self.roomTries)
+                self.roomAt = AudioSyncAuto.now() + wait
+                if !ok { self.log("a ligação mal chega para o filme: a escuta espera \(wait / 1000) s (medição \(self.roomTries))") }
             }
         }
         return room == 2
     }
+    /** a 1.ª medição calha com o leitor ainda a encher o que lê à frente e sai baixa: repete-se cedo, e só depois de 3 em 3 min (cada uma lê 12 MB) */
+    static func roomWaitMs(_ tries: Int) -> Int { return tries <= 1 ? 45_000 : tries == 2 ? 90_000 : 180_000 }
     private let queue = DispatchQueue(label: "frameplay.audiosync", qos: .utility)
     private let token = AudioBox<Int>(0)
     private var started = false, stopped = false
@@ -457,6 +466,7 @@ final class AudioSyncAuto {
 
     /** a legenda ativa mudou: o estado de cada legenda fica guardado (voltar a ela não recomeça do zero) */
     private func switchSub(_ k: String?, _ now: Int) {
+        if offerKey != nil { offerKey = nil; h.offerAlt(nil, {}) }   // a pergunta era sobre a legenda que já não está ligada
         if running, let kk = k, let old = key, kk != old {
             token.value += 1
             core.cancel()
@@ -660,7 +670,8 @@ final class AudioSyncAuto {
             self.core.parallel = self.core.suggestedParallel(url, durMs: dur)
             var others: [AudioCandidateScan.Cand] = [], all: [AudioCandidateScan.Cand] = []
             var activeId = -1
-            if !manualRun {
+            // com atraso manual nunca se troca sozinho de legenda: as outras testam-se na mesma, para perguntar (offerAlt)
+            do {
                 for (i, c) in pool.enumerated() {
                     guard let ctext = c.text else { continue }
                     let isActive = c === cand
@@ -868,11 +879,33 @@ final class AudioSyncAuto {
             d0 = h.delayMs()
             log("auditoria: revejo o resultado que já se mostrou (atraso agora \(d0) ms)")
         }
-        if h.delayMs() != d0 { s.st = .off; log("o usuário mexeu no atraso durante a análise: descartado"); sendReport(o, s, d0, "descartado: o usuário mexeu no atraso durante a análise"); return }
+        if h.delayMs() != d0 { s.st = .off; log("o usuário mexeu no atraso durante a análise: descartado"); let asked = offerAlt(k, s, o); sendReport(o, s, d0, "descartado: o usuário mexeu no atraso durante a análise" + (asked ? " (perguntei se troca)" : "")); return }
         applyOutcome(k, s, nil, d0, o, false)
     }
 
     private var curPool: [SubtitleSync.Cand] = []
+    /** a legenda sobre a qual há uma pergunta à vista */
+    private var offerKey: String?
+
+    /**
+     * O áudio confirmou OUTRA legenda, mas nesta há um ajuste à mão: a escolha é da pessoa. Pergunta-se uma vez; se disser que sim, adopta-se como no caso normal
+     * (o atraso manual da antiga fica guardado, para se voltar a ela). true = perguntou-se.
+     */
+    private func offerAlt(_ k: String, _ s: Sub, _ o: AudioSyncCore.Outcome) -> Bool {
+        guard o.kind == .refused, !s.altAsked, let alt = o.alt, alt.id >= 0, alt.id < curPool.count else { return false }
+        let pool = curPool, c = pool[alt.id]
+        guard let k2 = h.keyOfCand(c), k2 != k, h.savedDelay(k2) == 0 else { return false }
+        s.altAsked = true
+        offerKey = k
+        log("legenda com ajuste manual: o áudio confirma a #\(alt.id) (" + h.labelOf(c) + "); pergunto se troca")
+        h.offerAlt(h.labelOf(c)) { [weak self, weak s] in
+            guard let self = self, let s = s, !self.stopped, self.offerKey == k, self.key == k, !self.running else { return }
+            self.offerKey = nil
+            self.curPool = pool
+            if !self.adoptAlt(s, k, self.h.delayMs(), o) { self.log("a pessoa quis trocar, mas a outra legenda já não está disponível") }
+        }
+        return true
+    }
 
     /**
      * A legenda ativa foi recusada mas o áudio (já ouvido) confirmou OUTRA legenda PT pelas mesmas portas: liga essa, aplica o ajuste dela e guarda o resultado.
@@ -890,11 +923,12 @@ final class AudioSyncAuto {
         let s2: Sub
         if let e = subs[k2] { s2 = e } else { s2 = Sub(); s2.keySince = AudioSyncAuto.now(); subs[k2] = s2 }
         let o2 = AudioSyncCore.Outcome()
-        o2.kind = alt.dec.kind == .fix ? .fix : .ok
         o2.scale = alt.dec.scale; o2.offsetMs = alt.dec.offsetMs; o2.targetDelay = alt.dec.targetDelay; o2.drift = alt.dec.drift; o2.pieces = alt.dec.pieces
         o2.result = alt.result; o2.note = alt.dec.note; o2.windows = o.windows
         key = k2; keyNow.value = k2; cur = s2; expectInit = false; editSeenAt = 0; baseSince = AudioSyncAuto.now()
         let d2 = h.delayMs()
+        // «já certa» foi medido contra o atraso da ANTERIOR (que pode ser manual): aqui conta o desta
+        o2.kind = alt.dec.kind == .fix || abs(Double(alt.dec.targetDelay - d2)) >= AudioAligner.Params().deadbandMs ? .fix : .ok
         log("legenda trocada pelo áudio: #\(alt.id) (" + h.labelOf(c) + ") passa nas portas com as janelas já ouvidas (\(alt.tested) testadas em \(alt.scanMs) ms); a anterior foi recusada")
         trigger("alternativa-confirmada", k2, "aplicar sem nova captura")
         applyOutcome(k2, s2, c, d2, o2, true)
@@ -996,7 +1030,13 @@ final class AudioSyncAuto {
             log("a legenda já estava certa (deslocamento medido \(jround(o.offsetMs)) ms): não mexi (resultado confiante: não será reverificado)")
             sendReport(o, s, d0, "ja_certa: nao_mexeu")
         case .refused:
-            if !alt && o.alt != nil && adoptAlt(s, k, d0, o) { return }
+            if !alt && s.manualRun && offerAlt(k, s, o) {
+                mark(k, "no", 1.0, 0, 0)
+                s.st = .off; s.retryPending = false
+                sendReport(o, s, d0, "recusou: manteve_o_manual (perguntei se troca)")
+                return
+            }
+            if !alt && !s.manualRun && o.alt != nil && adoptAlt(s, k, d0, o) { return }
             mark(k, "no", 1.0, 0, 0)
             log("o áudio não tem certeza: legenda deixada como estava")
             sendReport(o, s, d0, "recusou: manteve" + (s.manualRun ? "_o_manual" : ""))
@@ -1223,7 +1263,7 @@ final class AudioSyncAuto {
     private func sendReport(_ o: AudioSyncCore.Outcome, _ s: Sub, _ d0: Int, _ decision: String, origin: String = "audio") {
         let tp = sincePlayMs()
         let extra = "decisao=\(decision)\natraso_ao_iniciar_ms=\(d0) atraso_manual_guardado=\(s.manualRun ? 1 : 0) tentativa=\(s.attempts + 1)\n"
-            + "t_play_ms=\(tp) espera_ms=\(s.startedAfterMs) origem=\(origin)\n" + manualLine(s) + "\n"
+            + "t_play_ms=\(tp) espera_ms=\(s.startedAfterMs) medicoes_folga=\(roomTries) origem=\(origin)\n" + manualLine(s) + "\n"
         log("RESULTADO t_play_ms=\(tp) espera_ms=\(s.startedAfterMs) origem=\(origin) tipo=\(o.kind) decisao=\(decision)")
         let body = AudioSyncCore.reportBody(o, h.durationMs(), extra)
         log("ANALISE\n" + body)

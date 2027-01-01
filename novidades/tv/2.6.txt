@@ -1,11 +1,16 @@
 # Novidades da TV na versão 2.6 (o que o aviso de atualização mostra): «língua: texto», até 3 linhas por língua.
 pt: Os vistos, o Mais Tarde e o Continuar a ver já não se perdem nem se misturam entre perfis.
 pt: Os episódios novos aparecem sem teres de reiniciar a app.
+pt: Se mexeste no atraso da legenda e há outra que bate certo com o som, a app pergunta se queres trocar.
 en: Watched marks, Watch Later and Continue Watching no longer get lost or mixed between profiles.
 en: New episodes show up without restarting the app.
+en: If you adjusted the subtitle delay and another subtitle matches the sound, the app asks if you want to switch.
 es: Los vistos, Ver más tarde y Seguir viendo ya no se pierden ni se mezclan entre perfiles.
 es: Los episodios nuevos aparecen sin reiniciar la app.
+es: Si ajustaste el desfase de los subtítulos y hay otros que encajan con el sonido, la app pregunta si quieres cambiar.
 fr: Les titres vus, « Plus tard » et « Reprendre la lecture » ne se perdent plus et ne se mélangent plus entre profils.
 fr: Les nouveaux épisodes apparaissent sans redémarrer l'appli.
+fr: Si tu as réglé le décalage des sous-titres et que d'autres correspondent au son, l'app propose d'en changer.
 de: Gesehenes, Später ansehen und Weiterschauen gehen nicht mehr verloren und vermischen sich nicht mehr zwischen Profilen.
 de: Neue Folgen erscheinen, ohne die App neu zu starten.
+de: Hast du die Untertitelverzögerung geändert und ein anderer Untertitel passt zum Ton, fragt die App, ob du wechseln willst.
