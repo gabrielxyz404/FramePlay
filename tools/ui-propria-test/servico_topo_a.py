@@ -101,10 +101,11 @@ def marvel(pg, tag, w, mac, nome):
     _cat = [x for f in ("disney-marvel-cronologia", "disney-marvel") for x in _j.load(open(os.path.join(dd, f + ".json"), encoding="utf-8"))["metas"]]
     _byid = {}; _byname = {}
     for x in _cat: _byid.setdefault(x["id"], x); (x.get("_orig") and _byname.setdefault(nrm(x["_orig"]), x))
+    _pt = {r[0]: r[2] for r in _j.load(open(os.path.join(dd, "search-index.json"), encoding="utf-8"))["t"]}   # em português a app mostra o nome do índice (FP.nm); o da cronologia pode vir em inglês quando o título sai do Disney+
     d = []
     for a in _j.load(open(os.path.join(dd, "marvel-anos.json"), encoding="utf-8"))["anos"]:
         x = (a[2] and _byid.get(a[2])) or _byname.get(nrm(a[0]))
-        if x: d.append([x["name"], x["type"], str(x.get("_year") or x.get("releaseInfo"))[:4]])
+        if x: d.append([_pt.get(x["id"]) or x["name"], x["type"], str(x.get("_year") or x.get("releaseInfo"))[:4]])
     exp = [x[2] for x in d]
     check(f"{nome}: linha do tempo com {len(d)} cartões, na ordem de data/marvel-anos.json (nomes e tipos; números 1, 2, 3… contínuos)", len(d) > 20 and m["names"] == [x[0] for x in d] and m["types"] == [x[1] for x in d] and m["nums"] == [str(i + 1) for i in range(len(d))], [len(m["names"]), len(d), m["names"][:4], [x[0] for x in d][:4]])
     check(f"{nome}: cada cartão com ponto (vermelho, filmes e séries iguais), número e «Filme»/«Série»; por cima do cartaz o ano de LANÇAMENTO do catálogo; linha por trás", m["kinds"] == ["Série" if x[1] == "series" else "Filme" for x in d] and all(close(rgba(c), (226, 59, 59)) for c, t in zip(m["dots"], m["types"])) and m["years"] == exp and any(exp) and not m["yearBelow"] and m["line"] == "2px" and m["tlOx"] == "auto", [m["kinds"][:3], m["dots"][:2], m["years"][:4], exp[:4]])
