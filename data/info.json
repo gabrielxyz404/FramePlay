@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "updatedAt": "2027-01-01T21:41:47.612Z",
+  "updatedAt": "2027-01-02T07:44:41.712Z",
   "countries": [
     "BR",
     "PT"
@@ -8,29 +8,29 @@
   "counts": {
     "netflix-movie": 1500,
     "netflix-movie-extra": 500,
-    "netflix-series": 1470,
-    "netflix-series-extra": 530,
+    "netflix-series": 1463,
+    "netflix-series-extra": 537,
     "netflix-br": "30/30",
     "netflix-home-genres": 12,
-    "disney-movie": 1433,
-    "disney-movie-extra": 567,
+    "disney-movie": 1434,
+    "disney-movie-extra": 566,
     "disney-series": 1198,
-    "disney-series-extra": 33,
+    "disney-series-extra": 32,
     "disney-br": "30/30",
     "disney-home-genres": 12,
     "prime-movie": 1500,
     "prime-movie-extra": 500,
-    "prime-series": 1231,
+    "prime-series": 1230,
     "prime-series-extra": 81,
     "prime-br": "30/30",
     "prime-home-genres": 12,
-    "hbo-movie": 1337,
-    "hbo-movie-extra": 406,
+    "hbo-movie": 1338,
+    "hbo-movie-extra": 405,
     "hbo-series": 1214,
     "hbo-series-extra": 165,
     "hbo-br": "30/30",
     "hbo-home-genres": 12,
-    "appletv-movie": 125,
+    "appletv-movie": 124,
     "appletv-movie-extra": 0,
     "appletv-series": 223,
     "appletv-series-extra": 0,
@@ -54,10 +54,10 @@
     "clarovideo-series-extra": 0,
     "clarovideo-br": "30/0",
     "clarovideo-home-genres": 11,
-    "cine-cinemas": 86,
+    "cine-cinemas": 87,
     "cine-classicos": 300,
-    "cine-movie": 93,
-    "cine-series": 168,
+    "cine-movie": 95,
+    "cine-series": 172,
     "netflix-top10-br-movie": 10,
     "netflix-top10-br-series": 10,
     "netflix-top10-pt-movie": 10,
@@ -65,8 +65,8 @@
     "disney-pixar": 52,
     "disney-pixar-movie": 49,
     "disney-pixar-series": 3,
-    "disney-marvel": 99,
-    "disney-marvel-movie": 59,
+    "disney-marvel": 100,
+    "disney-marvel-movie": 60,
     "disney-marvel-series": 40,
     "disney-starwars": 34,
     "disney-starwars-movie": 12,
@@ -78,8 +78,8 @@
     "disney-disney-movie": 237,
     "disney-disney-series": 152,
     "disney-marvel-cronologia": 52,
-    "descriptions": 16819,
-    "nomesBR": 6945
+    "descriptions": 16832,
+    "nomesBR": 6943
   },
   "packages": {
     "BR": {
@@ -139,6 +139,6 @@
   },
   "marvelMissing": [],
   "unknownGenres": {
-    "eur": 2470
+    "eur": 2448
   }
 }
